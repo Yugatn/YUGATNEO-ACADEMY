@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Тест Струпа — когнитивный контроль и интерференция · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 72px}
+main{max-width:920px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 15px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:16px;font-family:ui-monospace,monospace}
+.hud strong{color:var(--accent)}
+.stimulus-box{min-height:150px;display:grid;place-items:center;border-radius:16px;background:#081211;border:2px solid var(--line);margin:14px 0;padding:24px}
+.stimulus-word{font-size:clamp(38px,8vw,64px);font-weight:900;letter-spacing:.06em;user-select:none}
+.color-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.cbtn{padding:14px 12px;border-radius:12px;border:2px solid var(--line);background:#0c1918;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.cbtn:hover{transform:translateY(-1px);border-color:#fff}
+.swatch{width:16px;height:16px;border-radius:50%;display:inline-block}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;margin:12px 0}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Тест Струпа (эффект интерференции)</h1>
+  <p class="lead">Оценка когнитивного контроля, торможения автоматических реакций и скорости реакции в миллисекундах на 3 этапах: нейтральные стимулы, конгруэнтные и конфликтные слова.</p>
+
+  <section class="card" id="setupBox">
+    <h2 style="margin-top:0;font-size:19px">Правило прохождения</h2>
+    <p>Нажимайте на <strong>ЦВЕТ ЧЕРНИЛ</strong> (а не смысл написанного слова). Можно нажимать кнопки мышью/пальцем или клавиши <code>1</code>–<code>4</code>.</p>
+    <div class="controls">
+      <button type="button" class="btn primary" data-trials="36">Полный тест (36 проб: 12 + 12 + 12)</button>
+      <button type="button" class="btn" data-trials="18">Экспресс (18 проб: 6 + 6 + 6)</button>
+    </div>
+    <div class="notice">
+      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>. Индекс интерференции Струпа показывает разницу во времени реакции (мс) между конфликтным и базовым этапами и не является диагнозом.
+    </div>
+  </section>
+
+  <section class="card" id="playBox" hidden>
+    <div class="hud">
+      <div>Этап: <strong id="hudStage">1/3 · Нейтральный</strong></div>
+      <div>Проба: <strong id="hudProg">1 / 36</strong></div>
+      <div>Точность: <strong id="hudAcc">100%</strong></div>
+      <div>⏱ <strong id="hudClock">00:00</strong></div>
+    </div>
+    <div class="stimulus-box">
+      <div id="stimWord" class="stimulus-word">••••</div>
+    </div>
+    <div class="color-btns" id="colorBtns"></div>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <h2 style="margin-top:0">Результаты · Тест Струпа</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="chartWrap"></div>
+    <div id="interpBox" class="notice"></div>
+    <div class="controls no-print" style="margin-top:12px">
+      <button type="button" class="btn primary" id="exportPngBtn">↓ Скачать PNG</button>
+      <button type="button" class="btn primary" id="exportPdfBtn">↓ Скачать PDF</button>
+      <button type="button" class="btn" id="exportJsonBtn">↓ JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn">↓ CSV</button>
+      <button type="button" class="btn" id="againBtn">Пройти заново</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const STORE_KEY = "psy_stroop_v1";
+  const COLORS = [
+    { id: "red", name: "Красный", hex: "#f87171", key: "1" },
+    { id: "green", name: "Зелёный", hex: "#4ade80", key: "2" },
+    { id: "blue", name: "Синий", hex: "#60a5fa", key: "3" },
+    { id: "yellow", name: "Жёлтый", hex: "#facc15", key: "4" }
+  ];
+  const NEUTRAL_WORDS = ["СТОЛ", "ОКНО", "КНИГА", "МОСТ", "ДОРОГА", "ОБЛАКО", "ЧАСЫ", "ЛИСТ"];
+
+  function computeStroopResult(trials, totalMs) {
+    const byStage = { neutral: [], congruent: [], incongruent: [] };
+    (trials || []).forEach(function (t) {
+      if (byStage[t.stage]) byStage[t.stage].push(t);
+    });
+    function avgRt(list) {
+      const ok = list.filter(function (x) { return x.correct; });
+      const src = ok.length ? ok : list;
+      if (!src.length) return 0;
+      return Math.round(src.reduce(function (a, b) { return a + b.rtMs; }, 0) / src.length);
+    }
+    function accPct(list) {
+      if (!list.length) return 0;
+      const ok = list.filter(function (x) { return x.correct; }).length;
+      return Math.round((ok / list.length) * 100);
+    }
+
+    const rtNeutral = avgRt(byStage.neutral);
+    const rtCongruent = avgRt(byStage.congruent);
+    const rtIncongruent = avgRt(byStage.incongruent);
+    const interferenceMs = Math.max(0, rtIncongruent - rtNeutral);
+    const interferencePct = rtNeutral > 0 ? Math.round((interferenceMs / rtNeutral) * 100) : 0;
+    const totalCorrect = (trials || []).filter(function (t) { return t.correct; }).length;
+    const accuracyPct = trials && trials.length ? Math.round((totalCorrect / trials.length) * 100) : 0;
+
+    let profile = "Сбалансированный когнитивный контроль";
+    if (interferenceMs <= 120 && accuracyPct >= 90) profile = "Высокая устойчивость к интерференции и быстрый тормозной контроль";
+    else if (interferenceMs <= 260 && accuracyPct >= 80) profile = "Уверенный когнитивный контроль (умеренный эффект Струпа)";
+    else if (accuracyPct < 80) profile = "Импульсивный темп — скорость опережает точность";
+    else profile = "Выраженный эффект интерференции — полезны паузы на переключение внимания";
+
+    return {
+      totalTrials: (trials || []).length,
+      totalMs: Math.round(totalMs || 0),
+      durationClock: root.PsyTimer ? root.PsyTimer.formatClock(totalMs || 0) : "00:00",
+      rtNeutral: rtNeutral,
+      rtCongruent: rtCongruent,
+      rtIncongruent: rtIncongruent,
+      accNeutral: accPct(byStage.neutral),
+      accCongruent: accPct(byStage.congruent),
+      accIncongruent: accPct(byStage.incongruent),
+      interferenceMs: interferenceMs,
+      interferencePct: interferencePct,
+      accuracyPct: accuracyPct,
+      profile: profile
+    };
+  }
+
+  function renderStroopSvg(res) {
+    const w = 640, h = 230, padL = 56, padR = 24, padT = 28, padB = 46;
+    const items = [
+      { label: "Нейтральные", rt: res.rtNeutral, acc: res.accNeutral, fill: "#60a5fa" },
+      { label: "Конгруэнтные", rt: res.rtCongruent, acc: res.accCongruent, fill: "#73e5c3" },
+      { label: "Конфликт (Струп)", rt: res.rtIncongruent, acc: res.accIncongruent, fill: "#fbbf24" }
+    ];
+    const maxRt = Math.max(400, Math.ceil(Math.max(res.rtNeutral, res.rtCongruent, res.rtIncongruent) * 1.18));
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const bars = items.map(function (it, idx) {
+      const cx = padL + (plotW / 3) * (idx + 0.5);
+      const bw = 96;
+      const bh = (it.rt / maxRt) * plotH;
+      const y = padT + plotH - bh;
+      return (
+        '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + bh.toFixed(1) + '" rx="10" fill="' + it.fill + '" fill-opacity="0.88"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (y - 7).toFixed(1) + '" text-anchor="middle" fill="#eef7f5" font-size="14" font-weight="700">' + it.rt + ' мс</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (h - 24) + '" text-anchor="middle" fill="#eef7f5" font-size="12.5" font-weight="600">' + it.label + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" fill="#a4bbb5" font-size="11.5">точность ' + it.acc + '%</text>'
+      );
+    }).join("");
+    return (
+      '<svg id="stroopSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:640px;display:block;margin:auto">' +
+      '<rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' +
+      '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '" stroke="#28453f"/>' +
+      bars +
+      '</svg>'
+    );
+  }
+
+  if (typeof document !== "undefined") {
+    const setupBox = document.getElementById("setupBox");
+    const playBox = document.getElementById("playBox");
+    const resultBox = document.getElementById("resultBox");
+    const stimWord = document.getElementById("stimWord");
+    const colorBtns = document.getElementById("colorBtns");
+    const hudStage = document.getElementById("hudStage");
+    const hudProg = document.getElementById("hudProg");
+    const hudAcc = document.getElementById("hudAcc");
+    const hudClock = document.getElementById("hudClock");
+
+    let queue = [];
+    let idx = 0;
+    let results = [];
+    let trialStart = 0;
+    let sw = null;
+    let active = false;
+    let lastResult = null;
+
+    COLORS.forEach(function (c) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cbtn";
+      b.innerHTML = '<span class="swatch" style="background:' + c.hex + '"></span><span>' + c.name + ' (' + c.key + ')</span>';
+      b.addEventListener("click", function () { handleAnswer(c.id); });
+      colorBtns.appendChild(b);
+    });
+
+    function buildQueue(total) {
+      const perStage = Math.round(total / 3);
+      const q = [];
+      for (let i = 0; i < perStage; i++) {
+        const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+        q.push({ stage: "neutral", stageLabel: "1/3 · Нейтральный", word: NEUTRAL_WORDS[i % NEUTRAL_WORDS.length], ink: ink });
+      }
+      for (let i = 0; i < perStage; i++) {
+        const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+        q.push({ stage: "congruent", stageLabel: "2/3 · Конгруэнтный", word: ink.name.toUpperCase(), ink: ink });
+      }
+      for (let i = 0; i < perStage; i++) {
+        const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const others = COLORS.filter(function (x) { return x.id !== ink.id; });
+        const wordColor = others[Math.floor(Math.random() * others.length)];
+        q.push({ stage: "incongruent", stageLabel: "3/3 · Конфликт (Струп)", word: wordColor.name.toUpperCase(), ink: ink });
+      }
+      return q;
+    }
+
+    function showCurrent() {
+      const item = queue[idx];
+      hudStage.textContent = item.stageLabel;
+      hudProg.textContent = (idx + 1) + " / " + queue.length;
+      stimWord.textContent = item.word;
+      stimWord.style.color = item.ink.hex;
+      trialStart = performance.now();
+    }
+
+    function handleAnswer(colorId) {
+      if (!active) return;
+      const rtMs = Math.round(performance.now() - trialStart);
+      const item = queue[idx];
+      const correct = colorId === item.ink.id;
+      results.push({ stage: item.stage, rtMs: rtMs, correct: correct });
+      const ok = results.filter(function (r) { return r.correct; }).length;
+      hudAcc.textContent = Math.round((ok / results.length) * 100) + "%";
+      idx++;
+      if (idx >= queue.length) {
+        finish();
+      } else {
+        showCurrent();
+      }
+    }
+
+    function start(total) {
+      queue = buildQueue(total);
+      idx = 0;
+      results = [];
+      active = true;
+      setupBox.hidden = true;
+      resultBox.hidden = true;
+      playBox.hidden = false;
+      hudAcc.textContent = "100%";
+      if (root.PsyTimer) {
+        sw = root.PsyTimer.create({ onTick: function (snap) { hudClock.textContent = snap.clock; } });
+        sw.start(false);
+      }
+      showCurrent();
+    }
+
+    function finish() {
+      active = false;
+      const totalMs = sw ? sw.stop() : results.reduce(function (a, b) { return a + b.rtMs; }, 0);
+      playBox.hidden = true;
+      resultBox.hidden = false;
+      const res = computeStroopResult(results, totalMs);
+      res.date = new Date().toISOString();
+      lastResult = res;
+      try {
+        const hist = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        hist.unshift(res);
+        localStorage.setItem(STORE_KEY, JSON.stringify(hist.slice(0, 30)));
+      } catch (e) {}
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><small>Время прохождения</small><strong>⏱ ' + res.durationClock + '</strong></div>' +
+        '<div class="kpi"><small>Индекс интерференции</small><strong>+' + res.interferenceMs + ' мс (+' + res.interferencePct + '%)</strong></div>' +
+        '<div class="kpi"><small>Средняя RT (Струп)</small><strong>' + res.rtIncongruent + ' мс</strong></div>' +
+        '<div class="kpi"><small>Общая точность</small><strong>' + res.accuracyPct + '%</strong></div>';
+      document.getElementById("chartWrap").innerHTML = renderStroopSvg(res);
+      document.getElementById("interpBox").innerHTML =
+        '<strong>Интерпретация:</strong> ' + res.profile +
+        '<br><small>Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Не является клиническим диагнозом.</small>';
+    }
+
+    document.querySelectorAll("[data-trials]").forEach(function (b) {
+      b.addEventListener("click", function () { start(Number(b.getAttribute("data-trials"))); });
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (!active) return;
+      const found = COLORS.find(function (c) { return c.key === ev.key; });
+      if (found) { ev.preventDefault(); handleAnswer(found.id); }
+    });
+    document.getElementById("againBtn").addEventListener("click", function () { resultBox.hidden = true; setupBox.hidden = false; });
+
+    function exportRep(type) {
+      if (!lastResult || !root.PsyExport) return;
+      const svg = document.getElementById("stroopSvg");
+      const opts = {
+        filename: "stroop-test-" + new Date().toISOString().slice(0, 10),
+        title: "Тест Струпа · YUGATNEO-ACADEMY",
+        subtitle: "Общее время: " + lastResult.durationClock + " · Точность: " + lastResult.accuracyPct + "%",
+        metrics: [
+          { label: "Нейтральные слова (RT)", value: lastResult.rtNeutral + " мс" },
+          { label: "Конгруэнтные слова (RT)", value: lastResult.rtCongruent + " мс" },
+          { label: "Конфликт Струпа (RT)", value: lastResult.rtIncongruent + " мс" },
+          { label: "Интерференция", value: "+" + lastResult.interferenceMs + " мс (+" + lastResult.interferencePct + "%)" }
+        ],
+        notes: [lastResult.profile, "Reality = Model + Residual · UNKNOWN != ABSENT · Не является диагнозом."]
+      };
+      if (type === "png") root.PsyExport.exportPng(svg, opts);
+      else root.PsyExport.exportPdf(svg, opts);
+    }
+    document.getElementById("exportPngBtn").addEventListener("click", function () { exportRep("png"); });
+    document.getElementById("exportPdfBtn").addEventListener("click", function () { exportRep("pdf"); });
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "stroop-result.json"; a.click();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const csv = "Этап;Средняя RT (мс);Точность (%)\nНейтральные;" + lastResult.rtNeutral + ";" + lastResult.accNeutral + "\nКонгруэнтные;" + lastResult.rtCongruent + ";" + lastResult.accCongruent + "\nКонфликт;" + lastResult.rtIncongruent + ";" + lastResult.accIncongruent;
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "stroop-result.csv"; a.click();
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { computeStroopResult: computeStroopResult };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Пиктограмма А. Р. Лурии — опосредованная память и ассоциации · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 72px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:11px 14px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace}
+.hud strong{color:var(--accent)}
+.word-banner{text-align:center;font-size:clamp(22px,4.5vw,32px);font-weight:850;color:var(--accent);padding:12px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:12px}
+.canvas-box{display:grid;justify-items:center;gap:10px}
+canvas{border:2px solid var(--line);border-radius:14px;background:#0b1514;touch-action:none;max-width:100%;cursor:crosshair}
+.type-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.tbtn{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#0c1918;color:var(--muted);font:inherit;font-size:13px;cursor:pointer}
+.tbtn.sel{background:#194336;color:#fff;border-color:var(--accent);font-weight:700}
+.recall-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.rcard{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
+.rcard img{width:100%;height:130px;object-fit:contain;background:#07100f;border-radius:8px;border:1px solid var(--line)}
+.rcard input{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#081211;color:var(--text);font:inherit;font-size:14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Пиктограмма А. Р. Лурии (опосредованная память и образы)</h1>
+  <p class="lead">Классическая проективно-когнитивная методика: нарисуйте быстрый графический символ (без букв и цифр) к 12 понятиям, а затем воспроизведите исходные слова по своим рисункам.</p>
+
+  <section class="card" id="introBox">
+    <h2 style="margin-top:0;font-size:19px">Как проходит методика</h2>
+    <p><strong>Этап 1 (Рисование):</strong> вы видите слово или фразу и за 15–30 секунд рисуете на холсте любой знак-напоминание (писать слова нельзя). Укажите тип образа (конкретный, метафорический, абстрактный, сюжетный или эмоциональный).</p>
+    <p><strong>Этап 2 (Воспроизведение):</strong> рисунки перемешиваются, а вы вспоминаете, какое слово за каждым из них стоит.</p>
+    <div class="controls">
+      <button type="button" class="btn primary" data-count="12">Полная серия (12 понятий)</button>
+      <button type="button" class="btn" data-count="6">Экспресс-серия (6 понятий)</button>
+    </div>
+    <div class="notice">
+      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>. Методика исследует стиль образного кодирования и опосредованную память и не является клиническим диагнозом.
+    </div>
+  </section>
+
+  <section class="card" id="drawBox" hidden>
+    <div class="hud">
+      <div>Понятие: <strong id="hudIdx">1 / 12</strong></div>
+      <div>Этап: <strong>1 · Создание пиктограмм</strong></div>
+      <div>⏱ <strong id="hudClock">00:00</strong></div>
+    </div>
+    <div class="word-banner" id="wordBanner">Весёлый праздник</div>
+    <div class="canvas-box">
+      <canvas id="pad" width="520" height="280"></canvas>
+      <div class="controls">
+        <button type="button" class="btn" data-col="#73e5c3">● Мятный</button>
+        <button type="button" class="btn" data-col="#60a5fa">● Синий</button>
+        <button type="button" class="btn" data-col="#fbbf24">● Жёлтый</button>
+        <button type="button" class="btn" data-col="#f87171">● Красный</button>
+        <button type="button" class="btn" id="clearPadBtn">Очистить холст</button>
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <div style="font-size:13px;color:var(--muted)">Какой тип образа вы нарисовали?</div>
+      <div class="type-row" id="typeRow"></div>
+    </div>
+    <div class="controls" style="justify-content:space-between;margin-top:12px">
+      <button type="button" class="btn" id="skipWordBtn">Остаток (пропустить)</button>
+      <button type="button" class="btn primary" id="saveNextBtn">Сохранить и дальше →</button>
+    </div>
+  </section>
+
+  <section class="card" id="recallBox" hidden>
+    <h2 style="margin-top:0">Этап 2 · Вспомните слова по своим пиктограммам</h2>
+    <p style="color:var(--muted)">Впишите исходное слово или близкий смысл под каждым рисунком (порядок перемешан).</p>
+    <div class="recall-grid" id="recallGrid"></div>
+    <button type="button" class="btn primary" id="finishRecallBtn">Проверить память и построить профиль →</button>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <h2 style="margin-top:0">Результаты · Пиктограмма А. Р. Лурии</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="chartWrap"></div>
+    <div id="interpBox" class="notice"></div>
+    <div id="compareBox" style="margin-top:12px"></div>
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="exportPngBtn">↓ Скачать PNG</button>
+      <button type="button" class="btn primary" id="exportPdfBtn">↓ Скачать PDF</button>
+      <button type="button" class="btn" id="exportJsonBtn">↓ JSON</button>
+      <button type="button" class="btn" id="againBtn">Пройти заново</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const STORE_KEY = "psy_luria_pictogram_v1";
+  const WORDS = [
+    "Весёлый праздник", "Тяжёлая работа", "Развитие", "Сомнение",
+    "Справедливость", "Тёплый ветер", "Обман", "Разлука",
+    "Смелый поступок", "Болезнь", "Счастье", "Печаль"
+  ];
+  const SYMBOL_TYPES = [
+    { id: "concrete", name: "Предметно-конкретный", color: "#73e5c3" },
+    { id: "metaphor", name: "Метафорический", color: "#60a5fa" },
+    { id: "abstract", name: "Абстрактно-знаковый", color: "#c084fc" },
+    { id: "story", name: "Сюжетный", color: "#fbbf24" },
+    { id: "emotional", name: "Эмоционально-телесный", color: "#f87171" }
+  ];
+
+  function roundShares100(vals) {
+    const sum = vals.reduce(function (a, b) { return a + b; }, 0);
+    if (!sum) return vals.map(function () { return 0; });
+    const exact = vals.map(function (v) { return (v / sum) * 1000; });
+    const floors = exact.map(Math.floor);
+    let rem = 1000 - floors.reduce(function (a, b) { return a + b; }, 0);
+    const ord = exact.map(function (v, i) { return { i: i, f: v - floors[i] }; }).sort(function (a, b) { return b.f - a.f; });
+    for (let i = 0; i < rem; i++) floors[ord[i].i]++;
+    return floors.map(function (v) { return v / 10; });
+  }
+
+  function normWord(s) {
+    return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^а-яa-z0-9\s]/g, "").trim();
+  }
+
+  function isRecallMatch(expected, given) {
+    const e = normWord(expected);
+    const g = normWord(given);
+    if (!g) return false;
+    if (e === g) return true;
+    const eWords = e.split(/\s+/).filter(function (w) { return w.length >= 4; });
+    const gWords = g.split(/\s+/).filter(function (w) { return w.length >= 4; });
+    return eWords.some(function (ew) {
+      const stem = ew.slice(0, Math.max(4, ew.length - 2));
+      return gWords.some(function (gw) { return gw.indexOf(stem) === 0 || ew.indexOf(gw.slice(0, Math.max(4, gw.length - 2))) === 0; });
+    });
+  }
+
+  function computeLuriaResult(entries, totalMs) {
+    const counts = { concrete: 0, metaphor: 0, abstract: 0, story: 0, emotional: 0 };
+    let drawn = 0, unkCount = 0, recalled = 0;
+    (entries || []).forEach(function (it) {
+      if (it.unk) { unkCount++; return; }
+      drawn++;
+      if (counts[it.type] !== undefined) counts[it.type]++;
+      if (isRecallMatch(it.word, it.recalled)) recalled++;
+    });
+    const raw = SYMBOL_TYPES.map(function (t) { return counts[t.id]; });
+    const shares = roundShares100(raw);
+    const types = SYMBOL_TYPES.map(function (t, i) {
+      return { id: t.id, name: t.name, color: t.color, count: counts[t.id], share: shares[i] };
+    });
+    const recallPct = drawn > 0 ? Math.round((recalled / drawn) * 100) : null;
+    const lead = types.slice().sort(function (a, b) { return b.share - a.share; })[0];
+
+    return {
+      totalItems: (entries || []).length,
+      drawn: drawn,
+      unkCount: unkCount,
+      recalled: recalled,
+      recallPct: recallPct,
+      totalMs: Math.round(totalMs || 0),
+      durationClock: root.PsyTimer ? root.PsyTimer.formatClock(totalMs || 0) : "00:00",
+      types: types,
+      leadType: lead
+    };
+  }
+
+  function renderLuriaSvg(types) {
+    const w = 640, h = 210, padL = 220, padR = 64, rowH = 34;
+    const rows = types.map(function (t, i) {
+      const y = 20 + i * rowH;
+      const bw = Math.max(4, ((w - padL - padR) * t.share) / 100);
+      return (
+        '<text x="' + (padL - 10) + '" y="' + (y + 17) + '" text-anchor="end" fill="#edf6f3" font-size="13">' + t.name + '</text>' +
+        '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + bw.toFixed(1) + '" height="20" rx="6" fill="' + t.color + '"/>' +
+        '<text x="' + (padL + bw + 8).toFixed(1) + '" y="' + (y + 17) + '" fill="#a4bbb5" font-size="12.5" font-weight="700">' + t.share + '% (' + t.count + ')</text>'
+      );
+    }).join("");
+    return '<svg id="luriaSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:640px;display:block;margin:auto"><rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' + rows + '</svg>';
+  }
+
+  if (typeof document !== "undefined") {
+    const introBox = document.getElementById("introBox");
+    const drawBox = document.getElementById("drawBox");
+    const recallBox = document.getElementById("recallBox");
+    const resultBox = document.getElementById("resultBox");
+    const pad = document.getElementById("pad");
+    const ctx = pad.getContext("2d");
+    const wordBanner = document.getElementById("wordBanner");
+    const typeRow = document.getElementById("typeRow");
+    const hudIdx = document.getElementById("hudIdx");
+    const hudClock = document.getElementById("hudClock");
+
+    let activeWords = [];
+    let cur = 0;
+    let curType = "concrete";
+    let entries = [];
+    let penColor = "#73e5c3";
+    let drawing = false;
+    let sw = null;
+    let lastResult = null;
+
+    SYMBOL_TYPES.forEach(function (t) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tbtn" + (t.id === curType ? " sel" : "");
+      b.textContent = t.name;
+      b.addEventListener("click", function () {
+        curType = t.id;
+        typeRow.querySelectorAll(".tbtn").forEach(function (x, xi) { x.classList.toggle("sel", SYMBOL_TYPES[xi].id === curType); });
+      });
+      typeRow.appendChild(b);
+    });
+
+    function resetCanvas() {
+      ctx.fillStyle = "#0b1514";
+      ctx.fillRect(0, 0, pad.width, pad.height);
+    }
+
+    function getPos(e) {
+      const r = pad.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: (pt.clientX - r.left) * (pad.width / r.width), y: (pt.clientY - r.top) * (pad.height / r.height) };
+    }
+    function startDraw(e) {
+      drawing = true;
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.strokeStyle = penColor;
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+    }
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    function endDraw() { drawing = false; }
+
+    pad.addEventListener("pointerdown", startDraw);
+    pad.addEventListener("pointermove", moveDraw);
+    window.addEventListener("pointerup", endDraw);
+
+    document.querySelectorAll("[data-col]").forEach(function (b) {
+      b.addEventListener("click", function () { penColor = b.getAttribute("data-col"); });
+    });
+    document.getElementById("clearPadBtn").addEventListener("click", resetCanvas);
+
+    function showWord() {
+      hudIdx.textContent = (cur + 1) + " / " + activeWords.length;
+      wordBanner.textContent = activeWords[cur];
+      resetCanvas();
+    }
+
+    function enterRecallPhase() {
+      drawBox.hidden = true;
+      recallBox.hidden = false;
+      const grid = document.getElementById("recallGrid");
+      grid.replaceChildren();
+      const shuffled = entries.filter(function (e) { return !e.unk; }).slice().sort(function () { return Math.random() - 0.5; });
+      if (!shuffled.length) {
+        finishAll();
+        return;
+      }
+      shuffled.forEach(function (it, idx) {
+        const card = document.createElement("div");
+        card.className = "rcard";
+        card.innerHTML = '<img alt="Пиктограмма ' + (idx + 1) + '" src="' + it.img + '"><input type="text" placeholder="Какое это было слово?" data-word="' + it.word + '">';
+        grid.appendChild(card);
+      });
+    }
+
+    function finishAll() {
+      document.querySelectorAll("#recallGrid input").forEach(function (inp) {
+        const w = inp.getAttribute("data-word");
+        const found = entries.find(function (e) { return e.word === w; });
+        if (found) found.recalled = inp.value.trim();
+      });
+      const totalMs = sw ? sw.stop() : 0;
+      recallBox.hidden = true;
+      resultBox.hidden = false;
+      const res = computeLuriaResult(entries, totalMs);
+      res.date = new Date().toISOString();
+      lastResult = res;
+      try {
+        const hist = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        hist.unshift({ date: res.date, recallPct: res.recallPct, drawn: res.drawn, unkCount: res.unkCount, leadType: res.leadType.name, durationClock: res.durationClock });
+        localStorage.setItem(STORE_KEY, JSON.stringify(hist.slice(0, 30)));
+      } catch (e) {}
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><small>Время прохождения</small><strong>⏱ ' + res.durationClock + '</strong></div>' +
+        '<div class="kpi"><small>Опосредованная память</small><strong>' + (res.recallPct !== null ? res.recallPct + '%' : 'Остаток') + '</strong></div>' +
+        '<div class="kpi"><small>Воспроизведено слов</small><strong>' + res.recalled + ' / ' + res.drawn + '</strong></div>' +
+        '<div class="kpi"><small>Ведущий стиль образов</small><strong>' + (res.drawn ? res.leadType.name.split("-")[0] : '—') + '</strong></div>' +
+        '<div class="kpi"><small>Остаток (пропущено)</small><strong>' + res.unkCount + '</strong></div>';
+      document.getElementById("chartWrap").innerHTML = renderLuriaSvg(res.types);
+      document.getElementById("interpBox").innerHTML =
+        '<strong>Профиль кодирования:</strong> преобладает стиль <em>' + res.leadType.name + '</em> (' + res.leadType.share + '%).' +
+        '<br><small>Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Методика для самонаблюдения, не диагноз.</small>';
+      document.getElementById("compareBox").innerHTML =
+        '<h3>Сверка слов</h3>' +
+        entries.map(function (e) {
+          if (e.unk) return '<div style="font-size:13px;color:var(--muted)">○ ' + e.word + ' — Остаток</div>';
+          const ok = isRecallMatch(e.word, e.recalled);
+          return '<div style="font-size:13.5px;margin:4px 0">' + (ok ? '✓' : '✕') + ' <strong>' + e.word + '</strong> → ваш ответ: <em>' + (e.recalled || '—') + '</em></div>';
+        }).join("");
+    }
+
+    document.querySelectorAll("[data-count]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const n = Number(b.getAttribute("data-count"));
+        activeWords = WORDS.slice(0, n);
+        cur = 0;
+        entries = [];
+        introBox.hidden = true;
+        resultBox.hidden = true;
+        drawBox.hidden = false;
+        if (root.PsyTimer) {
+          sw = root.PsyTimer.create({ onTick: function (snap) { hudClock.textContent = snap.clock; } });
+          sw.start(false);
+        }
+        showWord();
+      });
+    });
+
+    document.getElementById("saveNextBtn").addEventListener("click", function () {
+      entries.push({ word: activeWords[cur], type: curType, img: pad.toDataURL("image/png"), unk: false, recalled: "" });
+      cur++;
+      if (cur < activeWords.length) showWord();
+      else enterRecallPhase();
+    });
+    document.getElementById("skipWordBtn").addEventListener("click", function () {
+      entries.push({ word: activeWords[cur], type: "UNK", img: "", unk: true, recalled: "" });
+      cur++;
+      if (cur < activeWords.length) showWord();
+      else enterRecallPhase();
+    });
+    document.getElementById("finishRecallBtn").addEventListener("click", finishAll);
+    document.getElementById("againBtn").addEventListener("click", function () { resultBox.hidden = true; introBox.hidden = false; });
+
+    function exportRep(type) {
+      if (!lastResult || !root.PsyExport) return;
+      const svg = document.getElementById("luriaSvg");
+      const opts = {
+        filename: "luria-pictogram-" + new Date().toISOString().slice(0, 10),
+        title: "Пиктограмма А. Р. Лурии · YUGATNEO-ACADEMY",
+        subtitle: "Время: " + lastResult.durationClock + " · Память: " + (lastResult.recallPct !== null ? lastResult.recallPct + "%" : "—"),
+        metrics: lastResult.types.map(function (t) { return { label: t.name, value: t.share + "%", pct: t.share }; }),
+        notes: ["Воспроизведено: " + lastResult.recalled + "/" + lastResult.drawn, "Reality = Model + Residual · UNKNOWN != ABSENT · Не диагноз."]
+      };
+      if (type === "png") root.PsyExport.exportPng(svg, opts);
+      else root.PsyExport.exportPdf(svg, opts);
+    }
+    document.getElementById("exportPngBtn").addEventListener("click", function () { exportRep("png"); });
+    document.getElementById("exportPdfBtn").addEventListener("click", function () { exportRep("pdf"); });
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "luria-pictogram-result.json"; a.click();
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { WORDS: WORDS, computeLuriaResult: computeLuriaResult, isRecallMatch: isRecallMatch };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

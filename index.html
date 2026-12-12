@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081312"><meta name="description" content="PSY-TOOLS — 50 современных психологических методик с круговыми диаграммами и экспортом PNG/PDF, 18 колёс баланса, классические тесты и философия Амбивалентного Солипсизма."><title>PSY-TOOLS · 50 психологических методик и инструментов</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081312"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><meta name="description" content="PSY-TOOLS — 50 современных психологических методик с круговыми диаграммами и экспортом PNG/PDF, 18 колёс баланса, классические тесты и философия Амбивалентного Солипсизма."><title>PSY-TOOLS · 50 психологических методик и инструментов</title>
 <!-- Conceptual reconstruction: psy-tools source commit 549f5c9f18dee5a67a371ecec06d2c1fd19477dc; bootstrap v0.1; AS source commit d180850dc36cd227316775c4f91c6dac72c87063. Other subjects are not reducible to models; uncertainty remains; a score is not a person; the Law applies to laws and citizens; no coercion or authority to determine another's development; evidence differs from interpretation; agreement/self-tests do not independently verify; canonical changes require author approval. This landing page is an explanatory synthesis, not a revision of the canon. -->
 <style>
 :root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#132724;--line:#28403c;--text:#edf6f3;--muted:#a8bcb6;--accent:#73e5c3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#17312c 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}main,nav,footer{max-width:1160px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:40;background:rgba(7,16,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-height:66px;padding-top:10px;padding-bottom:10px}.brand{font-size:13px;letter-spacing:.15em;font-weight:800;color:var(--accent);text-decoration:none}.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a.pill{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-weight:600}.navlinks a.pill:hover{border-color:var(--accent)}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -69,7 +69,9 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
     <a class="pill" href="#tools-menu">Меню методик (50)</a>
     <a class="pill" href="./psychology/">Полный каталог</a>
     <a class="pill" href="./wheel/hub.html">Колёса баланса (18)</a>
+    <a class="pill" href="./psychology/batteries.html">🧭 Батареи (6)</a>
     <a class="pill" href="./psychology/profile-hub.html">Кабинет</a>
+    <a class="pill" href="#theme" onclick="event.preventDefault();if(window.PsyShell)PsyShell.toggleTheme();">☀/☾ Тема</a>
     <a class="pill" href="#tools-menu" onclick="if(window.PsyMethodMenu){event.preventDefault();PsyMethodMenu.open();}">☰ Поиск / Меню</a>
     <a href="#ambivalent-solipsism">Философия ↓</a>
   </div>
@@ -83,7 +85,8 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
   <div class="actions">
     <a class="button primary" href="./psychology/">Каталог с «Помощником выбора» →</a>
     <a class="button" href="./wheel/hub.html">Колёса баланса (18)</a>
-    <a class="button" href="./psychology/profile-hub.html">Кабинет самонаблюдения</a>
+    <a class="button" href="./psychology/batteries.html">🧭 Готовые батареи (6 маршрутов)</a>
+    <a class="button" href="./psychology/profile-hub.html">Кабинет и кросс-анализ</a>
     <button class="button" type="button" onclick="if(window.PsyMethodMenu){PsyMethodMenu.open();}">☰ Открыть быстрое меню (Alt+M)</button>
   </div>
 
@@ -109,6 +112,11 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
       <button type="button" class="quick-tag" data-q="Колесо">Колёса баланса</button>
       <button type="button" class="quick-tag" data-q="Выгорание">Выгорание</button>
       <button type="button" class="quick-tag" data-q="Ригидность">Ригидность</button>
+      <button type="button" class="quick-tag" data-q="Шульте">Шульте</button>
+      <button type="button" class="quick-tag" data-q="Струп">Струп</button>
+      <button type="button" class="quick-tag" data-q="Розенцвейг">Розенцвейг</button>
+      <button type="button" class="quick-tag" data-q="Лири">Лири</button>
+      <button type="button" class="quick-tag" data-q="Батареи">Батареи</button>
     </div>
     <div id="homeCatFilters" class="chips" role="group" aria-label="Категории методик">
       <button class="chip" type="button" data-cat="modern" aria-pressed="true">50 современных методик</button>
@@ -118,7 +126,7 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
       <button class="chip" type="button" data-cat="relations" aria-pressed="false">Отношения и границы</button>
       <button class="chip" type="button" data-cat="identity" aria-pressed="false">Личность, роли и карьера</button>
       <button class="chip" type="button" data-cat="practice" aria-pressed="false">Практика и благополучие</button>
-      <button class="chip" type="button" data-cat="projective" aria-pressed="false">Проективные методики (11)</button>
+      <button class="chip" type="button" data-cat="projective" aria-pressed="false">Проективные методики (13)</button>
       <button class="chip" type="button" data-cat="wheels" aria-pressed="false">Колёса баланса (19)</button>
       <button class="chip" type="button" data-cat="classic" aria-pressed="false">Классика и тренажёры</button>
       <button class="chip" type="button" data-cat="mini" aria-pressed="false">Мини-приложения</button>
@@ -207,6 +215,16 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
 <a class="tool" data-cat="classic" data-tags="Колесо оценки кандидата кандидат оценка карьера компетенции собеседование" href="./candidate-wheel/"><span class="tool-icon" aria-hidden="true">◉</span><span><strong>Колесо кандидата</strong><small>Структурирование самооценки и профессиональных целей.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic" data-tags="Активность и здоровье здоровье активность привычки энергия" href="./activity-health/"><span class="tool-icon" aria-hidden="true">⌁</span><span><strong>Здоровье и активность</strong><small>Наблюдение за собственными привычками и активностью.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic" data-tags="Трудовая деятельность и отношения работа коллектив отношения карьера" href="./work-relations/"><span class="tool-icon" aria-hidden="true">↔</span><span><strong>Рабочие отношения</strong><small>Инструмент исследования профессионального взаимодействия.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="practice" data-tags="батареи маршруты пакеты комплекс план pdf 6 маршрутов" href="./psychology/batteries.html"><span class="tool-icon" aria-hidden="true">🧭</span><span><strong>Батареи и маршруты методик (6 пакетов)</strong><small>Готовые подборки из 4–5 связанных тестов с автопрогрессом и общим PDF-отчётом.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="шульте горбов таблицы внимание скорость секундомер мс" href="./psychology/schulte-tables/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Таблицы Шульте и Горбова-Шульте (мс)</strong><small>5×5 классика + красно-чёрная таблица · расчёт ЭР, ВР и ПУ с миллисекундным секундомером.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="струп stroop интерференция когнитивный контроль внимание мс" href="./psychology/stroop-test/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Тест Струпа (интерференция, мс)</strong><small>3 этапа: нейтральные, конгруэнтные и конфликтные слова · индекс интерференции в мс.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern mind" data-tags="n-back nback нбэк рабочая память внимание dual d-prime" href="./psychology/n-back/"><span class="tool-icon" aria-hidden="true">⊞</span><span><strong>Тест N-back (рабочая память · Dual)</strong><small>1-back / 2-back / 3-back (позиция 3×3 или Dual позиция+буква) · индекс d-prime и RT.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="розенцвейг фрустрация проективная сцены gcr конфликт" href="./psychology/rosenzweig-frustration/"><span class="tool-icon" aria-hidden="true">💬</span><span><strong>Фрустрационный тест Розенцвейга (12 сцен)</strong><small>12 иллюстрированных SVG-ситуаций · матрица E/I/M × OD/ED/NP и индекс адаптации GCR.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="projective practice" data-tags="лурия пиктограмма проективная рисунок холст память ассоциации" href="./psychology/luria-pictogram/"><span class="tool-icon" aria-hidden="true">✎</span><span><strong>Пиктограмма А. Р. Лурии (холст + память)</strong><small>Рисование символов для 12 понятий и фаза воспроизведения · опосредованная память в %.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern energy" data-tags="скрининг gad phq pss тревога настроение депрессия стресс" href="./psychology/anxiety-mood-screening/"><span class="tool-icon" aria-hidden="true">♡</span><span><strong>Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)</strong><small>24 пункта за 2 недели · 3 шкалы в % · круговая диаграмма + радар · не диагноз.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="eq эмоциональный интеллект гоулман майер саловей эмпатия саморегуляция" href="./psychology/eq-intelligence/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Эмоциональный интеллект (EQ · 5 компетенций)</strong><small>25 ситуаций · осознание, саморегуляция, мотивация, эмпатия и социальные навыки в %.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern identity" data-tags="янг схемы схематерапия домены убеждения здоровый взрослый" href="./psychology/young-schemas/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Профиль ранних схем (Дж. Янг · 5 доменов)</strong><small>25 пунктов · 5 доменов схема-терапии в % + карточка Здорового Взрослого · не диагноз.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+<a class="tool" data-cat="modern relations" data-tags="лири октант межличностный доминирование дружелюбие стили общения" href="./psychology/leary-interpersonal/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Межличностный октант (Т. Лири · 8 стилей)</strong><small>32 пункта · 8 октантов общения в % на круговой и радарной диаграмме + PNG/PDF.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic identity" data-tags="Мотивация по Герчикову (30 п.) герчиков мотивация колесо работа" href="./psychology/motivation-wheel/"><span class="tool-icon" aria-hidden="true">◔</span><span><strong>Мотивация по Герчикову (30 п.)</strong><small>Колесо трудовой мотивации: 5 типов по методике В. И. Герчикова.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic identity" data-tags="Формула темперамента Белова белов темперамент формула" href="./psychology/belov-temperament/"><span class="tool-icon" aria-hidden="true">◩</span><span><strong>Формула темперамента Белова (классика)</strong><small>Классический расчёт формулы темперамента по методике А. Белова.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic identity" data-tags="Психогеометрия (компактная) психогеометрия фигуры деллингер" href="./psychology/psychogeometry/"><span class="tool-icon" aria-hidden="true">◇</span><span><strong>Психогеометрия (компактная)</strong><small>Быстрая версия психогеометрического профиля по 5 фигурам Деллингер.</small></span><span class="arrow" aria-hidden="true">↗</span></a>

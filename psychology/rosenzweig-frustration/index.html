@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Фрустрационный тест Розенцвейга (12 сцен) · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 72px}
+main{max-width:940px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:11px 14px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace}
+.hud strong{color:var(--accent)}
+.scene-box{background:#0b1716;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c1918;color:var(--text);font:inherit;font-size:14.5px;cursor:pointer;line-height:1.45}
+.opt:hover{border-color:var(--accent);background:#132b26}
+.opt.sel{border-color:var(--accent);background:#184236;color:#fff;font-weight:600}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:center}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{width:100%;min-height:66px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#081211;color:var(--text);font:inherit;font-size:14px;resize:vertical}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Фрустрационный тест Розенцвейга (12 иллюстрированных сцен)</h1>
+  <p class="lead">Проективная методика исследования реакций на фрустрацию: направление реакции (E — внешнее, I — на себя, M — безобвинительное), тип фиксации (OD / ED / NP) и коэффициент социальной адаптации (GCR).</p>
+
+  <section class="card" id="introBox">
+    <h2 style="margin-top:0;font-size:19px">Инструкция</h2>
+    <p>Перед вами 12 жизненных ситуаций помехи или обвинения. Выбирайте <strong>первую естественную реплику</strong>, которая приходит в голову, либо оставьте свой вариант в текстовом поле. Если ситуация не откликается — отметьте «Остаток (затрудняюсь ответить)».</p>
+    <button type="button" class="btn primary" id="startBtn">Начать методику (12 сцен)</button>
+    <div class="notice">
+      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>. Это современная адаптация рисуночно-ассоциативной традиции С. Розенцвейга для самонаблюдения, не клинический диагноз.
+    </div>
+  </section>
+
+  <section class="card" id="playBox" hidden>
+    <div class="hud">
+      <div>Сцена: <strong id="hudIdx">1 / 12</strong></div>
+      <div>Категория: <strong id="hudCat">Помеха</strong></div>
+      <div>⏱ <strong id="hudClock">00:00</strong></div>
+    </div>
+    <div class="scene-box" id="sceneMount"></div>
+    <div class="opts" id="optsMount"></div>
+    <label style="display:block;font-size:13px;color:var(--muted);margin-top:8px">Ваша точная реплика / заметка (по желанию):
+      <textarea id="noteInput" placeholder="Что бы вы сказали вслух в первую секунду?"></textarea>
+    </label>
+    <div class="controls" style="margin-top:12px;justify-content:space-between">
+      <button type="button" class="btn" id="prevBtn">← Назад</button>
+      <button type="button" class="btn primary" id="nextBtn">Далее →</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <h2 style="margin-top:0">Профиль реакций на фрустрацию · Розенцвейг</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="chart-row">
+      <div class="svg-wrap" id="pieWrap"></div>
+      <div id="legendBox"></div>
+    </div>
+    <div id="interpBox" class="notice"></div>
+    <div class="controls no-print" style="margin-top:12px">
+      <button type="button" class="btn primary" id="exportPngBtn">↓ Скачать PNG</button>
+      <button type="button" class="btn primary" id="exportPdfBtn">↓ Скачать PDF</button>
+      <button type="button" class="btn" id="exportJsonBtn">↓ JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn">↓ CSV</button>
+      <button type="button" class="btn" id="againBtn">Пройти заново</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const STORE_KEY = "psy_rosenzweig_v1";
+
+  const SCENES = [
+    {
+      id: "r1", kind: "Помеха", title: "Пролитый кофе перед встречей",
+      speaker: "Ой, простите! Я случайно задел ваш локоть, и кофе пролился на рубашку…",
+      options: [
+        { dir: "E", type: "ED", text: "Нужно смотреть, куда идёте! Из-за вас я опоздаю на важную встречу.", gcr: false },
+        { dir: "I", type: "ED", text: "Ничего, сам поставил чашку слишком близко к краю.", gcr: false },
+        { dir: "M", type: "NP", text: "Бывает, ничего страшного — дайте, пожалуйста, салфетки, сейчас всё поправлю.", gcr: true },
+        { dir: "E", type: "OD", text: "Какая досада, теперь пятно точно не успеет высохнуть!", gcr: false }
+      ]
+    },
+    {
+      id: "r2", kind: "Обвинение", title: "Сорванный общий дедлайн",
+      speaker: "Клиент недоволен! Вы обещали прислать финальные правки ещё вчера вечером.",
+      options: [
+        { dir: "E", type: "ED", text: "Вы сами прислали исходники только в 19:00, я не могу работать по ночам.", gcr: false },
+        { dir: "I", type: "NP", text: "Да, моя задержка. Через 40 минут отправлю готовый файл и предупрежу клиента.", gcr: true },
+        { dir: "I", type: "ED", text: "Я ужасно виноват(а), опять всех подвёл(а)…", gcr: false },
+        { dir: "M", type: "OD", text: "Сроки правда вышли очень плотными для такого объёма.", gcr: false }
+      ]
+    },
+    {
+      id: "r3", kind: "Помеха", title: "Закрытая касса",
+      speaker: "Извините, передо мной последний клиент — касса закрывается на технический перерыв.",
+      options: [
+        { dir: "E", type: "NP", text: "Позовите, пожалуйста, администратора или откройте соседнюю кассу.", gcr: true },
+        { dir: "E", type: "OD", text: "Опять вечная неразбериха, я простоял(а) здесь 15 минут!", gcr: false },
+        { dir: "M", type: "OD", text: "Понятно, подожду или перейду на кассу самообслуживания.", gcr: true },
+        { dir: "I", type: "OD", text: "Надо было прийти пораньше, сам(а) выбрал(а) час пик.", gcr: false }
+      ]
+    },
+    {
+      id: "r4", kind: "Обвинение", title: "Забытое обещание другу",
+      speaker: "Мы же договаривались встретиться в семь! Я уже полчаса жду тебя на холоде.",
+      options: [
+        { dir: "I", type: "NP", text: "Прости, вылетело из головы! Уже еду, буду через 15 минут, горячий чай с меня.", gcr: true },
+        { dir: "E", type: "ED", text: "Ты мог(ла) бы написать днём и напомнить, у меня была сумасшедшая неделя.", gcr: false },
+        { dir: "I", type: "ED", text: "Мне так стыдно, я совершенно ненадёжный человек.", gcr: false },
+        { dir: "M", type: "NP", text: "Зайди пока в тёплое кафе рядом, сейчас решим, как встретиться.", gcr: true }
+      ]
+    },
+    {
+      id: "r5", kind: "Помеха", title: "Недополученная посылка",
+      speaker: "Вашу посылку по ошибке отправили в другое отделение, она приедет через 3 дня.",
+      options: [
+        { dir: "E", type: "NP", text: "Оформите, пожалуйста, срочное перемещение или доставку курьером за ваш счёт.", gcr: true },
+        { dir: "E", type: "ED", text: "Безобразие! За что я вообще платил(а) за экспресс-доставку?", gcr: false },
+        { dir: "M", type: "OD", text: "Хорошо, 3 дня не критично — главное, что посылка нашлась.", gcr: true },
+        { dir: "I", type: "OD", text: "Надо было заказывать заранее, чтобы не зависеть от доставки.", gcr: false }
+      ]
+    },
+    {
+      id: "r6", kind: "Обвинение", title: "Сломанная одолженная вещь",
+      speaker: "Я давал тебе наушники полностью рабочими, а теперь левое ухо не играет!",
+      options: [
+        { dir: "I", type: "NP", text: "Прости, похоже, контакт отошёл у меня. Я оплачу ремонт или куплю замену.", gcr: true },
+        { dir: "E", type: "ED", text: "Я их вообще не ронял(а), они уже еле держались, когда ты их давал.", gcr: false },
+        { dir: "M", type: "NP", text: "Давай проверим кабель и разъём вместе — может, дело в настройках.", gcr: true },
+        { dir: "I", type: "ED", text: "У меня вечно всё ломается в руках, лучше бы не брал(а)…", gcr: false }
+      ]
+    },
+    {
+      id: "r7", kind: "Помеха", title: "Отмена важного билета",
+      speaker: "Рейс перенесли на 5 часов из-за погодных условий, стыковка сгорит.",
+      options: [
+        { dir: "E", type: "NP", text: "Подберите мне, пожалуйста, ближайший альтернативный маршрут и ваучер.", gcr: true },
+        { dir: "M", type: "OD", text: "Погоду не изменить — использую это время, чтобы поработать и отдохнуть.", gcr: true },
+        { dir: "E", type: "OD", text: "Весь план поездки рухнул, это просто катастрофа!", gcr: false },
+        { dir: "I", type: "OD", text: "Сам(а) виноват(а), взял(а) слишком короткую стыковку.", gcr: false }
+      ]
+    },
+    {
+      id: "r8", kind: "Обвинение", title: "Перебивание на совещании",
+      speaker: "Вы опять перебиваете команду и не даёте коллегам договорить идею до конца!",
+      options: [
+        { dir: "I", type: "NP", text: "Справедливо, прошу прощения. Продолжайте, я записываю и не перебиваю.", gcr: true },
+        { dir: "E", type: "ED", text: "Мы и так ходим по кругу полчаса, кто-то должен возвращать фокус!", gcr: false },
+        { dir: "M", type: "NP", text: "Давайте договоримся о правиле: каждый говорит 2 минуты без перебиваний.", gcr: true },
+        { dir: "I", type: "ED", text: "Простите, я вообще лучше помолчу до конца встречи.", gcr: false }
+      ]
+    },
+    {
+      id: "r9", kind: "Помеха", title: "Соседский ремонт в выходной",
+      speaker: "Мы не можем остановить перфоратор прямо сейчас, бригада работает только сегодня.",
+      options: [
+        { dir: "E", type: "NP", text: "Давайте согласуем точное окно тишины с 13 до 15, как требует регламент.", gcr: true },
+        { dir: "E", type: "ED", text: "Это неуважение к соседям! Вы должны были предупредить заранее!", gcr: false },
+        { dir: "M", type: "OD", text: "Понимаю, ремонт всем приходится переживать — надену наушники или прогуляюсь.", gcr: true },
+        { dir: "I", type: "OD", text: "Надо было уехать на выходные за город, а не оставаться дома.", gcr: false }
+      ]
+    },
+    {
+      id: "r10", kind: "Обвинение", title: "Критичный отзыв на работу",
+      speaker: "Честно говоря, ваша презентация выглядит сырой — главные цифры вообще не показаны.",
+      options: [
+        { dir: "M", type: "NP", text: "Спасибо за конкретику — какие 3 метрики вы хотите видеть на первом слайде?", gcr: true },
+        { dir: "E", type: "ED", text: "Вы не обозначили эти метрики в брифе, а теперь предъявляете претензии.", gcr: false },
+        { dir: "I", type: "ED", text: "Видимо, я плохо подготовился(лась), придётся всё переделывать с нуля.", gcr: false },
+        { dir: "I", type: "NP", text: "Учту! Добавлю сводный слайд с цифрами и пришлю обновлённую версию сегодня.", gcr: true }
+      ]
+    },
+    {
+      id: "r11", kind: "Помеха", title: "Потерянный документ",
+      speaker: "Без оригинала этой справки мы не сможем принять заявление — нужно прийти в другой день.",
+      options: [
+        { dir: "E", type: "NP", text: "Подскажите, можно ли подтвердить данные через госуслуги или электронную копию прямо сейчас?", gcr: true },
+        { dir: "E", type: "ED", text: "Почему на сайте ничего не написано про оригинал? Только время людей тратите!", gcr: false },
+        { dir: "I", type: "OD", text: "Сам(а) не перепроверил(а) список документов, обидно.", gcr: false },
+        { dir: "M", type: "NP", text: "Хорошо, запишите меня сразу на ближайшее окно, принесу оригинал.", gcr: true }
+      ]
+    },
+    {
+      id: "r12", kind: "Обвинение", title: "Непрошеный совет близкого",
+      speaker: "Ты опять принимаешь поспешное решение, потом будешь жалеть, как в прошлый раз!",
+      options: [
+        { dir: "M", type: "NP", text: "Слышу, что ты переживаешь за меня. Давай обсудим риски спокойно, но выбор за мной.", gcr: true },
+        { dir: "E", type: "ED", text: "Перестань меня контролировать и напоминать прошлые ошибки!", gcr: false },
+        { dir: "I", type: "ED", text: "Может, ты и прав(а)… я действительно часто ошибаюсь.", gcr: false },
+        { dir: "I", type: "NP", text: "Я учёл(ла) прошлый опыт и составил(а) план Б, могу показать.", gcr: true }
+      ]
+    }
+  ];
+
+  function roundShares100(rawCounts) {
+    const sum = rawCounts.reduce(function (a, b) { return a + b; }, 0);
+    if (!sum) return rawCounts.map(function () { return 0; });
+    const exact = rawCounts.map(function (v) { return (v / sum) * 1000; });
+    const floors = exact.map(Math.floor);
+    let rem = 1000 - floors.reduce(function (a, b) { return a + b; }, 0);
+    const order = exact.map(function (v, i) { return { i: i, frac: v - floors[i] }; })
+      .sort(function (a, b) { return b.frac - a.frac; });
+    for (let k = 0; k < rem; k++) floors[order[k].i]++;
+    return floors.map(function (v) { return v / 10; });
+  }
+
+  function computeRosenzweig(answers, totalMs) {
+    const dirs = { E: 0, I: 0, M: 0 };
+    const types = { OD: 0, ED: 0, NP: 0 };
+    let answered = 0;
+    let unkCount = 0;
+    let gcrHits = 0;
+
+    (answers || []).forEach(function (ans) {
+      if (!ans || ans.unk) {
+        unkCount++;
+        return;
+      }
+      answered++;
+      if (dirs[ans.dir] !== undefined) dirs[ans.dir]++;
+      if (types[ans.type] !== undefined) types[ans.type]++;
+      if (ans.gcr) gcrHits++;
+    });
+
+    const dirShares = roundShares100([dirs.E, dirs.I, dirs.M]);
+    const typeShares = roundShares100([types.OD, types.ED, types.NP]);
+    const gcrPct = answered > 0 ? Math.round((gcrHits / answered) * 100) : null;
+
+    const scales = [
+      { id: "E", name: "Экстрапунитивная (E · вовне)", color: "#f87171", count: dirs.E, share: dirShares[0] },
+      { id: "I", name: "Интропунитивная (I · на себя)", color: "#60a5fa", count: dirs.I, share: dirShares[1] },
+      { id: "M", name: "Импунитивная (M · безобвинительная)", color: "#73e5c3", count: dirs.M, share: dirShares[2] }
+    ];
+    const typeScales = [
+      { id: "OD", name: "Фиксация на препятствии (OD)", count: types.OD, share: typeShares[0] },
+      { id: "ED", name: "Самозащита (ED)", count: types.ED, share: typeShares[1] },
+      { id: "NP", name: "Решение задачи (NP)", count: types.NP, share: typeShares[2] }
+    ];
+    const leadDir = scales.slice().sort(function (a, b) { return b.share - a.share; })[0];
+    const leadType = typeScales.slice().sort(function (a, b) { return b.share - a.share; })[0];
+
+    return {
+      answered: answered,
+      unkCount: unkCount,
+      totalMs: Math.round(totalMs || 0),
+      durationClock: root.PsyTimer ? root.PsyTimer.formatClock(totalMs || 0) : "00:00",
+      gcrPct: gcrPct,
+      scales: scales,
+      typeScales: typeScales,
+      leadDir: leadDir,
+      leadType: leadType
+    };
+  }
+
+  function renderSceneSvg(scene, idx) {
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 185" width="100%" style="display:block;border-radius:10px;background:#081211">' +
+      '<rect width="680" height="185" rx="10" fill="#081211"/>' +
+      '<circle cx="90" cy="76" r="24" fill="#1d3c34" stroke="#73e5c3" stroke-width="2.5"/>' +
+      '<path d="M52 162 C56 122 124 122 128 162" fill="#163029" stroke="#73e5c3" stroke-width="2"/>' +
+      '<rect x="132" y="22" width="380" height="92" rx="16" fill="#132925" stroke="#73e5c3" stroke-width="1.8"/>' +
+      '<polygon points="132,68 116,78 132,86" fill="#132925" stroke="#73e5c3" stroke-width="1.5"/>' +
+      '<foreignObject x="146" y="30" width="352" height="78"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#edf6f3;font:600 14px/1.4 system-ui,sans-serif">' + scene.speaker + '</div></foreignObject>' +
+      '<circle cx="590" cy="76" r="24" fill="#1b2b3b" stroke="#60a5fa" stroke-width="2.5"/>' +
+      '<path d="M552 162 C556 122 624 122 628 162" fill="#132230" stroke="#60a5fa" stroke-width="2"/>' +
+      '<text x="590" y="82" text-anchor="middle" fill="#93c5fd" font-size="16" font-weight="800">ВЫ</text>' +
+      '<text x="18" y="176" fill="#89a89f" font-size="12">Сцена ' + (idx + 1) + ': ' + scene.title + ' (' + scene.kind + ')</text>' +
+      '</svg>'
+    );
+  }
+
+  function renderPieSvg(scales) {
+    const cx = 130, cy = 130, r = 96, ir = 52;
+    let angle = -Math.PI / 2;
+    const paths = scales.map(function (sc) {
+      const frac = (sc.share || 0) / 100;
+      if (frac <= 0) return "";
+      const sweep = frac * Math.PI * 2;
+      const a2 = angle + sweep;
+      const x1 = cx + r * Math.cos(angle), y1 = cy + r * Math.sin(angle);
+      const x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
+      const ix1 = cx + ir * Math.cos(a2), iy1 = cy + ir * Math.sin(a2);
+      const ix2 = cx + ir * Math.cos(angle), iy2 = cy + ir * Math.sin(angle);
+      const large = sweep > Math.PI ? 1 : 0;
+      angle = a2;
+      if (frac >= 0.999) {
+        return '<circle cx="' + cx + '" cy="' + cy + '" r="' + ((r + ir) / 2) + '" fill="none" stroke="' + sc.color + '" stroke-width="' + (r - ir) + '"/>';
+      }
+      return '<path d="M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + ix1.toFixed(1) + ' ' + iy1.toFixed(1) + ' A ' + ir + ' ' + ir + ' 0 ' + large + ' 0 ' + ix2.toFixed(1) + ' ' + iy2.toFixed(1) + ' Z" fill="' + sc.color + '"/>';
+    }).join("");
+    return (
+      '<svg id="rosPieSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="240" height="240" style="display:block;margin:auto">' +
+      '<rect width="260" height="260" rx="12" fill="#0a1514"/>' +
+      paths +
+      '<text x="130" y="126" text-anchor="middle" fill="#edf6f3" font-size="14" font-weight="800">E / I / M</text>' +
+      '<text x="130" y="146" text-anchor="middle" fill="#9fb9b2" font-size="11.5">100% долей</text>' +
+      '</svg>'
+    );
+  }
+
+  if (typeof document !== "undefined") {
+    const introBox = document.getElementById("introBox");
+    const playBox = document.getElementById("playBox");
+    const resultBox = document.getElementById("resultBox");
+    const sceneMount = document.getElementById("sceneMount");
+    const optsMount = document.getElementById("optsMount");
+    const noteInput = document.getElementById("noteInput");
+    const hudIdx = document.getElementById("hudIdx");
+    const hudCat = document.getElementById("hudCat");
+    const hudClock = document.getElementById("hudClock");
+
+    let cur = 0;
+    let answers = new Array(SCENES.length).fill(null);
+    let notes = new Array(SCENES.length).fill("");
+    let sw = null;
+    let lastResult = null;
+
+    function renderStep() {
+      const sc = SCENES[cur];
+      hudIdx.textContent = (cur + 1) + " / " + SCENES.length;
+      hudCat.textContent = sc.kind;
+      sceneMount.innerHTML = renderSceneSvg(sc, cur);
+      noteInput.value = notes[cur] || "";
+      optsMount.replaceChildren();
+
+      sc.options.forEach(function (o, oi) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt" + (answers[cur] && answers[cur].oi === oi ? " sel" : "");
+        b.textContent = "«" + o.text + "»";
+        b.addEventListener("click", function () {
+          answers[cur] = { dir: o.dir, type: o.type, gcr: o.gcr, oi: oi, unk: false };
+          renderStep();
+        });
+        optsMount.appendChild(b);
+      });
+
+      const unkBtn = document.createElement("button");
+      unkBtn.type = "button";
+      unkBtn.className = "opt" + (answers[cur] && answers[cur].unk ? " sel" : "");
+      unkBtn.textContent = "○ Остаток (затрудняюсь ответить / ситуация не откликается)";
+      unkBtn.addEventListener("click", function () {
+        answers[cur] = { unk: true };
+        renderStep();
+      });
+      optsMount.appendChild(unkBtn);
+
+      document.getElementById("prevBtn").disabled = cur === 0;
+      document.getElementById("nextBtn").textContent = cur === SCENES.length - 1 ? "Завершить и показать профиль →" : "Далее →";
+    }
+
+    function finish() {
+      notes[cur] = noteInput.value.trim();
+      const totalMs = sw ? sw.stop() : 0;
+      playBox.hidden = true;
+      resultBox.hidden = false;
+      const res = computeRosenzweig(answers, totalMs);
+      res.date = new Date().toISOString();
+      res.notes = notes;
+      lastResult = res;
+      try {
+        const hist = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        hist.unshift(res);
+        localStorage.setItem(STORE_KEY, JSON.stringify(hist.slice(0, 30)));
+      } catch (e) {}
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><small>Время прохождения</small><strong>⏱ ' + res.durationClock + '</strong></div>' +
+        '<div class="kpi"><small>Ведущее направление</small><strong>' + (res.answered ? res.leadDir.id + ' (' + res.leadDir.share + '%)' : 'Остаток') + '</strong></div>' +
+        '<div class="kpi"><small>Ведущий тип</small><strong>' + (res.answered ? res.leadType.id + ' (' + res.leadType.share + '%)' : 'Остаток') + '</strong></div>' +
+        '<div class="kpi"><small>Соц. адаптация (GCR)</small><strong>' + (res.gcrPct !== null ? res.gcrPct + '%' : '—') + '</strong></div>' +
+        '<div class="kpi"><small>Остаток (не отвечено)</small><strong>' + res.unkCount + ' / ' + SCENES.length + '</strong></div>';
+
+      document.getElementById("pieWrap").innerHTML = renderPieSvg(res.scales);
+      document.getElementById("legendBox").innerHTML =
+        '<h3 style="margin-top:0">Направление реакции (100%)</h3>' +
+        res.scales.map(function (sc) {
+          return '<div style="margin:8px 0"><span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:' + sc.color + ';margin-right:7px"></span><strong>' + sc.name + ':</strong> ' + sc.share + '% (' + sc.count + ')</div>';
+        }).join("") +
+        '<h3 style="margin:14px 0 6px">Тип фиксации (100%)</h3>' +
+        res.typeScales.map(function (ts) {
+          return '<div style="margin:6px 0"><strong>' + ts.name + ':</strong> ' + ts.share + '% (' + ts.count + ')</div>';
+        }).join("");
+
+      document.getElementById("interpBox").innerHTML =
+        '<strong>Профиль:</strong> преобладает <em>' + res.leadDir.name + '</em> и тип <em>' + res.leadType.name + '</em>.' +
+        '<br><small>Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Результаты отражают ваш выбор в учебных сценах и не являются диагнозом.</small>';
+    }
+
+    document.getElementById("startBtn").addEventListener("click", function () {
+      cur = 0;
+      answers = new Array(SCENES.length).fill(null);
+      notes = new Array(SCENES.length).fill("");
+      introBox.hidden = true;
+      resultBox.hidden = true;
+      playBox.hidden = false;
+      if (root.PsyTimer) {
+        sw = root.PsyTimer.create({ onTick: function (snap) { hudClock.textContent = snap.clock; } });
+        sw.start(false);
+      }
+      renderStep();
+    });
+    document.getElementById("prevBtn").addEventListener("click", function () {
+      notes[cur] = noteInput.value.trim();
+      if (cur > 0) { cur--; renderStep(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", function () {
+      notes[cur] = noteInput.value.trim();
+      if (!answers[cur]) answers[cur] = { unk: true };
+      if (cur < SCENES.length - 1) { cur++; renderStep(); }
+      else finish();
+    });
+    document.getElementById("againBtn").addEventListener("click", function () { resultBox.hidden = true; introBox.hidden = false; });
+
+    function exportRep(type) {
+      if (!lastResult || !root.PsyExport) return;
+      const svg = document.getElementById("rosPieSvg");
+      const opts = {
+        filename: "rosenzweig-frustration-" + new Date().toISOString().slice(0, 10),
+        title: "Фрустрационный тест Розенцвейга · YUGATNEO-ACADEMY",
+        subtitle: "Время: " + lastResult.durationClock + " · GCR: " + (lastResult.gcrPct !== null ? lastResult.gcrPct + "%" : "—"),
+        metrics: lastResult.scales.map(function (s) { return { label: s.name, value: s.share + "%", pct: s.share }; }),
+        notes: ["Ведущий тип: " + lastResult.leadType.name + " (" + lastResult.leadType.share + "%)", "Reality = Model + Residual · UNKNOWN != ABSENT · Не диагноз."]
+      };
+      if (type === "png") root.PsyExport.exportPng(svg, opts);
+      else root.PsyExport.exportPdf(svg, opts);
+    }
+    document.getElementById("exportPngBtn").addEventListener("click", function () { exportRep("png"); });
+    document.getElementById("exportPdfBtn").addEventListener("click", function () { exportRep("pdf"); });
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "rosenzweig-result.json"; a.click();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const rows = [["Шкала", "Доля %", "Количество"]].concat(lastResult.scales.map(function (s) { return [s.name, s.share, s.count]; })).concat(lastResult.typeScales.map(function (t) { return [t.name, t.share, t.count]; }));
+      const csv = rows.map(function (r) { return r.join(";"); }).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "rosenzweig-result.csv"; a.click();
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { SCENES: SCENES, computeRosenzweig: computeRosenzweig };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

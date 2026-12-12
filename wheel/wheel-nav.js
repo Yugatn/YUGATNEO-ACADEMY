@@ -12,6 +12,7 @@
         { label: "Личный кабинет колёс", path: "wheel/cabinet.html", cat: "wheels", tags: "кабинет колёса сводка история" },
         { label: "Каталог методик PSY-TOOLS", path: "psychology/", cat: "psy", tags: "психология каталог методики тесты" },
         { label: "Единый кабинет самонаблюдения", path: "psychology/profile-hub.html", cat: "psy", tags: "кабинет профиль архив json" },
+        { label: "Батареи и маршруты (6 пакетов)", path: "psychology/batteries.html", cat: "psy", tags: "батареи маршруты пакеты комплекс" },
         { label: "Основное колесо баланса", path: "wheel/", cat: "wheels", tags: "основное колесо сферы жизни", keys: ["wheelBalanceV3Values"] },
         { label: "Своё колесо · конструктор", path: "wheel/custom/", cat: "wheels", tags: "конструктор своё колесо лучи", keys: ["wheelBalanceCustomV1"] }
       ]
@@ -129,6 +130,15 @@
         { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", cat: "psy", tags: "проективная рисунок дождь стресс" },
         { label: "Рисунок семьи", path: "psychology/family-drawing/?v=1.0", cat: "psy", tags: "проективная рисунок семья отношения" },
         { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", cat: "psy", tags: "проективная предложения письменная" },
+        { label: "Таблицы Шульте и Горбова-Шульте (мс)", path: "psychology/schulte-tables/", cat: "psy", tags: "шульте горбов таблицы внимание скорость мс", keys: ["psy_schulte_v1"] },
+        { label: "Тест Струпа (интерференция, мс)", path: "psychology/stroop-test/", cat: "psy", tags: "струп stroop интерференция контроль мс", keys: ["psy_stroop_v1"] },
+        { label: "Тест N-back (рабочая память)", path: "psychology/n-back/", cat: "psy", tags: "n-back nback нбэк рабочая память dual", keys: ["psy_nback_v1"] },
+        { label: "Фрустрационный тест Розенцвейга (12 сцен)", path: "psychology/rosenzweig-frustration/", cat: "psy", tags: "розенцвейг фрустрация проективная gcr", keys: ["psy_rosenzweig_v1"] },
+        { label: "Пиктограмма А. Р. Лурии (холст + память)", path: "psychology/luria-pictogram/", cat: "psy", tags: "лурия пиктограмма проективная холст память", keys: ["psy_luria_pictogram_v1"] },
+        { label: "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)", path: "psychology/anxiety-mood-screening/", cat: "psy", tags: "скрининг gad phq pss тревога настроение стресс", keys: ["psy_anxiety_mood_hist_v1"] },
+        { label: "Эмоциональный интеллект (EQ · 5 компетенций)", path: "psychology/eq-intelligence/", cat: "psy", tags: "eq эмоциональный интеллект гоулман эмпатия", keys: ["psy_eq_intel_hist_v1"] },
+        { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", cat: "psy", tags: "янг схемы схематерапия домены", keys: ["psy_young_schemas_hist_v1"] },
+        { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", cat: "psy", tags: "лири октант межличностный отношения", keys: ["psy_leary_octant_hist_v1"] },
         { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
         { label: "Все 100+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]
@@ -616,6 +626,13 @@
       renderList();
       searchInput.focus();
     });
+
+    if (!root.PsyShell && !document.getElementById("psy-shell-loader")) {
+      const shs = document.createElement("script");
+      shs.id = "psy-shell-loader";
+      shs.src = new URL("assets/psy-shell.js?v=1", baseHref).href;
+      document.head.appendChild(shs);
+    }
 
     if (!root.PsySearch && !document.getElementById("psy-search-loader")) {
       const ss = document.createElement("script");

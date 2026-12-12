@@ -9,6 +9,7 @@
         { label: "Главная PSY-TOOLS", path: "", tags: "главная философия начало", cat: "all" },
         { label: "Каталог всех методик", path: "psychology/", tags: "каталог список все методики", cat: "all" },
         { label: "Кабинет самонаблюдения", path: "psychology/profile-hub.html", tags: "кабинет профиль архив json остаток", cat: "all" },
+        { label: "Батареи и маршруты (6 пакетов)", path: "psychology/batteries.html", tags: "батареи маршруты пакеты комплекс план pdf", cat: "all" },
         { label: "Колёса баланса (хаб)", path: "wheel/hub.html", tags: "колёса баланс сферы жизни хаб", cat: "wheels" },
         { label: "Личный кабинет колёс", path: "wheel/cabinet.html", tags: "колёса кабинет сводка история экспорт", cat: "wheels" },
         { label: "Исследования (9 потоков)", path: "research/", tags: "исследования потоки сознание", cat: "all" },
@@ -126,6 +127,13 @@
         { label: "IQ Lab — тест мышления", path: "psychology/iq-lab/", tags: "iq мышление логика задачи тренажёр", cat: "mind", keys: ["yugatneo-iq-v2-history"], draftKeys: ["yugatneo-iq-v2"] },
         { label: "Диалог с собой 2.0 — коучинг", path: "psychology/coaching/", tags: "коучинг вопросы саморефлексия диалог", cat: "practice" },
         { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", tags: "рефлексия дневник письменные вопросы", cat: "practice" },
+        { label: "Таблицы Шульте и Горбова-Шульте (мс)", path: "psychology/schulte-tables/", tags: "шульте горбов таблицы внимание скорость секундомер мс", cat: "mind", keys: ["psy_schulte_v1"] },
+        { label: "Тест Струпа (интерференция, мс)", path: "psychology/stroop-test/", tags: "струп stroop интерференция контроль внимание мс", cat: "mind", keys: ["psy_stroop_v1"] },
+        { label: "Тест N-back (рабочая память, Dual)", path: "psychology/n-back/", tags: "n-back nback нбэк рабочая память внимание dual", cat: "mind", keys: ["psy_nback_v1"] },
+        { label: "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)", path: "psychology/anxiety-mood-screening/", tags: "скрининг gad phq pss тревога настроение депрессия стресс", cat: "energy", keys: ["psy_anxiety_mood_hist_v1"], draftKeys: ["psy_anxiety_mood_draft_v1"] },
+        { label: "Эмоциональный интеллект (EQ · 5 компетенций)", path: "psychology/eq-intelligence/", tags: "eq эмоциональный интеллект гоулман эмпатия саморегуляция", cat: "relations", keys: ["psy_eq_intel_hist_v1"], draftKeys: ["psy_eq_intel_draft_v1"] },
+        { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", tags: "янг схемы схематерапия домены убеждения", cat: "identity", keys: ["psy_young_schemas_hist_v1"], draftKeys: ["psy_young_schemas_draft_v1"] },
+        { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", tags: "лири октант межличностный доминирование дружелюбие отношения", cat: "relations", keys: ["psy_leary_octant_hist_v1"], draftKeys: ["psy_leary_octant_draft_v1"] },
         { label: "Мировые часы (часовые пояса)", path: "mini-apps/world-clock/", tags: "мировые часы время часовые пояса встречи", cat: "practice" },
         { label: "Песочные часы (таймер)", path: "mini-apps/sand-clock/", tags: "песочные часы интервальный таймер фокус", cat: "practice" },
         { label: "Таймер упражнений", path: "mini-apps/exercise-timer/", tags: "таймер упражнений интервалы спорт цели", cat: "practice" },
@@ -138,7 +146,7 @@
     },
     {
       id: "projective",
-      title: "Проективные методики (11)",
+      title: "Проективные методики (13)",
       items: [
         { label: "Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций)", path: "psychology/susan-dellinger/", tags: "деллингер сьюзен психогеометрия фигуры квадрат треугольник круг зигзаг проективная", cat: "identity", keys: ["psy_susan_dellinger_v1"] },
         { label: "Проективный тест Роршаха (10 симметричных пятен)", path: "psychology/rorschach-inkblots/", tags: "роршах пятна проективная ассоциации детерминанты", cat: "practice", keys: ["psy_rorschach_v1"] },
@@ -150,7 +158,9 @@
         { label: "Несуществующее животное", path: "psychology/imaginary-animal/?v=1.0", tags: "проективная рисунок животное", cat: "practice" },
         { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", tags: "проективная рисунок дождь стресс", cat: "practice" },
         { label: "Рисунок семьи", path: "psychology/family-drawing/?v=1.0", tags: "проективная рисунок семья отношения", cat: "practice" },
-        { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", tags: "проективная предложения письменная", cat: "practice" }
+        { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", tags: "проективная предложения письменная", cat: "practice" },
+        { label: "Фрустрационный тест Розенцвейга (12 сцен)", path: "psychology/rosenzweig-frustration/", tags: "розенцвейг фрустрация проективная сцены gcr", cat: "practice", keys: ["psy_rosenzweig_v1"] },
+        { label: "Пиктограмма А. Р. Лурии (память и образы)", path: "psychology/luria-pictogram/", tags: "лурия пиктограмма проективная рисунок холст память", cat: "practice", keys: ["psy_luria_pictogram_v1"] }
       ]
     }
   ];
@@ -516,6 +526,15 @@
       renderList();
       searchInput.focus();
     });
+
+    if (!root.PsyShell && !document.getElementById("psy-shell-loader")) {
+      const shs = document.createElement("script");
+      shs.id = "psy-shell-loader";
+      shs.src = new URL("assets/psy-shell.js?v=1", baseHref).href;
+      document.head.appendChild(shs);
+    } else if (root.PsyShell && typeof root.PsyShell.mountShellControlsIntoMenu === "function") {
+      root.PsyShell.mountShellControlsIntoMenu();
+    }
 
     if (!root.PsySearch && !document.getElementById("psy-search-loader")) {
       const ss = document.createElement("script");

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Тест N-back — рабочая память и внимание · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--blue:#60a5fa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 72px}
+main{max-width:920px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.btn.active-opt{border-color:var(--accent);background:#1b4337;color:#fff}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 15px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,monospace}
+.hud strong{color:var(--accent)}
+.board{display:grid;grid-template-columns:repeat(3,90px);gap:10px;justify-content:center;margin:16px auto}
+.sq{width:90px;height:90px;border-radius:14px;border:2px solid var(--line);background:#0a1514;display:grid;place-items:center;font-size:34px;font-weight:900;color:#fff;transition:background .12s,border-color .12s}
+.sq.lit{background:#1d5948;border-color:var(--accent);box-shadow:0 0 22px rgba(115,229,195,.35)}
+.match-bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.mbtn{min-width:190px;padding:14px 18px;border-radius:12px;border:2px solid var(--accent);background:#13352b;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.mbtn:disabled{opacity:.45;cursor:not-allowed}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;margin:12px 0}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Тест N-back (рабочая память)</h1>
+  <p class="lead">Тренировка и измерение объёма рабочей памяти, обновления информации и устойчивости внимания: 1-back, 2-back, 3-back (позиция или двойной Dual N-back: позиция + буква).</p>
+
+  <section class="card" id="setupBox">
+    <h2 style="margin-top:0;font-size:19px">Настройки раунда (24 стимула)</h2>
+    <div class="controls" style="margin-bottom:10px">
+      <span>Уровень N:</span>
+      <button type="button" class="btn n-opt" data-n="1">1-back</button>
+      <button type="button" class="btn n-opt active-opt" data-n="2">2-back (стандарт)</button>
+      <button type="button" class="btn n-opt" data-n="3">3-back (сложный)</button>
+    </div>
+    <div class="controls" style="margin-bottom:14px">
+      <span>Режим:</span>
+      <button type="button" class="btn m-opt active-opt" data-m="pos">Позиция (3×3)</button>
+      <button type="button" class="btn m-opt" data-m="dual">Dual N-back (Позиция + Буква)</button>
+    </div>
+    <button type="button" class="btn primary" id="startBtn">Начать тест N-back</button>
+    <div class="notice">
+      Нажимайте <strong>«Совпадение позиции» (клавиша A)</strong>, если клетка совпала с тем, что было <strong>N шагов назад</strong>. В режиме Dual дополнительно нажимайте <strong>«Совпадение буквы» (клавиша L)</strong>.
+      <code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>.
+    </div>
+  </section>
+
+  <section class="card" id="playBox" hidden>
+    <div class="hud">
+      <div>Уровень: <strong id="hudLevel">2-back</strong></div>
+      <div>Шаг: <strong id="hudStep">1 / 24</strong></div>
+      <div>Попадания: <strong id="hudHits">0</strong></div>
+      <div>⏱ <strong id="hudClock">00:00</strong></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="match-bar">
+      <button type="button" class="mbtn" id="posMatchBtn">Совпадение позиции (A)</button>
+      <button type="button" class="mbtn" id="letMatchBtn" hidden>Совпадение буквы (L)</button>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button type="button" class="btn" id="stopEarlyBtn">Прервать</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <h2 style="margin-top:0">Результаты · Тест N-back</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="chartWrap"></div>
+    <div id="interpBox" class="notice"></div>
+    <div class="controls no-print" style="margin-top:12px">
+      <button type="button" class="btn primary" id="exportPngBtn">↓ Скачать PNG</button>
+      <button type="button" class="btn primary" id="exportPdfBtn">↓ Скачать PDF</button>
+      <button type="button" class="btn" id="exportJsonBtn">↓ JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn">↓ CSV</button>
+      <button type="button" class="btn" id="againBtn">Пройти заново</button>
+    </div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const STORE_KEY = "psy_nback_v1";
+  const LETTERS = ["К", "М", "Р", "Т", "Н", "С", "Л", "В"];
+
+  function invNorm(p) {
+    // Rational approximation for z-score (d-prime calculation)
+    const clamped = Math.max(0.01, Math.min(0.99, p));
+    const a1 = -39.69683028665376, a2 = 220.9460984245205, a3 = -275.9285104469687;
+    const a4 = 138.357751867269, a5 = -30.66479806614716, a6 = 2.506628277459239;
+    const b1 = -54.47609879822406, b2 = 161.5858368580409, b3 = -155.6989798598866;
+    const b4 = 66.80131188771972, b5 = -13.28068155288572;
+    const c1 = -0.007784894002430293, c2 = -0.3223964580411365, c3 = -2.400758277161838;
+    const c4 = -2.549732539343734, c5 = 4.374664141464968, c6 = 2.938163982698783;
+    const d1 = 0.007784695709041462, d2 = 0.3224671290700398, d3 = 2.445134137142996, d4 = 3.754408661907416;
+    const pLow = 0.02425, pHigh = 1 - pLow;
+    let q, r;
+    if (clamped < pLow) {
+      q = Math.sqrt(-2 * Math.log(clamped));
+      return (((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6) / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+    }
+    if (clamped <= pHigh) {
+      q = clamped - 0.5; r = q * q;
+      return (((((a1 * r + a2) * r + a3) * r + a4) * r + a5) * r + a6) * q / (((((b1 * r + b2) * r + b3) * r + b4) * r + b5) * r + 1);
+    }
+    q = Math.sqrt(-2 * Math.log(1 - clamped));
+    return -(((((c1 * q + c2) * q + c3) * q + c4) * q + c5) * q + c6) / ((((d1 * q + d2) * q + d3) * q + d4) * q + 1);
+  }
+
+  function computeNBackResult(stats, nLevel, mode, totalMs) {
+    const hits = Number(stats.hits) || 0;
+    const misses = Number(stats.misses) || 0;
+    const falseAlarms = Number(stats.falseAlarms) || 0;
+    const correctRejects = Number(stats.correctRejects) || 0;
+    const targets = hits + misses;
+    const nonTargets = falseAlarms + correctRejects;
+    const total = targets + nonTargets;
+    const accuracyPct = total > 0 ? Math.round(((hits + correctRejects) / total) * 100) : 0;
+    const hitRate = targets > 0 ? hits / targets : 0;
+    const faRate = nonTargets > 0 ? falseAlarms / nonTargets : 0;
+    const dPrime = Math.round((invNorm(hitRate) - invNorm(faRate)) * 100) / 100;
+    const meanRtMs = stats.rts && stats.rts.length
+      ? Math.round(stats.rts.reduce(function (a, b) { return a + b; }, 0) / stats.rts.length)
+      : 0;
+
+    let level = "Стабильная рабочая память";
+    if (dPrime >= 2.2 && accuracyPct >= 85) level = "Высокая чувствительность рабочей памяти (можно переходить на N+1)";
+    else if (dPrime >= 1.2 && accuracyPct >= 70) level = "Уверенный рабочий диапазон для текущего уровня N";
+    else level = "Высокая когнитивная нагрузка — полезно закрепить уровень N или снизить темп";
+
+    return {
+      nLevel: nLevel || 2,
+      mode: mode || "pos",
+      totalMs: Math.round(totalMs || 0),
+      durationClock: root.PsyTimer ? root.PsyTimer.formatClock(totalMs || 0) : "00:00",
+      hits: hits,
+      misses: misses,
+      falseAlarms: falseAlarms,
+      correctRejects: correctRejects,
+      accuracyPct: accuracyPct,
+      hitRatePct: Math.round(hitRate * 100),
+      dPrime: dPrime,
+      meanRtMs: meanRtMs,
+      level: level
+    };
+  }
+
+  function renderNBackSvg(res) {
+    const w = 640, h = 215, padL = 48, padR = 24, padT = 26, padB = 42;
+    const cols = [
+      { label: "Попадания", val: res.hits, fill: "#73e5c3" },
+      { label: "Верн. отказы", val: res.correctRejects, fill: "#60a5fa" },
+      { label: "Пропуски", val: res.misses, fill: "#fbbf24" },
+      { label: "Ложн. тревоги", val: res.falseAlarms, fill: "#f87171" }
+    ];
+    const maxV = Math.max(4, Math.max.apply(null, cols.map(function (c) { return c.val; })));
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const bars = cols.map(function (c, i) {
+      const cx = padL + (plotW / 4) * (i + 0.5);
+      const bh = (c.val / maxV) * plotH;
+      const y = padT + plotH - bh;
+      return (
+        '<rect x="' + (cx - 40).toFixed(1) + '" y="' + y.toFixed(1) + '" width="80" height="' + bh.toFixed(1) + '" rx="9" fill="' + c.fill + '" fill-opacity="0.88"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="#eef7f5" font-size="14" font-weight="700">' + c.val + '</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" fill="#a4bbb5" font-size="12">' + c.label + '</text>'
+      );
+    }).join("");
+    return (
+      '<svg id="nbackSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:640px;display:block;margin:auto">' +
+      '<rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' +
+      '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '" stroke="#28453f"/>' +
+      bars +
+      '</svg>'
+    );
+  }
+
+  if (typeof document !== "undefined") {
+    const setupBox = document.getElementById("setupBox");
+    const playBox = document.getElementById("playBox");
+    const resultBox = document.getElementById("resultBox");
+    const board = document.getElementById("board");
+    const posMatchBtn = document.getElementById("posMatchBtn");
+    const letMatchBtn = document.getElementById("letMatchBtn");
+    const hudLevel = document.getElementById("hudLevel");
+    const hudStep = document.getElementById("hudStep");
+    const hudHits = document.getElementById("hudHits");
+    const hudClock = document.getElementById("hudClock");
+
+    let nLevel = 2;
+    let mode = "pos";
+    let sequence = [];
+    let step = -1;
+    let timerId = 0;
+    let stepStartPerf = 0;
+    let posPressed = false;
+    let letPressed = false;
+    let stats = null;
+    let sw = null;
+    let lastResult = null;
+
+    const cells = [];
+    for (let i = 0; i < 9; i++) {
+      const sq = document.createElement("div");
+      sq.className = "sq";
+      board.appendChild(sq);
+      cells.push(sq);
+    }
+
+    document.querySelectorAll(".n-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        nLevel = Number(b.getAttribute("data-n"));
+        document.querySelectorAll(".n-opt").forEach(function (x) { x.classList.toggle("active-opt", x === b); });
+      });
+    });
+    document.querySelectorAll(".m-opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        mode = b.getAttribute("data-m");
+        document.querySelectorAll(".m-opt").forEach(function (x) { x.classList.toggle("active-opt", x === b); });
+      });
+    });
+
+    function generateSequence(len, n) {
+      const seq = [];
+      for (let i = 0; i < len; i++) {
+        let pos = Math.floor(Math.random() * 9);
+        let letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
+        if (i >= n && Math.random() < 0.34) pos = seq[i - n].pos;
+        if (i >= n && Math.random() < 0.34) letter = seq[i - n].letter;
+        seq.push({ pos: pos, letter: letter });
+      }
+      return seq;
+    }
+
+    function scoreStep(idx) {
+      if (idx < nLevel) return;
+      const cur = sequence[idx];
+      const prev = sequence[idx - nLevel];
+      const isPosTarget = cur.pos === prev.pos;
+      if (isPosTarget && posPressed) stats.hits++;
+      else if (isPosTarget && !posPressed) stats.misses++;
+      else if (!isPosTarget && posPressed) stats.falseAlarms++;
+      else stats.correctRejects++;
+
+      if (mode === "dual") {
+        const isLetTarget = cur.letter === prev.letter;
+        if (isLetTarget && letPressed) stats.hits++;
+        else if (isLetTarget && !letPressed) stats.misses++;
+        else if (!isLetTarget && letPressed) stats.falseAlarms++;
+        else stats.correctRejects++;
+      }
+      hudHits.textContent = String(stats.hits);
+    }
+
+    function clearBoard() {
+      cells.forEach(function (c) { c.classList.remove("lit"); c.textContent = ""; });
+    }
+
+    function nextStep() {
+      if (step >= 0) scoreStep(step);
+      step++;
+      if (step >= sequence.length) {
+        finish();
+        return;
+      }
+      posPressed = false;
+      letPressed = false;
+      posMatchBtn.disabled = step < nLevel;
+      letMatchBtn.disabled = step < nLevel;
+      hudStep.textContent = (step + 1) + " / " + sequence.length;
+      clearBoard();
+      const item = sequence[step];
+      cells[item.pos].classList.add("lit");
+      if (mode === "dual") cells[item.pos].textContent = item.letter;
+      stepStartPerf = performance.now();
+      setTimeout(clearBoard, 1100);
+      timerId = setTimeout(nextStep, 2300);
+    }
+
+    function start() {
+      sequence = generateSequence(24, nLevel);
+      step = -1;
+      stats = { hits: 0, misses: 0, falseAlarms: 0, correctRejects: 0, rts: [] };
+      setupBox.hidden = true;
+      resultBox.hidden = true;
+      playBox.hidden = false;
+      hudLevel.textContent = nLevel + "-back · " + (mode === "dual" ? "Dual" : "Позиция");
+      hudHits.textContent = "0";
+      letMatchBtn.hidden = mode !== "dual";
+      if (root.PsyTimer) {
+        sw = root.PsyTimer.create({ onTick: function (snap) { hudClock.textContent = snap.clock; } });
+        sw.start(false);
+      }
+      nextStep();
+    }
+
+    function finish() {
+      clearTimeout(timerId);
+      clearBoard();
+      const totalMs = sw ? sw.stop() : 55000;
+      playBox.hidden = true;
+      resultBox.hidden = false;
+      const res = computeNBackResult(stats, nLevel, mode, totalMs);
+      res.date = new Date().toISOString();
+      lastResult = res;
+      try {
+        const hist = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+        hist.unshift(res);
+        localStorage.setItem(STORE_KEY, JSON.stringify(hist.slice(0, 30)));
+      } catch (e) {}
+
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><small>Время прохождения</small><strong>⏱ ' + res.durationClock + '</strong></div>' +
+        '<div class="kpi"><small>Индекс d-prime (d\')</small><strong>' + res.dPrime + '</strong></div>' +
+        '<div class="kpi"><small>Общая точность</small><strong>' + res.accuracyPct + '%</strong></div>' +
+        '<div class="kpi"><small>Средняя RT совпадений</small><strong>' + (res.meanRtMs ? res.meanRtMs + ' мс' : '—') + '</strong></div>';
+      document.getElementById("chartWrap").innerHTML = renderNBackSvg(res);
+      document.getElementById("interpBox").innerHTML =
+        '<strong>Интерпретация:</strong> ' + res.level +
+        '<br><small>Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Не является медицинским диагнозом.</small>';
+    }
+
+    posMatchBtn.addEventListener("click", function () {
+      if (step < nLevel || posPressed) return;
+      posPressed = true;
+      posMatchBtn.disabled = true;
+      stats.rts.push(Math.round(performance.now() - stepStartPerf));
+    });
+    letMatchBtn.addEventListener("click", function () {
+      if (step < nLevel || letPressed || mode !== "dual") return;
+      letPressed = true;
+      letMatchBtn.disabled = true;
+      stats.rts.push(Math.round(performance.now() - stepStartPerf));
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (playBox.hidden) return;
+      const k = ev.key.toLowerCase();
+      if (k === "a" || k === "ф") posMatchBtn.click();
+      if ((k === "l" || k === "д") && mode === "dual") letMatchBtn.click();
+    });
+    document.getElementById("startBtn").addEventListener("click", start);
+    document.getElementById("stopEarlyBtn").addEventListener("click", function () {
+      clearTimeout(timerId);
+      if (sw) sw.stop();
+      playBox.hidden = true;
+      setupBox.hidden = false;
+    });
+    document.getElementById("againBtn").addEventListener("click", function () { resultBox.hidden = true; setupBox.hidden = false; });
+
+    function exportRep(type) {
+      if (!lastResult || !root.PsyExport) return;
+      const svg = document.getElementById("nbackSvg");
+      const opts = {
+        filename: "n-back-" + lastResult.nLevel + "back-" + new Date().toISOString().slice(0, 10),
+        title: "Тест N-back (" + lastResult.nLevel + "-back) · YUGATNEO-ACADEMY",
+        subtitle: "Режим: " + lastResult.mode + " · Время: " + lastResult.durationClock,
+        metrics: [
+          { label: "Индекс d-prime (d')", value: String(lastResult.dPrime) },
+          { label: "Точность", value: lastResult.accuracyPct + "%" },
+          { label: "Попадания / Пропуски", value: lastResult.hits + " / " + lastResult.misses },
+          { label: "Ложные тревоги", value: String(lastResult.falseAlarms) }
+        ],
+        notes: [lastResult.level, "Reality = Model + Residual · UNKNOWN != ABSENT · Не является диагнозом."]
+      };
+      if (type === "png") root.PsyExport.exportPng(svg, opts);
+      else root.PsyExport.exportPdf(svg, opts);
+    }
+    document.getElementById("exportPngBtn").addEventListener("click", function () { exportRep("png"); });
+    document.getElementById("exportPdfBtn").addEventListener("click", function () { exportRep("pdf"); });
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nback-result.json"; a.click();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const csv = "Метрика;Значение\nУровень;" + lastResult.nLevel + "-back\nТочность (%);" + lastResult.accuracyPct + "\nd-prime;" + lastResult.dPrime + "\nПопадания;" + lastResult.hits + "\nПропуски;" + lastResult.misses + "\nЛожные тревоги;" + lastResult.falseAlarms;
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nback-result.csv"; a.click();
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { computeNBackResult: computeNBackResult };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

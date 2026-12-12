@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Таблицы Шульте и Горбова-Шульте · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--warn:#fbbf24;--red:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 72px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.btn.primary:hover{background:#a5f5dc}
+.hud{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 15px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.hud strong{color:var(--accent);font-size:18px}
+.schulte-grid{display:grid;grid-template-columns:repeat(5,minmax(52px,86px));gap:8px;justify-content:center;margin:14px auto;user-select:none}
+.cell{aspect-ratio:1/1;display:grid;place-items:center;font-size:clamp(20px,4vw,30px);font-weight:800;border-radius:12px;border:2px solid var(--line);background:#0c1918;color:var(--text);cursor:pointer;transition:transform .08s,border-color .12s,background .12s}
+.cell:hover{border-color:var(--accent)}
+.cell.gorbov-red{background:#3b1418;border-color:#9e3740;color:#fecaca}
+.cell.gorbov-black{background:#111827;border-color:#4b5563;color:#f3f4f6}
+.cell.hit{background:#174738!important;border-color:var(--accent)!important;color:#fff!important;transform:scale(.95)}
+.cell.wrong{animation:shake .22s;border-color:var(--red)!important}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:22px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--accent);font-weight:700}
+@media print{.top-nav,.controls,.hud,.no-print{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Таблицы Шульте и Горбова-Шульте</h1>
+  <p class="lead">Когнитивный тест на скорость зрительного поиска, переключение внимания, врабатываемость (ВР) и психическую устойчивость (ПУ) с миллисекундным секундомером.</p>
+
+  <section class="card" id="setupBox">
+    <h2 style="margin-top:0;font-size:19px">Выберите режим</h2>
+    <div class="controls">
+      <button type="button" class="btn primary" data-mode="classic5">Классика: 5 таблиц 5×5 (1→25)</button>
+      <button type="button" class="btn" data-mode="express3">Экспресс: 3 таблицы 5×5 (1→25)</button>
+      <button type="button" class="btn" data-mode="gorbov">Горбов-Шульте: красно-чёрная (1Ч → 12К → 2Ч → 11К…)</button>
+    </div>
+    <div class="notice">
+      Смотрите в центр таблицы и старайтесь находить числа периферическим зрением как можно быстрее и точнее. Результат — контекстная модель текущей скорости внимания (<code>Reality = Model + Residual</code>; <code>UNKNOWN != ABSENT</code>; <strong>Другой — реален</strong>). Инструмент не является медицинским диагнозом.
+    </div>
+  </section>
+
+  <section class="card" id="playBox" hidden>
+    <div class="hud">
+      <div>Таблица: <strong id="hudTable">1 / 5</strong></div>
+      <div>Найти: <strong id="hudTarget">1</strong></div>
+      <div>Ошибки: <strong id="hudErrors">0</strong></div>
+      <div>⏱ <strong id="hudClock">00:00.0</strong></div>
+    </div>
+    <div id="gridMount" class="schulte-grid" role="grid" aria-label="Таблица Шульте 5 на 5"></div>
+    <div class="controls" style="justify-content:center">
+      <button type="button" class="btn" id="pauseBtn">Пауза</button>
+      <button type="button" class="btn" id="abortBtn">Завершить и перейти к режиму</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <h2 style="margin-top:0">Результаты · Таблицы Шульте</h2>
+    <div class="kpi-grid" id="kpiGrid"></div>
+    <div class="svg-wrap" id="chartWrap"></div>
+    <div id="interpBox" class="notice"></div>
+    <div class="controls no-print" style="margin-top:12px">
+      <button type="button" class="btn primary" id="exportPngBtn">↓ Скачать PNG</button>
+      <button type="button" class="btn primary" id="exportPdfBtn">↓ Скачать PDF</button>
+      <button type="button" class="btn" id="exportJsonBtn">↓ JSON</button>
+      <button type="button" class="btn" id="exportCsvBtn">↓ CSV</button>
+      <button type="button" class="btn" id="againBtn">Пройти заново</button>
+    </div>
+    <div id="historyBox" style="margin-top:16px"></div>
+  </section>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const STORE_KEY = "psy_schulte_v1";
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildClassicCells() {
+    const nums = [];
+    for (let i = 1; i <= 25; i++) nums.push({ id: "n" + i, label: String(i), color: "std", num: i });
+    return shuffle(nums);
+  }
+
+  function buildGorbovCells() {
+    // 13 black (1..13 ascending) + 12 red (12..1 descending) = 25 cells
+    const cells = [];
+    for (let b = 1; b <= 13; b++) cells.push({ id: "b" + b, label: String(b), color: "black", num: b });
+    for (let r = 1; r <= 12; r++) cells.push({ id: "r" + r, label: String(r), color: "red", num: r });
+    return shuffle(cells);
+  }
+
+  function buildGorbovSequence() {
+    const seq = [];
+    for (let i = 1; i <= 12; i++) {
+      seq.push({ id: "b" + i, label: i + " (чёрн.)" });
+      seq.push({ id: "r" + (13 - i), label: (13 - i) + " (красн.)" });
+    }
+    seq.push({ id: "b13", label: "13 (чёрн.)" });
+    return seq;
+  }
+
+  function computeSchulteResult(tableTimesMs, errors, mode) {
+    const times = (tableTimesMs || []).map(function (t) { return Math.max(100, Number(t) || 0); });
+    const n = times.length || 1;
+    const totalMs = times.reduce(function (a, b) { return a + b; }, 0);
+    const meanMs = totalMs / n;
+    const effSec = Math.round((meanMs / 1000) * 100) / 100;
+    const warmup = Math.round((times[0] / meanMs) * 100) / 100;
+    const stability = n >= 4
+      ? Math.round((times[n - 2] / meanMs) * 100) / 100
+      : Math.round((times[n - 1] / meanMs) * 100) / 100;
+    const bestSec = Math.round((Math.min.apply(null, times) / 1000) * 100) / 100;
+    const worstSec = Math.round((Math.max.apply(null, times) / 1000) * 100) / 100;
+
+    let level = "Средний темп";
+    if (mode === "gorbov") {
+      if (effSec <= 45) level = "Высокая скорость переключения";
+      else if (effSec <= 70) level = "Уверенный темп переключения";
+      else level = "Повышенная нагрузка на переключение";
+    } else {
+      if (effSec <= 30) level = "Очень высокий темп (уровень 5/5)";
+      else if (effSec <= 36) level = "Высокий темп (уровень 4/5)";
+      else if (effSec <= 46) level = "Средний темп (уровень 3/5)";
+      else if (effSec <= 56) level = "Ниже среднего (уровень 2/5)";
+      else level = "Замедленный темп / усталость (уровень 1/5)";
+    }
+
+    const warmupText = warmup < 1 ? "Быстрая врабатываемость (ВР < 1.0)" : "Постепенная врабатываемость (ВР ≥ 1.0)";
+    const stabText = stability < 1 ? "Высокая психическая устойчивость (ПУ < 1.0)" : "К концу серии появляется утомляемость (ПУ ≥ 1.0)";
+
+    return {
+      mode: mode || "classic5",
+      tablesCount: n,
+      timesMs: times,
+      timesSec: times.map(function (t) { return Math.round((t / 1000) * 100) / 100; }),
+      totalMs: Math.round(totalMs),
+      durationClock: root.PsyTimer ? root.PsyTimer.formatClock(totalMs) : String(Math.round(totalMs / 1000)) + "с",
+      effSec: effSec,
+      warmup: warmup,
+      stability: stability,
+      bestSec: bestSec,
+      worstSec: worstSec,
+      errors: Math.max(0, Number(errors) || 0),
+      level: level,
+      summary: level + ". " + warmupText + ". " + stabText + "."
+    };
+  }
+
+  function renderChartSvg(res) {
+    const w = 640, h = 230, padL = 52, padR = 24, padT = 26, padB = 40;
+    const maxSec = Math.max(10, Math.ceil(Math.max.apply(null, res.timesSec) * 1.15));
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const count = res.timesSec.length;
+    const barW = Math.min(72, (plotW / count) * 0.56);
+
+    const bars = res.timesSec.map(function (sec, idx) {
+      const cx = padL + (plotW / count) * (idx + 0.5);
+      const bh = (sec / maxSec) * plotH;
+      const y = padT + plotH - bh;
+      const fill = sec <= res.effSec ? "#73e5c3" : "#60a5fa";
+      return (
+        '<rect x="' + (cx - barW / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="8" fill="' + fill + '" fill-opacity="0.86"/>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" fill="#eef7f5" font-size="13" font-weight="700">' + sec.toFixed(2) + 'с</text>' +
+        '<text x="' + cx.toFixed(1) + '" y="' + (h - 14) + '" text-anchor="middle" fill="#a4bbb5" font-size="12">Табл. ' + (idx + 1) + '</text>'
+      );
+    }).join("");
+
+    const meanY = padT + plotH - (res.effSec / maxSec) * plotH;
+    return (
+      '<svg id="schulteSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-width:640px;display:block;margin:auto">' +
+      '<rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' +
+      '<line x1="' + padL + '" y1="' + (padT + plotH) + '" x2="' + (w - padR) + '" y2="' + (padT + plotH) + '" stroke="#28453f"/>' +
+      '<line x1="' + padL + '" y1="' + meanY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + meanY.toFixed(1) + '" stroke="#fbbf24" stroke-dasharray="6 4" stroke-width="1.6"/>' +
+      '<text x="' + (w - padR) + '" y="' + (meanY - 5).toFixed(1) + '" text-anchor="end" fill="#fbbf24" font-size="11.5">ЭР (среднее): ' + res.effSec + ' с</text>' +
+      bars +
+      '</svg>'
+    );
+  }
+
+  if (typeof document !== "undefined") {
+    const setupBox = document.getElementById("setupBox");
+    const playBox = document.getElementById("playBox");
+    const resultBox = document.getElementById("resultBox");
+    const gridMount = document.getElementById("gridMount");
+    const hudTable = document.getElementById("hudTable");
+    const hudTarget = document.getElementById("hudTarget");
+    const hudErrors = document.getElementById("hudErrors");
+    const hudClock = document.getElementById("hudClock");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const abortBtn = document.getElementById("abortBtn");
+
+    let mode = "classic5";
+    let totalTables = 5;
+    let tableIdx = 0;
+    let tableTimes = [];
+    let errors = 0;
+    let seq = [];
+    let stepIdx = 0;
+    let tableStartPerf = 0;
+    let pausedMs = 0;
+    let pauseStartPerf = 0;
+    let isPaused = false;
+    let rafId = 0;
+    let lastResult = null;
+
+    function loadHistory() {
+      try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveHistory(entry) {
+      const h = loadHistory();
+      h.unshift(entry);
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(h.slice(0, 30))); } catch (e) {}
+    }
+
+    function formatMsClock(ms) {
+      const s = Math.max(0, ms) / 1000;
+      const mins = Math.floor(s / 60);
+      const rem = (s - mins * 60).toFixed(1).padStart(4, "0");
+      return String(mins).padStart(2, "0") + ":" + rem;
+    }
+
+    function tick() {
+      if (!isPaused) {
+        const cur = performance.now() - tableStartPerf - pausedMs;
+        hudClock.textContent = formatMsClock(cur);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startTable() {
+      const cells = mode === "gorbov" ? buildGorbovCells() : buildClassicCells();
+      seq = mode === "gorbov"
+        ? buildGorbovSequence()
+        : Array.from({ length: 25 }, function (_, i) { return { id: "n" + (i + 1), label: String(i + 1) }; });
+      stepIdx = 0;
+      pausedMs = 0;
+      isPaused = false;
+      pauseBtn.textContent = "Пауза";
+      tableStartPerf = performance.now();
+
+      hudTable.textContent = (tableIdx + 1) + " / " + totalTables;
+      hudTarget.textContent = seq[0].label;
+      hudErrors.textContent = String(errors);
+
+      gridMount.replaceChildren();
+      cells.forEach(function (c) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cell" + (c.color === "red" ? " gorbov-red" : (c.color === "black" ? " gorbov-black" : ""));
+        btn.textContent = c.label;
+        btn.dataset.id = c.id;
+        btn.addEventListener("click", function () {
+          if (isPaused) return;
+          if (c.id === seq[stepIdx].id) {
+            btn.classList.add("hit");
+            stepIdx++;
+            if (stepIdx >= seq.length) {
+              const elapsed = performance.now() - tableStartPerf - pausedMs;
+              tableTimes.push(elapsed);
+              tableIdx++;
+              if (tableIdx >= totalTables) {
+                finishSession();
+              } else {
+                startTable();
+              }
+            } else {
+              hudTarget.textContent = seq[stepIdx].label;
+            }
+          } else {
+            errors++;
+            hudErrors.textContent = String(errors);
+            btn.classList.remove("wrong");
+            void btn.offsetWidth;
+            btn.classList.add("wrong");
+          }
+        });
+        gridMount.appendChild(btn);
+      });
+    }
+
+    function startSession(selectedMode) {
+      mode = selectedMode;
+      totalTables = mode === "classic5" ? 5 : (mode === "express3" ? 3 : 2);
+      tableIdx = 0;
+      tableTimes = [];
+      errors = 0;
+      setupBox.hidden = true;
+      resultBox.hidden = true;
+      playBox.hidden = false;
+      cancelAnimationFrame(rafId);
+      startTable();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function finishSession() {
+      cancelAnimationFrame(rafId);
+      playBox.hidden = true;
+      resultBox.hidden = false;
+      const res = computeSchulteResult(tableTimes, errors, mode);
+      res.date = new Date().toISOString();
+      lastResult = res;
+      saveHistory(res);
+      renderResult(res);
+    }
+
+    function renderResult(res) {
+      document.getElementById("kpiGrid").innerHTML =
+        '<div class="kpi"><small>Общее время</small><strong>⏱ ' + res.durationClock + '</strong></div>' +
+        '<div class="kpi"><small>Эффективность работы (ЭР)</small><strong>' + res.effSec + ' с</strong></div>' +
+        '<div class="kpi"><small>Врабатываемость (ВР)</small><strong>' + res.warmup + '</strong></div>' +
+        '<div class="kpi"><small>Психическая устойчивость (ПУ)</small><strong>' + res.stability + '</strong></div>' +
+        '<div class="kpi"><small>Лучшая / Ошибки</small><strong>' + res.bestSec + ' с / ' + res.errors + '</strong></div>';
+      document.getElementById("chartWrap").innerHTML = renderChartSvg(res);
+      document.getElementById("interpBox").innerHTML =
+        '<strong>Интерпретация:</strong> ' + res.summary +
+        '<br><small>Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Показатели зависят от усталости, сна и контекста.</small>';
+
+      const hist = loadHistory();
+      document.getElementById("historyBox").innerHTML =
+        '<h3>История прохождений (' + hist.length + ')</h3>' +
+        '<table><thead><tr><th>Дата</th><th>Режим</th><th>ЭР (средн.)</th><th>ВР</th><th>ПУ</th><th>Ошибки</th></tr></thead><tbody>' +
+        hist.slice(0, 10).map(function (h) {
+          return '<tr><td>' + new Date(h.date).toLocaleString("ru-RU") + '</td><td>' + h.mode + '</td><td>' + h.effSec + ' с</td><td>' + h.warmup + '</td><td>' + h.stability + '</td><td>' + h.errors + '</td></tr>';
+        }).join("") +
+        '</tbody></table>';
+    }
+
+    document.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { startSession(b.getAttribute("data-mode")); });
+    });
+
+    pauseBtn.addEventListener("click", function () {
+      if (!isPaused) {
+        isPaused = true;
+        pauseStartPerf = performance.now();
+        pauseBtn.textContent = "Продолжить";
+        gridMount.style.opacity = "0.15";
+      } else {
+        pausedMs += performance.now() - pauseStartPerf;
+        isPaused = false;
+        pauseBtn.textContent = "Пауза";
+        gridMount.style.opacity = "1";
+      }
+    });
+
+    abortBtn.addEventListener("click", function () {
+      cancelAnimationFrame(rafId);
+      playBox.hidden = true;
+      setupBox.hidden = false;
+    });
+
+    document.getElementById("againBtn").addEventListener("click", function () {
+      resultBox.hidden = true;
+      setupBox.hidden = false;
+    });
+
+    function exportReport(type) {
+      if (!lastResult || !root.PsyExport) return;
+      const svg = document.getElementById("schulteSvg");
+      const opts = {
+        filename: "schulte-tables-" + new Date().toISOString().slice(0, 10),
+        title: "Таблицы Шульте · YUGATNEO-ACADEMY",
+        subtitle: "Режим: " + lastResult.mode + " · Общее время: " + lastResult.durationClock,
+        metrics: [
+          { label: "Эффективность работы (ЭР)", value: lastResult.effSec + " с" },
+          { label: "Врабатываемость (ВР)", value: String(lastResult.warmup) },
+          { label: "Психическая устойчивость (ПУ)", value: String(lastResult.stability) },
+          { label: "Ошибки", value: String(lastResult.errors) }
+        ],
+        notes: [lastResult.summary, "Reality = Model + Residual · UNKNOWN != ABSENT · Не является диагнозом."]
+      };
+      if (type === "png") root.PsyExport.exportPng(svg, opts);
+      else root.PsyExport.exportPdf(svg, opts);
+    }
+
+    document.getElementById("exportPngBtn").addEventListener("click", function () { exportReport("png"); });
+    document.getElementById("exportPdfBtn").addEventListener("click", function () { exportReport("pdf"); });
+    document.getElementById("exportJsonBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const blob = new Blob([JSON.stringify(lastResult, null, 2)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "schulte-result.json"; a.click();
+    });
+    document.getElementById("exportCsvBtn").addEventListener("click", function () {
+      if (!lastResult) return;
+      const rows = [["Таблица", "Время (сек)"]].concat(lastResult.timesSec.map(function (s, i) { return [i + 1, s]; }));
+      const csv = rows.map(function (r) { return r.join(";"); }).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "schulte-result.csv"; a.click();
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { computeSchulteResult: computeSchulteResult, buildGorbovSequence: buildGorbovSequence };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

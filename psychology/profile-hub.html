@@ -65,6 +65,7 @@ footer a{color:var(--accent)}
   <header class="kicker">PSY-TOOLS / LOCAL PROFILE HUB</header>
   <nav class="topnav" aria-label="Навигация">
     <a href="../">← Главная PSY-TOOLS</a>
+    <a href="./batteries.html">🧭 Батареи методик</a>
     <a href="./">Каталог методик</a>
     <a href="./profile-hub.html" aria-current="page">Кабинет самонаблюдения</a>
     <a href="../wheel/cabinet.html">◉ Кабинет колёс баланса</a>
@@ -97,6 +98,21 @@ footer a{color:var(--accent)}
       <button id="clearAllBtn" type="button" class="danger">Удалить все локальные данные методик</button>
     </div>
     <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="card" id="crossAnalysisPanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">Кросс-анализ профиля (многомерный срез)</h2>
+      <a href="./batteries.html" style="padding:6px 11px;border-radius:9px;border:1px solid var(--line);color:var(--accent);text-decoration:none;font-size:13px;font-weight:700">🧭 Готовые батареи →</a>
+    </div>
+    <p style="font-size:13.5px;margin:8px 0 10px">Сопоставление независимых линз без редукции к одному числу (<code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>).</p>
+    <div id="crossAnalysisBody" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px"></div>
+  </section>
+
+  <section class="card" id="beforeAfterPanel">
+    <h2 style="margin-top:0">Сравнение «Было / Стало» (динамика повторных замеров)</h2>
+    <p style="font-size:13.5px;margin:0 0 10px">Как только вы пройдёте любую методику повторно (2+ замера), здесь автоматически появится дельта между первым и последним результатом.</p>
+    <div id="beforeAfterBody" style="overflow-x:auto"></div>
   </section>
 
   <section>
@@ -873,6 +889,123 @@ const REGISTRY = [
     }
   },
   {
+    id: "schulte-tables",
+    group: "Когнитивные тесты (мс)",
+    title: "Таблицы Шульте и Горбова-Шульте",
+    href: "./schulte-tables/",
+    historyKeys: ["psy_schulte_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `ЭР ${latest.effSec ?? "—"}с · ВР ${latest.warmup ?? "—"} · ПУ ${latest.stability ?? "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "stroop-test",
+    group: "Когнитивные тесты (мс)",
+    title: "Тест Струпа (интерференция)",
+    href: "./stroop-test/",
+    historyKeys: ["psy_stroop_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Интерференция +${latest.interferenceMs ?? 0}мс · Точн. ${latest.accuracyPct ?? 0}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "n-back",
+    group: "Когнитивные тесты (мс)",
+    title: "Тест N-back (рабочая память)",
+    href: "./n-back/",
+    historyKeys: ["psy_nback_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.nLevel || 2}-back · d'=${latest.dPrime ?? "—"} · Точн. ${latest.accuracyPct ?? 0}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "rosenzweig-frustration",
+    group: "IQ и проективные",
+    title: "Фрустрационный тест Розенцвейга (12 сцен)",
+    href: "./rosenzweig-frustration/",
+    historyKeys: ["psy_rosenzweig_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.leadDir ? latest.leadDir.id + " (" + latest.leadDir.share + "%)" : "—"} · GCR ${latest.gcrPct ?? "—"}% · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "luria-pictogram",
+    group: "IQ и проективные",
+    title: "Пиктограмма А. Р. Лурии (память и образы)",
+    href: "./luria-pictogram/",
+    historyKeys: ["psy_luria_pictogram_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Память ${latest.recallPct ?? "—"}% · Стиль: ${latest.leadType || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "anxiety-mood-screening",
+    group: "Скрининги и личность",
+    title: "Скрининг тревоги, настроения и стресса (GAD/PHQ/PSS)",
+    href: "./anxiety-mood-screening/",
+    historyKeys: ["psy_anxiety_mood_hist_v1"],
+    draftKeys: ["psy_anxiety_mood_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Пик: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "eq-intelligence",
+    group: "Скрининги и личность",
+    title: "Эмоциональный интеллект (EQ · 5 компетенций)",
+    href: "./eq-intelligence/",
+    historyKeys: ["psy_eq_intel_hist_v1"],
+    draftKeys: ["psy_eq_intel_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `EQ: ${latest.overallPct ?? "Ост."}% · Опора: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "young-schemas",
+    group: "Скрининги и личность",
+    title: "Профиль ранних схем (Дж. Янг · 5 доменов)",
+    href: "./young-schemas/",
+    historyKeys: ["psy_young_schemas_hist_v1"],
+    draftKeys: ["psy_young_schemas_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущий домен: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "leary-interpersonal",
+    group: "Скрининги и личность",
+    title: "Межличностный октант (Т. Лири · 8 стилей)",
+    href: "./leary-interpersonal/",
+    historyKeys: ["psy_leary_octant_hist_v1"],
+    draftKeys: ["psy_leary_octant_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий октант: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",
@@ -1293,6 +1426,121 @@ function renderHub() {
   root.querySelectorAll("[data-clear]").forEach((btn) => {
     btn.addEventListener("click", () => clearMethodology(btn.getAttribute("data-clear")));
   });
+
+  renderCrossAndDelta(report);
+}
+
+function extractNumericMetric(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  if (typeof entry.iq === "number") return { val: entry.iq, unit: " IQ" };
+  if (typeof entry.overallPct === "number") return { val: entry.overallPct, unit: "%" };
+  if (typeof entry.effSec === "number") return { val: entry.effSec, unit: " с" };
+  if (typeof entry.interferenceMs === "number") return { val: entry.interferenceMs, unit: " мс" };
+  if (typeof entry.dPrime === "number") return { val: entry.dPrime, unit: " d'" };
+  if (typeof entry.recallPct === "number") return { val: entry.recallPct, unit: "%" };
+  if (typeof entry.gcrPct === "number") return { val: entry.gcrPct, unit: "% GCR" };
+  if (typeof entry.rigidityPct === "number") return { val: entry.rigidityPct, unit: "%" };
+  if (typeof entry.topShare === "number") return { val: entry.topShare, unit: "%" };
+  return null;
+}
+
+function buildCrossAnalysis(report) {
+  const byId = Object.create(null);
+  (report && report.items ? report.items : []).forEach((it) => { byId[it.meta.id] = it; });
+  const clusters = [
+    {
+      title: "1. Ядро личности и мотивации",
+      ids: ["belov-modern", "psychotypes", "gerchikov-modern", "susan-dellinger", "big-five-facets", "young-schemas"],
+      fallback: "Пройдите хотя бы 2 методики (например, Белов + Герчиков или Психотипы), чтобы увидеть связку ядра личности."
+    },
+    {
+      title: "2. Когнитивная форма и внимание",
+      ids: ["iq-test", "schulte-tables", "stroop-test", "n-back", "luria-pictogram", "cognitive-rigidity"],
+      fallback: "Запустите IQ-тест, Таблицы Шульте или Струп — здесь соберётся профиль скорости, памяти и точности."
+    },
+    {
+      title: "3. Ресурс, стресс и эмоциональный фон",
+      ids: ["anxiety-mood-screening", "burnout-energy", "sleep-recovery", "stress-triggers", "self-compassion"],
+      fallback: "Пройдите Скрининг тревоги/стресса или Выгорание (JD-R), чтобы оценить баланс нагрузки и восстановления."
+    },
+    {
+      title: "4. Отношения, EQ и реакции в контакте",
+      ids: ["eq-intelligence", "leary-interpersonal", "rosenzweig-frustration", "attachment-boundaries", "conflict-styles"],
+      fallback: "Пройдите EQ, Октант Лири или Розенцвейга для карты вашего стиля общения и границ."
+    }
+  ];
+  return clusters.map((cl) => {
+    const filled = cl.ids.map((id) => byId[id]).filter((x) => x && x.state === "data");
+    return {
+      title: cl.title,
+      done: filled.length,
+      total: cl.ids.length,
+      residual: cl.ids.length - filled.length,
+      lines: filled.map((f) => ({ title: f.meta.title, summary: f.summary, href: f.meta.href })),
+      fallback: cl.fallback
+    };
+  });
+}
+
+function buildBeforeAfterRows() {
+  const rows = [];
+  REGISTRY.forEach((meta) => {
+    const key = meta.historyKeys && meta.historyKeys[0];
+    if (!key) return;
+    const arr = readJson(key);
+    if (!Array.isArray(arr) || arr.length < 2) return;
+    if (typeof arr[0] !== "object" || !arr[0]) return;
+    const latest = arr[0];
+    const earliest = arr[arr.length - 1];
+    const mNew = extractNumericMetric(latest);
+    const mOld = extractNumericMetric(earliest);
+    const dNew = extractDate(latest);
+    const dOld = extractDate(earliest);
+    const delta = (mNew && mOld && mNew.unit === mOld.unit)
+      ? Math.round((mNew.val - mOld.val) * 10) / 10
+      : null;
+    rows.push({
+      id: meta.id,
+      title: meta.title,
+      href: meta.href,
+      runs: arr.length,
+      beforeDate: dOld ? dOld.toLocaleDateString("ru-RU") : "—",
+      afterDate: dNew ? dNew.toLocaleDateString("ru-RU") : "—",
+      beforeVal: mOld ? (mOld.val + mOld.unit) : "—",
+      afterVal: mNew ? (mNew.val + mNew.unit) : "—",
+      delta: delta,
+      unit: mNew ? mNew.unit : ""
+    });
+  });
+  return rows;
+}
+
+function renderCrossAndDelta(report) {
+  const crossEl = $("crossAnalysisBody");
+  if (crossEl) {
+    const blocks = buildCrossAnalysis(report);
+    crossEl.innerHTML = blocks.map((b) => {
+      const listHtml = b.lines.length
+        ? b.lines.map((l) => `<div style="margin:6px 0;font-size:13px"><a href="${l.href}" style="color:var(--accent);text-decoration:none;font-weight:700">${l.title}</a><div style="color:var(--muted)">${l.summary}</div></div>`).join("")
+        : `<p style="font-size:13px;color:var(--muted);margin:6px 0 0">${b.fallback}</p>`;
+      return `<div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0b1716"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:14.5px">${b.title}</strong><span style="font-size:11.5px;color:var(--accent)">${b.done}/${b.total} · Ост: ${b.residual}</span></div>${listHtml}</div>`;
+    }).join("");
+  }
+
+  const baEl = $("beforeAfterBody");
+  if (baEl) {
+    const rows = buildBeforeAfterRows();
+    if (!rows.length) {
+      baEl.innerHTML = '<p style="font-size:13.5px;color:var(--muted);margin:0">Пока нет методик с двумя и более замерами. Пройдите любой тест повторно через несколько дней, чтобы увидеть динамику «Было / Стало».</p>';
+    } else {
+      baEl.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr style="border-bottom:1px solid var(--line);color:var(--accent)"><th style="text-align:left;padding:8px">Методика</th><th style="text-align:left;padding:8px">Было</th><th style="text-align:left;padding:8px">Стало</th><th style="text-align:left;padding:8px">Дельта</th><th style="text-align:left;padding:8px">Замеров</th></tr></thead><tbody>` +
+        rows.map((r) => {
+          const arrow = r.delta === null ? "—" : (r.delta > 0 ? `▲ +${r.delta}${r.unit}` : (r.delta < 0 ? `▼ ${r.delta}${r.unit}` : `= 0${r.unit}`));
+          return `<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px"><a href="${r.href}" style="color:var(--text);font-weight:600;text-decoration:none">${r.title}</a></td><td style="padding:8px;color:var(--muted)">${r.beforeVal} <small>(${r.beforeDate})</small></td><td style="padding:8px;font-weight:700">${r.afterVal} <small style="color:var(--muted)">(${r.afterDate})</small></td><td style="padding:8px;color:var(--accent);font-weight:700">${arrow}</td><td style="padding:8px">${r.runs}</td></tr>`;
+        }).join("") +
+        '</tbody></table>';
+    }
+  }
 }
 
 document.querySelectorAll(".chip").forEach((chip) => {

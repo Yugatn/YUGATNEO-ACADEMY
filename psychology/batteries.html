@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<title>Батареи и маршруты методик · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#14302b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 76px}
+main{max-width:1060px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+.top-nav a[aria-current="page"]{background:#194238;border-color:var(--accent);font-weight:700}
+h1{font-size:clamp(26px,4.8vw,40px);line-height:1.12;margin:6px 0 10px}
+.lead{color:var(--muted);max-width:76ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.bat-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;align-content:start}
+.bat-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bat-head h2{margin:0;font-size:20px;line-height:1.25}
+.pill{font-size:12px;padding:4px 9px;border-radius:999px;background:#143029;border:1px solid #356759;color:var(--accent);white-space:nowrap;font-weight:700}
+.bar{height:8px;border-radius:999px;background:#0a1615;border:1px solid var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:linear-gradient(90deg,#73e5c3,#60a5fa);transition:width .25s}
+.steps{display:grid;gap:7px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:#0c1918;color:var(--text);text-decoration:none;font-size:14px}
+.step:hover{border-color:var(--accent);background:#132a25}
+.step.done{border-color:#3b7b66}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 9px;background:#354e47}
+.step.done .dot{background:var(--accent)}
+.step-meta{font-size:12px;color:var(--muted);display:block}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:13px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.notice{padding:13px 16px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 12px 12px 0;color:var(--muted);font-size:13.5px;margin:18px 0}
+@media print{.top-nav,.controls{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../">← Главная</a>
+    <a href="./">Каталог методик</a>
+    <a href="./batteries.html" aria-current="page">🧭 Батареи методик</a>
+    <a href="./profile-hub.html">◐ Кабинет и кросс-анализ</a>
+    <a href="../wheel/hub.html">◉ Колёса баланса</a>
+  </nav>
+
+  <h1>Готовые батареи и маршруты методик</h1>
+  <p class="lead">6 продуманных пакетов по 4–5 связанных инструментов. Прогресс и сводки собираются автоматически из вашего браузера, а по каждому маршруту можно сразу скачать единый PDF или PNG-отчёт.</p>
+
+  <div id="batteriesGrid" class="grid"></div>
+
+  <div class="notice">
+    <strong>Принцип Остатка:</strong> <code>Reality = Model + Residual</code> · <code>UNKNOWN != ABSENT</code> · <strong>Другой — реален</strong>. Непройденные шаги батареи остаются открытым Остатком и не обнуляют итоговый отчёт. Все данные хранятся локально в активном профиле браузера.
+  </div>
+</main>
+
+<script src="../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const BATTERIES = [
+    {
+      id: "express-10",
+      title: "1. Экспресс-чек на 10 минут",
+      time: "~10 мин",
+      desc: "Быстрый срез текущего ресурса, тревожности, сна и общего баланса сфер жизни.",
+      steps: [
+        { title: "Скрининг тревоги, настроения и стресса", href: "./anxiety-mood-screening/", keys: ["psy_anxiety_mood_hist_v1"] },
+        { title: "Карта триггеров стресса и тела", href: "./stress-triggers/", keys: ["psy_stress_triggers_hist_v1"] },
+        { title: "Ритм сна и восстановления", href: "./sleep-recovery/", keys: ["psy_sleep_recovery_hist_v1"] },
+        { title: "Основное колесо баланса", href: "../wheel/", keys: ["wheelBalanceV3Values"] }
+      ]
+    },
+    {
+      id: "anti-burnout",
+      title: "2. Антивыгорание и восстановление ресурса",
+      time: "~20 мин",
+      desc: "Комплексная проверка нагрузки, копинг-стратегий, самосострадания и отдыха.",
+      steps: [
+        { title: "Баланс ресурсов и выгорания (JD-R)", href: "./burnout-energy/", keys: ["psy_burnout_history_v1"] },
+        { title: "Копинг-стратегии в стрессе", href: "./coping-strategies/", keys: ["psy_coping_hist_v1"] },
+        { title: "Самосострадание vs внутренний критик", href: "./self-compassion/", keys: ["psy_self_compassion_hist_v1"] },
+        { title: "Скрининг тревоги и стресса (GAD/PHQ/PSS)", href: "./anxiety-mood-screening/", keys: ["psy_anxiety_mood_hist_v1"] },
+        { title: "Колесо: Отдых и восстановление", href: "../wheel/rest/", keys: ["wheelNestedV2_rest_Values"] }
+      ]
+    },
+    {
+      id: "career-pro",
+      title: "3. Профориентация, карьера и лидерство",
+      time: "~25 мин",
+      desc: "Трудовая мотивация, карьерные якоря, командная роль, IQ-мышление и баланс работы.",
+      steps: [
+        { title: "Трудовая мотивация по Герчикову (%)", href: "./gerchikov-modern/", keys: ["psy_gerchikov_modern_hist_v1"] },
+        { title: "Якоря карьеры (Э. Шейн)", href: "./career-anchors/", keys: ["psy_career_anchors_hist_v1"] },
+        { title: "Командные роли (Белбин)", href: "./team-roles/", keys: ["psy_team_roles_hist_v1"] },
+        { title: "Тест на определение уровня IQ", href: "./iq-test/", keys: ["psy_iq_test_v1"] },
+        { title: "Колесо: Работа и карьера", href: "../wheel/work/", keys: ["wheelNestedV2_work_Values"] }
+      ]
+    },
+    {
+      id: "deep-personality",
+      title: "4. Глубокий портрет личности",
+      time: "~30 мин",
+      desc: "Многомерная связка черт, темперамента, психотипов, психогеометрии и схем.",
+      steps: [
+        { title: "Пятифакторный профиль OCEAN", href: "./big-five-facets/", keys: ["psy_big5_history_v1"] },
+        { title: "Формула темперамента А. Белова (%)", href: "./belov-modern/", keys: ["psy_belov_modern_hist_v1"] },
+        { title: "Профиль психотипов (8 радикалов)", href: "./psychotypes/", keys: ["psy_psychotypes_hist_v1"] },
+        { title: "Тест Сьюзен Деллингер (Психогеометрия)", href: "./susan-dellinger/", keys: ["psy_susan_dellinger_v1"] },
+        { title: "Профиль ранних схем (Дж. Янг)", href: "./young-schemas/", keys: ["psy_young_schemas_hist_v1"] }
+      ]
+    },
+    {
+      id: "relations-boundaries",
+      title: "5. Отношения, диалог и личные границы",
+      time: "~25 мин",
+      desc: "Межличностный октант Лири, привязанность, EQ, реакции на фрустрацию и отношения.",
+      steps: [
+        { title: "Межличностный октант (Т. Лири)", href: "./leary-interpersonal/", keys: ["psy_leary_octant_hist_v1"] },
+        { title: "Эмоциональный интеллект (EQ)", href: "./eq-intelligence/", keys: ["psy_eq_intel_hist_v1"] },
+        { title: "Привязанность и личные границы", href: "./attachment-boundaries/", keys: ["psy_attach_bounds_hist_v1"] },
+        { title: "Фрустрационный тест Розенцвейга", href: "./rosenzweig-frustration/", keys: ["psy_rosenzweig_v1"] },
+        { title: "Колесо: Отношения и семья", href: "../wheel/relationships/", keys: ["wheelNestedV2_relationships_Values"] }
+      ]
+    },
+    {
+      id: "cognitive-focus",
+      title: "6. Когнитивная форма, внимание и память",
+      time: "~20 мин",
+      desc: "Замер скорости поиска, тормозного контроля, рабочей памяти и интеллекта с секундомером.",
+      steps: [
+        { title: "Таблицы Шульте (скорость внимания)", href: "./schulte-tables/", keys: ["psy_schulte_v1"] },
+        { title: "Тест Струпа (интерференция)", href: "./stroop-test/", keys: ["psy_stroop_v1"] },
+        { title: "Тест N-back (рабочая память)", href: "./n-back/", keys: ["psy_nback_v1"] },
+        { title: "Пиктограмма А. Р. Лурии (образная память)", href: "./luria-pictogram/", keys: ["psy_luria_pictogram_v1"] },
+        { title: "Тест на определение уровня IQ", href: "./iq-test/", keys: ["psy_iq_test_v1"] }
+      ]
+    }
+  ];
+
+  function summarizeRaw(raw) {
+    if (!raw || raw.length <= 2) return null;
+    try {
+      const p = JSON.parse(raw);
+      if (Array.isArray(p)) {
+        if (!p.length) return null;
+        if (typeof p[0] === "number" || p[0] === null) {
+          const rated = p.filter(function (v) { return v !== null && v !== undefined && Number.isFinite(Number(v)); });
+          if (!rated.length) return null;
+          const avg = (rated.reduce(function (a, b) { return a + Number(b); }, 0) / rated.length).toFixed(1);
+          return "Оценено " + rated.length + "/" + p.length + " · средн. " + avg + "/10";
+        }
+        const latest = p[0];
+        if (latest && typeof latest === "object") {
+          if (latest.iq !== undefined) return "IQ " + latest.iq + " · ⏱ " + (latest.durationClock || "—");
+          if (latest.effSec !== undefined) return "ЭР " + latest.effSec + "с · ВР " + latest.warmup + " · ПУ " + latest.stability;
+          if (latest.interferenceMs !== undefined) return "Струп +" + latest.interferenceMs + "мс · точн. " + latest.accuracyPct + "%";
+          if (latest.dPrime !== undefined) return latest.nLevel + "-back · d'=" + latest.dPrime + " · " + latest.accuracyPct + "%";
+          if (latest.gcrPct !== undefined) return "GCR " + (latest.gcrPct !== null ? latest.gcrPct + "%" : "—") + (latest.leadDir ? " · " + latest.leadDir.id : "");
+          if (latest.recallPct !== undefined) return "Память " + (latest.recallPct !== null ? latest.recallPct + "%" : "—");
+          if (latest.formula) return latest.formula;
+          if (latest.top && latest.topShare !== undefined) return latest.top + " (" + latest.topShare + "%)";
+          if (latest.leadName) return "Ведущее: " + latest.leadName;
+          if (latest.overall !== undefined) return "Индекс " + latest.overall + "%";
+          return "Замеров: " + p.length;
+        }
+      }
+      if (p && typeof p === "object" && Object.keys(p).length) return "Есть локальные данные";
+    } catch (e) {}
+    return null;
+  }
+
+  function evaluateBattery(bat, store) {
+    const st = store || (typeof localStorage !== "undefined" ? localStorage : null);
+    let doneCount = 0;
+    const stepStates = bat.steps.map(function (step) {
+      let summary = null;
+      if (st) {
+        for (let i = 0; i < step.keys.length; i++) {
+          try {
+            const s = summarizeRaw(st.getItem(step.keys[i]));
+            if (s) { summary = s; break; }
+          } catch (e) {}
+        }
+      }
+      const done = Boolean(summary);
+      if (done) doneCount++;
+      return { title: step.title, href: step.href, done: done, summary: summary || "○ Остаток (не пройдено)" };
+    });
+    const pct = Math.round((doneCount / bat.steps.length) * 100);
+    return {
+      battery: bat,
+      doneCount: doneCount,
+      totalCount: bat.steps.length,
+      residualCount: bat.steps.length - doneCount,
+      pct: pct,
+      steps: stepStates,
+      nextStep: stepStates.find(function (s) { return !s.done; }) || stepStates[0]
+    };
+  }
+
+  function buildBatterySvg(ev) {
+    const w = 640, h = 80 + ev.steps.length * 36;
+    const rows = ev.steps.map(function (st, i) {
+      const y = 54 + i * 36;
+      const fill = st.done ? "#73e5c3" : "#304841";
+      return (
+        '<circle cx="28" cy="' + (y + 10) + '" r="6" fill="' + fill + '"/>' +
+        '<text x="46" y="' + (y + 14) + '" fill="#edf6f3" font-size="13.5" font-weight="600">' + st.title + '</text>' +
+        '<text x="618" y="' + (y + 14) + '" text-anchor="end" fill="' + (st.done ? "#73e5c3" : "#8da69f") + '" font-size="12">' + st.summary + '</text>'
+      );
+    }).join("");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.innerHTML =
+      '<rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' +
+      '<text x="24" y="30" fill="#73e5c3" font-size="15" font-weight="800">' + ev.battery.title + ' — ' + ev.pct + '% (' + ev.doneCount + '/' + ev.totalCount + ')</text>' +
+      rows;
+    return svg;
+  }
+
+  if (typeof document !== "undefined") {
+    const grid = document.getElementById("batteriesGrid");
+    BATTERIES.forEach(function (bat) {
+      const ev = evaluateBattery(bat);
+      const card = document.createElement("article");
+      card.className = "bat-card";
+      card.innerHTML =
+        '<div class="bat-head"><div><h2>' + bat.title + '</h2><p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">' + bat.desc + '</p></div><span class="pill">' + bat.time + ' · ' + ev.doneCount + '/' + ev.totalCount + '</span></div>' +
+        '<div class="bar" aria-label="Прогресс батареи ' + ev.pct + '%"><span style="width:' + ev.pct + '%"></span></div>' +
+        '<div class="steps">' +
+        ev.steps.map(function (st) {
+          return '<a class="step' + (st.done ? ' done' : '') + '" href="' + st.href + '"><span style="display:flex;align-items:center;gap:9px"><span class="dot" aria-hidden="true"></span><span><strong>' + st.title + '</strong><span class="step-meta">' + st.summary + '</span></span></span><span aria-hidden="true" style="color:var(--accent)">→</span></a>';
+        }).join("") +
+        '</div>' +
+        '<div class="controls">' +
+        '<a class="btn primary" href="' + ev.nextStep.href + '">' + (ev.doneCount === ev.totalCount ? 'Повторить маршрут →' : 'Следующий шаг →') + '</a>' +
+        '<button type="button" class="btn" data-exp="pdf">↓ PDF по маршруту</button>' +
+        '<button type="button" class="btn" data-exp="png">↓ PNG</button>' +
+        '<button type="button" class="btn" data-exp="json">↓ JSON</button>' +
+        '</div>';
+
+      card.querySelectorAll("[data-exp]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const kind = btn.getAttribute("data-exp");
+          if (kind === "json") {
+            const blob = new Blob([JSON.stringify(ev, null, 2)], { type: "application/json" });
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "battery-" + bat.id + ".json"; a.click();
+            return;
+          }
+          if (!root.PsyExport) return;
+          const svg = buildBatterySvg(ev);
+          const opts = {
+            filename: "battery-" + bat.id + "-" + new Date().toISOString().slice(0, 10),
+            title: bat.title + " · YUGATNEO-ACADEMY",
+            subtitle: "Выполнено: " + ev.doneCount + " из " + ev.totalCount + " (" + ev.pct + "%) · Остаток: " + ev.residualCount,
+            metrics: ev.steps.map(function (st) { return { label: st.title, value: st.summary }; }),
+            notes: ["Reality = Model + Residual · UNKNOWN != ABSENT · Другой — реален. Не является клиническим диагнозом."]
+          };
+          if (kind === "png") root.PsyExport.exportPng(svg, opts);
+          else root.PsyExport.exportPdf(svg, opts);
+        });
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { BATTERIES: BATTERIES, evaluateBattery: evaluateBattery, summarizeRaw: summarizeRaw };
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

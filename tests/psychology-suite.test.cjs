@@ -1187,3 +1187,264 @@ test("Wave 7: smart offline search (PsySearch), full catalog coverage on index.h
   assert.match(timerSrc, /\.psy-timer-hud\{position:fixed;left:14px;/, "psy-timer HUD sits on bottom-left so it never overlaps right-side menu button");
   assert.ok(timerSrc.includes("#psyMethodMenu") && timerSrc.includes("#psyWheelQuickNav"), "psy-timer ignores clicks inside menu and wheel-nav");
 });
+
+test("Wave 8: PWA offline + theme/multi-profile vault (psy-shell), 3 cognitive tests, 2 projective labs, 4 modern tests, 6 batteries, cross-analysis & Before/After", () => {
+  // 1. PWA offline assets
+  const manifestRaw = read("manifest.webmanifest");
+  const manifest = JSON.parse(manifestRaw);
+  assert.ok(manifest.name && manifest.short_name && manifest.display === "standalone", "manifest.webmanifest has valid PWA metadata");
+  assert.ok(Array.isArray(manifest.icons) && manifest.icons.some(ic => ic.src && ic.src.includes("icon.svg")), "manifest references assets/icon.svg");
+  assert.ok(fs.existsSync(path.join(ROOT, "assets/icon.svg")), "assets/icon.svg exists");
+  const swSrc = read("sw.js");
+  new vm.Script(swSrc);
+  assert.ok(!/https?:\/\//.test(swSrc), "sw.js has zero external https:// URLs");
+  assert.match(swSrc, /self\.location\.origin/, "sw.js restricts caching to same-origin requests");
+
+  // 2. assets/psy-shell.js (zero network, theme toggle, multi-profile local vault isolation)
+  const shellSrc = read("assets/psy-shell.js");
+  new vm.Script(shellSrc);
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(shellSrc), "psy-shell.js has zero network/external calls");
+  const mem = new Map();
+  const mockLS = {
+    get length() { return mem.size; },
+    key(i) { return Array.from(mem.keys())[i] ?? null; },
+    getItem(k) { return mem.has(k) ? mem.get(k) : null; },
+    setItem(k, v) { mem.set(k, String(v)); },
+    removeItem(k) { mem.delete(k); }
+  };
+  const attrs = new Map();
+  const mockDoc = {
+    documentElement: {
+      setAttribute(k, v) { attrs.set(k, String(v)); },
+      removeAttribute(k) { attrs.delete(k); },
+      getAttribute(k) { return attrs.get(k) || null; }
+    },
+    readyState: "complete",
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    getElementById() { return null; },
+    createElement() { return { style: {}, setAttribute() {}, appendChild() {}, addEventListener() {} }; },
+    head: { appendChild() {} },
+    body: { appendChild() {} }
+  };
+  const shellMod = { exports: {} };
+  vm.runInNewContext(shellSrc, {
+    module: shellMod,
+    exports: shellMod.exports,
+    localStorage: mockLS,
+    document: mockDoc,
+    window: { location: { origin: "https://yugatn.github.io", href: "https://yugatn.github.io/YUGATNEO-ACADEMY/", pathname: "/YUGATNEO-ACADEMY/", protocol: "https:", reload() {} } },
+    location: { origin: "https://yugatn.github.io", href: "https://yugatn.github.io/YUGATNEO-ACADEMY/", pathname: "/YUGATNEO-ACADEMY/", protocol: "https:", reload() {} },
+    navigator: {},
+    URL, setTimeout, Date, Math, JSON, Object, Array, Number, String, Boolean, RegExp, Set, Map, console
+  });
+  const shell = shellMod.exports;
+  assert.equal(shell.getTheme(), "dark", "default theme is dark");
+  assert.equal(shell.setTheme("light"), "light", "can switch theme to light");
+  assert.equal(attrs.get("data-psy-theme"), "light", "sets data-psy-theme=light");
+  assert.equal(shell.toggleTheme(), "dark", "toggleTheme flips back to dark");
+
+  const initialProfiles = shell.listProfiles();
+  assert.equal(initialProfiles.length, 1, "starts with 1 default profile");
+  const defaultId = shell.getActiveProfile().id;
+  mockLS.setItem("psy_schulte_v1", JSON.stringify([{ effSec: 32 }]));
+
+  const created = shell.createProfile("Клиент 1", mockLS);
+  assert.ok(created && created.ok && created.profile.name === "Клиент 1", "creates second profile");
+  const clientProfile = created.profile;
+  const sw1 = shell.switchProfile(clientProfile.id, mockLS);
+  assert.ok(sw1.ok && sw1.changed, "switches to second profile");
+  assert.equal(shell.getActiveProfile(mockLS).id, clientProfile.id, "active profile switched to Клиент 1");
+  assert.equal(mockLS.getItem("psy_schulte_v1"), null, "default profile data is isolated from Клиент 1");
+  mockLS.setItem("psy_schulte_v1", JSON.stringify([{ effSec: 54 }]));
+
+  const sw2 = shell.switchProfile(defaultId, mockLS);
+  assert.ok(sw2.ok && sw2.changed, "switches back to default profile");
+  assert.equal(JSON.parse(mockLS.getItem("psy_schulte_v1"))[0].effSec, 32, "switching back restores default profile vault");
+  const ren = shell.renameProfile(clientProfile.id, "Клиент А", mockLS);
+  assert.ok(ren.ok && shell.listProfiles(mockLS).find(p => p.id === clientProfile.id).name === "Клиент А", "renameProfile updates name");
+  const wiped = shell.resetActiveSession(mockLS);
+  assert.ok(wiped.ok && wiped.removedKeys >= 1 && mockLS.getItem("psy_schulte_v1") === null, "resetActiveSession clears active profile results");
+  const del = shell.deleteProfile(clientProfile.id, mockLS);
+  assert.equal(del.ok, true, "deleteProfile removes non-active profile");
+  assert.equal(shell.listProfiles(mockLS).length, 1, "profile list returns to 1 after deletion");
+
+  // 3. 3 Cognitive tests (Schulte, Stroop, N-Back)
+  const loadExports = (rel) => {
+    const html = read(rel);
+    const js = extractInlineScript(html);
+    new vm.Script(js);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\/(?!www\.w3\.org\/)/.test(js), `${rel} has zero network/external calls`);
+    assert.match(html, /assets\/psy-export\.js/, `${rel} wires psy-export.js`);
+    assert.match(html, /assets\/psy-menu\.js/, `${rel} wires psy-menu.js`);
+    const mod = { exports: {} };
+    vm.runInNewContext(js, {
+      module: mod, exports: mod.exports,
+      Math, Date, JSON, Object, Array, Number, String, Boolean, RegExp, Set, Map, parseInt, parseFloat, isNaN, isFinite, console
+    });
+    return mod.exports;
+  };
+
+  const schulte = loadExports("psychology/schulte-tables/index.html");
+  assert.equal(schulte.buildGorbovSequence().length, 25, "Gorbov-Schulte sequence has 25 alternating steps");
+  const schRes = schulte.computeSchulteResult([34000, 31000, 30000, 32000, 33000], 2, "classic5");
+  assert.equal(schRes.effSec, 32, "Schulte ЭР = 32s");
+  assert.ok(schRes.warmup > 1 && schRes.stability === 1, "Schulte computes ВР and ПУ");
+
+  const stroop = loadExports("psychology/stroop-test/index.html");
+  const stroopRes = stroop.computeStroopResult([
+    { stage: "neutral", correct: true, rtMs: 600 },
+    { stage: "congruent", correct: true, rtMs: 550 },
+    { stage: "incongruent", correct: true, rtMs: 820 },
+    { stage: "incongruent", correct: false, rtMs: 900 }
+  ], 15000);
+  assert.equal(stroopRes.interferenceMs, 220, "Stroop interference = incongruent - neutral (220ms)");
+  assert.equal(stroopRes.accIncongruent, 50, "Stroop incongruent accuracy = 50%");
+
+  const nback = loadExports("psychology/n-back/index.html");
+  const nbRes = nback.computeNBackResult({ hits: 8, misses: 2, falseAlarms: 1, correctRejects: 19, rts: [520, 600] }, 2, "pos", 65000);
+  assert.equal(nbRes.accuracyPct, 90, "N-Back accuracy = 90%");
+  assert.ok(nbRes.dPrime > 1.5, "N-Back computes positive d-prime");
+  assert.equal(nbRes.meanRtMs, 560, "N-Back mean RT = 560ms");
+
+  // 4. 2 Interactive projective methodologies (Rosenzweig & Luria Pictogram)
+  const ros = loadExports("psychology/rosenzweig-frustration/index.html");
+  assert.equal(ros.SCENES.length, 12, "Rosenzweig has 12 illustrated scenes");
+  const rosAnswers = ros.SCENES.map((s, idx) => idx === 11 ? { unk: true } : s.options[idx % s.options.length]);
+  const rosRes = ros.computeRosenzweig(rosAnswers, 120000);
+  const rosDirSum = Math.round(rosRes.scales.reduce((a, d) => a + d.share, 0) * 10) / 10;
+  const rosTypeSum = Math.round(rosRes.typeScales.reduce((a, d) => a + d.share, 0) * 10) / 10;
+  assert.equal(rosDirSum, 100, "Rosenzweig E/I/M direction shares sum to 100.0%");
+  assert.equal(rosTypeSum, 100, "Rosenzweig OD/ED/NP type shares sum to 100.0%");
+  assert.equal(rosRes.unkCount, 1, "Rosenzweig tracks Residual items");
+  assert.ok(rosRes.gcrPct >= 0 && rosRes.gcrPct <= 100, "Rosenzweig computes GCR %");
+
+  const luria = loadExports("psychology/luria-pictogram/index.html");
+  assert.equal(luria.WORDS.length, 12, "Luria Pictogram has 12 abstract words");
+  assert.equal(luria.isRecallMatch("Тёплый ветер", "теплый ветер"), true, "Luria recall matching normalizes ё/е and case");
+  const luriaRes = luria.computeLuriaResult([
+    { word: "Тёплый ветер", type: "metaphor", recalled: "теплый ветер", unk: false },
+    { word: "Справедливость", type: "abstract", recalled: "весы", unk: false },
+    { word: "Сомнение", type: "emotional", recalled: "", unk: true }
+  ], 180000);
+  assert.equal(luriaRes.recallPct, 50, "Luria computes recall % on drawn items only");
+  assert.equal(luriaRes.unkCount, 1, "Luria tracks Residual items separately");
+  const luriaShareSum = Math.round(luriaRes.types.reduce((a, t) => a + t.share, 0) * 10) / 10;
+  assert.equal(luriaShareSum, 100, "Luria symbol-type shares sum to 100.0%");
+
+  // 5. 4 Modern PsyEngine methodologies (GAD/PHQ/PSS, EQ, Young Schemas, Leary)
+  const engine = require(path.join(ROOT, "assets/psy-engine.js"));
+  const wave8EngineSpecs = [
+    { slug: "anxiety-mood-screening", items: 24, scales: 3 },
+    { slug: "eq-intelligence", items: 25, scales: 5 },
+    { slug: "young-schemas", items: 25, scales: 5 },
+    { slug: "leary-interpersonal", items: 32, scales: 8 }
+  ];
+  for (const spec of wave8EngineSpecs) {
+    const rel = `psychology/${spec.slug}/index.html`;
+    const html = read(rel);
+    const js = extractInlineScript(html);
+    new vm.Script(js);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(js), `${rel} has zero network/external calls`);
+    let captured = null;
+    vm.runInNewContext(js, { window: { PsyEngine: { mount(c) { captured = c; } } } }, { timeout: 1000 });
+    assert.ok(captured && captured.slug === spec.slug, `${spec.slug} passes valid CONFIG`);
+    assert.equal(captured.items.length, spec.items, `${spec.slug} has ${spec.items} items`);
+    assert.equal(captured.scales.length, spec.scales, `${spec.slug} has ${spec.scales} scales`);
+    const mixed = captured.items.map((_, i) => [5, 4, 3, 2, 4, 1][i % 6]);
+    const res = engine.computeResult(captured, mixed);
+    const sumShare = Math.round(res.scales.reduce((a, s) => a + s.share, 0) * 10) / 10;
+    assert.equal(sumShare, 100, `${spec.slug} pie shares sum to 100.0%`);
+    const unkRes = engine.computeResult(captured, new Array(captured.items.length).fill(0));
+    assert.equal(unkRes.overallPct, null, `${spec.slug} enforces UNKNOWN != ABSENT`);
+  }
+
+  // 6. Ready-made batteries (psychology/batteries.html)
+  const bat = loadExports("psychology/batteries.html");
+  assert.equal(bat.BATTERIES.length, 6, "batteries.html defines 6 ready-made routes");
+  for (const b of bat.BATTERIES) {
+    assert.ok(b.steps.length >= 4, `battery ${b.id} has at least 4 steps`);
+    for (const s of b.steps) {
+      const target = path.resolve(ROOT, "psychology", s.href.split("?")[0]);
+      assert.ok(fs.existsSync(target) || fs.existsSync(path.join(target, "index.html")), `battery step ${s.href} resolves on disk`);
+    }
+  }
+  const fakeStore = {
+    getItem(k) {
+      if (k === bat.BATTERIES[0].steps[0].keys[0]) return JSON.stringify([{ overallPct: 42 }]);
+      if (k === bat.BATTERIES[0].steps[1].keys[0]) return JSON.stringify([{ effSec: 33 }]);
+      return null;
+    }
+  };
+  const ev = bat.evaluateBattery(bat.BATTERIES[0], fakeStore);
+  assert.equal(ev.doneCount, 2, "evaluateBattery counts completed steps from localStorage");
+  assert.equal(ev.residualCount, bat.BATTERIES[0].steps.length - 2, "evaluateBattery tracks Residual steps");
+
+  // 7. profile-hub.html Cross-Analysis & Before/After Delta
+  const hubHtml = read("psychology/profile-hub.html");
+  const hub = loadLogicInVm(hubHtml, ["REGISTRY", "inspectRegistry", "buildCrossAnalysis", "buildBeforeAfterRows", "applyBackupPayload"]);
+  const wave8Slugs = [
+    "schulte-tables", "stroop-test", "n-back",
+    "rosenzweig-frustration", "luria-pictogram",
+    "anxiety-mood-screening", "eq-intelligence", "young-schemas", "leary-interpersonal"
+  ];
+  for (const slug of wave8Slugs) {
+    assert.ok(hub.REGISTRY.some(r => r.id === slug), `profile-hub REGISTRY includes ${slug}`);
+  }
+  hub.applyBackupPayload({
+    schema: "psy-tools-local-hub-v1",
+    data: {
+      psy_schulte_v1: JSON.stringify([
+        { date: "2026-12-12T10:00:00.000Z", effSec: 29.5 },
+        { date: "2026-12-01T10:00:00.000Z", effSec: 37.5 }
+      ]),
+      psy_eq_intel_hist_v1: JSON.stringify([
+        { date: "2026-12-12T10:00:00.000Z", overallPct: 78 },
+        { date: "2026-12-01T10:00:00.000Z", overallPct: 66 }
+      ])
+    }
+  });
+  const hubReport = hub.inspectRegistry();
+  const clusters = hub.buildCrossAnalysis(hubReport);
+  assert.equal(clusters.length, 4, "buildCrossAnalysis builds 4 multi-lens clusters");
+  assert.ok(clusters.some(c => c.done >= 1 && c.residual >= 1), "clusters track both data and Residual");
+  const deltaRows = hub.buildBeforeAfterRows();
+  const eqDelta = deltaRows.find(r => r.id === "eq-intelligence");
+  assert.ok(eqDelta && eqDelta.delta === 12, "Before/After computes +12% delta for EQ");
+  const schDelta = deltaRows.find(r => r.id === "schulte-tables");
+  assert.ok(schDelta && schDelta.delta === -8, "Before/After computes -8s improvement for Schulte");
+
+  // 8. Full Wave 8 wiring across search, menu, wheel-nav, catalogs, QA, README
+  const PsySearch = require(path.join(ROOT, "assets/psy-search.js"));
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  const rootIndex = read("index.html");
+  const psyIdx = read("psychology/index.html");
+  const qaHtml = read("psychology/qa.html");
+  const readme = read("README.md");
+
+  assert.ok(PsySearch.matches("шульте", { title: "Таблицы Шульте и Горбова-Шульте" }), "PsySearch finds Шульте");
+  assert.ok(PsySearch.matches("струп", { title: "Тест Струпа (Stroop)" }), "PsySearch finds Струп");
+  assert.ok(PsySearch.matches("н-бэк", { title: "Тест N-Back (Рабочая память)" }), "PsySearch finds N-Back by Russian synonym");
+  assert.ok(PsySearch.matches("розенцвейг", { title: "Тест фрустрации Розенцвейга" }), "PsySearch finds Розенцвейг");
+  assert.ok(PsySearch.matches("лурия", { title: "Пиктограмма Лурии" }), "PsySearch finds Лурия");
+  assert.ok(PsySearch.matches("gad", { title: "Скрининг тревоги, настроения и стресса" }), "PsySearch finds GAD/PHQ/PSS");
+  assert.ok(PsySearch.matches("эмоциональный интеллект", { title: "Эмоциональный интеллект (EQ)" }), "PsySearch finds EQ");
+  assert.ok(PsySearch.matches("янг", { title: "Ранние дезадаптивные схемы (Янг)" }), "PsySearch finds Young Schemas");
+  assert.ok(PsySearch.matches("лири", { title: "Межличностный октант Лири" }), "PsySearch finds Leary");
+  assert.ok(PsySearch.matches("батареи", { title: "Готовые батареи методик" }), "PsySearch finds Batteries");
+
+  for (const slug of wave8Slugs) {
+    assert.ok(menu.MENU_SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `psy-menu includes ${slug}`);
+    assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `wheel-nav includes ${slug}`);
+    assert.ok(rootIndex.includes(`./psychology/${slug}/`), `index.html includes ${slug}`);
+    assert.ok(psyIdx.includes(`./${slug}/`), `psychology/index.html includes ${slug}`);
+    assert.ok(qaHtml.includes(`./${slug}/`), `psychology/qa.html includes ${slug}`);
+  }
+  assert.ok(menu.MENU_SECTIONS.some(s => s.items.some(i => i.path === "psychology/batteries.html")), "psy-menu includes batteries.html");
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/batteries.html")), "wheel-nav includes batteries.html");
+  assert.ok(rootIndex.includes("./psychology/batteries.html"), "index.html links batteries.html");
+  assert.ok(rootIndex.includes("manifest.webmanifest"), "index.html links manifest.webmanifest");
+  assert.ok(qaHtml.includes("./batteries.html"), "psychology/qa.html lists batteries.html");
+  assert.match(readme, /Wave 8|батаре|Шульте/i, "README documents Wave 8");
+});

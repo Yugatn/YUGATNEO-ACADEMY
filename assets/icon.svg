@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="YUGATNEO ACADEMY · PSY-TOOLS">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#173831"/>
+      <stop offset="100%" stop-color="#07100f"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#73e5c3"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="186" fill="none" stroke="#284d44" stroke-width="8"/>
+  <circle cx="256" cy="256" r="126" fill="none" stroke="#284d44" stroke-width="6" stroke-dasharray="10 10"/>
+  <circle cx="256" cy="256" r="64" fill="none" stroke="#284d44" stroke-width="5"/>
+  <path d="M256 70 V442 M70 256 H442 M124 124 L388 388 M124 388 L388 124" stroke="#21423a" stroke-width="4"/>
+  <polygon points="256,96 356,158 402,256 334,352 256,404 164,344 120,256 174,154" fill="#73e5c3" fill-opacity="0.22" stroke="url(#accent)" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="22" fill="#73e5c3"/>
+  <text x="256" y="476" text-anchor="middle" fill="#a8bcb6" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" letter-spacing="6">YUGATNEO</text>
+</svg>
