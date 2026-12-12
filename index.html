@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081312"><meta name="description" content="PSY-TOOLS — 50 современных психологических методик с круговыми диаграммами и экспортом PNG/PDF, 18 колёс баланса, классические тесты и философия Амбивалентного Солипсизма."><title>PSY-TOOLS · 50 психологических методик и инструментов</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081312"><meta name="description" content="PSY-TOOLS — 50 современных психологических методик с диаграммами и экспортом PNG/PDF, 18 колёс баланса и каталог практических инструментов."><title>PSY-TOOLS · 50 психологических методик и инструментов</title>
 <!-- Conceptual reconstruction: psy-tools source commit 549f5c9f18dee5a67a371ecec06d2c1fd19477dc; bootstrap v0.1; AS source commit d180850dc36cd227316775c4f91c6dac72c87063. Other subjects are not reducible to models; uncertainty remains; a score is not a person; the Law applies to laws and citizens; no coercion or authority to determine another's development; evidence differs from interpretation; agreement/self-tests do not independently verify; canonical changes require author approval. This landing page is an explanatory synthesis, not a revision of the canon. -->
 <style>
 :root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#132724;--line:#28403c;--text:#edf6f3;--muted:#a8bcb6;--accent:#73e5c3}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0,#17312c 0,transparent 40%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,sans-serif}main,nav,footer{max-width:1160px;margin:auto;padding:0 22px}header{position:sticky;top:0;z-index:40;background:rgba(7,16,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;min-height:66px;padding-top:10px;padding-bottom:10px}.brand{font-size:13px;letter-spacing:.15em;font-weight:800;color:var(--accent);text-decoration:none}.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}.navlinks a{color:var(--muted);text-decoration:none}.navlinks a.pill{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-weight:600}.navlinks a.pill:hover{border-color:var(--accent)}a{color:var(--accent);text-underline-offset:4px}a:hover{color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -56,12 +56,13 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
 <header><nav aria-label="Главная навигация">
   <a class="brand" href="./">PSY-TOOLS / ЮГАТН</a>
   <div class="navlinks">
+    <a class="pill" href="./academy/">YUGATNEO ACADEMY</a>
+    <a class="pill" href="./academy/downloads/YUGATNEO-Academy-extension-0.3.0.zip">Chrome-расширение ↓</a>
     <a class="pill" href="#tools-menu">Меню методик (50)</a>
     <a class="pill" href="./psychology/">Полный каталог</a>
     <a class="pill" href="./wheel/hub.html">Колёса баланса (18)</a>
     <a class="pill" href="./psychology/profile-hub.html">Кабинет</a>
     <a class="pill" href="#tools-menu" onclick="if(window.PsyMethodMenu){event.preventDefault();PsyMethodMenu.open();}">☰ Поиск / Меню</a>
-    <a href="#ambivalent-solipsism">Философия ↓</a>
   </div>
 </nav></header>
 
@@ -71,7 +72,9 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
   <h1>Меню психологических методик и инструментов</h1>
   <p class="lead"><strong>50 современных психологических методик</strong> с расчётом в процентах, круговыми и радарными диаграммами, принципом «Остатка» (<code>UNKNOWN ≠ ABSENT</code>) и прямым экспортом <strong>PNG / PDF / JSON / CSV</strong> — плюс <strong>18 колёс баланса</strong>, классические тесты и тренажёры.</p>
   <div class="actions">
-    <a class="button primary" href="./psychology/">Каталог с «Помощником выбора» →</a>
+    <a class="button primary" href="./academy/">Открыть YUGATNEO ACADEMY →</a>
+    <a class="button" href="./academy/downloads/YUGATNEO-Academy-extension-0.3.0.zip">Скачать Chrome-расширение</a>
+    <a class="button" href="./psychology/">Каталог с «Помощником выбора» →</a>
     <a class="button" href="./wheel/hub.html">Колёса баланса (18)</a>
     <a class="button" href="./psychology/profile-hub.html">Кабинет самонаблюдения</a>
     <button class="button" type="button" onclick="if(window.PsyMethodMenu){PsyMethodMenu.open();}">☰ Открыть быстрое меню (Alt+M)</button>
@@ -90,7 +93,6 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
       <button class="chip" type="button" data-cat="relations" aria-pressed="false">Отношения и границы</button>
       <button class="chip" type="button" data-cat="identity" aria-pressed="false">Личность, роли и карьера</button>
       <button class="chip" type="button" data-cat="practice" aria-pressed="false">Практика и благополучие</button>
-      <button class="chip" type="button" data-cat="projective" aria-pressed="false">Проективные методики (11)</button>
       <button class="chip" type="button" data-cat="wheels" aria-pressed="false">Колёса баланса</button>
       <button class="chip" type="button" data-cat="classic" aria-pressed="false">Классика и тренажёры</button>
       <button class="chip" type="button" data-cat="mini" aria-pressed="false">Мини-приложения</button>
@@ -154,18 +156,6 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
 <a class="tool" data-cat="modern practice" href="./psychology/boundary-audit/"><span class="tool-icon" aria-hidden="true">▢</span><span><strong>Аудит 5 контуров личных границ</strong><small>20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="modern practice" href="./psychology/inner-roles-transactional/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)</strong><small>20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="modern practice" href="./psychology/life-satisfaction/"><span class="tool-icon" aria-hidden="true">☼</span><span><strong>Индекс субъективного благополучия (PERMA+)</strong><small>20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="modern mind" href="./psychology/iq-test/"><span class="tool-icon" aria-hidden="true">◈</span><span><strong>Тест на определение уровня IQ (32 задания + матрицы 3×3)</strong><small>Визуальные матрицы Равена, числа, вербалика, логика · шкала IQ 70–145 · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="modern projective identity" href="./psychology/susan-dellinger/"><span class="tool-icon" aria-hidden="true">△</span><span><strong>Тест Сьюзен Деллингер (Психогеометрия)</strong><small>5 геометрических фигур + 15 ситуаций · круговая диаграмма 100% · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective practice" href="./psychology/rorschach-inkblots/"><span class="tool-icon" aria-hidden="true">❖</span><span><strong>Проективный тест Роршаха (10 симметричных пятен)</strong><small>10 авторских пятен · латентность отклика · детерминанты и локализация (%) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective practice" href="./psychology/tat-stories/"><span class="tool-icon" aria-hidden="true">▦</span><span><strong>Тематический апперцептивный тест (ТАТ — 8 сцен)</strong><small>8 сюжетных иллюстраций · карта мотивов и исходов (%) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective practice" href="./psychology/szondi-portraits/"><span class="tool-icon" aria-hidden="true">◐</span><span><strong>Проективный тест Сонди (симпатии и антипатии)</strong><small>4 серии × 8 архетипических образов · 8-факторный баланс (+/−/±) · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective practice" href="./psychology/metaphor-cards/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Метафорические ассоциативные карты (МАК — 24 карты)</strong><small>24 художественные SVG-карты + слова-подсказки · 3 расклада в открытую/вслепую · секундомер · PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective practice" href="./psychology/cactus-tree-test/"><span class="tool-icon" aria-hidden="true">✿</span><span><strong>Проективный тест «Кактус» и «Дерево Коха» (Холст)</strong><small>Встроенный холст для рисования + протокол признаков · секундомер · экспорт рисунка и отчёта PNG/PDF</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective classic" href="./psychology/house-tree-person/?v=2.1"><span class="tool-icon" aria-hidden="true">⌂</span><span><strong>Дом, дерево, человек (проективный протокол)</strong><small>82 признака · первичная интерпретация · Остаток · экспорт</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective classic" href="./psychology/imaginary-animal/?v=1.0"><span class="tool-icon" aria-hidden="true">✧</span><span><strong>Несуществующее животное</strong><small>30 признаков рисунка · проективный разбор · экспорт</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective classic" href="./psychology/person-in-rain/?v=1.0"><span class="tool-icon" aria-hidden="true">☂</span><span><strong>Человек под дождём</strong><small>30 признаков ресурса в стрессе · первичная интерпретация</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective classic" href="./psychology/family-drawing/?v=1.0"><span class="tool-icon" aria-hidden="true">♧</span><span><strong>Рисунок семьи</strong><small>30 признаков семейных ролей и дистанции · проективный протокол</small></span><span class="arrow" aria-hidden="true">↗</span></a>
-<a class="tool" data-cat="projective classic" href="./psychology/sentence-completion/?v=1.0"><span class="tool-icon" aria-hidden="true">…</span><span><strong>Незаконченные предложения</strong><small>24 тематических импульса · письменная проективная рефлексия</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic" href="./psychology/profile-hub.html"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Кабинет самонаблюдения</strong><small>Единый локальный обзор методик («Модель + Остаток») и JSON-архив.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic" href="./psychology/moreno-sociometry/"><span class="tool-icon" aria-hidden="true">◎</span><span><strong>Социометрия Морено</strong><small>Социоматрица, интерактивная социограмма и сравнение волн.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
 <a class="tool" data-cat="classic" href="./psychology/life-quest/"><span class="tool-icon" aria-hidden="true">✦</span><span><strong>Тренажер Югатна</strong><small>Возрастная психология · 30 уровней · 6 мини-игр и рефлексия.</small></span><span class="arrow" aria-hidden="true">↗</span></a>
@@ -237,7 +227,7 @@ footer{padding-top:24px;padding-bottom:36px;border-top:1px solid var(--line);fon
     const q = (input.value || "").trim().toLowerCase();
     let shown = 0;
     cards.forEach((card) => {
-      const cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+      const cats = (card.getAttribute("data-cat") || "").split(/s+/);
       const text = card.textContent.toLowerCase();
       const catOk = activeCat === "all" || cats.includes(activeCat) || (q.length > 0 && activeCat === "modern");
       const qOk = !q || text.includes(q);
