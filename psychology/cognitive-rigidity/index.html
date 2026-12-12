@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Тест на определение уровня ригидности и гибкости мышления: 30 современных утверждений и 4 мини-кейса переключения рамок, структура в процентах и круговая диаграмма, 5-осевой радар, тренажёр «Разморозка правила» и экспорт PNG/PDF/JSON/CSV.">
+<title>Уровень ригидности и гибкости мышления · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 64px}
+main{max-width:980px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,39px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.q-badge{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font-size:12px;font-weight:700}
+.q-text{font-size:clamp(18px,3vw,22px);line-height:1.38;color:var(--text);margin:12px 0 16px;min-height:58px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.choice.unk{border-style:dashed;color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.kpi .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:24px;font-weight:800;color:#fff;margin-top:2px}
+.kpi .sub{font-size:12.5px;color:#cfe2d6;margin-top:2px}
+.formula-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:clamp(14.5px,3vw,18px);font-weight:750;text-align:center;color:#fff;margin:12px 0}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:400px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted);line-height:1.48}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.mini-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini-card ul{margin:6px 0 0;padding-left:18px;color:#d6e5dc;font-size:13.5px}
+.mini-card li{margin:4px 0}
+.field{display:grid;gap:5px;margin:8px 0}
+.field label{font-size:13px;color:#dcebe2;font-weight:600}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1410;color:var(--text);font:inherit;font-size:14px}
+textarea{min-height:66px;resize:vertical}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.mini-card,.formula-box,.kpi{background:#fff;color:#111;border-color:#999}p,.bar-desc,.mini-card li,.kpi .lbl,.kpi .sub{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / COGNITIVE RIGIDITY &amp; FLEXIBILITY</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    <a href="../../wheel/hub.html">Колёса баланса</a>
+  </nav>
+
+  <h1>Уровень ригидности и гибкости мышления</h1>
+  <p>Современная методика самодиагностики когнитивной ригидности (30 сбалансированных утверждений + 4 практических мини-кейса переключения рамок): баланс <strong>ригидности и гибкости в процентах</strong>, круговая диаграмма 5 источников ригидности (100%), радар и тренажёр «Разморозка правила».</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">Что измеряет методика</h2>
+    <p>Когнитивная ригидность — это не «недостаток ума», а <strong>инерция привычных схем</strong>: когда старый способ действия продолжает работать даже там, где контекст уже изменился. Иногда устойчивость правил экономит силы, а иногда мешает перестроиться.</p>
+    <p>Опросник оценивает 5 измерений: <strong>Установочная ригидность</strong>, <strong>Когнитивная инертность</strong>, <strong>Эмоциональная инерция</strong>, <strong>Сопротивление новизне</strong> и <strong>Закрытость к пересмотру убеждений</strong>, а также 4 практических кейса смены рамки.</p>
+    <div class="notice">
+      <strong>Принцип «Остатка» (UNKNOWN ≠ ABSENT):</strong> если пункт не относится к вашему опыту, выберите «? Остаток — сложно оценить / зависит от контекста». Эти пункты честно исключаются из расчёта, а не превращаются в нули. Все данные хранятся только в вашем браузере.
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      <strong>Найден незавершённый черновик.</strong> Можно продолжить с сохранённого вопроса.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить черновик</button>
+        <button id="discardBtn" type="button">Начать заново</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="startBtn" class="primary" type="button">Начать тест (34 пункта)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний результат</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="q-meta">
+      <span id="qCounter">Пункт 1 из 34</span>
+      <span id="qBadge" class="q-badge">Утверждение</span>
+      <span id="qAnswered">Отвечено: 0 / 34</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices"></div>
+    <div class="row" style="justify-content:space-between">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+    </div>
+    <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — выбор ответа, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация.</p>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Профиль ригидности и гибкости мышления</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+    <div id="formulaBox" class="formula-box"></div>
+    <div id="deltaBox" class="notice" hidden></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3 style="margin-top:0">Структура ригидности (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма структуры ригидности мышления"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+      <div class="chart-box">
+        <h3 style="margin-top:0">5-осевой радар выраженности (0–100%)</h3>
+        <svg id="radarSvg" viewBox="0 0 380 380" role="img" aria-label="Радар пяти измерений ригидности"></svg>
+      </div>
+    </div>
+
+    <h3>Подробный разбор 5 измерений</h3>
+    <div id="scalesBars" class="bars"></div>
+
+    <div id="recsGrid" class="grid2"></div>
+
+    <div class="mini-card no-print" style="margin-top:16px">
+      <h3 style="margin-top:0;color:var(--accent)">Тренажёр «Разморозка правила» (локально)</h3>
+      <p style="font-size:13.5px;margin-bottom:8px">Переведите жёсткое внутреннее правило («всегда / только так / иначе провал») в контекстно-гибкую формулу с условиями и альтернативой.</p>
+      <div class="field">
+        <label for="rfRule">Жёсткое правило, которое сейчас мешает</label>
+        <input id="rfRule" type="text" placeholder="Например: «Если план сорвался утром, весь день испорчен»">
+      </div>
+      <div class="field">
+        <label for="rfDim">К какому измерению относится</label>
+        <select id="rfDim">
+          <option value="ATT">Установочная ригидность</option>
+          <option value="INE">Когнитивная инертность</option>
+          <option value="EMO">Эмоциональная инерция</option>
+          <option value="NOV">Сопротивление новизне</option>
+          <option value="BEL">Закрытость к пересмотру убеждений</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rfFlex">Гибкая версия правила (в ситуации X полезно Y, а при сбое — альтернатива Z)</label>
+        <textarea id="rfFlex" placeholder="Например: «План — это ориентир, а не приговор; если утро сместилось, я выбираю 1 главный шаг дня»"></textarea>
+      </div>
+      <div class="row">
+        <button id="saveReframeBtn" class="primary" type="button">Сохранить разморозку</button>
+        <button id="clearReframeBtn" class="danger" type="button">Очистить список</button>
+      </div>
+      <div id="reframeList" class="hist-list"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="retakeBtn" type="button">Пройти заново</button>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">Локальная история прохождений</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px">
+      <button id="clearHistBtn" class="danger" type="button">Очистить историю</button>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> инструмент самонаблюдения когнитивной гибкости и ригидности (в логике работ по когнитивной ригидности, переключению установок и ACT-гибкости). Не является клиническим диагнозом. Модель ≠ Реальность: <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален; ваш профиль может меняться в зависимости от усталости, стресса и среды. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const DIMENSIONS = [
+  {
+    id: "ATT", name: "Установочная ригидность", short: "Установки", color: "#ff8f8f",
+    desc: "Склонность держаться за привычный порядок действий и формулу «как правильно», даже когда обстоятельства требуют обходного решения.",
+    tip: "Перед стартом задачи формулируйте минимум 2 допустимых пути к цели («План А» и «достаточно хороший План Б»)."
+  },
+  {
+    id: "INE", name: "Когнитивная инертность", short: "Инертность", color: "#f5c57a",
+    desc: "Трудность быстрого переключения между разными задачами, ролями или рамками анализа; мысленное «доигрывание» предыдущей темы.",
+    tip: "Используйте явный ритуал закрытия контекста: 60 секунд на запись статуса текущей задачи перед переходом к следующей."
+  },
+  {
+    id: "EMO", name: "Эмоциональная инерция", short: "Эмоц. инерция", color: "#b89eff",
+    desc: "Длительное застревание в переживании после сбоя, ошибки или критики, когда прошлый эпизод окрашивает весь остаток дня.",
+    tip: "Отделяйте факт сбоя от прогноза: «Что именно произошло в этом конкретном эпизоде — и что остаётся неизменно рабочим?»"
+  },
+  {
+    id: "NOV", name: "Сопротивление новизне", short: "Новизна", color: "#7cc8f8",
+    desc: "Напряжение и желание отложить или отвергнуть непривычные инструменты, форматы работы и открытые ситуации без жёсткой инструкции.",
+    tip: "Вводите новизну через безопасный «микро-эксперимент на 15 минут» без обязательства сразу менять всю систему."
+  },
+  {
+    id: "BEL", name: "Закрытость к пересмотру убеждений", short: "Убеждения", color: "#f3a6d5",
+    desc: "Защита прежнего мнения или оценки человека даже при появлении противоречащих фактов; ощущение, что сменить позицию равносильно проигрышу.",
+    tip: "Тренируйте формулу «На основе новых данных я уточняю свою гипотезу» — обновление модели является признаком точности, а не слабости."
+  }
+];
+
+const CHOICE_LABELS = [
+  { v: 1, label: "1 — Совсем не про меня" },
+  { v: 2, label: "2 — Скорее редко" },
+  { v: 3, label: "3 — Зависит от ситуации (50/50)" },
+  { v: 4, label: "4 — Часто замечаю за собой" },
+  { v: 5, label: "5 — Очень точно описывает меня" },
+  { v: 0, label: "? Остаток — сложно оценить / не относится ко мне", unk: true }
+];
+
+const ITEMS = [
+  { d: "ATT", rev: false, text: "Если привычный способ решения перестал работать, я ещё долго пытаюсь «дожать» его, прежде чем искать другой." },
+  { d: "INE", rev: false, text: "После резкой смены задачи мне требуется заметное время, чтобы перестать мысленно возвращаться к предыдущей." },
+  { d: "EMO", rev: false, text: "Одно неприятное замечание или мелкий сбой утром легко портит мне настрой на несколько часов вперёд." },
+  { d: "NOV", rev: false, text: "Новые программы, сервисы или правила сначала вызывают у меня раздражение и желание вернуть «как было»." },
+  { d: "BEL", rev: false, text: "Если я уже составил(а) мнение о человеке или проекте, новым фактам очень трудно его изменить." },
+
+  { d: "ATT", rev: false, text: "Мне некомфортно, когда приходится действовать не по плану, даже если импровизация даёт приемлемый результат." },
+  { d: "INE", rev: false, text: "Когда разговор резко переходит с рабочей темы на личную или наоборот, я ощущаю внутреннее торможение." },
+  { d: "EMO", rev: false, text: "Я долго прокручиваю в голове допущенную ошибку, даже когда ситуация уже исправлена и закрыта." },
+  { d: "NOV", rev: false, text: "Ситуации без чёткого регламента и готового образца быстро вызывают у меня внутренний ступор." },
+  { d: "BEL", rev: false, text: "В споре мне психологически важнее отстоять свою исходную логику, чем признать, что оппонент точнее." },
+
+  { d: "ATT", rev: true, text: "Я спокойно отказываюсь от привычного алгоритма, как только вижу более простой путь под текущие условия." },
+  { d: "INE", rev: true, text: "Я достаточно легко переключаюсь между разными типами задач (например, анализ, общение, творчество) без долгой раскачки." },
+  { d: "EMO", rev: true, text: "Даже после сильной досады я обычно быстро возвращаюсь к рабочему фокусу и трезвому взгляду." },
+  { d: "NOV", rev: true, text: "Непривычный формат задачи или новая среда чаще пробуждают во мне любопытство, чем сопротивление." },
+  { d: "BEL", rev: true, text: "Мне легко сказать: «Раньше я думал(а) иначе, но новые аргументы меня убедили»." },
+
+  { d: "ATT", rev: false, text: "Когда кто-то делает общую задачу не тем способом, которым привык(ла) я, меня это раздражает, даже если итог нормальный." },
+  { d: "INE", rev: false, text: "В конце рабочего дня мысли о незакрытых рабочих деталях продолжают автоматически крутиться фоном." },
+  { d: "EMO", rev: false, text: "После конфликта мне трудно переключиться на обычное деловое взаимодействие, даже если стороны уже договорились." },
+  { d: "NOV", rev: false, text: "Я предпочитаю проверенные, предсказуемые варианты почти во всём — от маршрутов до рабочих инструментов." },
+  { d: "BEL", rev: false, text: "Когда факты противоречат моей гипотезе, первая реакция — найти, почему эти факты «не считаются»." },
+
+  { d: "ATT", rev: false, text: "У меня есть много внутренних «должно быть только так», отступать от которых ощущается неправильным." },
+  { d: "INE", rev: false, text: "Если меня прервали посреди сложного рассуждения, мне сложно быстро «пересобрать» ход мысли заново." },
+  { d: "EMO", rev: false, text: "Обида или тревога после неудачного эпизода часто переносится у меня на совершенно другие дела." },
+  { d: "NOV", rev: false, text: "Изменения в расписании или составе команды выбивают меня из колеи сильнее, чем большинство знакомых." },
+  { d: "BEL", rev: false, text: "Я склонен(на) считать непоследовательностью ситуацию, когда человек меняет своё мнение по важному вопросу." },
+
+  { d: "ATT", rev: true, text: "Если правило мешает здравому смыслу в конкретной ситуации, я легко ищу гибкое исключение." },
+  { d: "INE", rev: true, text: "При внезапном изменении приоритетов я быстро перестраиваю список шагов, не застревая на отменённой работе." },
+  { d: "EMO", rev: true, text: "Я умею мысленно «закрыть вкладку» с неприятным эпизодом и не тащить его в следующие разговоры." },
+  { d: "NOV", rev: true, text: "Освоение нового инструмента или роли воспринимается мной как нормальная часть опыта, даже если сначала получается неидеально." },
+  { d: "BEL", rev: true, text: "Я периодически проверяю свои старые убеждения на актуальность и спокойно обновляю их." },
+
+  {
+    d: "ATT", rev: false, isCase: true,
+    text: "Мини-кейс 1 (смена плана): За час до важной встречи формат меняется — вместо презентации на 30 минут просят живой разбор за 10 минут без слайдов. Ваша первая реалистичная реакция?",
+    choices: [
+      { v: 1, label: "1 — Быстро выберу 3 главных тезиса и проведу живой разбор, слайды отправлю после" },
+      { v: 2, label: "2 — Немного напрягусь, но за 5 минут пересоберу структуру под устный формат" },
+      { v: 3, label: "3 — Попробую уложить хотя бы часть слайдов в 10 минут, чтобы не терять опору" },
+      { v: 4, label: "4 — Буду настаивать на исходном формате: я готовился(лась) иначе" },
+      { v: 5, label: "5 — Сильно собьюсь и почувствую, что вся подготовка пошла насмарку" },
+      { v: 0, label: "? Остаток — зависит от контекста / сложно выбрать", unk: true }
+    ]
+  },
+  {
+    d: "INE", rev: false, isCase: true,
+    text: "Мини-кейс 2 (переключение рамки): Вы глубоко погружены в аналитический отчёт, и тут поступает срочный запрос помочь коллеге с нестандартным клиентским вопросом. Что происходит внутри?",
+    choices: [
+      { v: 1, label: "1 — Ставлю закладку в отчёте, спокойно переключаюсь на 15 минут и затем легко возвращаюсь" },
+      { v: 2, label: "2 — Договариваюсь о коротком слоте через 10 минут, закрываю подзадачу и переключаюсь" },
+      { v: 3, label: "3 — Переключаюсь, но половину времени продолжаю думать о прерванном отчёте" },
+      { v: 4, label: "4 — Долго злюсь на перебив и после помощи ещё полчаса не могу войти в ритм" },
+      { v: 5, label: "5 — Ощущаю полный сбой: ни помочь спокойно, ни вернуться к отчёту не удаётся" },
+      { v: 0, label: "? Остаток — не могу оценить однозначно", unk: true }
+    ]
+  },
+  {
+    d: "BEL", rev: false, isCase: true,
+    text: "Мини-кейс 3 (пересмотр модели): Метод, который вы успешно применяли два года и рекомендовали другим, неожиданно показал слабые результаты на свежих данных. Как вы поступите?",
+    choices: [
+      { v: 1, label: "1 — С интересом разберу, что изменилось в среде, и обновлю метод на новых данных" },
+      { v: 2, label: "2 — Проверю качество данных, и если расхождение подтвердится — скорректирую подход" },
+      { v: 3, label: "3 — Подожду ещё пару циклов, надеясь, что это случайное отклонение" },
+      { v: 4, label: "4 — В первую очередь буду искать ошибки в измерениях, чтобы защитить прежний подход" },
+      { v: 5, label: "5 — Продолжу работать по-старому: «два года работало — значит, проблема не в методе»" },
+      { v: 0, label: "? Остаток — зависит от цены ошибки / контекста", unk: true }
+    ]
+  },
+  {
+    d: "EMO", rev: false, isCase: true,
+    text: "Мини-кейс 4 (эмоциональное переключение): На утреннем созвоне ваш аргумент резко раскритиковали, хотя в итоге приняли компромиссное решение. Как выглядит ваш день дальше?",
+    choices: [
+      { v: 1, label: "1 — Фиксирую полезное из критики, остальное отпускаю и спокойно иду к следующим делам" },
+      { v: 2, label: "2 — Делаю короткую паузу на 10 минут, выдыхаю и возвращаюсь в рабочий ритм" },
+      { v: 3, label: "3 — Периодически возвращаюсь к диалогу в мыслях, но дела выполняю" },
+      { v: 4, label: "4 — До вечера мысленно доказываю свою правоту и отвечаю другим суше обычного" },
+      { v: 5, label: "5 — Переживаю этот эпизод ещё пару дней и избегаю новых инициатив" },
+      { v: 0, label: "? Остаток — зависит от того, кто критиковал", unk: true }
+    ]
+  }
+];
+
+const HIST_KEY = "psy_cog_rigidity_hist_v1";
+const DRAFT_KEY = "psy_cog_rigidity_draft_v1";
+const TRAINER_KEY = "psy_cog_rigidity_reframe_v1";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+let answers = new Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastResult = null;
+
+function roundShares100(rawWeights) {
+  const sum = rawWeights.reduce((a, b) => a + b, 0);
+  if (!sum) return rawWeights.map(() => 0);
+  const exact = rawWeights.map((w) => (w / sum) * 1000);
+  const floored = exact.map(Math.floor);
+  let rem = 1000 - floored.reduce((a, b) => a + b, 0);
+  const order = exact.map((e, i) => ({ i, frac: e - floored[i] }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i);
+  for (let k = 0; k < rem; k++) floored[order[k].i]++;
+  return floored.map((x) => Math.round(x) / 10);
+}
+
+function classifyRigidity(pct) {
+  if (pct === null) return { label: "Остаток (недостаточно данных)", note: "Слишком много пунктов оставлено в Остатке — интерпретация не фиксируется." };
+  if (pct < 30) return { label: "Высокая когнитивная гибкость", note: "Вы легко перестраиваете рамки и обновляете модели. Следите лишь за тем, чтобы не распыляться там, где полезна стабильность." };
+  if (pct < 50) return { label: "Адаптивный баланс", note: "Опора на рабочие правила сочетается со способностью пересматривать их при изменении среды." };
+  if (pct < 70) return { label: "Умеренно выраженная ригидность", note: "В знакомых условиях вы надёжны, но при резкой смене правил или стрессе возникает заметная инерция." };
+  return { label: "Высокая ригидность мышления", note: "Привычные схемы сильно защищают от неопределённости, но повышают цену переключения. Полезны маленькие шаги «разморозки правил»." };
+}
+
+function computeResult(ans) {
+  const map = {};
+  DIMENSIONS.forEach((d) => { map[d.id] = { sum: 0, count: 0, unk: 0 }; });
+  let totalUnk = 0;
+  let totalSum = 0;
+  let totalCount = 0;
+  let caseSum = 0;
+  let caseCount = 0;
+
+  ITEMS.forEach((it, i) => {
+    const raw = ans[i];
+    if (raw === 0 || raw === null || raw === undefined) {
+      map[it.d].unk++;
+      totalUnk++;
+    } else {
+      const val = it.rev ? (6 - Number(raw)) : Number(raw);
+      map[it.d].sum += val;
+      map[it.d].count++;
+      totalSum += val;
+      totalCount++;
+      if (it.isCase) {
+        caseSum += val;
+        caseCount++;
+      }
+    }
+  });
+
+  const intensities = DIMENSIONS.map((d) => {
+    const m = map[d.id];
+    if (!m.count) return null;
+    return Math.round(((m.sum - m.count) / (4 * m.count)) * 100);
+  });
+
+  const rawWeights = DIMENSIONS.map((d, i) => {
+    if (intensities[i] === null) return 0;
+    return intensities[i] > 0 ? intensities[i] : (map[d.id].sum / map[d.id].count);
+  });
+  const shares = roundShares100(rawWeights);
+
+  const scales = DIMENSIONS.map((d, i) => ({
+    id: d.id,
+    name: d.name,
+    short: d.short,
+    color: d.color,
+    share: shares[i],
+    intensity: intensities[i],
+    answered: map[d.id].count,
+    unk: map[d.id].unk
+  }));
+
+  const rigidityPct = totalCount ? Math.round(((totalSum - totalCount) / (4 * totalCount)) * 100) : null;
+  const flexibilityPct = rigidityPct === null ? null : (100 - rigidityPct);
+  const caseFlexPct = caseCount ? Math.round((1 - (caseSum - caseCount) / (4 * caseCount)) * 100) : null;
+  const ranked = [...scales].sort((a, b) => (b.intensity === null ? -1 : b.intensity) - (a.intensity === null ? -1 : a.intensity) || b.share - a.share);
+  const band = classifyRigidity(rigidityPct);
+
+  return {
+    date: new Date().toISOString(),
+    scales,
+    rigidityPct,
+    flexibilityPct,
+    caseFlexPct,
+    band: band.label,
+    bandNote: band.note,
+    top: ranked[0] ? ranked[0].name : "—",
+    topId: ranked[0] ? ranked[0].id : null,
+    topShare: ranked[0] ? ranked[0].share : 0,
+    unkCount: totalUnk,
+    answers: ans.slice()
+  };
+}
+
+function readHist() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveHist(res) {
+  const hist = readHist();
+  hist.unshift(res);
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 30))); } catch (e) {}
+}
+
+function readReframes() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(TRAINER_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveReframes(list) {
+  try { localStorage.setItem(TRAINER_KEY, JSON.stringify(list.slice(0, 20))); } catch (e) {}
+}
+
+function renderReframes() {
+  const list = readReframes();
+  const root = $("reframeList");
+  if (!list.length) {
+    root.innerHTML = `<p style="font-size:13px;margin:6px 0 0">Сохранённых разморозок пока нет.</p>`;
+    return;
+  }
+  root.innerHTML = list.map((item, i) => {
+    const dim = DIMENSIONS.find((d) => d.id === item.dim);
+    return `<div class="hist-item">
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:12px;color:var(--accent)">${esc(dim ? dim.name : item.dim)} · ${new Date(item.date).toLocaleDateString("ru-RU")}</div>
+        <div><strong>Было:</strong> ${esc(item.rule)}</div>
+        <div style="color:#d6e5dc"><strong>Гибко:</strong> ${esc(item.flex)}</div>
+      </div>
+      <button type="button" data-del-rf="${i}" style="min-height:32px;padding:4px 10px;font-size:12px">Удалить</button>
+    </div>`;
+  }).join("");
+  root.querySelectorAll("button[data-del-rf]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = readReframes().filter((_, i) => i !== Number(btn.getAttribute("data-del-rf")));
+      saveReframes(next);
+      renderReframes();
+    });
+  });
+}
+
+function saveDraft() { try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ idx, answers })); } catch (e) {} }
+function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+function showSection(name) { ["intro", "quiz", "result"].forEach((s) => { $(s).hidden = s !== name; }); }
+
+function renderQuestion() {
+  const it = ITEMS[idx];
+  const done = answers.filter((v) => v !== null).length;
+  $("qCounter").textContent = `Пункт ${idx + 1} из ${ITEMS.length}`;
+  $("qBadge").textContent = it.isCase ? "Мини-кейс переключения" : "Утверждение";
+  $("qAnswered").textContent = `Отвечено: ${done} / ${ITEMS.length}`;
+  $("qBar").style.width = `${Math.round((done / ITEMS.length) * 100)}%`;
+  $("qText").textContent = it.text;
+  const box = $("choices");
+  box.replaceChildren();
+  (it.choices || CHOICE_LABELS).forEach((ch) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice" + (ch.unk ? " unk" : "");
+    btn.textContent = ch.label;
+    btn.setAttribute("aria-pressed", String(answers[idx] === ch.v));
+    btn.addEventListener("click", () => {
+      answers[idx] = ch.v;
+      saveDraft();
+      if (idx < ITEMS.length - 1) { idx++; renderQuestion(); $("qText").focus(); }
+      else finishQuiz();
+    });
+    box.appendChild(btn);
+  });
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").disabled = answers[idx] === null;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+}
+
+function polar(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function donutArc(cx, cy, rOut, rIn, startDeg, endDeg) {
+  const large = (endDeg - startDeg) > 180 ? 1 : 0;
+  const [x1, y1] = polar(cx, cy, rOut, startDeg);
+  const [x2, y2] = polar(cx, cy, rOut, endDeg);
+  const [x3, y3] = polar(cx, cy, rIn, endDeg);
+  const [x4, y4] = polar(cx, cy, rIn, startDeg);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+
+function renderPieSvg(res) {
+  const svg = $("pieSvg");
+  const cx = 190, cy = 190, rOut = 148, rIn = 68;
+  const sum = res.scales.reduce((a, s) => a + s.share, 0);
+  let parts = [`<rect width="380" height="380" rx="16" fill="#0d1410"/>`];
+  if (sum <= 0) {
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rOut}" fill="#1b2a22"/><circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#0d1410"/>`);
+  } else {
+    let cursor = 0;
+    res.scales.forEach((sc) => {
+      if (sc.share <= 0) return;
+      const sweep = (sc.share / sum) * 360;
+      parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, cursor, cursor + sweep)}" fill="${sc.color}" stroke="#0d1410" stroke-width="2"/>`);
+      if (sc.share >= 7) {
+        const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, cursor + sweep / 2);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#0b110e" font-weight="800" font-size="13" font-family="system-ui,sans-serif">${sc.share.toFixed(1)}%</text>`);
+      }
+      cursor += sweep;
+    });
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn - 2}" fill="#0d1410"/>`);
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="22" font-weight="800" font-family="system-ui,sans-serif">${res.rigidityPct === null ? "Ост." : res.rigidityPct + "%"}</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#9da9bb" font-size="11" font-family="system-ui,sans-serif">РИГИДНОСТЬ</text>`);
+  }
+  svg.innerHTML = parts.join("");
+  $("pieLegend").innerHTML = res.scales.map((sc) =>
+    `<div class="legend-item"><span class="legend-dot" style="background:${sc.color}"></span><span><strong>${esc(sc.short)}</strong>: ${sc.share.toFixed(1)}%</span></div>`
+  ).join("");
+}
+
+function renderRadarSvg(res) {
+  const svg = $("radarSvg");
+  const cx = 190, cy = 190, R = 114;
+  const n = res.scales.length;
+  let parts = [`<rect width="380" height="380" rx="16" fill="#0d1410"/>`];
+  for (let ring = 1; ring <= 4; ring++) {
+    const rr = (R * ring) / 4;
+    const pts = res.scales.map((_, i) => polar(cx, cy, rr, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
+    parts.push(`<polygon points="${pts}" fill="none" stroke="#2a4635" stroke-width="1"/>`);
+  }
+  res.scales.forEach((sc, i) => {
+    const deg = (360 / n) * i;
+    const [x, y] = polar(cx, cy, R, deg);
+    parts.push(`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2a4635" stroke-width="1"/>`);
+    const [tx, ty] = polar(cx, cy, R + 32, deg);
+    const anc = Math.abs(tx - cx) < 16 ? "middle" : (tx > cx ? "start" : "end");
+    const cxLabel = Math.max(10, Math.min(370, tx));
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty - 3).toFixed(1)}" text-anchor="${anc}" fill="${sc.color}" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${esc(sc.short)}</text>`);
+    parts.push(`<text x="${cxLabel.toFixed(1)}" y="${(ty + 10).toFixed(1)}" text-anchor="${anc}" fill="#dcebe2" font-size="11" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Ост." : sc.intensity + "%"}</text>`);
+  });
+  const polyPts = res.scales.map((sc, i) => polar(cx, cy, (R * (sc.intensity || 0)) / 100, (360 / n) * i).map((x) => x.toFixed(1)).join(",")).join(" ");
+  parts.push(`<polygon points="${polyPts}" fill="rgba(245,197,122,.22)" stroke="#f5c57a" stroke-width="2.5" stroke-linejoin="round"/>`);
+  res.scales.forEach((sc, i) => {
+    if (sc.intensity === null) return;
+    const [px, py] = polar(cx, cy, (R * sc.intensity) / 100, (360 / n) * i);
+    parts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="${sc.color}" stroke="#0d1410" stroke-width="1.5"/>`);
+  });
+  svg.innerHTML = parts.join("");
+}
+
+function renderResult(res, skipSave) {
+  lastResult = res;
+  if (!skipSave) saveHist(res);
+  showSection("result");
+
+  const ranked = [...res.scales].sort((a, b) => (b.intensity === null ? -1 : b.intensity) - (a.intensity === null ? -1 : a.intensity));
+  $("resSummary").textContent = `${res.band}. ${res.bandNote}` +
+    (res.unkCount ? ` В Остатке (не оценивались): ${res.unkCount} из ${ITEMS.length}.` : "");
+
+  $("kpiGrid").innerHTML = `
+    <div class="kpi"><div class="lbl">Ригидность</div><div class="val" style="color:var(--warn)">${res.rigidityPct === null ? "Остаток" : res.rigidityPct + "%"}</div><div class="sub">${esc(res.band)}</div></div>
+    <div class="kpi"><div class="lbl">Когнитивная гибкость</div><div class="val" style="color:var(--accent)">${res.flexibilityPct === null ? "Остаток" : res.flexibilityPct + "%"}</div><div class="sub">Индекс перестраиваемости</div></div>
+    <div class="kpi"><div class="lbl">Кейсы смены рамок</div><div class="val" style="color:var(--soft)">${res.caseFlexPct === null ? "Остаток" : res.caseFlexPct + "%"}</div><div class="sub">Гибкость в 4 мини-кейсах</div></div>`;
+
+  $("formulaBox").textContent = `Баланс: Ригидность ${res.rigidityPct === null ? "—" : res.rigidityPct + "%"} / Гибкость ${res.flexibilityPct === null ? "—" : res.flexibilityPct + "%"} · Главная зона инерции: ${ranked[0].name} (${ranked[0].share.toFixed(1)}%)`;
+
+  const hist = readHist();
+  const prev = hist.find((h) => h.date !== res.date);
+  if (prev && prev.rigidityPct !== null && res.rigidityPct !== null) {
+    const diff = res.rigidityPct - prev.rigidityPct;
+    $("deltaBox").hidden = false;
+    $("deltaBox").innerHTML = `<strong>Динамика с ${new Date(prev.date).toLocaleDateString("ru-RU")}:</strong> Ригидность ${diff >= 0 ? "+" : ""}${diff}% (было ${prev.rigidityPct}%, стало ${res.rigidityPct}%).`;
+  } else {
+    $("deltaBox").hidden = true;
+  }
+
+  renderPieSvg(res);
+  renderRadarSvg(res);
+
+  $("scalesBars").innerHTML = ranked.map((sc) => {
+    const meta = DIMENSIONS.find((d) => d.id === sc.id);
+    const intTxt = sc.intensity === null ? "Остаток" : `выраженность ${sc.intensity}%`;
+    return `<div class="bar-item">
+      <div class="bar-head">
+        <span style="color:${sc.color}">${esc(sc.name)}</span>
+        <span>Вклад в структуру: <strong>${sc.share.toFixed(1)}%</strong> · <span style="color:var(--muted);font-weight:500">${esc(intTxt)}</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.intensity || 0)}%;background:${sc.color}"></div></div>
+      <div class="bar-desc">${esc(meta.desc)}</div>
+    </div>`;
+  }).join("");
+
+  const top1 = DIMENSIONS.find((d) => d.id === ranked[0].id);
+  const top2 = DIMENSIONS.find((d) => d.id === ranked[1].id);
+  const low1 = DIMENSIONS.find((d) => d.id === ranked[ranked.length - 1].id);
+  $("recsGrid").innerHTML = `
+    <div class="mini-card">
+      <h3 style="margin-top:0;color:var(--warn)">Точки разморозки (топ-2 зоны)</h3>
+      <ul>
+        <li><strong>${esc(top1.name)}:</strong> ${esc(top1.tip)}</li>
+        <li><strong>${esc(top2.name)}:</strong> ${esc(top2.tip)}</li>
+      </ul>
+    </div>
+    <div class="mini-card">
+      <h3 style="margin-top:0;color:var(--accent)">Ваша опора гибкости</h3>
+      <ul>
+        <li>Наименьшая инерция сейчас в зоне <strong>${esc(low1.name)}</strong> — переносите этот навык в более жёсткие контексты.</li>
+        <li>Помните: ригидность резко растёт при недосыпе и перегрузке — сначала проверьте ресурс, затем спорьте с привычкой.</li>
+      </ul>
+    </div>`;
+
+  if (ranked[0]) $("rfDim").value = ranked[0].id;
+  renderReframes();
+  renderHistory();
+}
+
+function renderHistory() {
+  const hist = readHist();
+  const root = $("histList");
+  if (!hist.length) { root.innerHTML = `<p style="font-size:13.5px">История пока пуста.</p>`; return; }
+  root.innerHTML = hist.slice(0, 10).map((h, i) => `
+    <div class="hist-item">
+      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · Ригидность: ${h.rigidityPct === null ? "Ост." : h.rigidityPct + "%"} / Гибкость: ${h.flexibilityPct === null ? "Ост." : h.flexibilityPct + "%"} · ${esc(h.top)}</span>
+      <button type="button" data-open="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>
+    </div>`).join("");
+  root.querySelectorAll("button[data-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = hist[Number(btn.getAttribute("data-open"))];
+      if (item) renderResult(item, true);
+    });
+  });
+}
+
+function finishQuiz() {
+  clearDraft();
+  renderResult(computeResult(answers), false);
+}
+
+function exportVisual(mode) {
+  if (!lastResult || !window.PsyExport) return;
+  const reframes = readReframes().slice(0, 2).map((r) => `Разморозка: «${r.rule}» -> «${r.flex}»`);
+  const cfg = {
+    filename: "cognitive-rigidity-" + new Date().toISOString().slice(0, 10),
+    title: "Уровень ригидности и гибкости мышления",
+    subtitle: `Ригидность ${lastResult.rigidityPct === null ? "Остаток" : lastResult.rigidityPct + "%"} / Гибкость ${lastResult.flexibilityPct === null ? "Остаток" : lastResult.flexibilityPct + "%"} · ${lastResult.band}`,
+    charts: [
+      { el: "#pieSvg", caption: "Структура источников ригидности (100%)" },
+      { el: "#radarSvg", caption: "5-осевой радар выраженности (0–100%)" }
+    ],
+    metrics: lastResult.scales.map((s) => ({
+      label: s.name,
+      value: `вклад ${s.share.toFixed(1)}% · выр. ${s.intensity === null ? "Остаток" : s.intensity + "%"}`,
+      pct: Math.round(s.intensity || 0)
+    })),
+    notes: [
+      $("formulaBox").textContent,
+      lastResult.caseFlexPct === null ? "Мини-кейсы смены рамок: Остаток." : `Гибкость в 4 мини-кейсах: ${lastResult.caseFlexPct}%.`,
+      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из ${ITEMS.length} пунктов.` : `Все ${ITEMS.length} пунктов оценены.`,
+      ...reframes
+    ],
+    disclaimer: "PSY-TOOLS · Самонаблюдение когнитивной гибкости. Не является клиническим диагнозом; Reality = Model + Residual."
+  };
+  return mode === "pdf" ? window.PsyExport.exportPdf(cfg) : window.PsyExport.exportPng(cfg);
+}
+
+function downloadFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function handleJsonImport(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(String(r.result));
+      const payload = obj && obj.schema === "psy-cog-rigidity-v1" ? obj.result : obj;
+      if (!payload || !Array.isArray(payload.scales) || payload.scales.length !== 5) throw new Error("Неверная схема JSON");
+      if (Array.isArray(payload.answers) && payload.answers.length === ITEMS.length) answers = payload.answers.slice();
+      renderResult(payload, false);
+    } catch (e) { alert("Ошибка импорта JSON: " + (e && e.message ? e.message : e)); }
+  };
+  r.readAsText(file);
+}
+
+function boot() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (d && Array.isArray(d.answers) && d.answers.length === ITEMS.length && d.answers.some((v) => v !== null)) {
+      $("resumeBox").hidden = false;
+      $("resumeBtn").addEventListener("click", () => { answers = d.answers.slice(); idx = Math.max(0, Math.min(ITEMS.length - 1, Number(d.idx) || 0)); showSection("quiz"); renderQuestion(); });
+      $("discardBtn").addEventListener("click", () => { clearDraft(); $("resumeBox").hidden = true; });
+    }
+  } catch (e) {}
+
+  const hist = readHist();
+  if (hist.length) {
+    $("openLastBtn").hidden = false;
+    $("openLastBtn").addEventListener("click", () => renderResult(hist[0], true));
+  }
+
+  $("startBtn").addEventListener("click", () => { answers = new Array(ITEMS.length).fill(null); idx = 0; showSection("quiz"); renderQuestion(); $("qText").focus(); });
+  $("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); $("qText").focus(); } });
+  $("nextBtn").addEventListener("click", () => { if (answers[idx] === null) return; if (idx === ITEMS.length - 1) finishQuiz(); else { idx++; renderQuestion(); $("qText").focus(); } });
+  $("editBtn").addEventListener("click", () => { idx = 0; showSection("quiz"); renderQuestion(); });
+  $("retakeBtn").addEventListener("click", () => { answers = new Array(ITEMS.length).fill(null); idx = 0; showSection("quiz"); renderQuestion(); });
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    downloadFile(new Blob([JSON.stringify({ schema: "psy-cog-rigidity-v1", exportedAt: new Date().toISOString(), result: lastResult, reframes: readReframes() }, null, 2)], { type: "application/json" }), "cognitive-rigidity-" + new Date().toISOString().slice(0, 10) + ".json");
+  });
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Измерение", "Доля_%", "Выраженность_%", "Остаток"]];
+    lastResult.scales.forEach((s) => rows.push([s.name, s.share.toFixed(1), s.intensity === null ? "UNKNOWN" : s.intensity, s.unk]));
+    downloadFile(new Blob(["\uFEFF" + rows.map((r) => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "cognitive-rigidity-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", (e) => { handleJsonImport(e.target.files && e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", (e) => { handleJsonImport(e.target.files && e.target.files[0]); e.target.value = ""; });
+  $("saveReframeBtn").addEventListener("click", () => {
+    const rule = $("rfRule").value.trim();
+    const flex = $("rfFlex").value.trim();
+    if (!rule || !flex) return;
+    const list = readReframes();
+    list.unshift({ date: new Date().toISOString(), dim: $("rfDim").value, rule, flex });
+    saveReframes(list);
+    $("rfRule").value = "";
+    $("rfFlex").value = "";
+    renderReframes();
+  });
+  $("clearReframeBtn").addEventListener("click", () => {
+    if (!confirm("Очистить сохранённые разморозки правил?")) return;
+    saveReframes([]);
+    renderReframes();
+  });
+  $("clearHistBtn").addEventListener("click", () => {
+    if (!confirm("Удалить локальную историю теста ригидности?")) return;
+    try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+    renderHistory();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ($("quiz").hidden) return;
+    if (["1", "2", "3", "4", "5", "0"].includes(e.key)) {
+      answers[idx] = Number(e.key); saveDraft();
+      if (idx < ITEMS.length - 1) { idx++; renderQuestion(); } else finishQuiz();
+    } else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+    else if (e.key === "ArrowRight" && answers[idx] !== null) { if (idx === ITEMS.length - 1) finishQuiz(); else { idx++; renderQuestion(); } }
+  });
+}
+
+boot();
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

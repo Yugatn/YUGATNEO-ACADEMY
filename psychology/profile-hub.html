@@ -301,6 +301,97 @@ const REGISTRY = [
     }
   },
   {
+    id: "gerchikov-modern",
+    group: "Новые актуальные",
+    title: "Трудовая мотивация по Герчикову (совр., %)",
+    href: "./gerchikov-modern/",
+    historyKeys: ["psy_gerchikov_modern_hist_v1"],
+    draftKeys: ["psy_gerchikov_modern_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий тип: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%) + ${latest.second || "—"}`;
+    }
+  },
+  {
+    id: "belov-modern",
+    group: "Новые актуальные",
+    title: "Формула темперамента А. Белова (совр., %)",
+    href: "./belov-modern/",
+    historyKeys: ["psy_belov_modern_hist_v1"],
+    draftKeys: ["psy_belov_modern_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return latest.formula || `Ведущий: ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "psychotypes",
+    group: "Новые актуальные",
+    title: "Профиль психотипов (8 радикалов характера)",
+    href: "./psychotypes/",
+    historyKeys: ["psy_psychotypes_hist_v1"],
+    draftKeys: ["psy_psychotypes_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущие радикалы: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%) + ${latest.second || "—"}`;
+    }
+  },
+  {
+    id: "cognitive-rigidity",
+    group: "Новые актуальные",
+    title: "Уровень ригидности и гибкости мышления",
+    href: "./cognitive-rigidity/",
+    historyKeys: ["psy_cog_rigidity_hist_v1"],
+    draftKeys: ["psy_cog_rigidity_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ригидность: ${latest.rigidityPct ?? "Ост."}% / Гибкость: ${latest.flexibilityPct ?? "Ост."}% · ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "impostor-calibration",
+    group: "Новые актуальные",
+    title: "Синдром самозванца и калибровка компетентности",
+    href: "./impostor-calibration/",
+    historyKeys: ["psy_impostor_hist_v1"],
+    draftKeys: ["psy_impostor_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс самозванца: ${latest.impostorPct ?? "Ост."}% · ${latest.top || "—"}`;
+    }
+  },
+  {
+    id: "locus-control",
+    group: "Новые актуальные",
+    title: "Локус контроля и зона влияния",
+    href: "./locus-control/",
+    historyKeys: ["psy_locus_hist_v1"],
+    draftKeys: ["psy_locus_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Интернальность: ${latest.intShare === null || latest.intShare === undefined ? "Ост." : Number(latest.intShare).toFixed(1) + "%"} / Экстернальность: ${latest.extShare === null || latest.extShare === undefined ? "Ост." : Number(latest.extShare).toFixed(1) + "%"}`;
+    }
+  },
+  {
+    id: "stress-triggers",
+    group: "Новые актуальные",
+    title: "Карта триггеров стресса и телесных сигналов",
+    href: "./stress-triggers/",
+    historyKeys: ["psy_stress_triggers_hist_v1"],
+    draftKeys: ["psy_stress_triggers_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Нагрузка: ${latest.loadPct ?? "Ост."}% · Ведущий канал: ${latest.top || "—"}`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",

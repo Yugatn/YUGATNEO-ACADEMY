@@ -756,3 +756,101 @@ test("Balance Wheels (wheel/) ecosystem: unified nav, universal PNG/PDF export, 
   assert.match(healthW.summary, /Остаток: 2/, "health wheel summary explicitly reports 2 Residual rays");
   assert.equal(fearW.state, "data", "thematic wheel (fear) is detected in unified profile-hub");
 });
+
+test("Wave 4 (7 new percentage + pie-chart methodologies): syntax, zero network, 100% pie math, Residual semantics, PNG/PDF/JSON parity & full wiring", () => {
+  const specs = [
+    { slug: "gerchikov-modern", itemCount: 25, scaleCount: 5, unkVal: 0, sampleVal: 4, pieProp: "scales", histKey: "psy_gerchikov_modern_hist_v1" },
+    { slug: "belov-modern", itemCount: 80, scaleCount: 4, unkVal: -1, sampleVal: 2, pieProp: "scales", histKey: "psy_belov_modern_hist_v1" },
+    { slug: "psychotypes", itemCount: 40, scaleCount: 8, unkVal: 0, sampleVal: 4, pieProp: "scales", histKey: "psy_psychotypes_hist_v1" },
+    { slug: "cognitive-rigidity", itemCount: 34, scaleCount: 5, unkVal: 0, sampleVal: 4, pieProp: "scales", histKey: "psy_cog_rigidity_hist_v1" },
+    { slug: "impostor-calibration", itemCount: 24, scaleCount: 4, unkVal: 0, sampleVal: 4, pieProp: "scales", histKey: "psy_impostor_hist_v1" },
+    { slug: "locus-control", itemCount: 24, scaleCount: 6, unkVal: 0, sampleVal: 4, pieProp: "pieShares", histKey: "psy_locus_hist_v1" },
+    { slug: "stress-triggers", itemCount: 24, scaleCount: 4, unkVal: 0, sampleVal: 4, pieProp: "scales", histKey: "psy_stress_triggers_hist_v1" }
+  ];
+
+  const catalog = read("psychology/index.html");
+  const rootIndex = read("index.html");
+  const qaHtml = read("psychology/qa.html");
+  const profileHub = read("psychology/profile-hub.html");
+  const readme = read("README.md");
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+
+  const newSection = menu.MENU_SECTIONS.find(s => s.id === "new");
+  assert.ok(newSection && newSection.items.length === 20, "psy-menu 'new' section has all 20 methodologies");
+
+  for (const sp of specs) {
+    const rel = `psychology/${sp.slug}/index.html`;
+    const html = read(rel);
+    const js = extractInlineScript(html);
+
+    // Syntax & offline safety
+    new vm.Script(js);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(js), `${rel} has zero network calls`);
+    assert.ok(!/https?:\/\//i.test(js), `${rel} script has zero external URLs`);
+
+    // UI & export parity
+    assert.match(html, /assets\/yugatneo-theme\.css/, `${rel} links shared theme`);
+    assert.match(html, /assets\/psy-export\.js/, `${rel} links psy-export.js`);
+    assert.match(html, /assets\/psy-menu\.js/, `${rel} mounts psy-menu.js`);
+    assert.match(html, /id="pieSvg"/, `${rel} renders SVG pie/donut chart`);
+    assert.match(html, /exportPdf/, `${rel} supports direct PDF export`);
+    assert.match(html, /exportPng/, `${rel} supports direct PNG export`);
+    assert.match(html, /handleJsonImport|impJson/, `${rel} supports JSON import`);
+    assert.match(html, /expCsvBtn/, `${rel} supports CSV export`);
+
+    // Functional math & Residual verification inside VM
+    const { ITEMS, computeResult, roundShares100 } = loadLogicInVm(html, ["ITEMS", "computeResult", "roundShares100"]);
+    assert.equal(ITEMS.length, sp.itemCount, `${sp.slug} has ${sp.itemCount} items`);
+
+    // 1) Mixed realistic answers -> shares sum to exact 100.0%
+    const mixed = ITEMS.map((_, i) => {
+      if (sp.slug === "belov-modern") return [2, 1, 0, 2, 1][i % 5];
+      return [5, 4, 3, 2, 4, 1][i % 6];
+    });
+    const res = computeResult(mixed);
+    assert.equal(res.scales.length, sp.scaleCount, `${sp.slug} outputs ${sp.scaleCount} scales`);
+    assert.equal(res.unkCount, 0, `${sp.slug} has 0 residual when all answered`);
+    const pieList = res[sp.pieProp];
+    const pieSum = Math.round(pieList.reduce((a, s) => a + s.share, 0) * 10) / 10;
+    assert.equal(pieSum, 100, `${sp.slug} pie chart shares sum to exactly 100.0% (got ${pieSum})`);
+
+    // 2) Hamilton rounding stability check
+    const r3 = roundShares100([1, 1, 1]);
+    assert.equal(Math.round(r3.reduce((a, b) => a + b, 0) * 10) / 10, 100, `${sp.slug} roundShares100 sums to 100.0`);
+
+    // 3) All Residual (UNKNOWN != ABSENT) -> intensities stay null, unkCount === itemCount
+    const allUnk = new Array(sp.itemCount).fill(sp.unkVal);
+    const unkRes = computeResult(allUnk);
+    assert.equal(unkRes.unkCount, sp.itemCount, `${sp.slug} counts all ${sp.itemCount} Residual items`);
+    assert.ok(unkRes.scales.every(s => s.intensity === null), `${sp.slug} keeps all intensities null under UNKNOWN != ABSENT`);
+
+    // 4) Wiring checks across catalogs, nav, QA, profile-hub, README
+    assert.ok(catalog.includes(`./${sp.slug}/`), `psychology/index.html links ${sp.slug}`);
+    assert.ok(rootIndex.includes(`./psychology/${sp.slug}/`), `index.html links ${sp.slug}`);
+    assert.ok(qaHtml.includes(`./${sp.slug}/`), `psychology/qa.html lists ${sp.slug}`);
+    assert.ok(profileHub.includes(sp.histKey), `psychology/profile-hub.html tracks ${sp.histKey}`);
+    assert.ok(readme.includes(`./psychology/${sp.slug}/`), `README.md documents ${sp.slug}`);
+    assert.ok(newSection.items.some(i => i.path === `psychology/${sp.slug}/`), `psy-menu includes ${sp.slug}`);
+    assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${sp.slug}/`)), `wheel-nav includes ${sp.slug}`);
+  }
+
+  // Verify profile-hub inspects the new methodologies cleanly
+  const { inspectRegistry, applyBackupPayload } = loadLogicInVm(profileHub, ["inspectRegistry", "applyBackupPayload"]);
+  applyBackupPayload({
+    schema: "psy-tools-local-hub-v1",
+    data: {
+      psy_gerchikov_modern_hist_v1: JSON.stringify([{ date: "2026-12-12T10:00:00Z", top: "Профессиональный", topShare: 34.5, second: "Хозяйский" }]),
+      psy_belov_modern_hist_v1: JSON.stringify([{ date: "2026-12-12T10:00:00Z", formula: "Т = 30.0% Х + 35.0% С + 20.0% Ф + 15.0% М", top: "Сангвиник" }]),
+      psy_cog_rigidity_hist_v1: JSON.stringify([{ date: "2026-12-12T10:00:00Z", rigidityPct: 42, flexibilityPct: 58, top: "Когнитивная инертность" }]),
+      psy_locus_hist_v1: JSON.stringify([{ date: "2026-12-12T10:00:00Z", intShare: 64.5, extShare: 35.5 }])
+    }
+  });
+  const hubReport = inspectRegistry();
+  for (const id of ["gerchikov-modern", "belov-modern", "cognitive-rigidity", "locus-control"]) {
+    const entry = hubReport.items.find(i => i.meta.id === id);
+    assert.ok(entry && entry.state === "data", `profile-hub detects saved state for ${id}`);
+  }
+  const untouched = hubReport.items.find(i => i.meta.id === "stress-triggers");
+  assert.ok(untouched && untouched.state === "unknown", "profile-hub keeps untouched new tool as UNKNOWN (Residual)");
+});

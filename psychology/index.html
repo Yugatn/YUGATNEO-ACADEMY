@@ -91,7 +91,7 @@ footer a{color:var(--accent)}
   <div id="catCount" style="font-size:13px;color:var(--muted)" role="status" aria-live="polite"></div>
 </div>
 
-<h2>Новые актуальные методики (13 инструментов)</h2>
+<h2>Новые актуальные методики (20 инструментов)</h2>
 <p>Современные многомерные инструменты самоисследования: баланс выгорания и ресурсов, стратегии в конфликте, Big Five (OCEAN), эмоциональная гранулярность, компас ценностей, копинг-стратегии, когнитивные искажения, привязанность и границы, прокрастинация и фокус.</p>
 <div class="grid">
   <a class="item" href="./burnout-energy/"><span class="symbol" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания <span class="tag-new">NEW</span></strong><small>24 пункта · модель JD-R · 6 шкал · матрица «Нагрузка × Ресурс» · история и CSV</small></span></a>
@@ -107,6 +107,13 @@ footer a{color:var(--accent)}
   <a class="item" href="./decision-biases/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Архитектура решений и искажения выбора <span class="tag-new">NEW</span></strong><small>12 сценариев + 12 пунктов · 6 эвристик выбора · премортем-чеклист Клейна · PNG/PDF</small></span></a>
   <a class="item" href="./sleep-recovery/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Ритм восстановления, сна и цифровой нагрузки <span class="tag-new">NEW</span></strong><small>24 пункта (Ru-SATED) · циркадный круг · мягкий 7-дневный эксперимент · PNG/PDF</small></span></a>
   <a class="item" href="./communication-compass/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Компас диалога, эмпатии и обратной связи <span class="tag-new">NEW</span></strong><small>16 пунктов + 8 кейсов · 4 контура · конструктор бережного сообщения · PNG/PDF</small></span></a>
+  <a class="item" href="./gerchikov-modern/"><span class="symbol" aria-hidden="true">◕</span><span><strong>Трудовая мотивация по Герчикову (современная, %) <span class="tag-new">NEW</span></strong><small>25 современных ситуаций · 5 типов · доли в % и круговая диаграмма · радар · PNG/PDF</small></span></a>
+  <a class="item" href="./belov-modern/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента А. Белова (современная, %) <span class="tag-new">NEW</span></strong><small>80 современных утверждений · точная формула Т = Х%+С%+Ф%+М% = 100% · круговая диаграмма · PNG/PDF</small></span></a>
+  <a class="item" href="./psychotypes/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Профиль психотипов (8 радикалов характера) <span class="tag-new">NEW</span></strong><small>40 утверждений · 8 радикалов в % на круговой диаграмме · 8-осевой радар · стиль диалога · PNG/PDF</small></span></a>
+  <a class="item" href="./cognitive-rigidity/"><span class="symbol" aria-hidden="true">⟳</span><span><strong>Уровень ригидности и гибкости мышления <span class="tag-new">NEW</span></strong><small>30 утверждений + 4 мини-кейса · 5 измерений в % · круговая диаграмма · тренажёр «Разморозка правила»</small></span></a>
+  <a class="item" href="./impostor-calibration/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Синдром самозванца и калибровка компетентности <span class="tag-new">NEW</span></strong><small>24 пункта · 4 механизма в % и круговая диаграмма · дневник фактов компетентности · PNG/PDF</small></span></a>
+  <a class="item" href="./locus-control/"><span class="symbol" aria-hidden="true">⊕</span><span><strong>Локус контроля и зона влияния <span class="tag-new">NEW</span></strong><small>24 пункта · 6 сфер жизни · интернальность vs экстернальность (100%) · матрица кругов влияния</small></span></a>
+  <a class="item" href="./stress-triggers/"><span class="symbol" aria-hidden="true">∿</span><span><strong>Карта триггеров стресса и телесных сигналов <span class="tag-new">NEW</span></strong><small>24 пункта · 4 канала стресса в % и круговая диаграмма · личный 3-минутный план стабилизации</small></span></a>
 </div>
 
 <h2>Психологические тесты, тренажёры и рефлексия</h2>
@@ -180,10 +187,10 @@ footer a{color:var(--accent)}
 (function(){
   const CAT_MAP = {
     wheels: ["../wheel/"],
-    energy: ["burnout-energy","coping-strategies","resilience-adaptability","sleep-recovery","activity-health","../wheel/health/","../wheel/rest/"],
-    mind: ["cognitive-traps","procrastination-focus","decision-biases","iq-lab","time-perception","../wheel/fear/","../wheel/self_awareness/"],
+    energy: ["burnout-energy","coping-strategies","resilience-adaptability","sleep-recovery","stress-triggers","activity-health","../wheel/health/","../wheel/rest/"],
+    mind: ["cognitive-traps","procrastination-focus","decision-biases","cognitive-rigidity","impostor-calibration","locus-control","iq-lab","time-perception","../wheel/fear/","../wheel/self_awareness/"],
     relations: ["conflict-styles","emotional-compass","attachment-boundaries","communication-compass","moreno-sociometry","work-relations","../wheel/relationships/","../wheel/social/","../wheel/sexuality/"],
-    identity: ["big-five-facets","values-compass","cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","motivation-wheel","belov-temperament","psychogeometry","luscher-color","../wheel/work/","../wheel/finance/","../wheel/development/","../wheel/creativity/","../wheel/virtues/"],
+    identity: ["big-five-facets","values-compass","gerchikov-modern","belov-modern","psychotypes","cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","motivation-wheel","belov-temperament","psychogeometry","luscher-color","../wheel/work/","../wheel/finance/","../wheel/development/","../wheel/creativity/","../wheel/virtues/"],
     practice: ["life-quest","psychologist-lab","coaching","therapy-reflection","house-tree-person","imaginary-animal","person-in-rain","family-drawing","sentence-completion","trainer","../wheel/custom/","../wheel/soft-skills/","../wheel/dependencies/","../wheel/destructiveness/"]
   };
   const GOALS = {
@@ -191,6 +198,7 @@ footer a{color:var(--accent)}
       { title: "Баланс ресурсов и выгорания", href: "./burnout-energy/", why: "Проверить соотношение нагрузки и опор (JD-R)." },
       { title: "Ритм восстановления и сна", href: "./sleep-recovery/", why: "Увидеть утечки энергии в сне и вечерних экранах." },
       { title: "Колесо: Здоровье", href: "../wheel/health/", why: "Разложить физическое состояние, сон и питание по лучам." },
+      { title: "Карта триггеров стресса и тела", href: "./stress-triggers/", why: "Поймать ранний канал перегрузки и собрать 3-минутный план." },
       { title: "Колесо: Отдых и восстановление", href: "../wheel/rest/", why: "Проверить баланс нагрузки и качественного отдыха." }
     ],
     relations: [
@@ -203,13 +211,17 @@ footer a{color:var(--accent)}
       { title: "Прокрастинация и фокус", href: "./procrastination-focus/", why: "Найти механизм откладывания и запустить 5-мин старт." },
       { title: "Архитектура решений", href: "./decision-biases/", why: "Проверить важное решение через эвристики и премортем." },
       { title: "Когнитивные искажения КПТ", href: "./cognitive-traps/", why: "Отделить автоматическую мысль от фактов и Остатка." },
-      { title: "Колесо страхов", href: "../wheel/fear/", why: "Разобрать, какие страхи влияют на выбор и действия." }
+      { title: "Ригидность и гибкость мышления", href: "./cognitive-rigidity/", why: "Измерить инерцию установок и потренировать смену рамок." },
+      { title: "Синдром самозванца и компетентность", href: "./impostor-calibration/", why: "Откалибровать самооценку по проверяемым фактам." },
+      { title: "Локус контроля и зона влияния", href: "./locus-control/", why: "Отделить свою зону влияния от внешних факторов." }
     ],
     self: [
       { title: "Компас ценностей и действий", href: "./values-compass/", why: "Сверить 10 ценностей Шварца с реальными делами." },
       { title: "Пятифакторный профиль OCEAN", href: "./big-five-facets/", why: "Многомерный спектр 5 факторов и 10 граней." },
       { title: "Колесо добродетелей · этика и VIA", href: "../wheel/virtues/", why: "Оценить поступки через 5 философских и VIA-моделей." },
-      { title: "Опросник Кеттелла (16PF)", href: "../cattell/", why: "Глубокий 16-факторный срез и 5 вторичных факторов." }
+      { title: "Профиль психотипов (8 радикалов)", href: "./psychotypes/", why: "Увидеть мозаику 8 радикалов характера в % на круговой диаграмме." },
+      { title: "Трудовая мотивация по Герчикову (%)", href: "./gerchikov-modern/", why: "Современный профиль мотивации в % и круговой диаграмме." },
+      { title: "Формула темперамента Белова (%)", href: "./belov-modern/", why: "Точная формула Т = Х%+С%+Ф%+М% = 100% на современных формулировках." }
     ],
     practice: [
       { title: "Диалог с собой 2.0 — коучинг", href: "./coaching/", why: "242 вопроса для спокойного самостоятельного разбора." },

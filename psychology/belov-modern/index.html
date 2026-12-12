@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Современная версия теста на формулу темперамента А. Белова (80 утверждений): результат в процентах (Т = Х% + С% + Ф% + М% = 100%) на круговой диаграмме, колесо интенсивности, Остаток и экспорт PNG/PDF/JSON/CSV.">
+<title>Формула темперамента А. Белова (современная редакция · % и круговая) · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 64px}
+main{max-width:980px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,39px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.q-text{font-size:clamp(18px,3vw,22px);line-height:1.38;color:var(--text);margin:12px 0 16px;min-height:58px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.choice.unk{border-style:dashed;color:var(--muted)}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:4px;margin-top:10px}
+.qnav button{min-height:28px;padding:2px;font-size:11px;border-radius:6px}
+.qnav button.done{background:#1b3b28;color:#b8f5cf}
+.qnav button.cur{outline:2px solid var(--accent)}
+.formula-box{padding:15px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:clamp(16px,3.6vw,22px);font-weight:800;text-align:center;color:#fff;margin:12px 0;font-variant-numeric:tabular-nums}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:390px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:7px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted);line-height:1.48}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.mini-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini-card ul{margin:6px 0 0;padding-left:18px;color:#d6e5dc;font-size:13.5px}
+.mini-card li{margin:4px 0}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.mini-card,.formula-box{background:#fff;color:#111;border-color:#999}p,.bar-desc,.mini-card li{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / BELOV MODERN TEMPERAMENT FORMULA</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    <a href="../../wheel/hub.html">Колёса баланса</a>
+  </nav>
+
+  <h1>Формула темперамента А. Белова</h1>
+  <p>Современная редакция (80 актуальных утверждений, по 20 на каждый тип): точная формула <strong>Т = Х% + С% + Ф% + М% = 100%</strong>, <strong>круговая диаграмма</strong> долей, колесо выраженности и рекомендации по темпу работы и восстановления.</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">Как устроен тест</h2>
+    <p>Темперамент почти никогда не бывает «чистым» на 100% — у каждого человека это индивидуальная пропорция темпа реакций, переключаемости, выдержки и чувствительности. В этой редакции собраны современные формулировки из повседневной и рабочей жизни. Для каждого пункта доступны понятные ответы: <strong>«Точно про меня»</strong>, <strong>«Скорее да»</strong>, <strong>«Скорее нет»</strong> или <strong>«? Не уверен / Остаток»</strong>.</p>
+    <div class="notice">
+      <strong>Методологическая честность (Модель ≠ Реальность):</strong> современная адаптация расчётной формулы А. Белова («Знание — сила», 1971) для саморефлексии. Результат описывает привычный стиль реакций на текущем этапе жизни, а не «врождённый приговор» и не клиническую оценку. Все расчёты выполняются локально, без отправки данных в сеть.
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      Найден незавершённый черновик.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить черновик</button>
+        <button id="discardBtn" type="button">Сбросить черновик</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">Начать тест (80 утверждений)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn">Импорт JSON<input id="impJsonIntro" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden>
+    <div class="q-meta">
+      <span id="qCounter">1 / 80</span>
+      <span id="qAnswered">Отвечено: 0 / 80</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
+    <div class="row">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1 (Точно да) · 2 (Скорее да) · 3 (Нет) · 0 (Остаток)</span>
+    </div>
+    <details style="margin-top:12px">
+      <summary style="cursor:pointer;font-size:13px;color:var(--muted)">Быстрый переход к любому вопросу (1–80)</summary>
+      <div id="qNav" class="qnav"></div>
+    </details>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Ваша формула темперамента</h2>
+    <p id="resSummary"></p>
+    <div id="formulaBox" class="formula-box"></div>
+    <div id="deltaBox" class="notice" hidden></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <strong style="display:block;margin-bottom:6px;font-size:14px">Круговая диаграмма формулы (100%)</strong>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма формулы темперамента"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+      <div class="chart-box">
+        <strong style="display:block;margin-bottom:6px;font-size:14px">Колесо выраженности признаков (0–100%)</strong>
+        <svg id="wheelSvg" viewBox="0 0 380 380" role="img" aria-label="Колесо выраженности четырёх темпераментов"></svg>
+        <p style="font-size:12px;margin:8px 0 0">Отображает интенсивность каждого типа независимо от остальных; пункты «Не уверен / Остаток» не обнуляют шкалу.</p>
+      </div>
+    </div>
+
+    <div id="scalesBars" class="bars"></div>
+
+    <div class="grid2" id="rhythmCards"></div>
+
+    <div class="row no-print" style="margin-top:14px">
+      <button id="expPngBtn" class="primary" type="button">🖼 Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">📄 Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <label class="btn">Импорт JSON<input id="impJsonRes" type="file" accept="application/json,.json" hidden></label>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="retakeBtn" type="button">Пройти заново</button>
+    </div>
+
+    <div style="margin-top:18px">
+      <h3>История замеров на этом устройстве</h3>
+      <div id="histList" class="hist-list"></div>
+      <div class="row no-print" style="margin-top:10px">
+        <button id="clearHistBtn" class="danger" type="button">Очистить историю</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Основа: формула расчёта темперамента А. Белова (1971) в современной редакции PSY-TOOLS. Результат — срез самонаблюдения (`Reality = Model + Residual`), а не диагноз. Нулевая отправка в сеть.<br>
+    <a href="../">← Каталог методик</a> · <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const TEMPS = [
+  {
+    id: "X",
+    name: "Холерик",
+    letter: "Х",
+    color: "#f18b79",
+    desc: "Высокий импульс действия, быстрый старт, яркая эмоциональная вовлечённость, прямота и готовность брать сложные вызовы.",
+    rhythm: ["Работайте короткими интенсивными спринтами с явными паузами на «охлаждение»", "Перед резким ответом в чате делайте 2-минутную паузу", "Направляйте энергию в запуск новых задач и преодоление препятствий"]
+  },
+  {
+    id: "C",
+    name: "Сангвиник",
+    letter: "С",
+    color: "#f3c66c",
+    desc: "Быстрая адаптация, лёгкое переключение между контекстами, живая коммуникация, оптимизм и интерес к новым задачам.",
+    rhythm: ["Фиксируйте 2–3 главных приоритета дня, чтобы не распыляться на десяток идей", "Чередуйте коммуникацию и короткие фокусные блоки по 25–40 минут", "Используйте чеклисты завершения для рутинных хвостов"]
+  },
+  {
+    id: "F",
+    name: "Флегматик",
+    letter: "Ф",
+    color: "#7be3a8",
+    desc: "Ровный темп, устойчивость под давлением, глубина проработки, последовательность и надёжность на длинной дистанции.",
+    rhythm: ["Защищайте длинные непрерывные слоты глубокой работы без уведомлений", "Закладывайте буфер времени на спокойное переключение между проектами", "Не торопите решения в чужом хаотичном ритме — ваша сила в системности"]
+  },
+  {
+    id: "M",
+    name: "Меланхолик",
+    letter: "М",
+    color: "#8cb8ff",
+    desc: "Тонкая чувствительность к деталям и оттенкам атмосферы, глубокая рефлексия, высокая требовательность к качеству и вдумчивость.",
+    rhythm: ["Планируйте регулярное «тихое восстановление» после насыщенного общения", "Отделяйте реальные факты от самокритичных интерпретаций после сложных разговоров", "Берегите сенсорную и цифровую гигиену: тишина и структура быстро возвращают ресурс"]
+  }
+];
+
+const GROUPS = [
+  [
+    "Мне трудно долго сидеть без движения или в вязком ожидании — хочется сразу действовать.",
+    "Медленная работа сервисов, пробки или затянутые созвоны быстро вызывают у меня нетерпение.",
+    "В обсуждении я говорю прямо и по делу, даже если формулировка звучит резковато.",
+    "Я легко перехватываю инициативу, когда процесс буксует и никто не решается начать.",
+    "Мне сложно отступить от принятого решения, пока я не доведу идею до проверки в деле.",
+    "В споре или на переговорах я мгновенно нахожу контраргументы и редко теряюсь.",
+    "Моя продуктивность часто идёт волнами: мощный рывок, а затем необходимость перезагрузиться.",
+    "Задачи с вызовом, сжатым сроком и элементом риска включают меня сильнее, чем спокойная рутина.",
+    "Даже если я вспылил(а) в моменте, я обычно довольно быстро остываю и готов(а) двигаться дальше.",
+    "Когда тема меня по-настоящему захватывает, я начинаю говорить быстрее и эмоциональнее.",
+    "В форс-мажоре мне бывает сложно сохранить внешнюю невозмутимость — реакция видна сразу.",
+    "Небрежность и халатность в важных деталях работы вызывают у меня заметное раздражение.",
+    "Если мои границы нарушают, я скорее сразу обозначу жёсткую позицию, чем промолчу.",
+    "По моему лицу и интонации окружающие почти сразу понимают, в каком я настроении.",
+    "Когда нужно принять решение в дефиците времени, я предпочитаю действовать быстро, а не бесконечно сомневаться.",
+    "Меня тянет пробовать новые амбициозные проекты, как только прежние становятся предсказуемыми.",
+    "Я часто двигаюсь, печатаю или переключаюсь быстрее, чем средний темп вокруг.",
+    "Если цель для меня действительно важна, я проявляю высокую настойчивость и пробиваю препятствия.",
+    "Моё внутреннее состояние может заметно смениться за короткое время из-за яркого события.",
+    "Ощущение застоя и отсутствия результата утомляет меня сильнее, чем интенсивная нагрузка."
+  ],
+  [
+    "Мне довольно легко находить поводы для хорошего настроения даже в обычном рабочем дне.",
+    "Я с интересом включаюсь в новые проекты, знакомства и живые совместные обсуждения.",
+    "Бывает, что меня увлекает свежая идея, когда предыдущая задача ещё не доведена до финальной точки.",
+    "Иногда я оцениваю сроки и свои силы оптимистичнее, чем оказывается на практике.",
+    "Новые программы, правила и рабочие форматы я обычно осваиваю быстро и без длительного стресса.",
+    "Мои хобби и интересы со временем легко обновляются — мне нравится разнообразие впечатлений.",
+    "После неудач или неприятных разговоров я относительно быстро восстанавливаю рабочий настрой.",
+    "Смена обстановки, командировки или переезд воспринимаются мной скорее с любопытством, чем с тревогой.",
+    "Интересная задача сразу собирает моё внимание, и я легко заряжаю интересом других.",
+    "Когда проект становится однообразным и предсказуемым, мой энтузиазм заметно падает.",
+    "Я без тяжёлой раскачки переключаюсь с одного типа задач на другой.",
+    "Долгая монотонная работа без общения и смены картинки быстро начинает утомлять.",
+    "Мне просто завязать лёгкий разговор в новой компании или на профессиональной встрече.",
+    "В живой, динамичной среде у меня обычно хватает энергии на насыщенный день.",
+    "Моя речь часто звучит живо, образно и с заметной выразительностью.",
+    "Внезапное изменение планов редко надолго выбивает меня из колеи — я быстро нахожу альтернативу.",
+    "В большинстве повседневных ситуаций я смотрю на происходящее скорее с оптимизмом.",
+    "После короткого перерыва я легко возвращаюсь в активный рабочий ритм.",
+    "Иногда я принимаю решение на волне вдохновения, а детали дорабатываю уже по ходу.",
+    "Когда вокруг происходит много интересного одновременно, мне приходится сознательно удерживать фокус."
+  ],
+  [
+    "Даже когда вокруг суета и дедлайны, я обычно сохраняю ровный, спокойный тон.",
+    "Мне комфортнее двигаться по продуманному плану шаг за шагом, чем импровизировать в хаосе.",
+    "Перед важным выбором я предпочитаю спокойно собрать факты и взвесить последствия.",
+    "Я умею терпеливо ждать подходящего момента и не дёргаться раньше времени.",
+    "В компании мне не обязательно постоянно говорить — мне комфортно слушать и подключаться по делу.",
+    "Даже в напряжённом разговоре моя речь обычно остаётся размеренной и структурированной.",
+    "Я спокойно выдерживаю длительную монотонную работу, если понимаю её смысл и порядок.",
+    "Мне важно довести начатую задачу до аккуратного завершения, прежде чем открывать следующую.",
+    "Я интуитивно распределяю силы на всю дистанцию, чтобы не сгореть в первые часы.",
+    "Понятный распорядок дня и предсказуемый ритм заметно повышают мою продуктивность.",
+    "Я обычно успеваю притормозить первый эмоциональный импульс и ответить взвешенно.",
+    "Чужая похвала или критика редко заставляют меня резко менять проверенный курс.",
+    "Случайную резкость или колкость собеседника я чаще воспринимаю спокойно, без вспышки.",
+    "Мои увлечения, привычки и дружеские связи обычно устойчивы и сохраняются годами.",
+    "Чтобы качественно переключиться на совершенно другую задачу, мне полезно немного времени на настройку.",
+    "С разными людьми я стараюсь держаться ровно, уважительно и без резких перепадов.",
+    "Мне приятно, когда рабочее пространство и файлы разложены по привычной понятной системе.",
+    "К резким переменам я адаптируюсь постепенно, зато потом чувствую себя очень уверенно.",
+    "На длинной дистанции при стабильной нагрузке я сохраняю выдержку и качество работы.",
+    "С новыми людьми я сближаюсь не мгновенно, а постепенно — через проверенное доверие."
+  ],
+  [
+    "В новой компании или незнакомой команде я сначала присматриваюсь и держусь сдержанно.",
+    "Оказавшись в непривычной обстановке, мне нужно время, чтобы спокойно сориентироваться.",
+    "Начинать разговор первым(ой) с незнакомым человеком требует от меня ощутимого внутреннего усилия.",
+    "Перед сложным и ответственным этапом я нередко прокручиваю риски и сомневаюсь, достаточно ли готов(а).",
+    "Время наедине с собой в тишине — мой главный способ по-настоящему восстановить силы.",
+    "После ошибки или неловкого эпизода я могу ещё долго мысленно возвращаться к нему и анализировать.",
+    "Когда мне тяжело эмоционально, я скорее уйду в уединение, чем пойду в шумную компанию.",
+    "Интенсивные встречи, шум и непрерывный поток сообщений довольно быстро истощают мой ресурс.",
+    "В разговоре я обычно говорю спокойно и негромко, не стремясь перекрикивать других.",
+    "Я тонко улавливаю настроение собеседника и часто невольно подстраиваюсь под атмосферу.",
+    "Глубокие фильмы, музыка или чужие личные истории вызывают у меня сильный внутренний отклик.",
+    "Оценка значимых для меня людей заметно влияет на моё внутреннее состояние.",
+    "Я предъявляю высокие стандарты к качеству своей работы и замечаю мелкие несовершенства.",
+    "Двусмысленные сообщения или паузы в ответах я склонен(на) подробно обдумывать.",
+    "Резкое или несправедливое замечание может задеть меня глубоко, даже если внешне я сдержусь.",
+    "Мне бывает непросто сразу «перелистнуть страницу» после напряжённого разговора.",
+    "По-настоящему личными переживаниями я делюсь только с очень узким кругом близких.",
+    "В незнакомой ситуации я предпочитаю сначала убедиться в правилах, прежде чем проявлять инициативу.",
+    "В споре ради сохранения спокойствия я иногда скорее уступлю, чем буду вступать в жёсткую конфронтацию.",
+    "В трудный период бережная поддержка близких и ощущение безопасности особенно важны для меня."
+  ]
+];
+
+const ITEMS = Array.from({ length: 20 }, (_, j) =>
+  GROUPS.map((g, k) => ({ text: g[j], t: TEMPS[k].id }))
+).flat();
+
+const CHOICE_LABELS = [
+  { v: 2, label: "1 · Точно про меня (часто и ярко)" },
+  { v: 1, label: "2 · Скорее да, бывает заметно" },
+  { v: 0, label: "3 · Скорее нет, не характерно" },
+  { v: -1, label: "? · Не уверен(а) / зависит от ситуации (Остаток)", unk: true }
+];
+
+const HIST_KEY = "psy_belov_modern_hist_v1";
+const DRAFT_KEY = "psy_belov_modern_draft_v1";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+let answers = new Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastResult = null;
+
+function roundShares100(rawWeights) {
+  const sum = rawWeights.reduce((a, b) => a + b, 0);
+  if (!sum) return rawWeights.map(() => 0);
+  const exact = rawWeights.map((w) => (w / sum) * 1000);
+  const floored = exact.map(Math.floor);
+  let rem = 1000 - floored.reduce((a, b) => a + b, 0);
+  const order = exact.map((e, i) => ({ i, frac: e - floored[i] }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i);
+  for (let k = 0; k < rem; k++) floored[order[k].i]++;
+  return floored.map((x) => Math.round(x) / 10);
+}
+
+function computeResult(ans) {
+  const map = {};
+  TEMPS.forEach((t) => { map[t.id] = { points: 0, answered: 0, unk: 0, positiveCount: 0 }; });
+  let totalUnk = 0;
+  ITEMS.forEach((it, i) => {
+    const v = ans[i];
+    if (v === -1 || v === null || v === undefined) {
+      map[it.t].unk++;
+      totalUnk++;
+    } else {
+      map[it.t].answered++;
+      map[it.t].points += Number(v);
+      if (Number(v) > 0) map[it.t].positiveCount++;
+    }
+  });
+
+  // Belov formula uses normalized positive weight per answered items so Residual does not distort shares
+  const intensities = TEMPS.map((t) => {
+    const m = map[t.id];
+    if (!m.answered) return null;
+    return Math.round((m.points / (2 * m.answered)) * 100);
+  });
+  const weights = TEMPS.map((t, i) => (intensities[i] === null ? 0 : intensities[i]));
+  const shares = roundShares100(weights);
+  const totalPoints = TEMPS.reduce((acc, t) => acc + map[t.id].points, 0);
+
+  const scales = TEMPS.map((t, i) => ({
+    id: t.id,
+    name: t.name,
+    letter: t.letter,
+    color: t.color,
+    share: shares[i],
+    intensity: intensities[i],
+    points: map[t.id].points,
+    positiveCount: map[t.id].positiveCount,
+    answered: map[t.id].answered,
+    unk: map[t.id].unk
+  }));
+
+  const ranked = [...scales].sort((a, b) => b.share - a.share || b.points - a.points);
+  let profileType = "Не определён (нет положительных ответов)";
+  if (totalPoints > 0) {
+    if (ranked[0].share >= 40 && (ranked[0].share - ranked[1].share) >= 12) {
+      profileType = `Выраженный ведущий компонент: ${ranked[0].name} (${ranked[0].share.toFixed(1)}%)`;
+    } else if (ranked[0].share - ranked[3].share <= 10) {
+      profileType = "Гармонично сбалансированный смешанный темперамент";
+    } else {
+      profileType = `Смешанный профиль: ${ranked[0].name} (${ranked[0].share.toFixed(1)}%) + ${ranked[1].name} (${ranked[1].share.toFixed(1)}%)`;
+    }
+  }
+
+  return {
+    date: new Date().toISOString(),
+    scales,
+    formula: totalPoints > 0
+      ? "Т = " + scales.map((s) => `${s.share.toFixed(1)}% ${s.letter}`).join(" + ")
+      : "Т = не определена (нет положительных ответов)",
+    profileType,
+    top: ranked[0] ? ranked[0].name : "—",
+    topShare: ranked[0] ? ranked[0].share : 0,
+    second: ranked[1] ? ranked[1].name : "—",
+    secondShare: ranked[1] ? ranked[1].share : 0,
+    unkCount: totalUnk,
+    answers: ans.slice()
+  };
+}
+
+function readHist() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveHist(res) {
+  const hist = readHist();
+  hist.unshift(res);
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 30))); } catch (e) {}
+}
+
+function saveDraft() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ idx, answers })); } catch (e) {}
+}
+
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+function showSection(name) {
+  ["intro", "quiz", "result"].forEach((s) => { $(s).hidden = s !== name; });
+}
+
+function renderQuestion() {
+  const it = ITEMS[idx];
+  const done = answers.filter((v) => v !== null).length;
+  $("qCounter").textContent = `Утверждение ${idx + 1} из ${ITEMS.length}`;
+  $("qAnswered").textContent = `Отвечено: ${done} / ${ITEMS.length}`;
+  $("qBar").style.width = `${Math.round((done / ITEMS.length) * 100)}%`;
+  $("qText").textContent = it.text;
+  const box = $("choices");
+  box.replaceChildren();
+  CHOICE_LABELS.forEach((ch) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice" + (ch.unk ? " unk" : "");
+    btn.textContent = ch.label;
+    btn.setAttribute("aria-pressed", String(answers[idx] === ch.v));
+    btn.addEventListener("click", () => {
+      answers[idx] = ch.v;
+      saveDraft();
+      if (idx < ITEMS.length - 1) {
+        idx++;
+        renderQuestion();
+        $("qText").focus();
+      } else {
+        finishQuiz();
+      }
+    });
+    box.appendChild(btn);
+  });
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").disabled = answers[idx] === null;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Рассчитать формулу →" : "Далее →";
+
+  const nav = $("qNav");
+  nav.replaceChildren();
+  answers.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = String(i + 1);
+    b.className = (v !== null ? "done " : "") + (i === idx ? "cur" : "");
+    b.addEventListener("click", () => { idx = i; renderQuestion(); $("qText").focus(); });
+    nav.appendChild(b);
+  });
+}
+
+function polar(cx, cy, r, deg) {
+  const rad = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function donutArc(cx, cy, rOut, rIn, startDeg, endDeg) {
+  const large = (endDeg - startDeg) > 180 ? 1 : 0;
+  const [x1, y1] = polar(cx, cy, rOut, startDeg);
+  const [x2, y2] = polar(cx, cy, rOut, endDeg);
+  const [x3, y3] = polar(cx, cy, rIn, endDeg);
+  const [x4, y4] = polar(cx, cy, rIn, startDeg);
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${large} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+}
+
+function renderPieSvg(res) {
+  const svg = $("pieSvg");
+  const cx = 190, cy = 190, rOut = 148, rIn = 68;
+  const sum = res.scales.reduce((a, s) => a + s.share, 0);
+  let parts = [`<rect width="380" height="380" rx="16" fill="#0d1410"/>`];
+  if (sum <= 0) {
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rOut}" fill="#1b2a22"/>`);
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn}" fill="#0d1410"/>`);
+    parts.push(`<text x="${cx}" y="${cy}" text-anchor="middle" fill="#9da9bb" font-size="14" font-family="system-ui,sans-serif">Нет баллов</text>`);
+  } else {
+    let cursor = 0;
+    res.scales.forEach((sc) => {
+      if (sc.share <= 0) return;
+      const sweep = (sc.share / sum) * 360;
+      if (sweep >= 359.5) {
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${(rOut + rIn) / 2}" fill="none" stroke="${sc.color}" stroke-width="${rOut - rIn}"/>`);
+      } else {
+        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, cursor, cursor + sweep)}" fill="${sc.color}" stroke="#0d1410" stroke-width="2.5"/>`);
+      }
+      if (sc.share >= 6) {
+        const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, cursor + sweep / 2);
+        parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#0b110e" font-weight="800" font-size="14" font-family="system-ui,sans-serif">${sc.share.toFixed(1)}%</text>`);
+      }
+      cursor += sweep;
+    });
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rIn - 2}" fill="#0d1410"/>`);
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#eef6f1" font-size="24" font-weight="800" font-family="system-ui,sans-serif">100%</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#9da9bb" font-size="11.5" font-family="system-ui,sans-serif">ФОРМУЛА Т</text>`);
+  }
+  svg.innerHTML = parts.join("");
+  $("pieLegend").innerHTML = res.scales.map((sc) =>
+    `<div class="legend-item"><span class="legend-dot" style="background:${sc.color}"></span><span><strong>${esc(sc.name)} (${sc.letter})</strong>: ${sc.share.toFixed(1)}%</span></div>`
+  ).join("");
+}
+
+function renderWheelSvg(res) {
+  const svg = $("wheelSvg");
+  const cx = 190, cy = 190, R = 130;
+  let parts = [`<rect width="380" height="380" rx="16" fill="#0d1410"/>`];
+  res.scales.forEach((sc, i) => {
+    const start = i * 90;
+    const end = (i + 1) * 90;
+    parts.push(`<path d="${donutArc(cx, cy, R, 2, start, end)}" fill="${sc.color}" fill-opacity="0.1"/>`);
+    if (sc.intensity && sc.intensity > 0) {
+      parts.push(`<path d="${donutArc(cx, cy, Math.max(8, (R * sc.intensity) / 100), 2, start, end)}" fill="${sc.color}" fill-opacity="0.72" stroke="${sc.color}" stroke-width="1.5"/>`);
+    }
+  });
+  for (let ring = 1; ring <= 4; ring++) {
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${(R * ring) / 4}" fill="none" stroke="#2c4a38" stroke-width="1"/>`);
+  }
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = polar(cx, cy, R, i * 90);
+    parts.push(`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2c4a38" stroke-width="1"/>`);
+    const sc = res.scales[i];
+    const [lx, ly] = polar(cx, cy, R + 28, i * 90 + 45);
+    const clampedX = Math.max(46, Math.min(334, lx));
+    parts.push(`<text x="${clampedX.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="middle" fill="${sc.color}" font-size="12.5" font-weight="800" font-family="system-ui,sans-serif">${esc(sc.name)}</text>`);
+    parts.push(`<text x="${clampedX.toFixed(1)}" y="${(ly + 11).toFixed(1)}" text-anchor="middle" fill="#dcebe2" font-size="12" font-weight="700" font-family="system-ui,sans-serif">${sc.intensity === null ? "Остаток" : sc.intensity + "%"}</text>`);
+  }
+  svg.innerHTML = parts.join("");
+}
+
+function renderResult(res, skipSave) {
+  lastResult = res;
+  if (!skipSave) saveHist(res);
+  showSection("result");
+
+  $("resSummary").textContent =
+    `${res.profileType}.` +
+    (res.unkCount ? ` Пунктов в Остатке («не уверен»): ${res.unkCount} из ${ITEMS.length}.` : "");
+  $("formulaBox").textContent = res.formula;
+
+  const hist = readHist();
+  const prev = hist.find((h) => h.date !== res.date);
+  if (prev && Array.isArray(prev.scales)) {
+    const diffs = res.scales.map((sc) => {
+      const old = prev.scales.find((o) => o.id === sc.id);
+      if (!old) return null;
+      const d = Math.round((sc.share - old.share) * 10) / 10;
+      return `${sc.letter}: ${d >= 0 ? "+" : ""}${d.toFixed(1)}%`;
+    }).filter(Boolean);
+    $("deltaBox").hidden = false;
+    $("deltaBox").innerHTML = `<strong>Динамика формулы с ${new Date(prev.date).toLocaleDateString("ru-RU")}:</strong> ${esc(diffs.join(" · "))}`;
+  } else {
+    $("deltaBox").hidden = true;
+  }
+
+  renderPieSvg(res);
+  renderWheelSvg(res);
+
+  const ranked = [...res.scales].sort((a, b) => b.share - a.share);
+  $("scalesBars").innerHTML = ranked.map((sc) => {
+    const meta = TEMPS.find((t) => t.id === sc.id);
+    const intTxt = sc.intensity === null ? "Остаток" : `интенсивность ${sc.intensity}% (${sc.positiveCount}/${sc.answered} признаков)`;
+    return `<div class="bar-item">
+      <div class="bar-head">
+        <span style="color:${sc.color}">${esc(sc.name)} (${sc.letter})</span>
+        <span>Доля: <strong>${sc.share.toFixed(1)}%</strong> · <span style="color:var(--muted);font-weight:500">${esc(intTxt)}</span></span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, sc.share)}%;background:${sc.color}"></div></div>
+      <div class="bar-desc">${esc(meta.desc)}${sc.unk ? ` (Остаток: ${sc.unk} п.)` : ""}</div>
+    </div>`;
+  }).join("");
+
+  const topMeta = TEMPS.find((t) => t.id === ranked[0].id);
+  const secMeta = TEMPS.find((t) => t.id === ranked[1].id);
+  $("rhythmCards").innerHTML = `
+    <div class="mini-card">
+      <h3 style="margin-top:0;color:${topMeta.color}">Опора на ведущий тип: ${esc(topMeta.name)}</h3>
+      <ul>${topMeta.rhythm.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+    <div class="mini-card">
+      <h3 style="margin-top:0;color:${secMeta.color}">Поддержка второго типа: ${esc(secMeta.name)}</h3>
+      <ul>${secMeta.rhythm.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>`;
+
+  renderHistory();
+}
+
+function renderHistory() {
+  const hist = readHist();
+  const root = $("histList");
+  if (!hist.length) {
+    root.innerHTML = `<p style="font-size:13.5px">История пока пуста.</p>`;
+    return;
+  }
+  root.innerHTML = hist.slice(0, 10).map((h, i) => `
+    <div class="hist-item">
+      <span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · ${esc(h.formula || "")}</span>
+      <button type="button" data-open="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>
+    </div>`).join("");
+  root.querySelectorAll("button[data-open]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = hist[Number(btn.getAttribute("data-open"))];
+      if (item) renderResult(item, true);
+    });
+  });
+}
+
+function finishQuiz() {
+  const firstEmpty = answers.findIndex((v) => v === null);
+  if (firstEmpty !== -1) {
+    idx = firstEmpty;
+    renderQuestion();
+    return;
+  }
+  clearDraft();
+  renderResult(computeResult(answers), false);
+}
+
+function exportVisual(mode) {
+  if (!lastResult || !window.PsyExport) return;
+  const cfg = {
+    filename: "belov-modern-" + new Date().toISOString().slice(0, 10),
+    title: "Формула темперамента А. Белова (современная редакция)",
+    subtitle: lastResult.formula,
+    charts: [
+      { el: "#pieSvg", caption: "Круговая диаграмма формулы (100%)" },
+      { el: "#wheelSvg", caption: "Колесо выраженности признаков (0–100%)" }
+    ],
+    metrics: lastResult.scales.map((s) => ({
+      label: `${s.name} (${s.letter})`,
+      value: `${s.share.toFixed(1)}% · выр. ${s.intensity === null ? "Остаток" : s.intensity + "%"}`,
+      pct: Math.round(s.share)
+    })),
+    notes: [
+      lastResult.profileType,
+      lastResult.unkCount ? `Остаток (UNKNOWN != ABSENT): ${lastResult.unkCount} из 80 утверждений.` : "Все 80 утверждений оценены.",
+      "Темперамент описывает привычный динамический стиль реакций, а не ценность или ограничения личности."
+    ],
+    disclaimer: "PSY-TOOLS · Самонаблюдение по формуле А. Белова (1971). Не является клинической диагностикой."
+  };
+  return mode === "pdf" ? window.PsyExport.exportPdf(cfg) : window.PsyExport.exportPng(cfg);
+}
+
+function downloadFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function handleJsonImport(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(String(r.result));
+      const payload = obj && obj.schema === "psy-belov-modern-v1" ? obj.result : obj;
+      if (!payload || !Array.isArray(payload.scales) || payload.scales.length !== 4) throw new Error("Неверная схема JSON");
+      if (Array.isArray(payload.answers) && payload.answers.length === ITEMS.length) answers = payload.answers.slice();
+      renderResult(payload, false);
+    } catch (e) {
+      alert("Не удалось импортировать JSON: " + (e && e.message ? e.message : e));
+    }
+  };
+  r.readAsText(file);
+}
+
+function boot() {
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (d && Array.isArray(d.answers) && d.answers.length === ITEMS.length && d.answers.some((v) => v !== null)) {
+      $("resumeBox").hidden = false;
+      $("resumeBtn").addEventListener("click", () => {
+        answers = d.answers.slice();
+        idx = Math.max(0, Math.min(ITEMS.length - 1, Number(d.idx) || 0));
+        showSection("quiz");
+        renderQuestion();
+      });
+      $("discardBtn").addEventListener("click", () => {
+        clearDraft();
+        $("resumeBox").hidden = true;
+      });
+    }
+  } catch (e) {}
+
+  const hist = readHist();
+  if (hist.length) {
+    $("openLastBtn").hidden = false;
+    $("openLastBtn").addEventListener("click", () => renderResult(hist[0], true));
+  }
+
+  $("startBtn").addEventListener("click", () => {
+    answers = new Array(ITEMS.length).fill(null);
+    idx = 0;
+    showSection("quiz");
+    renderQuestion();
+    $("qText").focus();
+  });
+  $("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; renderQuestion(); $("qText").focus(); } });
+  $("nextBtn").addEventListener("click", () => {
+    if (answers[idx] === null) return;
+    if (idx === ITEMS.length - 1) finishQuiz();
+    else { idx++; renderQuestion(); $("qText").focus(); }
+  });
+  $("editBtn").addEventListener("click", () => { idx = 0; showSection("quiz"); renderQuestion(); });
+  $("retakeBtn").addEventListener("click", () => { answers = new Array(ITEMS.length).fill(null); idx = 0; showSection("quiz"); renderQuestion(); });
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    downloadFile(new Blob([JSON.stringify({ schema: "psy-belov-modern-v1", exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "belov-modern-" + new Date().toISOString().slice(0, 10) + ".json");
+  });
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Темперамент", "Код", "Доля_%", "Выраженность_%", "Остаток"]];
+    lastResult.scales.forEach((s) => rows.push([s.name, s.letter, s.share.toFixed(1), s.intensity === null ? "UNKNOWN" : s.intensity, s.unk]));
+    downloadFile(new Blob(["\uFEFF" + rows.map((r) => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "belov-modern-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", (e) => { handleJsonImport(e.target.files && e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", (e) => { handleJsonImport(e.target.files && e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => {
+    if (!confirm("Удалить локальную историю формулы Белова?")) return;
+    try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+    renderHistory();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ($("quiz").hidden) return;
+    const mapKey = { "1": 2, "2": 1, "3": 0, "0": -1 };
+    if (Object.prototype.hasOwnProperty.call(mapKey, e.key)) {
+      answers[idx] = mapKey[e.key];
+      saveDraft();
+      if (idx < ITEMS.length - 1) { idx++; renderQuestion(); }
+      else finishQuiz();
+    } else if (e.key === "ArrowLeft" && idx > 0) {
+      idx--; renderQuestion();
+    } else if (e.key === "ArrowRight" && answers[idx] !== null) {
+      if (idx === ITEMS.length - 1) finishQuiz();
+      else { idx++; renderQuestion(); }
+    }
+  });
+}
+
+boot();
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

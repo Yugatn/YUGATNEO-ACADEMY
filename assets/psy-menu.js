@@ -41,7 +41,7 @@
     },
     {
       id: "new",
-      title: "Новые актуальные методики (13)",
+      title: "Новые актуальные методики (20)",
       items: [
         { label: "Баланс ресурсов и выгорания (JD-R)", path: "psychology/burnout-energy/", tags: "выгорание усталость стресс энергия работа ресурсы", cat: "energy", keys: ["psy_burnout_history_v1"], draftKeys: ["psy_burnout_draft_v1"] },
         { label: "Стили поведения в конфликте", path: "psychology/conflict-styles/", tags: "конфликт спор переговоры отношения работа", cat: "relations", keys: ["psy_conflict_history_v1"], draftKeys: ["psy_conflict_draft_v1"] },
@@ -55,7 +55,14 @@
         { label: "Психологическая устойчивость и адаптивность", path: "psychology/resilience-adaptability/", tags: "устойчивость адаптивность восстановление кризис опора", cat: "energy", keys: ["psy_resilience_hist_v1"], draftKeys: ["psy_resilience_draft_v1"] },
         { label: "Архитектура решений и искажения выбора", path: "psychology/decision-biases/", tags: "решения выбор эвристики риски премортем рациональность", cat: "mind", keys: ["psy_decision_biases_hist_v1"], draftKeys: ["psy_decision_biases_draft_v1"] },
         { label: "Ритм восстановления, сна и цифровой нагрузки", path: "psychology/sleep-recovery/", tags: "сон восстановление усталость экран циркадный режим", cat: "energy", keys: ["psy_sleep_recovery_hist_v1"], draftKeys: ["psy_sleep_recovery_draft_v1"] },
-        { label: "Компас диалога, эмпатии и обратной связи", path: "psychology/communication-compass/", tags: "диалог общение эмпатия обратная связь просьба конфликт", cat: "relations", keys: ["psy_comm_compass_hist_v1"], draftKeys: ["psy_comm_compass_draft_v1"] }
+        { label: "Компас диалога, эмпатии и обратной связи", path: "psychology/communication-compass/", tags: "диалог общение эмпатия обратная связь просьба конфликт", cat: "relations", keys: ["psy_comm_compass_hist_v1"], draftKeys: ["psy_comm_compass_draft_v1"] },
+        { label: "Трудовая мотивация по Герчикову (совр., %)", path: "psychology/gerchikov-modern/", tags: "герчиков мотивация работа проценты круговая диаграмма карьера", cat: "identity", keys: ["psy_gerchikov_modern_hist_v1"], draftKeys: ["psy_gerchikov_modern_draft_v1"] },
+        { label: "Формула темперамента А. Белова (совр., %)", path: "psychology/belov-modern/", tags: "белов темперамент формула холерик сангвиник флегматик меланхолик проценты диаграмма", cat: "identity", keys: ["psy_belov_modern_hist_v1"], draftKeys: ["psy_belov_modern_draft_v1"] },
+        { label: "Профиль психотипов (8 радикалов характера)", path: "psychology/psychotypes/", tags: "психотип психотипы радикалы характер личность проценты диаграмма", cat: "identity", keys: ["psy_psychotypes_hist_v1"], draftKeys: ["psy_psychotypes_draft_v1"] },
+        { label: "Уровень ригидности и гибкости мышления", path: "psychology/cognitive-rigidity/", tags: "ригидность гибкость мышление установки инертность кейсы переключение", cat: "mind", keys: ["psy_cog_rigidity_hist_v1"], draftKeys: ["psy_cog_rigidity_draft_v1"] },
+        { label: "Синдром самозванца и калибровка компетентности", path: "psychology/impostor-calibration/", tags: "самозванец компетентность перфекционизм обесценивание достижения карьера", cat: "mind", keys: ["psy_impostor_hist_v1"], draftKeys: ["psy_impostor_draft_v1"] },
+        { label: "Локус контроля и зона влияния", path: "psychology/locus-control/", tags: "локус контроля интернальность экстернальность роттер влияние ответственность", cat: "mind", keys: ["psy_locus_hist_v1"], draftKeys: ["psy_locus_draft_v1"] },
+        { label: "Карта триггеров стресса и телесных сигналов", path: "psychology/stress-triggers/", tags: "стресс триггеры тело сигналы стабилизация перегрузка", cat: "energy", keys: ["psy_stress_triggers_hist_v1"], draftKeys: ["psy_stress_triggers_draft_v1"] }
       ]
     },
     {
