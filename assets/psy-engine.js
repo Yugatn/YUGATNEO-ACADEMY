@@ -16,6 +16,29 @@
     });
   }
 
+  function pad2(n) { return n < 10 ? "0" + n : String(n); }
+  function formatClock(ms) {
+    if (root.PsyTimer && typeof root.PsyTimer.formatClock === "function") return root.PsyTimer.formatClock(ms);
+    const totalSec = Math.max(0, Math.floor((Number(ms) || 0) / 1000));
+    const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+    return h > 0 ? (h + ":" + pad2(m) + ":" + pad2(s)) : (pad2(m) + ":" + pad2(s));
+  }
+  function formatHuman(ms) {
+    if (root.PsyTimer && typeof root.PsyTimer.formatHuman === "function") return root.PsyTimer.formatHuman(ms);
+    const totalSec = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+    const h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+    const out = [];
+    if (h > 0) out.push(h + " ч");
+    if (m > 0) out.push(m + " мин");
+    out.push(s + " сек");
+    return out.join(" ");
+  }
+  function formatPace(ms, count) {
+    if (root.PsyTimer && typeof root.PsyTimer.formatPace === "function") return root.PsyTimer.formatPace(ms, count);
+    if (!count) return "";
+    return "~" + (Math.max(0, (Number(ms) || 0) / 1000) / count).toFixed(1) + " сек / вопрос";
+  }
+
   function roundShares100(rawWeights) {
     const sum = rawWeights.reduce(function (a, b) { return a + b; }, 0);
     if (!sum) return rawWeights.map(function () { return 0; });
@@ -168,7 +191,7 @@
       ".choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}",
       ".choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}",
       ".choice.unk{border-style:dashed;color:var(--muted)}",
-      ".kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}",
+      ".timer-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}",".timer-pill.paused{border-color:var(--warn);color:var(--warn)}",".timer-pill button{min-height:26px;padding:2px 9px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text)}",".kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}",
       ".kpi{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px 14px}",
       ".kpi .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}",
       ".kpi .val{font-size:23px;font-weight:800;color:#fff;margin-top:2px}",
@@ -205,6 +228,7 @@
 
   function mount(cfg) {
     if (typeof document === "undefined") return;
+    document.documentElement.setAttribute("data-psy-native-timer", "true");
     injectStyles();
 
     const mountEl = document.getElementById("app") || document.body;
@@ -242,7 +266,7 @@
         '</div>' +
       '</section>' +
       '<section id="quiz" class="panel" hidden aria-live="polite">' +
-        '<div class="q-meta"><span id="qCounter"></span><span id="qAnswered"></span></div>' +
+        '<div class="q-meta"><span id="qCounter"></span><span id="quizTimerPill" class="timer-pill" role="timer" aria-label="Секундомер прохождения теста"><span id="qTimerClock">⏱ 00:00</span><button id="qTimerPause" type="button">Пауза</button></span><span id="qAnswered"></span></div>' +
         '<div class="progress"><i id="qBar"></i></div>' +
         '<div id="qText" class="q-text" tabindex="-1"></div>' +
         '<div id="choices" class="choices"></div>' +
@@ -292,6 +316,60 @@
     let answers = new Array(items.length).fill(null);
     let idx = 0;
     let lastResult = null;
+    let swAccMs = 0;
+    let swStartAt = null;
+    let swRunning = false;
+    let swPaused = false;
+    let swTickId = null;
+
+    function swElapsedMs() {
+      return swRunning && swStartAt !== null ? swAccMs + Math.max(0, Date.now() - swStartAt) : swAccMs;
+    }
+    function swRender() {
+      const clockEl = $("qTimerClock");
+      const pillEl = $("quizTimerPill");
+      const pauseBtn = $("qTimerPause");
+      if (clockEl) clockEl.textContent = "⏱ " + formatClock(swElapsedMs());
+      if (pillEl) pillEl.classList.toggle("paused", swPaused);
+      if (pauseBtn) pauseBtn.textContent = swPaused ? "Продолжить" : "Пауза";
+    }
+    function swStart(initialMs) {
+      if (swTickId) { clearInterval(swTickId); swTickId = null; }
+      swAccMs = Math.max(0, Number(initialMs) || 0);
+      swStartAt = Date.now();
+      swRunning = true;
+      swPaused = false;
+      swTickId = setInterval(swRender, 250);
+      swRender();
+    }
+    function swPause() {
+      if (!swRunning) return;
+      swAccMs = swElapsedMs();
+      swStartAt = null;
+      swRunning = false;
+      swPaused = true;
+      if (swTickId) { clearInterval(swTickId); swTickId = null; }
+      swRender();
+    }
+    function swResume() {
+      if (swRunning) return;
+      swStartAt = Date.now();
+      swRunning = true;
+      swPaused = false;
+      if (swTickId) clearInterval(swTickId);
+      swTickId = setInterval(swRender, 250);
+      swRender();
+    }
+    function swStop() {
+      const total = swElapsedMs();
+      swAccMs = total;
+      swStartAt = null;
+      swRunning = false;
+      swPaused = false;
+      if (swTickId) { clearInterval(swTickId); swTickId = null; }
+      swRender();
+      return total;
+    }
 
     function readHist() {
       try { const a = JSON.parse(localStorage.getItem(histKey) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
@@ -307,7 +385,7 @@
       try { localStorage.setItem(exKey, JSON.stringify(arr.slice(0, 20))); } catch (e) {}
     }
     function saveDraft() {
-      try { localStorage.setItem(draftKey, JSON.stringify({ idx: idx, answers: answers })); } catch (e) {}
+      try { localStorage.setItem(draftKey, JSON.stringify({ idx: idx, answers: answers, elapsedMs: swElapsedMs() })); } catch (e) {}
     }
     function clearDraft() {
       try { localStorage.removeItem(draftKey); } catch (e) {}
@@ -437,7 +515,7 @@
       if (!hist.length) { rootEl.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
       rootEl.innerHTML = hist.slice(0, 10).map(function (h, i) {
         return '<div class="hist-item"><span><strong>' + new Date(h.date).toLocaleString("ru-RU") +
-          '</strong> · Индекс: ' + (h.overallPct === null ? "Ост." : h.overallPct + "%") + ' · ' + esc(h.top) + '</span>' +
+          '</strong> · Индекс: ' + (h.overallPct === null ? "Ост." : h.overallPct + "%") + ' · ' + esc(h.top) + (typeof h.durationMs === 'number' ? ' · ⏱ ' + esc(h.durationClock || formatClock(h.durationMs)) : '') + '</span>' +
           '<button type="button" data-open="' + i + '" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>';
       }).join("");
       rootEl.querySelectorAll("button[data-open]").forEach(function (btn) {
@@ -462,7 +540,8 @@
       $("kpiGrid").innerHTML =
         '<div class="kpi"><div class="lbl">' + esc(cfg.overallLabel || "Общий индекс") + '</div><div class="val" style="color:var(--accent)">' + (res.overallPct === null ? "Остаток" : res.overallPct + "%") + '</div><div class="sub">' + esc(res.band) + '</div></div>' +
         '<div class="kpi"><div class="lbl">Ведущая ось</div><div class="val" style="font-size:18px;color:' + ranked[0].color + '">' + esc(ranked[0].short) + '</div><div class="sub">Доля: ' + ranked[0].share.toFixed(1) + '%</div></div>' +
-        '<div class="kpi"><div class="lbl">Точка внимания</div><div class="val" style="font-size:18px;color:var(--soft)">' + esc(ranked[ranked.length - 1].short) + '</div><div class="sub">Выраженность: ' + (ranked[ranked.length - 1].intensity === null ? "Остаток" : ranked[ranked.length - 1].intensity + "%") + '</div></div>';
+        '<div class="kpi"><div class="lbl">Точка внимания</div><div class="val" style="font-size:18px;color:var(--soft)">' + esc(ranked[ranked.length - 1].short) + '</div><div class="sub">Выраженность: ' + (ranked[ranked.length - 1].intensity === null ? "Остаток" : ranked[ranked.length - 1].intensity + "%") + '</div></div>' +
+        (typeof res.durationMs === "number" ? ('<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--accent)">⏱ ' + esc(res.durationClock || formatClock(res.durationMs)) + '</div><div class="sub">' + esc(res.durationHuman || formatHuman(res.durationMs)) + (res.paceText ? " · " + esc(res.paceText) : "") + '</div></div>') : "");
 
       $("formulaBox").textContent = "Доли профиля: " + ranked.map(function (s) { return s.short + " " + s.share.toFixed(1) + "%"; }).join(" · ");
 
@@ -505,8 +584,14 @@
     }
 
     function finishQuiz() {
+      const durationMs = swStop();
       clearDraft();
-      renderResult(computeResult(cfg, answers), false);
+      const res = computeResult(cfg, answers);
+      res.durationMs = durationMs;
+      res.durationClock = formatClock(durationMs);
+      res.durationHuman = formatHuman(durationMs);
+      res.paceText = formatPace(durationMs, items.length);
+      renderResult(res, false);
     }
 
     function exportVisual(mode) {
@@ -529,8 +614,9 @@
         }),
         notes: [
           $("formulaBox").textContent,
+          typeof lastResult.durationMs === "number" ? ("Время прохождения теста: " + (lastResult.durationClock || formatClock(lastResult.durationMs)) + " (" + (lastResult.durationHuman || formatHuman(lastResult.durationMs)) + (lastResult.paceText ? ", " + lastResult.paceText : "") + ").") : "",
           lastResult.unkCount ? ("Остаток (UNKNOWN != ABSENT): " + lastResult.unkCount + " из " + items.length + " пунктов.") : ("Все " + items.length + " пунктов оценены.")
-        ].concat(exNotes),
+        ].filter(Boolean).concat(exNotes),
         disclaimer: "PSY-TOOLS · Самонаблюдение. Не является клиническим диагнозом; Reality = Model + Residual."
       };
       return mode === "pdf" ? root.PsyExport.exportPdf(exportCfg) : root.PsyExport.exportPng(exportCfg);
@@ -565,7 +651,7 @@
         $("resumeBtn").addEventListener("click", function () {
           answers = d.answers.slice();
           idx = Math.max(0, Math.min(items.length - 1, Number(d.idx) || 0));
-          showSection("quiz"); renderQuestion();
+          showSection("quiz"); swStart(Number(d.elapsedMs) || 0); renderQuestion();
         });
         $("discardBtn").addEventListener("click", function () { clearDraft(); $("resumeBox").hidden = true; });
       }
@@ -577,11 +663,12 @@
       $("openLastBtn").addEventListener("click", function () { renderResult(hist[0], true); });
     }
 
-    $("startBtn").addEventListener("click", function () { answers = new Array(items.length).fill(null); idx = 0; showSection("quiz"); renderQuestion(); $("qText").focus(); });
+    $("startBtn").addEventListener("click", function () { answers = new Array(items.length).fill(null); idx = 0; showSection("quiz"); swStart(0); renderQuestion(); $("qText").focus(); });
+    $("qTimerPause").addEventListener("click", function () { if (swRunning) swPause(); else swResume(); });
     $("prevBtn").addEventListener("click", function () { if (idx > 0) { idx--; renderQuestion(); $("qText").focus(); } });
     $("nextBtn").addEventListener("click", function () { if (answers[idx] === null) return; if (idx === items.length - 1) finishQuiz(); else { idx++; renderQuestion(); $("qText").focus(); } });
-    $("editBtn").addEventListener("click", function () { idx = 0; showSection("quiz"); renderQuestion(); });
-    $("retakeBtn").addEventListener("click", function () { answers = new Array(items.length).fill(null); idx = 0; showSection("quiz"); renderQuestion(); });
+    $("editBtn").addEventListener("click", function () { idx = 0; showSection("quiz"); swResume(); renderQuestion(); });
+    $("retakeBtn").addEventListener("click", function () { answers = new Array(items.length).fill(null); idx = 0; showSection("quiz"); swStart(0); renderQuestion(); });
     $("expPngBtn").addEventListener("click", function () { exportVisual("png"); });
     $("expPdfBtn").addEventListener("click", function () { exportVisual("pdf"); });
     $("printBtn").addEventListener("click", function () { window.print(); });
@@ -593,6 +680,7 @@
       if (!lastResult) return;
       const rows = [["Шкала", "Доля_%", "Выраженность_%", "Остаток"]];
       lastResult.scales.forEach(function (s) { rows.push([s.name, s.share.toFixed(1), s.intensity === null ? "UNKNOWN" : s.intensity, s.unk]); });
+      if (typeof lastResult.durationMs === "number") rows.push(["Время прохождения", lastResult.durationClock || formatClock(lastResult.durationMs), lastResult.durationHuman || formatHuman(lastResult.durationMs), lastResult.paceText || ""]);
       downloadFile(new Blob(["\uFEFF" + rows.map(function (r) { return r.join(";"); }).join("\n")], { type: "text/csv;charset=utf-8" }), cfg.slug + "-" + new Date().toISOString().slice(0, 10) + ".csv");
     });
     $("impJsonIntro").addEventListener("change", function (e) { handleJsonImport(e.target.files && e.target.files[0]); e.target.value = ""; });

@@ -113,8 +113,9 @@
     },
     {
       id: "yugatneo",
-      title: "Тренажёры и рефлексия YUGATNEO (10)",
+      title: "IQ, тренажёры и рефлексия (11)",
       items: [
+        { label: "Тест на определение уровня IQ (32 задания + матрицы 3×3)", path: "psychology/iq-test/", tags: "iq интеллект матрицы равен логика числа вербалика секундомер", cat: "mind", keys: ["psy_iq_test_v1"] },
         { label: "Социометрия Морено", path: "psychology/moreno-sociometry/", tags: "морено социометрия группа связи социограмма", cat: "relations" },
         { label: "Тренажер Югатна — возрастная психология", path: "psychology/life-quest/", tags: "возрастная квест развитие семья", cat: "practice", keys: ["yugatna-life-quest-experiments-v1"] },
         { label: "PSY LAB — тренажёр психолога", path: "psychology/psychologist-lab/", tags: "тренажёр психолог кейсы консультации", cat: "practice" },
@@ -129,8 +130,14 @@
     },
     {
       id: "projective",
-      title: "Проективные методики (5)",
+      title: "Проективные методики (11)",
       items: [
+        { label: "Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций)", path: "psychology/susan-dellinger/", tags: "деллингер сьюзен психогеометрия фигуры квадрат треугольник круг зигзаг проективная", cat: "identity", keys: ["psy_susan_dellinger_v1"] },
+        { label: "Проективный тест Роршаха (10 симметричных пятен)", path: "psychology/rorschach-inkblots/", tags: "роршах пятна проективная ассоциации детерминанты", cat: "practice", keys: ["psy_rorschach_v1"] },
+        { label: "Тематический апперцептивный тест (ТАТ — 8 сцен)", path: "psychology/tat-stories/", tags: "тат сцены сюжеты мотивы проективная", cat: "practice", keys: ["psy_tat_stories_v1"] },
+        { label: "Проективный тест Сонди (выбор симпатий и антипатий)", path: "psychology/szondi-portraits/", tags: "сонди портреты маски симпатии антипатии проективная", cat: "practice", keys: ["psy_szondi_v1"] },
+        { label: "Метафорические ассоциативные карты (МАК — 24 карты)", path: "psychology/metaphor-cards/", tags: "мак метафорические карты расклад проективная ассоциации", cat: "practice", keys: ["psy_metaphor_cards_v1"] },
+        { label: "Проективный тест «Кактус» и «Дерево Коха» (холст)", path: "psychology/cactus-tree-test/", tags: "кактус дерево коха рисунок холст проективная", cat: "practice", keys: ["psy_cactus_tree_v1"] },
         { label: "Дом, дерево, человек", path: "psychology/house-tree-person/?v=2.1", tags: "проективная рисунок дом дерево человек", cat: "practice" },
         { label: "Несуществующее животное", path: "psychology/imaginary-animal/?v=1.0", tags: "проективная рисунок животное", cat: "practice" },
         { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", tags: "проективная рисунок дождь стресс", cat: "practice" },
@@ -414,6 +421,22 @@
         setOpen(drawer.hidden);
       }
     });
+
+    if (typeof document !== "undefined" && document.documentElement.getAttribute("data-psy-native-timer") !== "true") {
+      if (root.PsyTimer && typeof root.PsyTimer.autoMount === "function") {
+        root.PsyTimer.autoMount();
+      } else if (!document.getElementById("psy-timer-loader")) {
+        var ts = document.createElement("script");
+        ts.id = "psy-timer-loader";
+        ts.src = new URL("assets/psy-timer.js?v=1", baseHref).href;
+        ts.onload = function () {
+          if (root.PsyTimer && typeof root.PsyTimer.autoMount === "function") {
+            root.PsyTimer.autoMount();
+          }
+        };
+        document.head.appendChild(ts);
+      }
+    }
 
     root.PsyMethodMenu = {
       open: function () { setOpen(true); },

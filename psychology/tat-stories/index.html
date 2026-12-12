@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тематический апперцептивный тест (ТАТ — 8 сцен) — YUGATNEO-ACADEMY</title>
+<style>
+:root{color-scheme:dark;--bg:#070c0a;--panel:#101915;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--soft:#60a5fa;--warn:#fbbf24;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#142620 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
+main{max-width:1020px;margin:0 auto}
+header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
+nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.18}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
+.notice strong{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.danger{border-color:#7f1d1d;color:#fecaca}
+button:disabled{opacity:.45;cursor:not-allowed}
+.timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill.paused{border-color:var(--warn);color:var(--warn)}
+.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.progress{height:8px;border-radius:999px;background:#1c2d23;overflow:hidden;margin-bottom:14px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#60a5fa);width:0;transition:width .2s}
+.scene-box{max-width:600px;margin:10px auto 16px;border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:#0c1411}
+.scene-box svg{display:block;width:100%;height:auto}
+.q-block{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.q-block label.title{display:block;font-weight:700;color:#fff;margin-bottom:8px;font-size:14.5px}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:8px 12px;min-height:36px;border-radius:10px;font-size:13px;background:#0e1713}
+.chip.sel{background:#183b2c;border-color:var(--accent);color:#fff}
+textarea{width:100%;min-height:66px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1410;color:var(--text);font:inherit;font-size:14px;resize:vertical}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:20px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:380px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.bars{display:grid;gap:9px;margin:12px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:6px 0;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted)}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.kpi{background:#fff;color:#111;border-color:#999}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kicker">YUGATNEO-ACADEMY / ПРОЕКТИВНЫЕ МЕТОДИКИ</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Тематический апперцептивный тест (ТАТ — 8 сцен)</h1>
+  <p>Проективная методика исследования ведущих жизненных мотивов, сценариев преодоления и эмоционального тона через интерпретацию 8 неоднозначных сюжетных иллюстраций. Секундомер фиксирует общее время прохождения.</p>
+
+  <section id="intro" class="panel">
+    <h2>О методике</h2>
+    <p>По мотивам классического ТАТ Г. Мюррея и К. Морган вы просматриваете 8 минималистичных сюжетных сцен и определяете, что происходит с героем: какой мотив им движет, какая эмоция преобладает и чем завершится история. При желании можно дописать 1–2 фразы собственного сюжета.</p>
+    <div class="notice"><strong>Принцип Остатка (UNKNOWN != ABSENT):</strong> если сцена не откликается, выберите «? Остаток — сцена не откликнулась». Все истории сохраняются исключительно локально в браузере.</div>
+    <div class="row" style="margin-top:14px">
+      <button id="startBtn" class="primary" type="button">Начать тест (8 сцен)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="timer-bar">
+      <strong id="sceneCounter"></strong>
+      <span id="timerPill" class="timer-pill" role="timer" aria-label="Секундомер"><span id="timerClock">⏱ 00:00</span><button id="pauseBtn" type="button">Пауза</button></span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="sceneBox" class="scene-box"></div>
+
+    <div class="q-block">
+      <label class="title">1. Какой главный мотив движет героем этой сцены?</label>
+      <div id="motiveChips" class="chip-row"></div>
+    </div>
+    <div class="q-block">
+      <label class="title">2. Позиция героя и исход сюжета:</label>
+      <div id="outcomeChips" class="chip-row"></div>
+    </div>
+    <div class="q-block">
+      <label class="title" for="storyInput">3. Короткий сюжет (что было до, что сейчас и чем закончится — необязательно):</label>
+      <textarea id="storyInput" placeholder="Опишите историю в 1–2 предложениях..."></textarea>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button">Следующая сцена →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2>Мотивационно-сюжетный профиль (ТАТ)</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Доли ведущих мотивов (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма мотивов ТАТ"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+      <div class="chart-box">
+        <h3>Вектор исходов историй (100%)</h3>
+        <svg id="outSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма исходов"></svg>
+        <div id="outLegend" class="legend"></div>
+      </div>
+    </div>
+
+    <h3>Карта потребностей и мотивов</h3>
+    <div id="motiveBars" class="bars"></div>
+
+    <h3>Ваши сюжеты по 8 сценам</h3>
+    <div id="storiesList" class="hist-list"></div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="retakeBtn" type="button">Пройти заново</button>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">Локальная история</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> проективный инструмент самонаблюдения жизненных тем и сценариев; не заменяет очную работу с психологом и не является диагнозом. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const SCENES = [
+  { id: 1, title: "Сцена 1 · Развилка на рассвете", svg: '<rect width="480" height="250" fill="#101c1a"/><circle cx="380" cy="62" r="28" fill="#fbbf24" opacity=".35"/><path d="M0 190 Q160 155 240 165 Q340 175 480 150 L480 250 L0 250 Z" fill="#1b302a"/><path d="M225 250 L236 168 L130 148" fill="none" stroke="#6ee7b7" stroke-width="5" opacity=".6"/><path d="M245 250 L244 168 L360 142" fill="none" stroke="#60a5fa" stroke-width="5" opacity=".6"/><circle cx="240" cy="184" r="10" fill="#eff6f2"/><path d="M240 194 L240 228 M240 202 L226 218 M240 202 L254 218 M240 228 L230 246 M240 228 L250 246" stroke="#eff6f2" stroke-width="4" stroke-linecap="round"/>' },
+  { id: 2, title: "Сцена 2 · Двое за столом", svg: '<rect width="480" height="250" fill="#111820"/><rect x="135" y="152" width="210" height="14" rx="4" fill="#334155"/><rect x="155" y="166" width="10" height="62" fill="#273444"/><rect x="315" y="166" width="10" height="62" fill="#273444"/><circle cx="168" cy="108" r="15" fill="#93c5fd"/><path d="M148 152 Q168 124 188 152 Z" fill="#60a5fa" opacity=".75"/><circle cx="312" cy="108" r="15" fill="#6ee7b7"/><path d="M292 152 Q312 124 332 152 Z" fill="#34d399" opacity=".75"/><circle cx="240" cy="138" r="8" fill="#fbbf24" opacity=".8"/>' },
+  { id: 3, title: "Сцена 3 · Окно в сумерках", svg: '<rect width="480" height="250" fill="#0d131a"/><rect x="155" y="34" width="170" height="140" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="5"/><line x1="240" y1="34" x2="240" y2="174" stroke="#64748b" stroke-width="4"/><line x1="155" y1="104" x2="325" y2="104" stroke="#64748b" stroke-width="4"/><circle cx="285" cy="68" r="14" fill="#fde68a" opacity=".85"/><circle cx="195" cy="150" r="14" fill="#e2e8f0"/><path d="M174 218 Q195 166 216 218 Z" fill="#94a3b8"/>' },
+  { id: 4, title: "Сцена 4 · Лестница вверх", svg: '<rect width="480" height="250" fill="#111916"/><path d="M90 230 H145 V195 H200 V160 H255 V125 H310 V90 H390" fill="none" stroke="#6ee7b7" stroke-width="6"/><rect x="332" y="36" width="46" height="54" rx="4" fill="#fbbf24" opacity=".28" stroke="#fbbf24" stroke-width="3"/><circle cx="176" cy="158" r="11" fill="#eff6f2"/><path d="M176 169 L176 194 M176 176 L192 184 M176 176 L162 186" stroke="#eff6f2" stroke-width="4" stroke-linecap="round"/>' },
+  { id: 5, title: "Сцена 5 · Мост над рекой", svg: '<rect width="480" height="250" fill="#0f1722"/><path d="M0 198 Q120 184 240 198 T480 198 L480 250 L0 250 Z" fill="#1e3a5f" opacity=".75"/><path d="M40 156 Q240 108 440 156" fill="none" stroke="#cbd5e1" stroke-width="7"/><circle cx="198" cy="112" r="11" fill="#6ee7b7"/><line x1="198" y1="123" x2="198" y2="144" stroke="#6ee7b7" stroke-width="4"/><circle cx="290" cy="115" r="11" fill="#c084fc"/><line x1="290" y1="126" x2="290" y2="146" stroke="#c084fc" stroke-width="4"/>' },
+  { id: 6, title: "Сцена 6 · Пустая сцена и софит", svg: '<rect width="480" height="250" fill="#0c1016"/><polygon points="240,18 145,215 335,215" fill="#fbbf24" opacity=".16"/><ellipse cx="240" cy="212" rx="130" ry="18" fill="#1f2937" stroke="#475569" stroke-width="2"/><circle cx="240" cy="152" r="12" fill="#f8fafc"/><path d="M240 164 L240 198 M240 174 L224 186 M240 174 L256 186" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>' },
+  { id: 7, title: "Сцена 7 · Порог открытой двери", svg: '<rect width="480" height="250" fill="#101815"/><rect x="180" y="40" width="120" height="180" fill="#1e3a2f" stroke="#6ee7b7" stroke-width="4"/><polygon points="180,40 245,62 245,204 180,220" fill="#13221c" stroke="#3b6e57" stroke-width="3"/><circle cx="272" cy="128" r="34" fill="#6ee7b7" opacity=".18"/><circle cx="145" cy="146" r="12" fill="#e2e8f0"/><path d="M145 158 L145 204 M145 168 L164 176" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>' },
+  { id: 8, title: "Сцена 8 · Мастерская и чертёж", svg: '<rect width="480" height="250" fill="#121820"/><rect x="88" y="64" width="180" height="118" rx="6" fill="#1b2635" stroke="#60a5fa" stroke-width="3"/><circle cx="146" cy="112" r="24" fill="none" stroke="#6ee7b7" stroke-width="3"/><line x1="186" y1="94" x2="246" y2="94" stroke="#93c5fd" stroke-width="3"/><line x1="186" y1="114" x2="236" y2="114" stroke="#93c5fd" stroke-width="3"/><line x1="186" y1="134" x2="250" y2="134" stroke="#93c5fd" stroke-width="3"/><circle cx="348" cy="114" r="15" fill="#fbbf24"/><path d="M324 196 Q348 136 372 196 Z" fill="#d97706" opacity=".75"/>' }
+];
+
+const MOTIVES = [
+  { id: "achieve", name: "Достижение и мастерство", color: "#6ee7b7", desc: "Стремление к росту, преодолению задачи, результату и профессиональному вкладу." },
+  { id: "belong", name: "Близость и принятие", color: "#f472b6", desc: "Потребность в тёплом контакте, диалоге, взаимопонимании и значимых отношениях." },
+  { id: "autonomy", name: "Свобода и автономия", color: "#60a5fa", desc: "Поиск собственного пути, независимости выбора и личных границ." },
+  { id: "safety", name: "Опора и безопасность", color: "#fbbf24", desc: "Запрос на ясность, защиту, предсказуемость и снижение тревоги." },
+  { id: "meaning", name: "Смысл и самопознание", color: "#c084fc", desc: "Рефлексия, поиск предназначения, внутренней целостности и ценностей." },
+  { id: "UNK", name: "? Остаток (не откликнулась)", color: "#94a3b8", desc: "Сцена оставлена в Остатке (UNKNOWN != ABSENT)." }
+];
+
+const OUTCOMES = [
+  { id: "active", name: "Активное разрешение", color: "#6ee7b7", desc: "Герой берёт инициативу и находит конструктивный выход." },
+  { id: "open", name: "Открытый финал / поиск", color: "#60a5fa", desc: "История остаётся в развитии и исследовании возможностей." },
+  { id: "tension", name: "Напряжение / пауза", color: "#fbbf24", desc: "Сюжет фиксирует внутренний конфликт, сомнение или необходимость передышки." }
+];
+
+const HIST_KEY = "psy_tat_stories_v1";
+const SCHEMA = "psy-tat-stories-v1";
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function roundShares100(weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!sum) return weights.map(() => 0);
+  const exact = weights.map(w => (w / sum) * 1000);
+  const fl = exact.map(Math.floor);
+  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
+  exact.map((e, i) => ({ i, frac: e - fl[i] })).sort((a, b) => b.frac - a.frac || a.i - b.i).slice(0, rem).forEach(o => fl[o.i]++);
+  return fl.map(x => Math.round(x) / 10);
+}
+
+function computeTat(entries, durationMs) {
+  const mCounts = {}; MOTIVES.forEach(m => mCounts[m.id] = 0);
+  const oCounts = {}; OUTCOMES.forEach(o => oCounts[o.id] = 0);
+  let unkCount = 0;
+  entries.forEach(e => {
+    const m = e.motive || "UNK";
+    mCounts[m] = (mCounts[m] || 0) + 1;
+    if (m === "UNK") { unkCount++; return; }
+    if (e.outcome && oCounts[e.outcome] !== undefined) oCounts[e.outcome]++;
+  });
+  const activeMotives = MOTIVES.filter(m => m.id !== "UNK");
+  const mShares = roundShares100(activeMotives.map(m => mCounts[m.id]));
+  const oShares = roundShares100(OUTCOMES.map(o => oCounts[o.id]));
+  const motives = activeMotives.map((m, i) => ({ ...m, count: mCounts[m.id], share: mShares[i] }));
+  const outcomes = OUTCOMES.map((o, i) => ({ ...o, count: oCounts[o.id], share: oShares[i] }));
+  const topMotive = motives.slice().sort((a, b) => b.count - a.count)[0];
+  const topOutcome = outcomes.slice().sort((a, b) => b.count - a.count)[0];
+  const ms = Math.max(0, Number(durationMs) || 0);
+  return {
+    date: new Date().toISOString(),
+    entries,
+    unkCount,
+    motives,
+    outcomes,
+    topMotive: topMotive.name,
+    topOutcome: topOutcome.name,
+    durationMs: ms,
+    durationClock: typeof PsyTimer !== "undefined" ? PsyTimer.formatClock(ms) : "00:00",
+    durationHuman: typeof PsyTimer !== "undefined" ? PsyTimer.formatHuman(ms) : "0 сек"
+  };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let idx = 0, entries = [], lastResult = null;
+  const sw = PsyTimer.create({
+    onTick(snap) {
+      $("timerClock").textContent = "⏱ " + snap.clock;
+      $("timerPill").classList.toggle("paused", snap.paused);
+      $("pauseBtn").textContent = snap.paused ? "Продолжить" : "Пауза";
+    }
+  });
+  function show(s) { ["intro", "quiz", "result"].forEach(k => { $(k).hidden = k !== s; }); }
+  function readHist() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+  function saveHist(r) { const h = readHist(); h.unshift(r); try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 25))); } catch {} }
+
+  function renderScene() {
+    show("quiz");
+    const sc = SCENES[idx], cur = entries[idx];
+    $("sceneCounter").textContent = `${sc.title} (${idx + 1} из ${SCENES.length})`;
+    $("qBar").style.width = Math.round(((idx + 1) / SCENES.length) * 100) + "%";
+    $("sceneBox").innerHTML = `<svg viewBox="0 0 480 250" role="img" aria-label="${esc(sc.title)}">${sc.svg}</svg>`;
+    $("storyInput").value = cur.story || "";
+    $("prevBtn").disabled = idx === 0;
+    $("nextBtn").textContent = idx === SCENES.length - 1 ? "Завершить ТАТ →" : "Следующая сцена →";
+
+    const fill = (id, list, key) => {
+      const box = $(id);
+      box.innerHTML = list.map(x => `<button type="button" class="chip ${cur[key] === x.id ? "sel" : ""}" data-v="${x.id}">${esc(x.name)}</button>`).join("");
+      box.querySelectorAll("[data-v]").forEach(b => b.addEventListener("click", () => { cur[key] = b.dataset.v; renderScene(); }));
+    };
+    fill("motiveChips", MOTIVES, "motive");
+    fill("outcomeChips", OUTCOMES, "outcome");
+  }
+
+  function polar(cx, cy, r, deg) { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+  function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
+    const span = eDeg - sDeg;
+    if (span >= 359.99) return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+    const [x1, y1] = polar(cx, cy, rOut, sDeg), [x2, y2] = polar(cx, cy, rOut, eDeg);
+    const [x3, y3] = polar(cx, cy, rIn, eDeg), [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const lg = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+  function drawDonut(svgId, legendId, items, lbl, val) {
+    const cx = 190, cy = 190, rOut = 144, rIn = 82;
+    let angle = 0, parts = [];
+    const sum = items.reduce((a, s) => a + s.share, 0);
+    if (!sum) parts.push(`<circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="#2d4f3d" stroke-width="58" stroke-dasharray="8 6"/>`);
+    else items.forEach(s => {
+      const sweep = (s.share / 100) * 360;
+      if (sweep > 0.2) {
+        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${s.color}" stroke="#070c0a" stroke-width="2.5"><title>${esc(s.name)}: ${s.share.toFixed(1)}%</title></path>`);
+        if (sweep >= 22) { const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2); parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#06120c" font-size="12" font-weight="800">${Math.round(s.share)}%</text>`); }
+      }
+      angle += sweep;
+    });
+    parts.push(`<text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#a6bdb2" font-size="11">${esc(lbl)}</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800">${esc(val)}</text>`);
+    $(svgId).innerHTML = parts.join("");
+    $(legendId).innerHTML = items.map(s => `<div class="legend-item"><span class="legend-dot" style="background:${s.color}"></span><span>${esc(s.name)}: <strong>${s.share.toFixed(1)}%</strong> (${s.count})</span></div>`).join("");
+  }
+
+  function renderHist() {
+    const hist = readHist(), box = $("histList");
+    if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
+    box.innerHTML = hist.slice(0, 10).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · ${esc(h.topMotive)} · ⏱ ${esc(h.durationClock)}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
+    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => { const it = hist[Number(b.dataset.oh)]; if (it) renderResult(it, true); }));
+  }
+
+  function renderResult(res, skipSave) {
+    lastResult = res;
+    if (!skipSave) saveHist(res);
+    show("result");
+    $("resSummary").textContent = `Ведущий сюжетный мотив — ${res.topMotive}, преобладающий вектор финала — ${res.topOutcome}.${res.unkCount ? ` Сцен в Остатке: ${res.unkCount} из 8.` : ""}`;
+    $("kpiGrid").innerHTML =
+      `<div class="kpi"><div class="lbl">Ведущий мотив</div><div class="val" style="font-size:17px;color:var(--accent)">${esc(res.topMotive)}</div><div class="sub">Доминирующая тема сцен</div></div>` +
+      `<div class="kpi"><div class="lbl">Вектор исхода</div><div class="val" style="font-size:17px;color:var(--soft)">${esc(res.topOutcome)}</div><div class="sub">Сценарий завершения</div></div>` +
+      `<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--warn)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(res.durationHuman)}</div></div>`;
+    drawDonut("pieSvg", "pieLegend", res.motives, "МОТИВЫ", res.topMotive.split(" ")[0]);
+    drawDonut("outSvg", "outLegend", res.outcomes, "ИСХОДЫ", res.topOutcome.split(" ")[0]);
+    $("motiveBars").innerHTML = res.motives.map(m => `<div class="bar-item"><div class="bar-head"><span style="color:${m.color}">${esc(m.name)}</span><span>${m.share.toFixed(1)}% (${m.count})</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, m.share)}%;background:${m.color}"></div></div><div class="bar-desc">${esc(m.desc)}</div></div>`).join("");
+    $("storiesList").innerHTML = (res.entries || []).map((e, i) => {
+      const m = MOTIVES.find(x => x.id === e.motive) || MOTIVES[5];
+      const o = OUTCOMES.find(x => x.id === e.outcome);
+      return `<div class="hist-item"><span><strong>${esc(SCENES[i].title)}:</strong> ${esc(m.name)}${o && e.motive !== "UNK" ? " · " + esc(o.name) : ""}${e.story ? " — «" + esc(e.story) + "»" : ""}</span></div>`;
+    }).join("");
+    renderHist();
+  }
+
+  function startSession() {
+    idx = 0;
+    entries = SCENES.map(s => ({ sceneId: s.id, motive: "achieve", outcome: "active", story: "" }));
+    sw.start(false);
+    renderScene();
+  }
+  $("startBtn").addEventListener("click", startSession);
+  $("retakeBtn").addEventListener("click", startSession);
+  $("pauseBtn").addEventListener("click", () => sw.toggle());
+  $("storyInput").addEventListener("input", () => { entries[idx].story = $("storyInput").value; });
+  $("prevBtn").addEventListener("click", () => { if (idx > 0) { idx--; renderScene(); } });
+  $("nextBtn").addEventListener("click", () => {
+    if (idx < SCENES.length - 1) { idx++; renderScene(); }
+    else { const ms = sw.stop(); renderResult(computeTat(entries, ms), false); }
+  });
+
+  function exportVisual(kind) {
+    if (!lastResult || !window.PsyExport) return;
+    const cfg = {
+      filename: "tat-stories-" + new Date().toISOString().slice(0, 10),
+      title: "Тематический апперцептивный тест (ТАТ)",
+      subtitle: `Ведущий мотив: ${lastResult.topMotive} · Время: ${lastResult.durationClock}`,
+      charts: [{ el: "#pieSvg", caption: "Доли мотивов ТАТ (100%)" }, { el: "#outSvg", caption: "Вектор исходов (100%)" }],
+      metrics: lastResult.motives.map(m => ({ label: m.name, value: `${m.share.toFixed(1)}% (${m.count})`, pct: Math.round(m.share) })),
+      notes: [`Время прохождения: ${lastResult.durationClock} (${lastResult.durationHuman}).`],
+      disclaimer: "YUGATNEO-ACADEMY · Проективное самонаблюдение. Не является диагнозом."
+    };
+    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  }
+  function dl(blob, name) { const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  function imp(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { const o = JSON.parse(String(r.result)); const p = o.schema === SCHEMA ? o.result : o; if (!p || !Array.isArray(p.motives)) throw new Error("Неверная схема"); renderResult(p, false); } catch (e) { alert("Ошибка импорта: " + e.message); } };
+    r.readAsText(file);
+  }
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => lastResult && dl(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "tat-stories-" + new Date().toISOString().slice(0, 10) + ".json"));
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Сцена", "Мотив", "Исход", "Сюжет"]];
+    lastResult.entries.forEach((e, i) => rows.push([SCENES[i].title, e.motive, e.outcome, (e.story || "").replace(/;/g, ",")]));
+    rows.push(["Время", lastResult.durationClock, lastResult.durationHuman, ""]);
+    dl(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "tat-stories-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить историю?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
+  const h = readHist();
+  if (h.length) { $("openLastBtn").hidden = false; $("openLastBtn").addEventListener("click", () => renderResult(h[0], true)); }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { SCENES, MOTIVES, OUTCOMES, computeTat, roundShares100 };
+}
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

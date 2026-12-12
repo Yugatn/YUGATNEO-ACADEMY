@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Проективный тест Сонди (Выбор симпатий и антипатий) — YUGATNEO-ACADEMY</title>
+<style>
+:root{color-scheme:dark;--bg:#070c0a;--panel:#101915;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--soft:#60a5fa;--warn:#fbbf24;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#142620 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
+main{max-width:1040px;margin:0 auto}
+header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
+nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.18}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
+.notice strong{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.danger{border-color:#7f1d1d;color:#fecaca}
+button:disabled{opacity:.45;cursor:not-allowed}
+.timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill.paused{border-color:var(--warn);color:var(--warn)}
+.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.progress{height:8px;border-radius:999px;background:#1c2d23;overflow:hidden;margin-bottom:14px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#60a5fa);width:0;transition:width .2s}
+.masks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px;margin:14px 0}
+.mask-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;position:relative;cursor:pointer;transition:transform .12s,border-color .15s}
+.mask-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mask-card.like{border-color:#34d399;background:#133528}
+.mask-card.dislike{border-color:#f87171;background:#32171b}
+.mask-card svg{width:88px;height:88px}
+.mask-badge{position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800}
+.mask-badge.like{background:#34d399;color:#052014}
+.mask-badge.dislike{background:#f87171;color:#2b070a}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:20px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:380px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.bars{display:grid;gap:9px;margin:12px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:6px 0;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted)}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.kpi{background:#fff;color:#111;border-color:#999}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kicker">YUGATNEO-ACADEMY / ПРОЕКТИВНЫЕ МЕТОДИКИ</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Проективный тест Сонди (Выбор симпатий и антипатий)</h1>
+  <p>Современная этичная адаптация метода портретных выборов Л. Сонди на базе 8 символических архетипических образов в 4 сериях. Исследует актуальные потребности, притяжение (+) и отторжение (−). Секундомер фиксирует время прохождения.</p>
+
+  <section id="intro" class="panel">
+    <h2>Как работает методика</h2>
+    <p>В каждой из 4 серий перед вами 8 экспрессивных символических масок-образов (без устаревших клинических фотографий). Кликните по <strong>2 наиболее притягательным (+)</strong> и затем по <strong>2 наиболее отталкивающим (−)</strong> образам. Остальные 4 остаются нейтральными (<code>0 / Остаток</code>). Повторный клик снимает выбор.</p>
+    <div class="notice"><strong>4 состояния каждого фактора:</strong> <code>+</code> (активное принятие потребности), <code>−</code> (отрицание / напряжение), <code>±</code> (амбивалентность — и притягивает, и отталкивает), <code>0</code> (открытость / Остаток).</div>
+    <div class="row" style="margin-top:14px">
+      <button id="startBtn" class="primary" type="button">Начать тест (4 серии × 8 образов)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="timer-bar">
+      <strong id="seriesCounter"></strong>
+      <span id="timerPill" class="timer-pill" role="timer" aria-label="Секундомер"><span id="timerClock">⏱ 00:00</span><button id="pauseBtn" type="button">Пауза</button></span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <p id="stepHint" style="color:#d6e7de;font-weight:600"></p>
+    <div id="masksGrid" class="masks-grid"></div>
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <div class="row">
+        <button id="prevBtn" type="button">← Предыдущая серия</button>
+        <button id="clearSeriesBtn" type="button">Сбросить серию</button>
+      </div>
+      <button id="nextBtn" class="primary" type="button" disabled>Следующая серия →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2>8-факторный профиль выборов (Сонди)</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Доли эмоционального заряда по 8 факторам (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма факторов Сонди"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+      <div class="chart-box">
+        <h3>Баланс Принятия (+) и Отторжения (−)</h3>
+        <svg id="balanceSvg" viewBox="0 0 380 340" role="img" aria-label="Баланс симпатий и антипатий"></svg>
+      </div>
+    </div>
+
+    <h3>Подробная расшифровка 8 факторов</h3>
+    <div id="factorBars" class="bars"></div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="retakeBtn" type="button">Пройти заново</button>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">Локальная история</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> проективная символическая адаптация метода выборов Л. Сонди для самоисследования актуальных потребностей; не является клинической психодиагностикой или диагнозом. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const FACTORS = [
+  { id: "h", name: "Близость и нежность (h)", short: "Близость", color: "#f472b6", desc: "Потребность в тепле, телесном и эмоциональном контакте, принятии и заботе." },
+  { id: "s", name: "Сила и напор (s)", short: "Сила", color: "#ef4444", desc: "Активность, стремление влиять, преодолевать сопротивление и защищать границы." },
+  { id: "e", name: "Импульс и справедливость (e)", short: "Импульс", color: "#f59e0b", desc: "Эмоциональный накал, чувство правоты, накопление и разрядка напряжения." },
+  { id: "hy", name: "Самовыражение и сцена (hy)", short: "Сцена", color: "#eab308", desc: "Желание быть замеченным, выражать чувства, вдохновлять и получать отклик." },
+  { id: "k", name: "Структура и контроль (k)", short: "Контроль", color: "#60a5fa", desc: "Потребность в ясности, автономном «Я», порядке, логике и устойчивых опорах." },
+  { id: "p", name: "Расширение и смысл (p)", short: "Смысл", color: "#c084fc", desc: "Стремление к целостности, идеалам, интуитивному синтезу и выходу за рамки." },
+  { id: "d", name: "Поиск и новизна (d)", short: "Поиск", color: "#34d399", desc: "Любознательность, перемены, исследование нового, свобода переключения." },
+  { id: "m", name: "Привязанность и опора (m)", short: "Опора", color: "#38bdf8", desc: "Стремление к надёжной связи, принадлежности, стабильности и поддержке." }
+];
+
+const SERIES_TITLES = [
+  "Серия 1 из 4 · Светлые и открытые маски",
+  "Серия 2 из 4 · Контрастные и динамичные маски",
+  "Серия 3 из 4 · Сдержанные и графичные маски",
+  "Серия 4 из 4 · Глубокие вечерние маски"
+];
+
+function drawMaskSvg(factor, seriesIdx) {
+  const tints = ["#1a2b24", "#1b2230", "#241d2c", "#192528"];
+  const bg = tints[seriesIdx % tints.length];
+  const c = factor.color;
+  const shift = (seriesIdx - 1.5) * 2.5;
+  const features = {
+    h: `<circle cx="38" cy="44" r="5" fill="${c}"/><circle cx="62" cy="44" r="5" fill="${c}"/><path d="M36 62 Q50 ${74 + shift} 64 62" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+    s: `<line x1="30" y1="36" x2="45" y2="43" stroke="${c}" stroke-width="4.5"/><line x1="70" y1="36" x2="55" y2="43" stroke="${c}" stroke-width="4.5"/><circle cx="38" cy="48" r="4" fill="${c}"/><circle cx="62" cy="48" r="4" fill="${c}"/><line x1="36" y1="68" x2="64" y2="68" stroke="${c}" stroke-width="4.5"/>`,
+    e: `<polygon points="32,45 44,40 42,50" fill="${c}"/><polygon points="68,45 56,40 58,50" fill="${c}"/><polyline points="34,68 44,62 50,70 56,62 66,68" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+    hy: `<path d="M32 46 Q38 36 44 46" fill="none" stroke="${c}" stroke-width="4"/><path d="M56 46 Q62 36 68 46" fill="none" stroke="${c}" stroke-width="4"/><ellipse cx="50" cy="66" rx="12" ry="7" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+    k: `<rect x="33" y="40" width="11" height="9" fill="none" stroke="${c}" stroke-width="3.5"/><rect x="56" y="40" width="11" height="9" fill="none" stroke="${c}" stroke-width="3.5"/><line x1="38" y1="66" x2="62" y2="66" stroke="${c}" stroke-width="3.5"/>`,
+    p: `<circle cx="38" cy="45" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="62" cy="45" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="50" cy="30" r="3" fill="${c}"/><path d="M40 66 Q50 60 60 66" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+    d: `<circle cx="37" cy="44" r="5" fill="${c}"/><circle cx="63" cy="42" r="6" fill="none" stroke="${c}" stroke-width="3.5"/><path d="M38 66 Q50 72 64 60" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`,
+    m: `<path d="M32 44 Q38 50 44 44" fill="none" stroke="${c}" stroke-width="3.8"/><path d="M56 44 Q62 50 68 44" fill="none" stroke="${c}" stroke-width="3.8"/><path d="M38 64 Q50 73 62 64" fill="none" stroke="${c}" stroke-width="3.8" stroke-linecap="round"/>`
+  };
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="18" fill="${bg}"/><ellipse cx="50" cy="52" rx="34" ry="39" fill="rgba(255,255,255,.04)" stroke="${c}" stroke-width="3" opacity=".88"/>${features[factor.id]}</svg>`;
+}
+
+const HIST_KEY = "psy_szondi_v1";
+const SCHEMA = "psy-szondi-v1";
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function roundShares100(weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!sum) return weights.map(() => 0);
+  const exact = weights.map(w => (w / sum) * 1000);
+  const fl = exact.map(Math.floor);
+  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
+  exact.map((e, i) => ({ i, frac: e - fl[i] })).sort((a, b) => b.frac - a.frac || a.i - b.i).slice(0, rem).forEach(o => fl[o.i]++);
+  return fl.map(x => Math.round(x) / 10);
+}
+
+function computeSzondi(seriesSelections, durationMs) {
+  const map = {};
+  FACTORS.forEach(f => { map[f.id] = { likes: 0, dislikes: 0 }; });
+  seriesSelections.forEach(sel => {
+    (sel.likes || []).forEach(id => { if (map[id]) map[id].likes++; });
+    (sel.dislikes || []).forEach(id => { if (map[id]) map[id].dislikes++; });
+  });
+  const charges = FACTORS.map(f => map[f.id].likes + map[f.id].dislikes);
+  const shares = roundShares100(charges.some(x => x > 0) ? charges : FACTORS.map(() => 1));
+  const factors = FACTORS.map((f, i) => {
+    const l = map[f.id].likes, d = map[f.id].dislikes;
+    let state = "0 (открыто / Остаток)";
+    if (l >= 2 && d >= 2) state = "± (амбивалентность)";
+    else if (l >= 2 && d === 0) state = "+ (принятие)";
+    else if (d >= 2 && l === 0) state = "− (отторжение)";
+    else if (l > d) state = "+ (умеренное притяжение)";
+    else if (d > l) state = "− (умеренное напряжение)";
+    else if (l === 1 && d === 1) state = "± (лёгкая двойственность)";
+    return { ...f, likes: l, dislikes: d, charge: l + d, net: l - d, state, share: shares[i] };
+  });
+  const topLike = factors.slice().sort((a, b) => b.likes - a.likes || b.net - a.net)[0];
+  const topDislike = factors.slice().sort((a, b) => b.dislikes - a.dislikes || a.net - b.net)[0];
+  const ambiv = factors.filter(f => f.likes > 0 && f.dislikes > 0);
+  const ms = Math.max(0, Number(durationMs) || 0);
+  return {
+    date: new Date().toISOString(),
+    seriesSelections,
+    factors,
+    topLike: topLike.name,
+    topDislike: topDislike.name,
+    ambivCount: ambiv.length,
+    durationMs: ms,
+    durationClock: typeof PsyTimer !== "undefined" ? PsyTimer.formatClock(ms) : "00:00",
+    durationHuman: typeof PsyTimer !== "undefined" ? PsyTimer.formatHuman(ms) : "0 сек"
+  };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let sIdx = 0;
+  let selections = [];
+  let lastResult = null;
+  const sw = PsyTimer.create({
+    onTick(snap) {
+      $("timerClock").textContent = "⏱ " + snap.clock;
+      $("timerPill").classList.toggle("paused", snap.paused);
+      $("pauseBtn").textContent = snap.paused ? "Продолжить" : "Пауза";
+    }
+  });
+  function show(sec) { ["intro", "quiz", "result"].forEach(k => { $(k).hidden = k !== sec; }); }
+  function readHist() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+  function saveHist(r) { const h = readHist(); h.unshift(r); try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 25))); } catch {} }
+
+  function renderSeries() {
+    show("quiz");
+    const cur = selections[sIdx];
+    $("seriesCounter").textContent = SERIES_TITLES[sIdx];
+    $("qBar").style.width = Math.round(((sIdx + (cur.likes.length === 2 && cur.dislikes.length === 2 ? 1 : 0.3)) / 4) * 100) + "%";
+    if (cur.likes.length < 2) {
+      $("stepHint").textContent = `Шаг 1: выберите 2 наиболее притягательных образа (+) — выбрано ${cur.likes.length}/2`;
+    } else if (cur.dislikes.length < 2) {
+      $("stepHint").textContent = `Шаг 2: выберите 2 наиболее отталкивающих образа (−) — выбрано ${cur.dislikes.length}/2`;
+    } else {
+      $("stepHint").textContent = "Серия заполнена (+2 и −2, остальные 4 — нейтральный Остаток). Можно идти дальше.";
+    }
+    $("prevBtn").disabled = sIdx === 0;
+    $("nextBtn").disabled = !(cur.likes.length === 2 && cur.dislikes.length === 2);
+    $("nextBtn").textContent = sIdx === 3 ? "Показать профиль Сонди →" : "Следующая серия →";
+
+    const orderShift = FACTORS.map((_, i) => FACTORS[(i + sIdx * 3) % FACTORS.length]);
+    const grid = $("masksGrid");
+    grid.innerHTML = orderShift.map((f, idx) => {
+      const isLike = cur.likes.includes(f.id);
+      const isDis = cur.dislikes.includes(f.id);
+      return `<button type="button" class="mask-card ${isLike ? "like" : isDis ? "dislike" : ""}" data-fid="${f.id}">
+        ${isLike ? '<span class="mask-badge like">+ Симпатия</span>' : isDis ? '<span class="mask-badge dislike">− Антипатия</span>' : ""}
+        ${drawMaskSvg(f, sIdx)}
+        <span style="font-size:13px;font-weight:700;color:#dcebe2">Образ #${idx + 1}</span>
+      </button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-fid]").forEach(b => b.addEventListener("click", () => {
+      const fid = b.dataset.fid;
+      if (cur.likes.includes(fid)) { cur.likes = cur.likes.filter(x => x !== fid); }
+      else if (cur.dislikes.includes(fid)) { cur.dislikes = cur.dislikes.filter(x => x !== fid); }
+      else if (cur.likes.length < 2) { cur.likes.push(fid); }
+      else if (cur.dislikes.length < 2) { cur.dislikes.push(fid); }
+      renderSeries();
+    }));
+  }
+
+  function polar(cx, cy, r, deg) { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+  function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
+    const span = eDeg - sDeg;
+    if (span >= 359.99) return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+    const [x1, y1] = polar(cx, cy, rOut, sDeg), [x2, y2] = polar(cx, cy, rOut, eDeg);
+    const [x3, y3] = polar(cx, cy, rIn, eDeg), [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const lg = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+
+  function renderCharts(res) {
+    const cx = 190, cy = 190, rOut = 144, rIn = 82;
+    let angle = 0, parts = [];
+    res.factors.forEach(f => {
+      const sweep = (f.share / 100) * 360;
+      if (sweep > 0.2) {
+        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${f.color}" stroke="#070c0a" stroke-width="2"><title>${esc(f.name)}: ${f.share.toFixed(1)}%</title></path>`);
+        if (sweep >= 22) { const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2); parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#06120c" font-size="11.5" font-weight="800">${Math.round(f.share)}%</text>`); }
+      }
+      angle += sweep;
+    });
+    parts.push(`<text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#a6bdb2" font-size="11">ПРИТЯЖЕНИЕ (+)</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="800">${esc(res.topLike.split(" ")[0])}</text>`);
+    $("pieSvg").innerHTML = parts.join("");
+    $("pieLegend").innerHTML = res.factors.map(f => `<div class="legend-item"><span class="legend-dot" style="background:${f.color}"></span><span>${esc(f.short)}: <strong>+${f.likes}/−${f.dislikes}</strong> (${f.share.toFixed(1)}%)</span></div>`).join("");
+
+    // Diverging bar chart for + vs -
+    const midX = 190, rowH = 36;
+    let bParts = [`<line x1="${midX}" y1="16" x2="${midX}" y2="${16 + 8 * rowH}" stroke="#4b7561" stroke-width="1.5"/>`];
+    bParts.push(`<text x="${midX - 65}" y="12" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">− Отторжение</text>`);
+    bParts.push(`<text x="${midX + 65}" y="12" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">+ Принятие</text>`);
+    res.factors.forEach((f, i) => {
+      const y = 26 + i * rowH;
+      const wL = f.likes * 32, wD = f.dislikes * 32;
+      if (wD) bParts.push(`<rect x="${midX - wD}" y="${y}" width="${wD}" height="18" rx="4" fill="#f87171" opacity=".82"/>`);
+      if (wL) bParts.push(`<rect x="${midX}" y="${y}" width="${wL}" height="18" rx="4" fill="#34d399" opacity=".85"/>`);
+      bParts.push(`<text x="8" y="${y + 13}" fill="#dcebe2" font-size="11.5" font-weight="700">${esc(f.short)}</text>`);
+      bParts.push(`<text x="372" y="${y + 13}" text-anchor="end" fill="#a6bdb2" font-size="11">+${f.likes}/−${f.dislikes}</text>`);
+    });
+    $("balanceSvg").innerHTML = bParts.join("");
+  }
+
+  function renderHist() {
+    const hist = readHist(), box = $("histList");
+    if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
+    box.innerHTML = hist.slice(0, 10).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · + ${esc(h.topLike)} · ⏱ ${esc(h.durationClock)}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
+    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => { const it = hist[Number(b.dataset.oh)]; if (it) renderResult(it, true); }));
+  }
+
+  function renderResult(res, skipSave) {
+    lastResult = res;
+    if (!skipSave) saveHist(res);
+    show("result");
+    $("resSummary").textContent = `Наибольшее притяжение (+): ${res.topLike}. Наибольшее напряжение (−): ${res.topDislike}. Амбивалентных факторов (±): ${res.ambivCount}.`;
+    $("kpiGrid").innerHTML =
+      `<div class="kpi"><div class="lbl">Точка притяжения (+)</div><div class="val" style="font-size:17px;color:#34d399">${esc(res.topLike)}</div><div class="sub">Актуальная опора</div></div>` +
+      `<div class="kpi"><div class="lbl">Зона контраста (−)</div><div class="val" style="font-size:17px;color:#f87171">${esc(res.topDislike)}</div><div class="sub">Отвергаемый импульс</div></div>` +
+      `<div class="kpi"><div class="lbl">Амбивалентность (±)</div><div class="val">${res.ambivCount} из 8</div><div class="sub">Зоны внутреннего диалога</div></div>` +
+      `<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--warn)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(res.durationHuman)}</div></div>`;
+    renderCharts(res);
+    $("factorBars").innerHTML = res.factors.map(f => `<div class="bar-item"><div class="bar-head"><span style="color:${f.color}">${esc(f.name)}</span><span>+${f.likes} / −${f.dislikes} · <strong>${esc(f.state)}</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, f.charge * 25)}%;background:${f.color}"></div></div><div class="bar-desc">${esc(f.desc)}</div></div>`).join("");
+    renderHist();
+  }
+
+  function startSession() {
+    sIdx = 0;
+    selections = [0, 1, 2, 3].map(() => ({ likes: [], dislikes: [] }));
+    sw.start(false);
+    renderSeries();
+  }
+  $("startBtn").addEventListener("click", startSession);
+  $("retakeBtn").addEventListener("click", startSession);
+  $("pauseBtn").addEventListener("click", () => sw.toggle());
+  $("clearSeriesBtn").addEventListener("click", () => { selections[sIdx] = { likes: [], dislikes: [] }; renderSeries(); });
+  $("prevBtn").addEventListener("click", () => { if (sIdx > 0) { sIdx--; renderSeries(); } });
+  $("nextBtn").addEventListener("click", () => {
+    if (sIdx < 3) { sIdx++; renderSeries(); }
+    else { const ms = sw.stop(); renderResult(computeSzondi(selections, ms), false); }
+  });
+
+  function exportVisual(kind) {
+    if (!lastResult || !window.PsyExport) return;
+    const cfg = {
+      filename: "szondi-portraits-" + new Date().toISOString().slice(0, 10),
+      title: "Проективный тест Сонди (8 факторов)",
+      subtitle: `Притяжение (+): ${lastResult.topLike} · Контраст (−): ${lastResult.topDislike} · Время: ${lastResult.durationClock}`,
+      charts: [{ el: "#pieSvg", caption: "Доли заряда 8 факторов (100%)" }, { el: "#balanceSvg", caption: "Баланс + / −" }],
+      metrics: lastResult.factors.map(f => ({ label: f.name, value: `+${f.likes}/−${f.dislikes} · ${f.state}`, pct: Math.min(100, f.charge * 25) })),
+      notes: [`Время прохождения: ${lastResult.durationClock} (${lastResult.durationHuman}).`],
+      disclaimer: "YUGATNEO-ACADEMY · Проективное самонаблюдение. Не является клиническим диагнозом."
+    };
+    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  }
+  function dl(blob, name) { const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  function imp(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { const o = JSON.parse(String(r.result)); const p = o.schema === SCHEMA ? o.result : o; if (!p || !Array.isArray(p.factors)) throw new Error("Неверная схема"); renderResult(p, false); } catch (e) { alert("Ошибка импорта: " + e.message); } };
+    r.readAsText(file);
+  }
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => lastResult && dl(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "szondi-" + new Date().toISOString().slice(0, 10) + ".json"));
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Фактор", "Принятие_+", "Отторжение_-", "Состояние", "Доля_%"]];
+    lastResult.factors.forEach(f => rows.push([f.name, f.likes, f.dislikes, f.state, f.share.toFixed(1)]));
+    rows.push(["Время", lastResult.durationClock, lastResult.durationHuman, "", ""]);
+    dl(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "szondi-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить историю?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
+  const h = readHist();
+  if (h.length) { $("openLastBtn").hidden = false; $("openLastBtn").addEventListener("click", () => renderResult(h[0], true)); }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { FACTORS, computeSzondi, roundShares100 };
+}
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Метафорические ассоциативные карты (МАК — 24 карты) — YUGATNEO-ACADEMY</title>
+<style>
+:root{color-scheme:dark;--bg:#070c0a;--panel:#101915;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--soft:#60a5fa;--warn:#fbbf24;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#142620 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
+main{max-width:1040px;margin:0 auto}
+header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
+nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.18}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
+.notice strong{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.danger{border-color:#7f1d1d;color:#fecaca}
+.timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill.paused{border-color:var(--warn);color:var(--warn)}
+.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.mac-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;cursor:pointer;transition:transform .14s,border-color .15s}
+.mac-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mac-card.picked{border-color:var(--accent);background:#17382b}
+.mac-card svg{width:100%;height:auto;border-radius:10px}
+.mac-title{font-size:12.5px;font-weight:700;color:#eff6f2}
+.spread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0}
+.spread-slot{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.spread-slot svg{width:100%;max-width:220px;margin:0 auto;border-radius:12px}
+.word-pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#1a3629;border:1px solid var(--accent);color:var(--accent);font-size:12.5px;font-weight:700}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 10px;min-height:32px;border-radius:9px;font-size:12px;background:#0e1713}
+.chip.sel{background:#183b2c;border-color:var(--accent);color:#fff}
+input[type=text],textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#0c1410;color:var(--text);font:inherit;font-size:14px}
+textarea{min-height:68px;resize:vertical}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:20px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;max-width:460px;margin:12px auto}
+.chart-box svg{width:100%;height:auto;max-width:360px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.spread-slot,.chart-box,.kpi{background:#fff;color:#111;border-color:#999}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kicker">YUGATNEO-ACADEMY / ПРОЕКТИВНЫЕ МЕТОДИКИ</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Метафорические ассоциативные карты (МАК — 24 карты)</h1>
+  <p>Интерактивная офлайн-колода из 24 художественных метафорических SVG-карт и 24 слов-подсказок. Три проективных расклада (в открытую или вслепую), секундомер сессии и сохранение расклада в PNG/PDF.</p>
+
+  <section id="intro" class="panel">
+    <h2>Сформулируйте запрос и выберите расклад</h2>
+    <p>МАК помогают обойти привычные шаблоны рационализации: вы опираетесь не на «готовое значение» карты, а на собственные ассоциации, образы и чувства.</p>
+    <div style="margin:12px 0">
+      <label for="queryInput" style="display:block;font-weight:700;margin-bottom:6px">Ваш запрос на сессию (необязательно):</label>
+      <input id="queryInput" type="text" placeholder="Например: на что опереться в текущем решении?">
+    </div>
+    <div class="row" style="margin:12px 0">
+      <button id="modeOpenBtn" class="primary" type="button">Выбор в открытую</button>
+      <button id="modeBlindBtn" type="button">Выбор вслепую (рубашкой вверх)</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="spread1Btn" class="primary" type="button">Расклад 1: «Состояние сейчас» (1 карта)</button>
+      <button id="spread3Btn" class="primary" type="button">Расклад 3: «Прошлое → Настоящее → Шаг» (3 карты)</button>
+      <button id="spread4Btn" class="primary" type="button">Расклад 4: «Ресурс · Барьер · Опора · Действие» (4 карты)</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="openLastBtn" type="button" hidden>Открыть последний расклад</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="pickStage" class="panel" hidden>
+    <div class="timer-bar">
+      <strong id="pickHeader"></strong>
+      <span id="timerPill1" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock1">⏱ 00:00</span><button id="pause1" type="button">Пауза</button></span>
+    </div>
+    <div class="row" style="margin-bottom:10px">
+      <button id="randomPickBtn" type="button">Вытянуть случайно</button>
+      <button id="backIntroBtn" type="button">← Сменить расклад</button>
+      <button id="toReflectBtn" class="primary" type="button" disabled>Перейти к разбору карт →</button>
+    </div>
+    <div id="deckGrid" class="deck-grid"></div>
+  </section>
+
+  <section id="reflectStage" class="panel" hidden>
+    <div class="timer-bar">
+      <strong>Разбор выбранных карт</strong>
+      <span id="timerPill2" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock2">⏱ 00:00</span><button id="pause2" type="button">Пауза</button></span>
+    </div>
+    <p>Для каждой карты отметьте эмоциональный отклик и запишите 1–2 мысли: что вы видите на образе и как это связано с вашим запросом.</p>
+    <div id="spreadSlots" class="spread-grid"></div>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button id="backPickBtn" type="button">← К выбору карт</button>
+      <button id="finishMacBtn" class="primary" type="button">Завершить сессию МАК →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2>Итоги проективной сессии МАК</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+    <div id="resultCards" class="spread-grid"></div>
+    <div class="chart-box">
+      <h3>Эмоциональный тон расклада (100%)</h3>
+      <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма тона расклада МАК"></svg>
+      <div id="pieLegend" class="legend"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="retakeBtn" type="button">Новый расклад</button>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">История раскладов МАК</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> метафорические карты — инструмент образной рефлексии и коучинга, не предсказание и не медицинский диагноз. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const DECK = [
+  { id: 1, title: "Маяк в тумане", word: "Ориентир", c1: "#0f292c", c2: "#6ee7b7", motif: "lighthouse" },
+  { id: 2, title: "Воздушный мост", word: "Переход", c1: "#172038", c2: "#60a5fa", motif: "bridge" },
+  { id: 3, title: "Росток сквозь камень", word: "Стойкость", c1: "#1a2618", c2: "#4ade80", motif: "sprout" },
+  { id: 4, title: "Ключ на пороге", word: "Доступ", c1: "#241b14", c2: "#fbbf24", motif: "key" },
+  { id: 5, title: "Компас ветров", word: "Выбор", c1: "#11222b", c2: "#38bdf8", motif: "compass" },
+  { id: 6, title: "Два берега", word: "Граница", c1: "#1d1a2e", c2: "#c084fc", motif: "shores" },
+  { id: 7, title: "Лампа в окне", word: "Тепло", c1: "#281e12", c2: "#f59e0b", motif: "lamp" },
+  { id: 8, title: "Спираль времени", word: "Цикл", c1: "#191c2b", c2: "#818cf8", motif: "spiral" },
+  { id: 9, title: "Парус на горизонте", word: "Свобода", c1: "#102330", c2: "#2dd4bf", motif: "sail" },
+  { id: 10, title: "Корни старого дуба", word: "Опора", c1: "#1d2217", c2: "#a3e635", motif: "roots" },
+  { id: 11, title: "Зеркало воды", word: "Ясность", c1: "#0f202c", c2: "#93c5fd", motif: "mirror" },
+  { id: 12, title: "Лестница к звёздам", word: "Рост", c1: "#16152b", c2: "#e879f9", motif: "stairs" },
+  { id: 13, title: "Очаг и искры", word: "Энергия", c1: "#2a1614", c2: "#fb7185", motif: "fire" },
+  { id: 14, title: "Каменный лабиринт", word: "Поиск", c1: "#1a1f24", c2: "#94a3b8", motif: "maze" },
+  { id: 15, title: "Птица над горами", word: "Масштаб", c1: "#112329", c2: "#6ee7b7", motif: "bird" },
+  { id: 16, title: "Песочные часы", word: "Ритм", c1: "#251e16", c2: "#fcd34d", motif: "hourglass" },
+  { id: 17, title: "Открытая книга", word: "Смысл", c1: "#171e2c", c2: "#60a5fa", motif: "book" },
+  { id: 18, title: "Круги на воде", word: "Отклик", c1: "#0e2426", c2: "#34d399", motif: "ripples" },
+  { id: 19, title: "Зонт под дождём", word: "Защита", c1: "#181d2b", c2: "#a78bfa", motif: "umbrella" },
+  { id: 20, title: "Вершина и облака", word: "Цель", c1: "#14222b", c2: "#bae6fd", motif: "peak" },
+  { id: 21, title: "Узел и нить", word: "Связь", c1: "#241926", c2: "#f472b6", motif: "thread" },
+  { id: 22, title: "Сад в сумерках", word: "Отдых", c1: "#14241c", c2: "#86efac", motif: "garden" },
+  { id: 23, title: "Мост из света", word: "Доверие", c1: "#1f1d13", c2: "#fde047", motif: "beam" },
+  { id: 24, title: "Чистый холст", word: "Начало", c1: "#162124", c2: "#e2e8f0", motif: "canvas" }
+];
+
+const SPREADS = {
+  1: { name: "Состояние сейчас", slots: ["Моё состояние сейчас"] },
+  3: { name: "Прошлое → Настоящее → Шаг", slots: ["Прошлое (истоки)", "Настоящее (точка опоры)", "Следующий шаг"] },
+  4: { name: "Ресурс · Барьер · Опора · Действие", slots: ["Мой ресурс", "Внутренний барьер", "Внешняя опора", "Первое действие"] }
+};
+
+const TONES = [
+  { id: "resource", name: "Ресурс / вдохновение", color: "#6ee7b7" },
+  { id: "calm", name: "Спокойствие / ясность", color: "#60a5fa" },
+  { id: "curious", name: "Любопытство / поиск", color: "#c084fc" },
+  { id: "tension", name: "Напряжение / барьер", color: "#fbbf24" },
+  { id: "UNK", name: "? Остаток (сложно назвать)", color: "#94a3b8" }
+];
+
+const HIST_KEY = "psy_metaphor_cards_v1";
+const SCHEMA = "psy-metaphor-cards-v1";
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+function drawMacCardSvg(card, blind) {
+  if (blind) {
+    return `<svg viewBox="0 0 180 240" aria-hidden="true"><rect width="180" height="240" rx="14" fill="#12211b" stroke="#34614a" stroke-width="3"/><circle cx="90" cy="120" r="44" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="6 5"/><circle cx="90" cy="120" r="18" fill="rgba(110,231,183,.15)" stroke="#6ee7b7" stroke-width="2"/><text x="90" y="126" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="800">?</text></svg>`;
+  }
+  const c = card.c2;
+  const shapes = {
+    lighthouse: `<polygon points="80,190 100,190 95,90 85,90" fill="${c}" opacity=".85"/><circle cx="90" cy="82" r="10" fill="#fff"/><polygon points="90,82 170,56 170,108" fill="${c}" opacity=".25"/>`,
+    bridge: `<path d="M16 156 Q90 96 164 156" fill="none" stroke="${c}" stroke-width="6"/><line x1="16" y1="156" x2="164" y2="156" stroke="${c}" stroke-width="3" opacity=".6"/><path d="M16 184 Q90 172 164 184" fill="none" stroke="#93c5fd" stroke-width="2.5" opacity=".5"/>`,
+    sprout: `<path d="M40 192 L78 164 L118 170 L146 192 Z" fill="#334155"/><path d="M90 174 Q90 120 90 92" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M90 126 Q56 112 60 88 Q82 94 90 126 Z" fill="${c}"/><path d="M90 112 Q124 96 120 74 Q98 82 90 112 Z" fill="${c}" opacity=".82"/>`,
+    key: `<circle cx="90" cy="84" r="24" fill="none" stroke="${c}" stroke-width="6"/><line x1="90" y1="108" x2="90" y2="182" stroke="${c}" stroke-width="6"/><line x1="90" y1="156" x2="112" y2="156" stroke="${c}" stroke-width="6"/><line x1="90" y1="174" x2="106" y2="174" stroke="${c}" stroke-width="6"/>`,
+    compass: `<circle cx="90" cy="120" r="52" fill="none" stroke="${c}" stroke-width="3.5"/><polygon points="90,62 102,120 90,178 78,120" fill="${c}" opacity=".85"/><circle cx="90" cy="120" r="6" fill="#070c0a"/>`,
+    shores: `<path d="M0 170 Q62 146 72 190 L0 240 Z" fill="${c}" opacity=".55"/><path d="M180 170 Q118 146 108 190 L180 240 Z" fill="${c}" opacity=".85"/><circle cx="90" cy="82" r="20" fill="${c}" opacity=".35"/>`,
+    lamp: `<rect x="44" y="64" width="92" height="112" rx="10" fill="none" stroke="${c}" stroke-width="4"/><circle cx="90" cy="120" r="26" fill="${c}" opacity=".45"/><circle cx="90" cy="120" r="10" fill="#fff"/>`,
+    spiral: `<circle cx="90" cy="120" r="54" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="14 6"/><circle cx="90" cy="120" r="36" fill="none" stroke="${c}" stroke-width="3.5"/><circle cx="90" cy="120" r="18" fill="none" stroke="${c}" stroke-width="4"/><circle cx="90" cy="120" r="5" fill="${c}"/>`,
+    sail: `<polygon points="90,56 90,162 142,162" fill="${c}" opacity=".85"/><polygon points="84,78 84,162 48,162" fill="${c}" opacity=".45"/><path d="M36 172 H144 L130 192 H50 Z" fill="${c}"/>`,
+    roots: `<line x1="90" y1="68" x2="90" y2="132" stroke="${c}" stroke-width="8"/><circle cx="90" cy="64" r="32" fill="${c}" opacity=".35"/><path d="M90 132 Q64 156 42 192 M90 132 Q90 164 84 198 M90 132 Q118 158 140 192" fill="none" stroke="${c}" stroke-width="4"/>`,
+    mirror: `<circle cx="90" cy="84" r="24" fill="${c}" opacity=".85"/><line x1="20" y1="132" x2="160" y2="132" stroke="${c}" stroke-width="2.5"/><ellipse cx="90" cy="166" rx="28" ry="12" fill="${c}" opacity=".32"/>`,
+    stairs: `<path d="M32 196 H62 V166 H92 V136 H122 V106 H152" fill="none" stroke="${c}" stroke-width="5"/><circle cx="132" cy="64" r="8" fill="#fff"/><circle cx="64" cy="72" r="4" fill="${c}"/>`,
+    fire: `<path d="M90 64 Q124 114 114 158 Q90 184 66 158 Q56 114 90 64 Z" fill="${c}" opacity=".82"/><path d="M90 104 Q106 132 100 154 Q90 166 80 154 Q74 132 90 104 Z" fill="#fef08a"/>`,
+    maze: `<rect x="34" y="64" width="112" height="112" fill="none" stroke="${c}" stroke-width="4"/><rect x="54" y="84" width="72" height="72" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="54 18"/><rect x="74" y="104" width="32" height="32" fill="none" stroke="${c}" stroke-width="4"/>`,
+    bird: `<path d="M22 196 L78 118 L122 162 L156 124 L172 196 Z" fill="${c}" opacity=".35"/><path d="M58 84 Q80 62 92 84 Q104 62 126 84" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+    hourglass: `<polygon points="50,62 130,62 90,120" fill="${c}" opacity=".35" stroke="${c}" stroke-width="4"/><polygon points="90,120 130,178 50,178" fill="${c}" opacity=".75" stroke="${c}" stroke-width="4"/>`,
+    book: `<path d="M32 82 Q60 72 90 88 Q120 72 148 82 V168 Q120 158 90 174 Q60 158 32 168 Z" fill="none" stroke="${c}" stroke-width="4.5"/><line x1="90" y1="88" x2="90" y2="174" stroke="${c}" stroke-width="3.5"/>`,
+    ripples: `<ellipse cx="90" cy="130" rx="64" ry="26" fill="none" stroke="${c}" stroke-width="2.5" opacity=".4"/><ellipse cx="90" cy="130" rx="42" ry="17" fill="none" stroke="${c}" stroke-width="3" opacity=".7"/><ellipse cx="90" cy="130" rx="18" ry="8" fill="${c}"/>`,
+    umbrella: `<path d="M36 124 A54 54 0 0 1 144 124 Z" fill="${c}" opacity=".75"/><path d="M90 124 V178 Q90 190 78 188" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+    peak: `<polygon points="24,188 90,68 156,188" fill="${c}" opacity=".4" stroke="${c}" stroke-width="4"/><polygon points="68,108 90,68 112,108 98,100 90,112 82,100" fill="#fff" opacity=".85"/>`,
+    thread: `<path d="M26 164 C64 60, 116 184, 154 78" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="90" cy="122" r="14" fill="none" stroke="${c}" stroke-width="4"/>`,
+    garden: `<circle cx="64" cy="126" r="24" fill="${c}" opacity=".45"/><circle cx="112" cy="118" r="28" fill="${c}" opacity=".65"/><circle cx="88" cy="144" r="22" fill="${c}" opacity=".85"/><line x1="30" y1="186" x2="150" y2="186" stroke="${c}" stroke-width="3"/>`,
+    beam: `<polygon points="90,34 38,200 142,200" fill="${c}" opacity=".28"/><circle cx="90" cy="64" r="14" fill="${c}"/>`,
+    canvas: `<rect x="40" y="54" width="100" height="124" rx="6" fill="rgba(255,255,255,.06)" stroke="${c}" stroke-width="4" stroke-dasharray="8 6"/><circle cx="90" cy="116" r="10" fill="${c}"/>`
+  };
+  return `<svg viewBox="0 0 180 240" aria-hidden="true"><rect width="180" height="240" rx="14" fill="${card.c1}" stroke="${c}" stroke-width="2.5"/>${shapes[card.motif] || ""}<text x="90" y="222" text-anchor="middle" fill="${c}" font-size="13" font-weight="700">${esc(card.word)}</text></svg>`;
+}
+
+function roundShares100(weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!sum) return weights.map(() => 0);
+  const exact = weights.map(w => (w / sum) * 1000);
+  const fl = exact.map(Math.floor);
+  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
+  exact.map((e, i) => ({ i, frac: e - fl[i] })).sort((a, b) => b.frac - a.frac || a.i - b.i).slice(0, rem).forEach(o => fl[o.i]++);
+  return fl.map(x => Math.round(x) / 10);
+}
+
+function computeMacResult(query, spreadSize, blind, items, durationMs) {
+  const counts = {}; TONES.forEach(t => counts[t.id] = 0);
+  let unkCount = 0;
+  items.forEach(it => {
+    const t = it.tone || "UNK";
+    counts[t] = (counts[t] || 0) + 1;
+    if (t === "UNK") unkCount++;
+  });
+  const shares = roundShares100(TONES.map(t => counts[t.id]));
+  const tones = TONES.map((t, i) => ({ ...t, count: counts[t.id], share: shares[i] }));
+  const topTone = tones.slice().sort((a, b) => b.count - a.count)[0];
+  const ms = Math.max(0, Number(durationMs) || 0);
+  return {
+    date: new Date().toISOString(),
+    query: query || "Свободный запрос",
+    spreadSize,
+    spreadName: SPREADS[spreadSize].name,
+    blind,
+    items,
+    tones,
+    unkCount,
+    topTone: topTone.name,
+    durationMs: ms,
+    durationClock: typeof PsyTimer !== "undefined" ? PsyTimer.formatClock(ms) : "00:00",
+    durationHuman: typeof PsyTimer !== "undefined" ? PsyTimer.formatHuman(ms) : "0 сек"
+  };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let blindMode = false, spreadSize = 3, pickedIds = [], reflectItems = [], lastResult = null;
+  const sw = PsyTimer.create({
+    onTick(snap) {
+      ["1", "2"].forEach(n => {
+        if ($("clock" + n)) $("clock" + n).textContent = "⏱ " + snap.clock;
+        if ($("timerPill" + n)) $("timerPill" + n).classList.toggle("paused", snap.paused);
+        if ($("pause" + n)) $("pause" + n).textContent = snap.paused ? "Продолжить" : "Пауза";
+      });
+    }
+  });
+  function show(sec) { ["intro", "pickStage", "reflectStage", "result"].forEach(k => { $(k).hidden = k !== sec; }); }
+  function readHist() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+  function saveHist(r) { const h = readHist(); h.unshift(r); try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 25))); } catch {} }
+
+  function renderDeck() {
+    show("pickStage");
+    $("pickHeader").textContent = `${SPREADS[spreadSize].name} · Выбрано ${pickedIds.length} из ${spreadSize} (${blindMode ? "вслепую" : "в открытую"})`;
+    $("toReflectBtn").disabled = pickedIds.length !== spreadSize;
+    const grid = $("deckGrid");
+    grid.innerHTML = DECK.map(c => {
+      const idx = pickedIds.indexOf(c.id);
+      return `<button type="button" class="mac-card ${idx !== -1 ? "picked" : ""}" data-cid="${c.id}">
+        ${drawMacCardSvg(c, blindMode && idx === -1)}
+        <span class="mac-title">${blindMode && idx === -1 ? `Карта #${c.id}` : esc(c.title)}</span>
+        ${idx !== -1 ? `<span class="word-pill">#${idx + 1} · ${esc(SPREADS[spreadSize].slots[idx])}</span>` : ""}
+      </button>`;
+    }).join("");
+    grid.querySelectorAll("[data-cid]").forEach(b => b.addEventListener("click", () => {
+      const id = Number(b.dataset.cid);
+      const pos = pickedIds.indexOf(id);
+      if (pos !== -1) pickedIds.splice(pos, 1);
+      else if (pickedIds.length < spreadSize) pickedIds.push(id);
+      renderDeck();
+    }));
+  }
+
+  function renderReflect() {
+    show("reflectStage");
+    const slots = SPREADS[spreadSize].slots;
+    const host = $("spreadSlots");
+    host.innerHTML = reflectItems.map((it, i) => {
+      const card = DECK.find(c => c.id === it.cardId);
+      return `<div class="spread-slot">
+        <div class="row" style="justify-content:space-between"><strong>${i + 1}. ${esc(slots[i])}</strong><span class="word-pill">${esc(card.word)}</span></div>
+        ${drawMacCardSvg(card, false)}
+        <div style="text-align:center;font-weight:700">${esc(card.title)}</div>
+        <div class="chip-row">${TONES.map(t => `<button type="button" class="chip ${it.tone === t.id ? "sel" : ""}" data-tone="${i}:${t.id}">${esc(t.name)}</button>`).join("")}</div>
+        <textarea data-note="${i}" placeholder="Какие мысли, чувства или шаги подсказывает эта карта?">${esc(it.note)}</textarea>
+      </div>`;
+    }).join("");
+    host.querySelectorAll("[data-tone]").forEach(b => b.addEventListener("click", () => {
+      const [i, tid] = b.dataset.tone.split(":");
+      reflectItems[Number(i)].tone = tid;
+      renderReflect();
+    }));
+    host.querySelectorAll("[data-note]").forEach(ta => ta.addEventListener("input", () => {
+      reflectItems[Number(ta.dataset.note)].note = ta.value;
+    }));
+  }
+
+  function polar(cx, cy, r, deg) { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+  function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
+    const span = eDeg - sDeg;
+    if (span >= 359.99) return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+    const [x1, y1] = polar(cx, cy, rOut, sDeg), [x2, y2] = polar(cx, cy, rOut, eDeg);
+    const [x3, y3] = polar(cx, cy, rIn, eDeg), [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const lg = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+
+  function renderHist() {
+    const hist = readHist(), box = $("histList");
+    if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
+    box.innerHTML = hist.slice(0, 10).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · ${esc(h.spreadName)} · ⏱ ${esc(h.durationClock)}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
+    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => { const it = hist[Number(b.dataset.oh)]; if (it) renderResult(it, true); }));
+  }
+
+  function renderResult(res, skipSave) {
+    lastResult = res;
+    if (!skipSave) saveHist(res);
+    show("result");
+    $("resSummary").textContent = `Запрос: «${res.query}». Расклад «${res.spreadName}» (${res.blind ? "вслепую" : "в открытую"}). Преобладающий отклик: ${res.topTone}.`;
+    $("kpiGrid").innerHTML =
+      `<div class="kpi"><div class="lbl">Расклад</div><div class="val" style="font-size:17px;color:var(--accent)">${esc(res.spreadName)}</div><div class="sub">${res.spreadSize} карт(ы)</div></div>` +
+      `<div class="kpi"><div class="lbl">Ведущий тон</div><div class="val" style="font-size:17px;color:var(--soft)">${esc(res.topTone)}</div><div class="sub">Эмоциональный фокус</div></div>` +
+      `<div class="kpi"><div class="lbl">Время сессии</div><div class="val" style="color:var(--warn)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(res.durationHuman)}</div></div>`;
+
+    $("resultCards").innerHTML = res.items.map((it, i) => {
+      const card = DECK.find(c => c.id === it.cardId) || DECK[0];
+      const tone = TONES.find(t => t.id === it.tone) || TONES[4];
+      return `<div class="spread-slot">
+        <div class="row" style="justify-content:space-between"><strong>${i + 1}. ${esc(it.slot)}</strong><span class="word-pill">${esc(card.word)}</span></div>
+        ${drawMacCardSvg(card, false)}
+        <div><strong>${esc(card.title)}</strong> · <span style="color:${tone.color}">${esc(tone.name)}</span></div>
+        <div style="font-size:13.5px;color:#d6e7de">${it.note ? esc(it.note) : "<em>Заметка не добавлена</em>"}</div>
+      </div>`;
+    }).join("");
+
+    const cx = 190, cy = 190, rOut = 140, rIn = 80;
+    let angle = 0, parts = [];
+    res.tones.forEach(t => {
+      const sweep = (t.share / 100) * 360;
+      if (sweep > 0.2) parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${t.color}" stroke="#070c0a" stroke-width="2.5"><title>${esc(t.name)}: ${t.share.toFixed(1)}%</title></path>`);
+      angle += sweep;
+    });
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#a6bdb2" font-size="11">ТОН МАК</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">${esc(res.topTone.split(" ")[0])}</text>`);
+    $("pieSvg").innerHTML = parts.join("");
+    $("pieLegend").innerHTML = res.tones.filter(t => t.count > 0).map(t => `<div class="legend-item"><span class="legend-dot" style="background:${t.color}"></span><span>${esc(t.name)}: <strong>${t.share.toFixed(1)}%</strong></span></div>`).join("");
+    renderHist();
+  }
+
+  function startSpread(sz) {
+    spreadSize = sz;
+    pickedIds = [];
+    sw.start(false);
+    renderDeck();
+  }
+  $("modeOpenBtn").addEventListener("click", () => { blindMode = false; $("modeOpenBtn").className = "primary"; $("modeBlindBtn").className = ""; });
+  $("modeBlindBtn").addEventListener("click", () => { blindMode = true; $("modeBlindBtn").className = "primary"; $("modeOpenBtn").className = ""; });
+  $("spread1Btn").addEventListener("click", () => startSpread(1));
+  $("spread3Btn").addEventListener("click", () => startSpread(3));
+  $("spread4Btn").addEventListener("click", () => startSpread(4));
+  $("pause1").addEventListener("click", () => sw.toggle());
+  $("pause2").addEventListener("click", () => sw.toggle());
+  $("backIntroBtn").addEventListener("click", () => { sw.reset(0); show("intro"); });
+  $("randomPickBtn").addEventListener("click", () => {
+    const pool = DECK.map(c => c.id);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    pickedIds = pool.slice(0, spreadSize);
+    renderDeck();
+  });
+  $("toReflectBtn").addEventListener("click", () => {
+    const slots = SPREADS[spreadSize].slots;
+    reflectItems = pickedIds.map((id, i) => ({ cardId: id, slot: slots[i], tone: "resource", note: "" }));
+    renderReflect();
+  });
+  $("backPickBtn").addEventListener("click", renderDeck);
+  $("finishMacBtn").addEventListener("click", () => {
+    const ms = sw.stop();
+    renderResult(computeMacResult($("queryInput").value.trim(), spreadSize, blindMode, reflectItems, ms), false);
+  });
+  $("retakeBtn").addEventListener("click", () => { sw.reset(0); show("intro"); });
+
+  function exportVisual(kind) {
+    if (!lastResult || !window.PsyExport) return;
+    const cfg = {
+      filename: "metaphor-cards-" + new Date().toISOString().slice(0, 10),
+      title: "Метафорические ассоциативные карты (МАК)",
+      subtitle: `${lastResult.spreadName} · Запрос: ${lastResult.query} · Время: ${lastResult.durationClock}`,
+      charts: [{ el: "#pieSvg", caption: "Эмоциональный тон расклада (100%)" }],
+      metrics: lastResult.items.map((it, i) => {
+        const c = DECK.find(x => x.id === it.cardId) || DECK[0];
+        return { label: `${i + 1}. ${it.slot}: ${c.title} (${c.word})`, value: it.note ? it.note.slice(0, 60) : "Без заметки", pct: 100 };
+      }),
+      notes: [`Время сессии МАК: ${lastResult.durationClock} (${lastResult.durationHuman}).`],
+      disclaimer: "YUGATNEO-ACADEMY · МАК для саморефлексии. Не является гаданием или медицинским диагнозом."
+    };
+    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  }
+  function dl(blob, name) { const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  function imp(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { const o = JSON.parse(String(r.result)); const p = o.schema === SCHEMA ? o.result : o; if (!p || !Array.isArray(p.items)) throw new Error("Неверная схема"); renderResult(p, false); } catch (e) { alert("Ошибка импорта: " + e.message); } };
+    r.readAsText(file);
+  }
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => lastResult && dl(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "metaphor-cards-" + new Date().toISOString().slice(0, 10) + ".json"));
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Позиция", "Карта", "Слово", "Тон", "Заметка"]];
+    lastResult.items.forEach(it => { const c = DECK.find(x => x.id === it.cardId) || DECK[0]; rows.push([it.slot, c.title, c.word, it.tone, (it.note || "").replace(/;/g, ",")]); });
+    rows.push(["Время", lastResult.durationClock, lastResult.durationHuman, "", ""]);
+    dl(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "metaphor-cards-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить историю?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
+  const h = readHist();
+  if (h.length) { $("openLastBtn").hidden = false; $("openLastBtn").addEventListener("click", () => renderResult(h[0], true)); }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { DECK, SPREADS, TONES, computeMacResult, roundShares100 };
+}
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

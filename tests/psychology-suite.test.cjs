@@ -943,3 +943,171 @@ test("Wave 5: top methodologies menu + bottom Ambivalent Solipsism spoiler on in
     assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `wheel-nav includes ${slug}`);
   }
 });
+
+test("Wave 6: universal stopwatch (psy-timer.js), IQ test (32 items + Raven matrices), Susan Dellinger & 5 new projective methodologies", () => {
+  // 1. PsyTimer unit tests
+  const timerSrc = read("assets/psy-timer.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(timerSrc), "psy-timer.js is strictly offline");
+  const PsyTimer = require(path.join(ROOT, "assets/psy-timer.js"));
+  assert.equal(PsyTimer.formatClock(0), "00:00");
+  assert.equal(PsyTimer.formatClock(134000), "02:14");
+  assert.equal(PsyTimer.formatClock(3665000), "1:01:05");
+  assert.equal(PsyTimer.formatHuman(134000), "2 мин 14 сек");
+  assert.match(PsyTimer.formatPace(60000, 10), /6\.0 сек/);
+
+  let fakeNow = 1000;
+  const sw = PsyTimer.create({ now: () => fakeNow });
+  sw.start(false);
+  fakeNow += 5000;
+  assert.equal(sw.getElapsedMs(), 5000, "stopwatch tracks elapsed ms");
+  sw.pause();
+  fakeNow += 10000;
+  assert.equal(sw.getElapsedMs(), 5000, "stopwatch freezes while paused");
+  sw.resume();
+  fakeNow += 3000;
+  const finalMs = sw.stop();
+  assert.equal(finalMs, 8000, "stopwatch resumes and stops accurately");
+  sw.reset(0);
+  assert.equal(sw.getElapsedMs(), 0, "stopwatch resets to 0");
+
+  // 2. psy-engine.js native stopwatch integration
+  const engSrc = read("assets/psy-engine.js");
+  assert.ok(engSrc.includes("quizTimerPill") && engSrc.includes("Время прохождения"), "psy-engine.js integrates native stopwatch");
+
+  // 3. Evaluate inline logic of each of the 7 new pages
+  const loadPageExports = (rel) => {
+    const html = read(rel);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(html), `${rel} has zero network/external URLs`);
+    assert.match(html, /assets\/psy-timer\.js/, `${rel} links psy-timer.js`);
+    assert.match(html, /assets\/psy-export\.js/, `${rel} links psy-export.js`);
+    assert.match(html, /assets\/psy-menu\.js/, `${rel} links psy-menu.js`);
+    assert.ok(html.includes("Reality = Model + Residual"), `${rel} includes Reality = Model + Residual`);
+    assert.ok(html.includes("UNKNOWN != ABSENT"), `${rel} includes UNKNOWN != ABSENT`);
+    assert.ok(html.includes("Другой — реален"), `${rel} includes Другой — реален`);
+    const scripts = [...html.matchAll(/<script(?:\s+[^>]*)?>([\s\S]*?)<\/script>/gi)]
+      .map(m => m[1])
+      .filter(s => s.trim().length > 0);
+    assert.ok(scripts.length >= 1, `${rel} has inline script`);
+    const code = scripts[scripts.length - 1];
+    new vm.Script(code, { filename: rel });
+    const mod = { exports: {} };
+    vm.runInNewContext(code, { module: mod, exports: mod.exports, PsyTimer, window: { PsyTimer }, console, Math, Date, Array, Object, Number, String, JSON });
+    return { html, exp: mod.exports };
+  };
+
+  // 3a. IQ test (32 verified items + Raven SVG matrices)
+  const { exp: iqExp } = loadPageExports("psychology/iq-test/index.html");
+  assert.equal(iqExp.DOMAINS.length, 4, "IQ test has 4 cognitive domains");
+  assert.equal(iqExp.QUESTIONS.length, 32, "IQ test has 32 questions");
+  assert.equal(iqExp.QUESTIONS.filter(q => q.express).length, 16, "IQ test has 16 express questions");
+  for (const dom of iqExp.DOMAINS) {
+    assert.equal(iqExp.QUESTIONS.filter(q => q.domain === dom.id).length, 8, `IQ domain ${dom.id} has 8 questions`);
+  }
+  for (const q of iqExp.QUESTIONS) {
+    const optCount = q.svgOptions ? q.svgOptions.length : q.options.length;
+    assert.equal(optCount, 4, `IQ ${q.id} has 4 options`);
+    assert.ok(q.ans >= 0 && q.ans < 4, `IQ ${q.id} has valid ans index`);
+    assert.ok(q.exp && q.exp.length > 10, `IQ ${q.id} has explanation`);
+    if (q.domain === "matrix") {
+      assert.equal(q.matrix.length, 8, `IQ matrix ${q.id} has 8 cells (3x3 minus ?)`);
+      assert.equal(q.svgOptions.length, 4, `IQ matrix ${q.id} has 4 SVG options`);
+    }
+  }
+  const iqAllRight = iqExp.computeIqResult(iqExp.QUESTIONS, iqExp.QUESTIONS.map(q => q.ans), 420000, "full");
+  const iqHalf = iqExp.computeIqResult(iqExp.QUESTIONS, iqExp.QUESTIONS.map((q, i) => i % 2 === 0 ? q.ans : (q.ans + 1) % 4), 300000, "full");
+  const iqAllSkip = iqExp.computeIqResult(iqExp.QUESTIONS, new Array(32).fill(null), 15000, "full");
+  assert.equal(iqAllRight.iq, 145, "all right yields IQ 145");
+  assert.equal(iqAllRight.correct, 32);
+  assert.equal(iqAllRight.durationClock, "07:00");
+  assert.ok(iqHalf.iq >= 95 && iqHalf.iq <= 112, `half right yields average IQ range, got ${iqHalf.iq}`);
+  assert.equal(iqAllSkip.iq, 70, "all skipped yields base floor IQ 70");
+  assert.equal(iqAllSkip.skipped, 32, "all skipped recorded in Residual");
+  assert.equal(Math.round(iqAllRight.domains.reduce((a, d) => a + d.share, 0) * 10) / 10, 100, "IQ pie shares sum to 100%");
+
+  // 3b. Susan Dellinger
+  const { exp: delExp } = loadPageExports("psychology/susan-dellinger/index.html");
+  assert.equal(delExp.SHAPES.length, 5);
+  assert.equal(delExp.ITEMS.length, 15);
+  const delQuick = delExp.computeDellingerResult(["triangle", "zigzag", "square", "circle", "rectangle"], "quick", null, { totalMs: 65000 });
+  assert.equal(delQuick.leadId, "triangle");
+  assert.equal(delQuick.shadowId, "rectangle");
+  assert.equal(delQuick.durationClock, "01:05");
+  assert.equal(Math.round(delQuick.scales.reduce((a, s) => a + s.share, 0) * 10) / 10, 100, "Dellinger quick shares sum to 100%");
+  const delFull = delExp.computeDellingerResult(["square", "circle", "triangle", "zigzag", "rectangle"], "full", new Array(15).fill(0), { totalMs: 120000, stage1Ms: 40000, stage2Ms: 80000 });
+  assert.equal(delFull.unkCount, 15, "Dellinger tracks all Residual items in full mode");
+
+  // 3c. 5 new projective methodologies
+  const { exp: rorExp } = loadPageExports("psychology/rorschach-inkblots/index.html");
+  assert.equal(rorExp.CARDS.length, 10);
+  const rorRes = rorExp.computeRorschach(rorExp.CARDS.map((c, i) => ({ cardId: c.id, loc: i === 9 ? "UNK" : "W", det: "M", theme: "animal", assoc: "птица", cardMs: 5000 })), 50000);
+  assert.equal(rorRes.unkCount, 1);
+  assert.equal(rorRes.durationClock, "00:50");
+  assert.equal(Math.round(rorRes.dets.reduce((a, d) => a + d.share, 0) * 10) / 10, 100);
+
+  const { exp: tatExp } = loadPageExports("psychology/tat-stories/index.html");
+  assert.equal(tatExp.SCENES.length, 8);
+  const tatRes = tatExp.computeTat(tatExp.SCENES.map((s, i) => ({ sceneId: s.id, motive: i === 7 ? "UNK" : "achieve", outcome: "active", story: "шаг вперёд" })), 95000);
+  assert.equal(tatRes.unkCount, 1);
+  assert.equal(tatRes.durationClock, "01:35");
+  assert.equal(Math.round(tatRes.motives.reduce((a, m) => a + m.share, 0) * 10) / 10, 100);
+
+  const { exp: szExp } = loadPageExports("psychology/szondi-portraits/index.html");
+  assert.equal(szExp.FACTORS.length, 8);
+  const szRes = szExp.computeSzondi([
+    { likes: ["h", "d"], dislikes: ["s", "e"] },
+    { likes: ["h", "p"], dislikes: ["s", "k"] },
+    { likes: ["d", "m"], dislikes: ["e", "k"] },
+    { likes: ["h", "d"], dislikes: ["s", "hy"] }
+  ], 88000);
+  assert.equal(szRes.durationClock, "01:28");
+  assert.equal(Math.round(szRes.factors.reduce((a, f) => a + f.share, 0) * 10) / 10, 100);
+
+  const { exp: macExp } = loadPageExports("psychology/metaphor-cards/index.html");
+  assert.equal(macExp.DECK.length, 24);
+  const macRes = macExp.computeMacResult("Опора", 3, false, [
+    { cardId: 1, slot: "Прошлое", tone: "calm", note: "ясность" },
+    { cardId: 2, slot: "Настоящее", tone: "resource", note: "мост" },
+    { cardId: 3, slot: "Шаг", tone: "UNK", note: "" }
+  ], 112000);
+  assert.equal(macRes.unkCount, 1);
+  assert.equal(macRes.durationClock, "01:52");
+  assert.equal(Math.round(macRes.tones.reduce((a, t) => a + t.share, 0) * 10) / 10, 100);
+
+  const { exp: ctExp } = loadPageExports("psychology/cactus-tree-test/index.html");
+  const ctRes = ctExp.computeCactusTree("cactus", { c1: "yes", c3: "yes", c5: "no", c6: "unk" }, "спокойный", "data:image/png;base64,", { totalMs: 140000, drawMs: 90000 });
+  assert.equal(ctRes.durationClock, "02:20");
+  assert.equal(Math.round(ctRes.themes.reduce((a, t) => a + t.share, 0) * 10) / 10, 100);
+
+  // 4. Wiring across index.html, psy-menu.js, psychology/index.html, profile-hub.html, qa.html, wheel-nav.js, README.md
+  const rootIndex = read("index.html");
+  assert.ok(rootIndex.includes(".split(/\\s+/)"), "index.html filter splits categories by whitespace regex");
+  assert.ok(rootIndex.includes('data-cat="projective"'), "index.html exposes Projective methodologies filter chip");
+
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const menuSrc = read("assets/psy-menu.js");
+  assert.ok(menuSrc.includes("assets/psy-timer.js"), "psy-menu.js loads psy-timer.js auto-stopwatch for legacy pages");
+  const catalog = read("psychology/index.html");
+  const profileHub = read("psychology/profile-hub.html");
+  const qaHtml = read("psychology/qa.html");
+  const readme = read("README.md");
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+
+  const newSlugs = [
+    "iq-test",
+    "susan-dellinger",
+    "rorschach-inkblots",
+    "tat-stories",
+    "szondi-portraits",
+    "metaphor-cards",
+    "cactus-tree-test"
+  ];
+  for (const slug of newSlugs) {
+    assert.ok(rootIndex.includes(`./psychology/${slug}/`), `index.html links ${slug}`);
+    assert.ok(catalog.includes(`./${slug}/`), `psychology/index.html links ${slug}`);
+    assert.ok(profileHub.includes(`./${slug}/`), `profile-hub.html tracks ${slug}`);
+    assert.ok(qaHtml.includes(`./${slug}/`), `qa.html lists ${slug}`);
+    assert.ok(readme.includes(`psychology/${slug}/`), `README.md documents ${slug}`);
+    assert.ok(menu.MENU_SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `psy-menu includes ${slug}`);
+    assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `wheel-nav includes ${slug}`);
+  }
+});

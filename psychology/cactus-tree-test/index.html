@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Проективный тест «Кактус» и «Дерево Коха» — YUGATNEO-ACADEMY</title>
+<style>
+:root{color-scheme:dark;--bg:#070c0a;--panel:#101915;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--soft:#60a5fa;--warn:#fbbf24;--danger:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#142620 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
+main{max-width:1040px;margin:0 auto}
+header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
+nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px);line-height:1.18}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
+.notice strong{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.danger{border-color:#7f1d1d;color:#fecaca}
+.timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill.paused{border-color:var(--warn);color:var(--warn)}
+.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.canvas-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.swatch{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid #2d4f3d}
+.swatch.active{border-color:#fff;transform:scale(1.12)}
+.canvas-wrap{background:#f7f8f5;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin:10px 0;touch-action:none}
+#drawCanvas{display:block;width:100%;height:auto;cursor:crosshair}
+.feat-list{display:grid;gap:9px;margin:12px 0}
+.feat-row{padding:11px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.feat-row .f-lbl{flex:1;min-width:220px;font-size:14px;color:#eaf5ef}
+.tri-btns{display:flex;gap:6px}
+.tri{min-height:34px;padding:5px 11px;font-size:12.5px;border-radius:9px}
+.tri.sel-yes{background:#183b2c;border-color:var(--accent);color:#fff}
+.tri.sel-no{background:#2d1a1f;border-color:#f87171;color:#fecaca}
+.tri.sel-unk{background:#1f2833;border-color:#94a3b8;color:#e2e8f0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:20px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg,.chart-box img{width:100%;height:auto;max-width:380px;border-radius:10px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.bars{display:grid;gap:9px;margin:12px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:6px 0;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted)}
+textarea{width:100%;min-height:66px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1410;color:var(--text);font:inherit;font-size:14px}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.kpi{background:#fff;color:#111;border-color:#999}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kicker">YUGATNEO-ACADEMY / ПРОЕКТИВНЫЕ МЕТОДИКИ</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Проективный тест «Кактус» и «Дерево Коха»</h1>
+  <p>Графическая проективная методика со встроенным интерактивным холстом для рисования и структурированным протоколом самонаблюдения. Секундомер фиксирует время рисования и общего прохождения.</p>
+
+  <section id="intro" class="panel">
+    <h2>Выберите графический сюжет</h2>
+    <p>Нарисуйте «Кактус» (по М. Панфиловой) или «Дерево» (тест К. Коха) прямо на экране — мышью, стилусом или пальцем — либо выполните рисунок на бумаге и отметьте признаки в протоколе. Художественное мастерство не имеет значения.</p>
+    <div class="notice"><strong>Принцип Остатка (UNKNOWN != ABSENT):</strong> для каждого признака доступны 3 состояния — «Да (есть)», «Нет (отсутствует)» и «? Остаток (неясно / не оценивалось)». Рисунок и протокол хранятся только локально.</div>
+    <div class="row" style="margin-top:14px">
+      <button id="startCactusBtn" class="primary" type="button">Нарисовать «Кактус»</button>
+      <button id="startTreeBtn" class="primary" type="button">Нарисовать «Дерево Коха»</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний протокол</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="drawStage" class="panel" hidden>
+    <div class="timer-bar">
+      <strong id="drawTitle">Этап 1: Нарисуйте «Кактус» так, как вы его представляете</strong>
+      <span id="timerPill1" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock1">⏱ 00:00</span><button id="pause1" type="button">Пауза</button></span>
+    </div>
+    <div class="canvas-tools">
+      <span style="font-size:13px;color:var(--muted)">Цвет:</span>
+      <div id="swatches" class="row" style="gap:6px"></div>
+      <label style="font-size:13px;color:var(--muted);margin-left:8px">Толщина: <input id="brushSize" type="range" min="2" max="16" value="4" style="vertical-align:middle"></label>
+      <button id="eraserBtn" type="button" style="min-height:34px;padding:4px 11px;font-size:13px">Ластик</button>
+      <button id="undoBtn" type="button" style="min-height:34px;padding:4px 11px;font-size:13px">Отменить штрих</button>
+      <button id="clearCanvasBtn" type="button" style="min-height:34px;padding:4px 11px;font-size:13px">Очистить лист</button>
+    </div>
+    <div class="canvas-wrap"><canvas id="drawCanvas" width="760" height="460"></canvas></div>
+    <div class="row" style="justify-content:space-between">
+      <button id="backIntroBtn" type="button">← Сменить сюжет</button>
+      <button id="toProtocolBtn" class="primary" type="button">Перейти к анализу рисунка →</button>
+    </div>
+  </section>
+
+  <section id="protoStage" class="panel" hidden>
+    <div class="timer-bar">
+      <strong id="protoTitle">Этап 2: Протокол наблюдения признаков рисунка</strong>
+      <span id="timerPill2" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock2">⏱ 00:00</span><button id="pause2" type="button">Пауза</button></span>
+    </div>
+    <p>Посмотрите на ваш рисунок (на экране или на бумаге) и честно отметьте наблюдаемые детали. Если сомневаетесь — оставьте «? Остаток».</p>
+    <div id="featList" class="feat-list"></div>
+    <div style="margin-top:12px">
+      <label for="moodNote" style="display:block;font-weight:700;margin-bottom:6px">Как чувствует себя ваш Кактус / Дерево? (1–2 фразы, необязательно)</label>
+      <textarea id="moodNote" placeholder="Какой у него характер, чего ему хватает или не хватает прямо сейчас?"></textarea>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button id="backDrawBtn" type="button">← Вернуться к холсту</button>
+      <button id="finishProtoBtn" class="primary" type="button">Завершить и получить профиль →</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2>Проективный профиль рисунка</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Ваш рисунок</h3>
+        <img id="resDrawingImg" alt="Сохранённый проективный рисунок">
+      </div>
+      <div class="chart-box">
+        <h3>Доли выраженных тем (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма тем рисунка"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+    </div>
+
+    <h3>Расшифровка тематических осей</h3>
+    <div id="themeBars" class="bars"></div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG-отчёт</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF-отчёт</button>
+      <button id="expDrawBtn" type="button">Скачать только рисунок (.png)</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="retakeBtn" type="button">Нарисовать заново</button>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">Локальная история рисунков</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> графический протокол самонаблюдения по мотивам тестов М. Панфиловой («Кактус») и К. Коха («Дерево»); не является клиническим или медицинским диагнозом. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const THEMES = [
+  { id: "guard", name: "Границы и защита", color: "#f87171", desc: "Выраженность личной дистанции, настороженности и защитных контуров (иголки, жёсткий контур, сильный нажим)." },
+  { id: "open", name: "Открытость и витальность", color: "#6ee7b7", desc: "Жизненная энергия, стремление к росту, цвету, ветвлению и эмоциональному отклику." },
+  { id: "ground", name: "Опора и устойчивость", color: "#60a5fa", desc: "Ощущение почвы под ногами: горшок, земля, корни, уверенный ствол и центрирование на листе." },
+  { id: "autonomy", name: "Автономия и масштаб", color: "#c084fc", desc: "Заявление о себе в пространстве, самостоятельность, опора на собственные силы." },
+  { id: "warmth", name: "Контакт и окружение", color: "#fbbf24", desc: "Потребность в близости, заботе и включённости в мир (цветы, солнце, соседние элементы, мягкие линии)." }
+];
+
+const FEATURES = {
+  cactus: [
+    { id: "c1", theme: "guard", text: "Иголок много, они длинные, острые или резко выступают за контур" },
+    { id: "c2", theme: "guard", text: "Линии рисунка резкие, угловатые, с сильным нажимом или тёмной обводкой" },
+    { id: "c3", theme: "open", text: "На кактусе есть цветы, бутоны, украшения или яркие живые цвета" },
+    { id: "c4", theme: "open", text: "У кактуса есть отростки, ветвления или динамичная живая форма" },
+    { id: "c5", theme: "ground", text: "Кактус стоит в горшке, на земле или имеет ясную линию опоры" },
+    { id: "c6", theme: "ground", text: "Рисунок устойчиво расположен в центре листа и не «висит в воздухе»" },
+    { id: "c7", theme: "autonomy", text: "Кактус крупный, занимает значительную часть листа и стоит в одиночестве" },
+    { id: "c8", theme: "autonomy", text: "Кактус изображён в дикой природе (пустыня/пейзаж), а не в домашнем горшке" },
+    { id: "c9", theme: "warmth", text: "Линии мягкие, округлые, иголки редкие или почти отсутствуют" },
+    { id: "c10", theme: "warmth", text: "Рядом нарисованы солнце, облака, другие растения или тёплое окружение" }
+  ],
+  tree: [
+    { id: "t1", theme: "guard", text: "Крона жёстко замкнута плотным контуром, много острых веток или штриховки" },
+    { id: "t2", theme: "guard", text: "Есть дупло, сломанные ветви, резкие углы или очень тёмная кора" },
+    { id: "t3", theme: "open", text: "Крона пышная, живая, с листьями, плодами или яркой цветовой палитрой" },
+    { id: "t4", theme: "open", text: "Ветви тянутся вверх и вширь, открываясь пространству" },
+    { id: "t5", theme: "ground", text: "Нарисованы выраженные корни и/или чёткая линия земли под деревом" },
+    { id: "t6", theme: "ground", text: "Ствол прочный, устойчивый, пропорциональный кроне" },
+    { id: "t7", theme: "autonomy", text: "Дерево крупное, занимает центральное место и выглядит самостоятельным" },
+    { id: "t8", theme: "autonomy", text: "Чёткая вертикальная ось и выраженное стремление вверх" },
+    { id: "t9", theme: "warmth", text: "Линии кроны плавные, округлые, дружелюбные" },
+    { id: "t10", theme: "warmth", text: "Присутствует окружение: солнце, трава, птицы, дом или другие деревья" }
+  ]
+};
+
+const COLORS = ["#111827", "#15803d", "#0284c7", "#d97706", "#dc2626", "#7c3aed", "#db2777", "#64748b"];
+const HIST_KEY = "psy_cactus_tree_v1";
+const SCHEMA = "psy-cactus-tree-v1";
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function roundShares100(weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!sum) return weights.map(() => 0);
+  const exact = weights.map(w => (w / sum) * 1000);
+  const fl = exact.map(Math.floor);
+  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
+  exact.map((e, i) => ({ i, frac: e - fl[i] })).sort((a, b) => b.frac - a.frac || a.i - b.i).slice(0, rem).forEach(o => fl[o.i]++);
+  return fl.map(x => Math.round(x) / 10);
+}
+
+function computeCactusTree(subject, states, note, drawingDataUrl, timing) {
+  const feats = FEATURES[subject] || FEATURES.cactus;
+  const map = {}; THEMES.forEach(t => map[t.id] = { yes: 0, no: 0, unk: 0 });
+  let yesTotal = 0, unkTotal = 0;
+  feats.forEach(f => {
+    const st = states[f.id] || "unk";
+    map[f.theme][st]++;
+    if (st === "yes") yesTotal++;
+    if (st === "unk") unkTotal++;
+  });
+  const rawW = THEMES.map(t => map[t.id].yes);
+  const shares = roundShares100(rawW.some(x => x > 0) ? rawW : THEMES.map(() => 1));
+  const themes = THEMES.map((t, i) => {
+    const m = map[t.id];
+    const rated = m.yes + m.no;
+    const pct = rated > 0 ? Math.round((m.yes / rated) * 100) : null;
+    return { ...t, yes: m.yes, no: m.no, unk: m.unk, pct, share: shares[i] };
+  });
+  const top = themes.slice().sort((a, b) => b.yes - a.yes || (b.pct || 0) - (a.pct || 0))[0];
+  const tm = timing || {};
+  const totalMs = Math.max(0, Number(tm.totalMs) || 0);
+  return {
+    date: new Date().toISOString(),
+    subject,
+    subjectName: subject === "tree" ? "Дерево Коха" : "Кактус",
+    states: { ...states },
+    note: note || "",
+    drawingDataUrl: drawingDataUrl || "",
+    yesTotal,
+    unkTotal,
+    themes,
+    topTheme: top.name,
+    durationMs: totalMs,
+    drawMs: Math.max(0, Number(tm.drawMs) || 0),
+    durationClock: typeof PsyTimer !== "undefined" ? PsyTimer.formatClock(totalMs) : "00:00",
+    durationHuman: typeof PsyTimer !== "undefined" ? PsyTimer.formatHuman(totalMs) : "0 сек"
+  };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let subject = "cactus", states = {}, strokes = [], curStroke = null, drawColor = COLORS[0], eraser = false, drawMs = 0, lastResult = null;
+  const canvas = $("drawCanvas");
+  const ctx = canvas.getContext("2d");
+
+  const sw = PsyTimer.create({
+    onTick(snap) {
+      ["1", "2"].forEach(n => {
+        if ($("clock" + n)) $("clock" + n).textContent = "⏱ " + snap.clock;
+        if ($("timerPill" + n)) $("timerPill" + n).classList.toggle("paused", snap.paused);
+        if ($("pause" + n)) $("pause" + n).textContent = snap.paused ? "Продолжить" : "Пауза";
+      });
+    }
+  });
+
+  function show(sec) { ["intro", "drawStage", "protoStage", "result"].forEach(k => { $(k).hidden = k !== sec; }); }
+  function readHist() { try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } }
+  function saveHist(r) {
+    const h = readHist();
+    const compact = { ...r, drawingDataUrl: (r.drawingDataUrl || "").slice(0, 180000) };
+    h.unshift(compact);
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 12))); } catch {}
+  }
+
+  function redrawCanvas() {
+    ctx.fillStyle = "#f7f8f5";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    strokes.forEach(st => {
+      if (!st.pts.length) return;
+      ctx.beginPath();
+      ctx.strokeStyle = st.color;
+      ctx.lineWidth = st.size;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.moveTo(st.pts[0][0], st.pts[0][1]);
+      for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i][0], st.pts[i][1]);
+      ctx.stroke();
+    });
+  }
+
+  function canvasPt(e) {
+    const r = canvas.getBoundingClientRect();
+    return [((e.clientX - r.left) / r.width) * canvas.width, ((e.clientY - r.top) / r.height) * canvas.height];
+  }
+
+  canvas.addEventListener("pointerdown", e => {
+    canvas.setPointerCapture(e.pointerId);
+    const pt = canvasPt(e);
+    curStroke = { color: eraser ? "#f7f8f5" : drawColor, size: Number($("brushSize").value) * (eraser ? 2.5 : 1), pts: [pt] };
+    strokes.push(curStroke);
+    redrawCanvas();
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!curStroke) return;
+    curStroke.pts.push(canvasPt(e));
+    redrawCanvas();
+  });
+  const endStroke = () => { curStroke = null; };
+  canvas.addEventListener("pointerup", endStroke);
+  canvas.addEventListener("pointercancel", endStroke);
+
+  function renderSwatches() {
+    const host = $("swatches");
+    host.innerHTML = COLORS.map(c => `<button type="button" class="swatch ${!eraser && drawColor === c ? "active" : ""}" style="background:${c}" data-col="${c}" aria-label="Цвет ${c}"></button>`).join("");
+    host.querySelectorAll("[data-col]").forEach(b => b.addEventListener("click", () => {
+      eraser = false; drawColor = b.dataset.col; $("eraserBtn").className = ""; renderSwatches();
+    }));
+  }
+
+  function renderProtocol() {
+    show("protoStage");
+    $("protoTitle").textContent = `Этап 2: Протокол наблюдения («${subject === "tree" ? "Дерево Коха" : "Кактус"}»)`;
+    const feats = FEATURES[subject];
+    const host = $("featList");
+    host.innerHTML = feats.map(f => {
+      const cur = states[f.id] || "unk";
+      return `<div class="feat-row"><span class="f-lbl">${esc(f.text)}</span><div class="tri-btns">
+        <button type="button" class="tri ${cur === "yes" ? "sel-yes" : ""}" data-st="${f.id}:yes">Да</button>
+        <button type="button" class="tri ${cur === "no" ? "sel-no" : ""}" data-st="${f.id}:no">Нет</button>
+        <button type="button" class="tri ${cur === "unk" ? "sel-unk" : ""}" data-st="${f.id}:unk">? Остаток</button>
+      </div></div>`;
+    }).join("");
+    host.querySelectorAll("[data-st]").forEach(b => b.addEventListener("click", () => {
+      const [fid, st] = b.dataset.st.split(":");
+      states[fid] = st;
+      renderProtocol();
+    }));
+  }
+
+  function polar(cx, cy, r, deg) { const rad = (deg - 90) * Math.PI / 180; return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)]; }
+  function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
+    const span = eDeg - sDeg;
+    if (span >= 359.99) return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+    const [x1, y1] = polar(cx, cy, rOut, sDeg), [x2, y2] = polar(cx, cy, rOut, eDeg);
+    const [x3, y3] = polar(cx, cy, rIn, eDeg), [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const lg = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+
+  function renderHist() {
+    const hist = readHist(), box = $("histList");
+    if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
+    box.innerHTML = hist.slice(0, 10).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · ${esc(h.subjectName)} · ${esc(h.topTheme)} · ⏱ ${esc(h.durationClock)}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
+    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => { const it = hist[Number(b.dataset.oh)]; if (it) renderResult(it, true); }));
+  }
+
+  function renderResult(res, skipSave) {
+    lastResult = res;
+    if (!skipSave) saveHist(res);
+    show("result");
+    $("resSummary").textContent = `Сюжет: «${res.subjectName}». Ведущая проективная тема — ${res.topTheme}.${res.note ? ` Ваша заметка: «${res.note}».` : ""}${res.unkTotal ? ` В Остатке: ${res.unkTotal} из 10 признаков.` : ""}`;
+    $("kpiGrid").innerHTML =
+      `<div class="kpi"><div class="lbl">Сюжет</div><div class="val" style="font-size:18px;color:var(--accent)">${esc(res.subjectName)}</div><div class="sub">Отмечено признаков: ${res.yesTotal}</div></div>` +
+      `<div class="kpi"><div class="lbl">Ведущая тема</div><div class="val" style="font-size:17px;color:var(--soft)">${esc(res.topTheme)}</div><div class="sub">Наибольшая выраженность</div></div>` +
+      `<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--warn)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(res.durationHuman)} (рисование: ${PsyTimer.formatClock(res.drawMs)})</div></div>`;
+
+    $("resDrawingImg").src = res.drawingDataUrl || canvas.toDataURL("image/png");
+
+    const cx = 190, cy = 190, rOut = 140, rIn = 80;
+    let angle = 0, parts = [];
+    res.themes.forEach(t => {
+      const sweep = (t.share / 100) * 360;
+      if (sweep > 0.2) {
+        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${t.color}" stroke="#070c0a" stroke-width="2.5"><title>${esc(t.name)}: ${t.share.toFixed(1)}%</title></path>`);
+        if (sweep >= 22) { const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2); parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#06120c" font-size="12" font-weight="800">${Math.round(t.share)}%</text>`); }
+      }
+      angle += sweep;
+    });
+    parts.push(`<text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#a6bdb2" font-size="11">ВЕДУЩАЯ ТЕМА</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">${esc(res.topTheme.split(" ")[0])}</text>`);
+    $("pieSvg").innerHTML = parts.join("");
+    $("pieLegend").innerHTML = res.themes.map(t => `<div class="legend-item"><span class="legend-dot" style="background:${t.color}"></span><span>${esc(t.name)}: <strong>${t.share.toFixed(1)}%</strong></span></div>`).join("");
+
+    $("themeBars").innerHTML = res.themes.map(t => `<div class="bar-item"><div class="bar-head"><span style="color:${t.color}">${esc(t.name)}</span><span>Доля ${t.share.toFixed(1)}% · ${t.pct === null ? "Остаток" : t.pct + "% отмечено"}</span></div><div class="bar-track"><div class="bar-fill" style="width:${t.pct === null ? 0 : t.pct}%;background:${t.color}"></div></div><div class="bar-desc">${esc(t.desc)}</div></div>`).join("");
+    renderHist();
+  }
+
+  function startDrawing(subj) {
+    subject = subj;
+    states = {};
+    FEATURES[subject].forEach(f => { states[f.id] = "unk"; });
+    strokes = [];
+    drawMs = 0;
+    $("moodNote").value = "";
+    $("drawTitle").textContent = `Этап 1: Нарисуйте «${subject === "tree" ? "Дерево Коха" : "Кактус"}»`;
+    renderSwatches();
+    redrawCanvas();
+    sw.start(false);
+    show("drawStage");
+  }
+
+  $("startCactusBtn").addEventListener("click", () => startDrawing("cactus"));
+  $("startTreeBtn").addEventListener("click", () => startDrawing("tree"));
+  $("pause1").addEventListener("click", () => sw.toggle());
+  $("pause2").addEventListener("click", () => sw.toggle());
+  $("eraserBtn").addEventListener("click", () => { eraser = !eraser; $("eraserBtn").className = eraser ? "primary" : ""; renderSwatches(); });
+  $("undoBtn").addEventListener("click", () => { strokes.pop(); redrawCanvas(); });
+  $("clearCanvasBtn").addEventListener("click", () => { strokes = []; redrawCanvas(); });
+  $("backIntroBtn").addEventListener("click", () => { sw.reset(0); show("intro"); });
+  $("toProtocolBtn").addEventListener("click", () => { drawMs = sw.getElapsedMs(); renderProtocol(); });
+  $("backDrawBtn").addEventListener("click", () => show("drawStage"));
+  $("finishProtoBtn").addEventListener("click", () => {
+    const totalMs = sw.stop();
+    const dataUrl = canvas.toDataURL("image/png");
+    renderResult(computeCactusTree(subject, states, $("moodNote").value.trim(), dataUrl, { totalMs, drawMs }), false);
+  });
+  $("retakeBtn").addEventListener("click", () => startDrawing(subject));
+
+  function exportVisual(kind) {
+    if (!lastResult || !window.PsyExport) return;
+    const cfg = {
+      filename: "cactus-tree-" + new Date().toISOString().slice(0, 10),
+      title: `Проективный тест «${lastResult.subjectName}»`,
+      subtitle: `Ведущая тема: ${lastResult.topTheme} · Время: ${lastResult.durationClock}`,
+      charts: [
+        { el: "#drawCanvas", caption: `Ваш рисунок (${lastResult.subjectName})` },
+        { el: "#pieSvg", caption: "Доли выраженных тем (100%)" }
+      ],
+      metrics: lastResult.themes.map(t => ({ label: t.name, value: `${t.share.toFixed(1)}% · ${t.pct === null ? "Остаток" : t.pct + "%"}`, pct: t.pct || 0 })),
+      notes: [
+        `Время прохождения: ${lastResult.durationClock} (${lastResult.durationHuman}), рисование: ${PsyTimer.formatClock(lastResult.drawMs)}.`,
+        lastResult.note ? `Заметка: ${lastResult.note}` : ""
+      ].filter(Boolean),
+      disclaimer: "YUGATNEO-ACADEMY · Графическое самонаблюдение. Не является медицинским диагнозом."
+    };
+    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  }
+  function dl(blob, name) { const u = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+  function imp(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { try { const o = JSON.parse(String(r.result)); const p = o.schema === SCHEMA ? o.result : o; if (!p || !Array.isArray(p.themes)) throw new Error("Неверная схема"); renderResult(p, false); } catch (e) { alert("Ошибка импорта: " + e.message); } };
+    r.readAsText(file);
+  }
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("expDrawBtn").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = (lastResult && lastResult.drawingDataUrl) || canvas.toDataURL("image/png");
+    a.download = "drawing-" + subject + "-" + new Date().toISOString().slice(0, 10) + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => lastResult && dl(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "cactus-tree-" + new Date().toISOString().slice(0, 10) + ".json"));
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Тема", "Доля_%", "Выраженность_%", "Остаток"]];
+    lastResult.themes.forEach(t => rows.push([t.name, t.share.toFixed(1), t.pct === null ? "UNKNOWN" : t.pct, t.unk]));
+    rows.push(["Время", lastResult.durationClock, lastResult.durationHuman, ""]);
+    dl(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "cactus-tree-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", e => { imp(e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить историю?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
+  const h = readHist();
+  if (h.length) { $("openLastBtn").hidden = false; $("openLastBtn").addEventListener("click", () => renderResult(h[0], true)); }
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { THEMES, FEATURES, computeCactusTree, roundShares100 };
+}
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>

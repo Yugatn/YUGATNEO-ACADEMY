@@ -782,6 +782,97 @@ const REGISTRY = [
     }
   },
   {
+    id: "iq-test",
+    group: "IQ и проективные",
+    title: "Тест на определение уровня IQ (32 задания)",
+    href: "./iq-test/",
+    historyKeys: ["psy_iq_test_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `IQ: ${latest.iq ?? "—"} (${latest.correct ?? 0}/${latest.total ?? 32}) · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "susan-dellinger",
+    group: "IQ и проективные",
+    title: "Тест Сьюзен Деллингер (Психогеометрия)",
+    href: "./susan-dellinger/",
+    historyKeys: ["psy_susan_dellinger_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущая фигура: ${latest.leadName || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "rorschach-inkblots",
+    group: "IQ и проективные",
+    title: "Проективный тест Роршаха (10 пятен)",
+    href: "./rorschach-inkblots/",
+    historyKeys: ["psy_rorschach_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Детерминанта: ${latest.topDet || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "tat-stories",
+    group: "IQ и проективные",
+    title: "Тематический апперцептивный тест (ТАТ)",
+    href: "./tat-stories/",
+    historyKeys: ["psy_tat_stories_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Ведущий мотив: ${latest.topMotive || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "szondi-portraits",
+    group: "IQ и проективные",
+    title: "Проективный тест Сонди (8 факторов)",
+    href: "./szondi-portraits/",
+    historyKeys: ["psy_szondi_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Притяжение (+): ${latest.topLike || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "metaphor-cards",
+    group: "IQ и проективные",
+    title: "Метафорические ассоциативные карты (МАК)",
+    href: "./metaphor-cards/",
+    historyKeys: ["psy_metaphor_cards_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.spreadName || "Расклад"} · ${latest.topTone || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
+    id: "cactus-tree-test",
+    group: "IQ и проективные",
+    title: "Проективный тест «Кактус» и «Дерево Коха»",
+    href: "./cactus-tree-test/",
+    historyKeys: ["psy_cactus_tree_v1"],
+    draftKeys: [],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `${latest.subjectName || "Рисунок"} · ${latest.topTheme || "—"} · ⏱ ${latest.durationClock || "—"}`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",

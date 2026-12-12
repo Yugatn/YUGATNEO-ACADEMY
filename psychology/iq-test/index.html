@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тест на определение уровня IQ — YUGATNEO-ACADEMY</title>
+<style>
+:root{color-scheme:dark;--bg:#070c0a;--panel:#0f1814;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--soft:#60a5fa;--warn:#fbbf24;--danger:#f87171;--violet:#c084fc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#122820 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
+main{max-width:1040px;margin:0 auto}
+header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
+nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.18}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
+h3{margin:0 0 8px;font-size:16px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
+.notice strong{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .16s}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.danger{border-color:#7f1d1d;color:#fecaca}
+button:disabled{opacity:.45;cursor:not-allowed}
+.timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill.paused{border-color:var(--warn);color:var(--warn)}
+.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.progress{height:8px;border-radius:999px;background:#1c2d23;overflow:hidden;margin-bottom:14px}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#60a5fa);width:0;transition:width .2s}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--soft)}
+.q-text{font-size:clamp(17px,3vw,21px);font-weight:650;color:#fff;margin:10px 0 14px;line-height:1.42}
+.matrix-wrap{display:grid;grid-template-columns:repeat(3,minmax(78px,112px));gap:8px;justify-content:center;margin:14px auto 18px;padding:14px;background:#0a110e;border:1px solid var(--line);border-radius:16px;max-width:390px}
+.m-cell{aspect-ratio:1/1;background:#121e18;border:1px solid #2b4a3a;border-radius:10px;display:grid;place-items:center}
+.m-cell.qmark{border:2px dashed var(--accent);color:var(--accent);font-size:32px;font-weight:800}
+.m-cell svg{width:84%;height:84%}
+.choices{display:grid;gap:9px;margin:12px 0 16px}
+.choices.svg-grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.choice{justify-content:flex-start;text-align:left;padding:12px 15px;border-radius:12px;background:#111c17;border:1.5px solid var(--line);font-weight:550;min-height:48px}
+.choice.svg-choice{flex-direction:column;justify-content:center;align-items:center;padding:12px}
+.choice.svg-choice svg{width:76px;height:76px}
+.choice.sel{background:#183a2c;border-color:var(--accent);color:#fff}
+.nav-dots{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.dot{width:30px;height:30px;min-height:30px;padding:0;border-radius:8px;font-size:12px;font-weight:700}
+.dot.cur{border-color:var(--accent);background:#1b4332;color:#fff}
+.dot.ans{background:#153124;border-color:#3d7a5b;color:#a7f3d0}
+.pause-veil{padding:36px 20px;text-align:center;border:1px dashed var(--warn);border-radius:16px;background:rgba(20,33,27,.85);margin:14px 0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{font-size:24px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:440px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px;text-align:left}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px}
+.mini-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:13px;color:var(--muted)}
+.review-list{display:grid;gap:9px;margin-top:10px}
+.review-item{padding:11px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:13.5px}
+.review-item.ok{border-left:4px solid var(--accent)}
+.review-item.bad{border-left:4px solid var(--danger)}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.mini-card,.kpi,.review-item{background:#fff;color:#111;border-color:#999}p,.bar-desc,.kpi .lbl,.kpi .sub{color:#333}}
+</style>
+</head>
+<body>
+<main>
+  <header class="kicker">YUGATNEO-ACADEMY / ОЦЕНКА УРОВНЯ IQ</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+    <a href="../../wheel/hub.html">Колёса баланса</a>
+  </nav>
+
+  <h1>Тест на определение уровня IQ</h1>
+  <p>Комплексная оценка когнитивных способностей по 4 доменам: визуальные матрицы 3×3 (стиль Равена), числовые последовательности, вербальные аналогии и дедуктивная логика. Секундомер замеряет общее время и темп решения.</p>
+
+  <section id="intro" class="panel">
+    <h2>Выберите режим тестирования</h2>
+    <p>Шкала откалибрована вокруг среднего значения <strong>IQ 100 (SD = 15, диапазон 70–145)</strong> с учётом сложности задач и поправки на случайное угадывание. Пропущенные задания учитываются отдельно как <strong>Остаток</strong> (<code>UNKNOWN != ABSENT</code>) и не мешают увидеть вашу точность по решённым задачам.</p>
+    <div class="notice"><strong>Секундомер прохождения:</strong> запускается при старте и показывает точное время после завершения теста, а также средний темп на задачу. При нажатии «Пауза» условие задания временно скрывается для честного замера.</div>
+    <div class="grid2">
+      <div class="mini-card">
+        <h3 style="color:var(--accent)">Экспресс-тест IQ (16 заданий)</h3>
+        <p style="font-size:13.5px">По 4 задачи каждого типа (матрицы 3×3, числа, вербалика, логика). Ориентировочно 7–12 минут.</p>
+        <button id="startExpressBtn" class="primary" type="button">Начать экспресс-тест (16)</button>
+      </div>
+      <div class="mini-card">
+        <h3 style="color:var(--soft)">Полный тест IQ (32 задания)</h3>
+        <p style="font-size:13.5px">Все 32 задачи от базового до повышенного уровня сложности. Наиболее точный профиль по 4 субтестам.</p>
+        <button id="startFullBtn" class="primary" type="button">Начать полный тест (32)</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="openLastBtn" type="button" hidden>Открыть последний результат</button>
+      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden aria-live="polite">
+    <div class="timer-bar">
+      <div class="row">
+        <strong id="qCounter"></strong>
+        <span id="qDomainTag" class="tag"></span>
+      </div>
+      <span id="timerPill" class="timer-pill" role="timer" aria-label="Секундомер прохождения теста"><span id="timerClock">⏱ 00:00</span><button id="pauseBtn" type="button">Пауза</button></span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+
+    <div id="pauseVeil" class="pause-veil" hidden>
+      <h3 style="color:var(--warn)">Секундомер на паузе</h3>
+      <p>Условие задания скрыто, чтобы замер времени оставался точным.</p>
+      <button id="resumePauseBtn" class="primary" type="button">Продолжить тест</button>
+    </div>
+
+    <div id="quizBody">
+      <div id="qText" class="q-text" tabindex="-1"></div>
+      <div id="matrixHost"></div>
+      <div id="choices" class="choices"></div>
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      <div class="row">
+        <button id="prevBtn" type="button">← Назад</button>
+        <button id="skipBtn" type="button">Пропустить</button>
+      </div>
+      <div class="row">
+        <button id="nextBtn" class="primary" type="button">Далее →</button>
+        <button id="finishEarlyBtn" type="button">Завершить сейчас</button>
+      </div>
+    </div>
+    <div id="navDots" class="nav-dots" aria-label="Навигация по заданиям"></div>
+    <p style="font-size:12.5px;margin:6px 0 0">Клавиши: <strong>1–4</strong> — выбор варианта, <strong>← / →</strong> — переход между заданиями.</p>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2>Результаты теста IQ</h2>
+    <p id="resSummary"></p>
+    <div id="kpiGrid" class="kpi-grid"></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Положение на кривой нормального распределения (M=100, SD=15)</h3>
+        <svg id="bellSvg" viewBox="0 0 460 250" role="img" aria-label="Кривая нормального распределения IQ"></svg>
+      </div>
+      <div class="chart-box">
+        <h3>Вклад 4 субтестов в результат (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма субтестов IQ"></svg>
+        <div id="pieLegend" class="legend"></div>
+      </div>
+    </div>
+
+    <h3>Профиль по 4 когнитивным доменам</h3>
+    <div id="domainBars" class="bars"></div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="retakeBtn" type="button">Пройти заново</button>
+    </div>
+
+    <div class="no-print" style="margin-top:20px">
+      <div class="row" style="justify-content:space-between">
+        <h3>Разбор заданий и объяснения</h3>
+        <div class="row">
+          <button id="revAllBtn" type="button">Все задания</button>
+          <button id="revErrBtn" type="button">Только ошибки и пропуски</button>
+        </div>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </div>
+
+    <h3 class="no-print" style="margin-top:20px">Локальная история результатов IQ</h3>
+    <div id="histList" class="hist-list no-print"></div>
+    <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
+  </section>
+
+  <footer>
+    <strong>Методическая рамка:</strong> онлайн-тест даёт ориентировочную локальную оценку когнитивных навыков (матрицы, числа, вербалика, логика) и не заменяет стандартизированную очную диагностику WAIS / Raven SPM или медицинское заключение. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+  </footer>
+</main>
+
+<script src="../../assets/psy-timer.js?v=1"></script>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const DOMAINS = [
+  { id: "matrix", name: "Визуальные матрицы 3×3", short: "Матрицы", color: "#6ee7b7", desc: "Флюидный невербальный интеллект: поиск скрытых визуальных закономерностей и правил." },
+  { id: "numeric", name: "Числовые ряды", short: "Числа", color: "#60a5fa", desc: "Количественное мышление, арифметические, геометрические и комбинированные прогрессии." },
+  { id: "verbal", name: "Вербальные аналогии", short: "Вербалика", color: "#c084fc", desc: "Понятийное мышление, точность классификации, причинные и смысловые связи." },
+  { id: "logic", name: "Пространство и логика", short: "Логика", color: "#fbbf24", desc: "Дедуктивные выводы, мысленные повороты, комбинаторика и задачи на условия." }
+];
+
+function drawCellSvg(spec) {
+  const s = spec || {};
+  let inner = "";
+  const stroke = s.color || "#6ee7b7";
+
+  if (s.kind === "dots") {
+    const coords = {
+      1: [[50, 50]],
+      2: [[32, 50], [68, 50]],
+      3: [[50, 28], [30, 68], [70, 68]],
+      4: [[32, 32], [68, 32], [32, 68], [68, 68]],
+      5: [[30, 30], [70, 30], [50, 50], [30, 70], [70, 70]],
+      6: [[30, 26], [70, 26], [30, 50], [70, 50], [30, 74], [70, 74]]
+    }[s.n] || [[50, 50]];
+    inner = coords.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8.5" fill="${stroke}"/>`).join("");
+  } else if (s.kind === "arrow") {
+    const deg = Number(s.deg) || 0;
+    inner = `<g transform="rotate(${deg} 50 50)"><line x1="50" y1="80" x2="50" y2="24" stroke="${stroke}" stroke-width="6" stroke-linecap="round"/><polyline points="32,40 50,20 68,40" fill="none" stroke="${stroke}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  } else if (s.kind === "shape") {
+    const fill = s.fill === "solid" ? stroke : s.fill === "dot" ? "rgba(110,231,183,.16)" : "none";
+    if (s.shape === "circle") inner += `<circle cx="50" cy="50" r="30" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`;
+    if (s.shape === "square") inner += `<rect x="22" y="22" width="56" height="56" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="5"/>`;
+    if (s.shape === "tri") inner += `<polygon points="50,18 82,78 18,78" fill="${fill}" stroke="${stroke}" stroke-width="5" stroke-linejoin="round"/>`;
+    if (s.fill === "dot") inner += `<circle cx="50" cy="54" r="7" fill="${stroke}"/>`;
+  } else if (s.kind === "lines") {
+    const set = s.lines || [];
+    const map = {
+      h: '<line x1="16" y1="50" x2="84" y2="50" stroke="#60a5fa" stroke-width="5.5" stroke-linecap="round"/>',
+      v: '<line x1="50" y1="16" x2="50" y2="84" stroke="#60a5fa" stroke-width="5.5" stroke-linecap="round"/>',
+      d1: '<line x1="20" y1="20" x2="80" y2="80" stroke="#6ee7b7" stroke-width="5.5" stroke-linecap="round"/>',
+      d2: '<line x1="80" y1="20" x2="20" y2="80" stroke="#6ee7b7" stroke-width="5.5" stroke-linecap="round"/>',
+      box: '<rect x="20" y="20" width="60" height="60" fill="none" stroke="#c084fc" stroke-width="5"/>',
+      top: '<line x1="20" y1="20" x2="80" y2="20" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>',
+      right: '<line x1="80" y1="20" x2="80" y2="80" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>',
+      bottom: '<line x1="20" y1="80" x2="80" y2="80" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>',
+      left: '<line x1="20" y1="20" x2="20" y2="80" stroke="#fbbf24" stroke-width="6" stroke-linecap="round"/>'
+    };
+    inner = set.map(k => map[k] || "").join("");
+  } else if (s.kind === "gridPos") {
+    const pos = Number(s.pos) || 0;
+    const gx = pos % 3, gy = Math.floor(pos / 3);
+    inner = '<rect x="14" y="14" width="72" height="72" fill="none" stroke="#355d47" stroke-width="2"/>' +
+      '<line x1="38" y1="14" x2="38" y2="86" stroke="#355d47" stroke-width="1.5"/>' +
+      '<line x1="62" y1="14" x2="62" y2="86" stroke="#355d47" stroke-width="1.5"/>' +
+      '<line x1="14" y1="38" x2="86" y2="38" stroke="#355d47" stroke-width="1.5"/>' +
+      '<line x1="14" y1="62" x2="86" y2="62" stroke="#355d47" stroke-width="1.5"/>' +
+      `<circle cx="${26 + gx * 24}" cy="${26 + gy * 24}" r="8.5" fill="${stroke}"/>`;
+  } else if (s.kind === "combo") {
+    if (s.shape === "circle") inner += `<circle cx="50" cy="50" r="36" fill="none" stroke="#93c5fd" stroke-width="4.5"/>`;
+    if (s.shape === "square") inner += `<rect x="16" y="16" width="68" height="68" rx="4" fill="none" stroke="#93c5fd" stroke-width="4.5"/>`;
+    if (s.shape === "tri") inner += `<polygon points="50,12 88,82 12,82" fill="none" stroke="#93c5fd" stroke-width="4.5" stroke-linejoin="round"/>`;
+    const deg = Number(s.deg) || 0;
+    inner += `<g transform="rotate(${deg} 50 54)"><line x1="50" y1="70" x2="50" y2="36" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round"/><polyline points="40,46 50,34 60,46" fill="none" stroke="#6ee7b7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }
+
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${inner}</svg>`;
+}
+
+const QUESTIONS = [
+  // === 1. VISUAL MATRICES (8) ===
+  {
+    id: "M1", domain: "matrix", level: 0, express: true,
+    q: "Какая ячейка логично завершает матрицу 3×3?",
+    matrix: [
+      { kind: "dots", n: 1 }, { kind: "dots", n: 2 }, { kind: "dots", n: 3 },
+      { kind: "dots", n: 2 }, { kind: "dots", n: 3 }, { kind: "dots", n: 4 },
+      { kind: "dots", n: 3 }, { kind: "dots", n: 4 }
+    ],
+    svgOptions: [
+      { kind: "dots", n: 5 }, { kind: "dots", n: 4 }, { kind: "dots", n: 6 }, { kind: "dots", n: 2 }
+    ],
+    ans: 0,
+    exp: "В каждой строке и каждом столбце количество точек увеличивается на +1: 3, 4 → 5 точек."
+  },
+  {
+    id: "M2", domain: "matrix", level: 0, express: true,
+    q: "Определите направление стрелки в пустой клетке матрицы:",
+    matrix: [
+      { kind: "arrow", deg: 0, color: "#60a5fa" }, { kind: "arrow", deg: 90, color: "#60a5fa" }, { kind: "arrow", deg: 180, color: "#60a5fa" },
+      { kind: "arrow", deg: 90, color: "#60a5fa" }, { kind: "arrow", deg: 180, color: "#60a5fa" }, { kind: "arrow", deg: 270, color: "#60a5fa" },
+      { kind: "arrow", deg: 180, color: "#60a5fa" }, { kind: "arrow", deg: 270, color: "#60a5fa" }
+    ],
+    svgOptions: [
+      { kind: "arrow", deg: 90, color: "#60a5fa" }, { kind: "arrow", deg: 0, color: "#60a5fa" }, { kind: "arrow", deg: 180, color: "#60a5fa" }, { kind: "arrow", deg: 270, color: "#60a5fa" }
+    ],
+    ans: 1,
+    exp: "Стрелка поворачивается на +90° по часовой стрелке при движении вправо и вниз: 180° → 270° → 0° (вверх)."
+  },
+  {
+    id: "M3", domain: "matrix", level: 0, express: false,
+    q: "Какая фигура должна стоять в правом нижнем углу матрицы?",
+    matrix: [
+      { kind: "shape", shape: "circle", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "square", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "tri", fill: "none", color: "#c084fc" },
+      { kind: "shape", shape: "square", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "tri", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "circle", fill: "none", color: "#c084fc" },
+      { kind: "shape", shape: "tri", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "circle", fill: "none", color: "#c084fc" }
+    ],
+    svgOptions: [
+      { kind: "shape", shape: "circle", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "tri", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "square", fill: "none", color: "#c084fc" }, { kind: "shape", shape: "square", fill: "solid", color: "#c084fc" }
+    ],
+    ans: 2,
+    exp: "Латинский квадрат: в каждой строке и каждом столбце встречаются круг, квадрат и треугольник по одному разу. Не хватает контурного квадрата."
+  },
+  {
+    id: "M4", domain: "matrix", level: 1, express: true,
+    q: "Третья ячейка в каждой строке получается объединением первых двух. Выберите недостающую:",
+    matrix: [
+      { kind: "lines", lines: ["h"] }, { kind: "lines", lines: ["v"] }, { kind: "lines", lines: ["h", "v"] },
+      { kind: "lines", lines: ["d1"] }, { kind: "lines", lines: ["d2"] }, { kind: "lines", lines: ["d1", "d2"] },
+      { kind: "lines", lines: ["box"] }, { kind: "lines", lines: ["d1"] }
+    ],
+    svgOptions: [
+      { kind: "lines", lines: ["box", "d2"] }, { kind: "lines", lines: ["box", "d1"] }, { kind: "lines", lines: ["box", "h"] }, { kind: "lines", lines: ["d1", "d2"] }
+    ],
+    ans: 1,
+    exp: "Сложение элементов: квадрат + диагональ слева-сверху направо-вниз дают квадрат с этой диагональю."
+  },
+  {
+    id: "M5", domain: "matrix", level: 1, express: false,
+    q: "Найдите закономерность формы и заполнения, чтобы выбрать 9-ю ячейку:",
+    matrix: [
+      { kind: "shape", shape: "circle", fill: "none" }, { kind: "shape", shape: "circle", fill: "dot" }, { kind: "shape", shape: "circle", fill: "solid" },
+      { kind: "shape", shape: "square", fill: "none" }, { kind: "shape", shape: "square", fill: "dot" }, { kind: "shape", shape: "square", fill: "solid" },
+      { kind: "shape", shape: "tri", fill: "none" }, { kind: "shape", shape: "tri", fill: "dot" }
+    ],
+    svgOptions: [
+      { kind: "shape", shape: "tri", fill: "none" }, { kind: "shape", shape: "square", fill: "solid" }, { kind: "shape", shape: "tri", fill: "solid" }, { kind: "shape", shape: "circle", fill: "solid" }
+    ],
+    ans: 2,
+    exp: "Строка задаёт фигуру (треугольник), столбец задаёт заполнение (полная заливка) → залитый треугольник."
+  },
+  {
+    id: "M6", domain: "matrix", level: 1, express: false,
+    q: "Проследите движение маркера внутри мини-сетки 3×3 и выберите финальное положение:",
+    matrix: [
+      { kind: "gridPos", pos: 0, color: "#fbbf24" }, { kind: "gridPos", pos: 1, color: "#fbbf24" }, { kind: "gridPos", pos: 2, color: "#fbbf24" },
+      { kind: "gridPos", pos: 3, color: "#fbbf24" }, { kind: "gridPos", pos: 4, color: "#fbbf24" }, { kind: "gridPos", pos: 5, color: "#fbbf24" },
+      { kind: "gridPos", pos: 6, color: "#fbbf24" }, { kind: "gridPos", pos: 7, color: "#fbbf24" }
+    ],
+    svgOptions: [
+      { kind: "gridPos", pos: 8, color: "#fbbf24" }, { kind: "gridPos", pos: 0, color: "#fbbf24" }, { kind: "gridPos", pos: 5, color: "#fbbf24" }, { kind: "gridPos", pos: 6, color: "#fbbf24" }
+    ],
+    ans: 0,
+    exp: "Маркер последовательно проходит все 9 клеток мини-сетки слева направо, сверху вниз → 9-я позиция (правый нижний угол)."
+  },
+  {
+    id: "M7", domain: "matrix", level: 2, express: true,
+    q: "При наложении 1-й и 2-й ячеек общие стороны исчезают, а уникальные остаются (XOR). Выберите 9-ю ячейку:",
+    matrix: [
+      { kind: "lines", lines: ["top", "right", "bottom"] }, { kind: "lines", lines: ["right", "bottom"] }, { kind: "lines", lines: ["top"] },
+      { kind: "lines", lines: ["left", "top", "right"] }, { kind: "lines", lines: ["top", "left"] }, { kind: "lines", lines: ["right"] },
+      { kind: "lines", lines: ["top", "right", "bottom", "left"] }, { kind: "lines", lines: ["top", "bottom"] }
+    ],
+    svgOptions: [
+      { kind: "lines", lines: ["top", "bottom"] }, { kind: "lines", lines: ["left", "right"] }, { kind: "lines", lines: ["left", "bottom"] }, { kind: "lines", lines: ["top", "right", "bottom", "left"] }
+    ],
+    ans: 1,
+    exp: "Правило XOR: из всех четырёх сторон убираем общие (верх и низ) → остаются левая и правая вертикальные стороны."
+  },
+  {
+    id: "M8", domain: "matrix", level: 2, express: false,
+    q: "В матрице действуют сразу два правила: смена внешней фигуры и поворот внутренней стрелки. Найдите 9-ю ячейку:",
+    matrix: [
+      { kind: "combo", shape: "circle", deg: 0 }, { kind: "combo", shape: "square", deg: 45 }, { kind: "combo", shape: "tri", deg: 90 },
+      { kind: "combo", shape: "square", deg: 90 }, { kind: "combo", shape: "tri", deg: 135 }, { kind: "combo", shape: "circle", deg: 180 },
+      { kind: "combo", shape: "tri", deg: 180 }, { kind: "combo", shape: "circle", deg: 225 }
+    ],
+    svgOptions: [
+      { kind: "combo", shape: "square", deg: 270 }, { kind: "combo", shape: "square", deg: 180 }, { kind: "combo", shape: "tri", deg: 270 }, { kind: "combo", shape: "circle", deg: 270 }
+    ],
+    ans: 0,
+    exp: "Внешняя фигура по латинскому квадрату — квадрат. Внутренняя стрелка в строке поворачивается на +45° (180° → 225° → 270°, влево)."
+  },
+
+  // === 2. NUMERIC SEQUENCES (8) ===
+  {
+    id: "N1", domain: "numeric", level: 0, express: true,
+    q: "Продолжите числовой ряд: 3, 7, 11, 15, 19, ?",
+    options: ["21", "23", "25", "24"],
+    ans: 1,
+    exp: "Арифметическая прогрессия с шагом +4: 19 + 4 = 23."
+  },
+  {
+    id: "N2", domain: "numeric", level: 0, express: false,
+    q: "Какое число следует в ряду: 2, 6, 18, 54, ?",
+    options: ["108", "148", "162", "180"],
+    ans: 2,
+    exp: "Геометрическая прогрессия: каждое число умножается на 3 (54 × 3 = 162)."
+  },
+  {
+    id: "N3", domain: "numeric", level: 0, express: true,
+    q: "Найдите следующее число: 1, 4, 9, 16, 25, 36, ?",
+    options: ["45", "48", "49", "52"],
+    ans: 2,
+    exp: "Последовательность квадратов натуральных чисел: 1², 2², 3², 4², 5², 6², 7² = 49."
+  },
+  {
+    id: "N4", domain: "numeric", level: 1, express: false,
+    q: "Продолжите ряд: 2, 5, 10, 17, 26, ?",
+    options: ["35", "37", "39", "41"],
+    ans: 1,
+    exp: "Разности растут на +2 (+3, +5, +7, +9, +11): 26 + 11 = 37 (или формула n² + 1)."
+  },
+  {
+    id: "N5", domain: "numeric", level: 1, express: true,
+    q: "Какое число продолжает ряд: 1, 1, 2, 3, 5, 8, 13, ?",
+    options: ["18", "20", "21", "26"],
+    ans: 2,
+    exp: "Ряд Фибоначчи: каждый следующий элемент равен сумме двух предыдущих (8 + 13 = 21)."
+  },
+  {
+    id: "N6", domain: "numeric", level: 1, express: false,
+    q: "Найдите следующее число в чередующемся ряду: 4, 9, 7, 12, 10, 15, ?",
+    options: ["13", "18", "12", "20"],
+    ans: 0,
+    exp: "Чередуются операции +5 и −2: 4+5=9, 9−2=7, 7+5=12, 12−2=10, 10+5=15, 15−2=13."
+  },
+  {
+    id: "N7", domain: "numeric", level: 2, express: false,
+    q: "Продолжите последовательность: 3, 6, 11, 18, 27, 38, ?",
+    options: ["49", "50", "51", "53"],
+    ans: 2,
+    exp: "Разности между соседними числами: +3, +5, +7, +9, +11, значит далее +13: 38 + 13 = 51."
+  },
+  {
+    id: "N8", domain: "numeric", level: 2, express: true,
+    q: "Какое число должно стоять вместо знака вопроса: 2, 3, 5, 9, 17, 33, ?",
+    options: ["63", "64", "65", "66"],
+    ans: 2,
+    exp: "Разности удваиваются (+1, +2, +4, +8, +16, +32): 33 + 32 = 65 (или формула ×2 − 1)."
+  },
+
+  // === 3. VERBAL ANALOGIES & CONCEPTS (8) ===
+  {
+    id: "V1", domain: "verbal", level: 0, express: true,
+    q: "Дополните аналогию: Книга : Библиотека = Картина : ?",
+    options: ["Кисть", "Галерея", "Рамка", "Художник"],
+    ans: 1,
+    exp: "Отношение «объект — место хранения/экспонирования»: книги хранятся в библиотеке, картины — в галерее."
+  },
+  {
+    id: "V2", domain: "verbal", level: 0, express: false,
+    q: "Какое слово лишнее по смысловой категории?",
+    options: ["Берёза", "Сосна", "Ромашка", "Клён"],
+    ans: 2,
+    exp: "Ромашка — травянистое цветковое растение, тогда как берёза, сосна и клён — деревья."
+  },
+  {
+    id: "V3", domain: "verbal", level: 0, express: true,
+    q: "Дополните аналогию: Термометр : температура = Барометр : ?",
+    options: ["Атмосферное давление", "Влажность воздуха", "Скорость ветра", "Освещённость"],
+    ans: 0,
+    exp: "Термометр измеряет температуру, барометр измеряет атмосферное давление."
+  },
+  {
+    id: "V4", domain: "verbal", level: 1, express: false,
+    q: "Подберите точное слово по аналогии: Скупой : щедрый = Робкий : ?",
+    options: ["Тихий", "Смелый", "Осторожный", "Грустный"],
+    ans: 1,
+    exp: "Пара антонимов: противоположность скупому — щедрый, противоположность робкому — смелый."
+  },
+  {
+    id: "V5", domain: "verbal", level: 1, express: true,
+    q: "Исключите лишнее геометрическое понятие:",
+    options: ["Треугольник", "Ромб", "Куб", "Прямоугольник"],
+    ans: 2,
+    exp: "Куб — трёхмерное объёмное тело, а треугольник, ромб и прямоугольник — плоские двумерные фигуры."
+  },
+  {
+    id: "V6", domain: "verbal", level: 1, express: false,
+    q: "Дополните аналогию: Композитор : партитура = Архитектор : ?",
+    options: ["Кирпич", "Чертёж", "Улица", "Экскурсия"],
+    ans: 1,
+    exp: "Отношение «автор — его проектный документ»: композитор создаёт партитуру, архитектор — чертёж."
+  },
+  {
+    id: "V7", domain: "verbal", level: 2, express: false,
+    q: "Дополните аналогию: Гипотеза : эксперимент = Законопроект : ?",
+    options: ["Голосование", "Словарь", "Архив", "Типография"],
+    ans: 0,
+    exp: "Процедура проверки и утверждения: гипотеза проверяется экспериментом, законопроект — голосованием."
+  },
+  {
+    id: "V8", domain: "verbal", level: 2, express: true,
+    q: "Дополните причинно-следственную аналогию: Засуха : неурожай = Мороз после оттепели : ?",
+    options: ["Градусник", "Гололёд", "Календарь", "Шарф"],
+    ans: 1,
+    exp: "Засуха является причиной неурожая, а мороз после оттепели напрямую вызывает гололёд."
+  },
+
+  // === 4. SPATIAL & DEDUCTIVE LOGIC (8) ===
+  {
+    id: "L1", domain: "logic", level: 0, express: true,
+    q: "Все участники команды знают английский. Анна — участница этой команды. Какой вывод логически неизбежен?",
+    options: ["Анна знает только английский", "Анна знает английский", "Все, кто знает английский, в этой команде", "Анна руководит командой"],
+    ans: 1,
+    exp: "Прямой категорический силлогизм (modus ponens): принадлежность к множеству гарантирует свойство множества."
+  },
+  {
+    id: "L2", domain: "logic", level: 0, express: false,
+    q: "На стрелочных часах ровно 15:00. Какой меньший угол образуют часовая и минутная стрелки?",
+    options: ["45°", "60°", "90°", "120°"],
+    ans: 2,
+    exp: "Минутная стрелка на 12, часовая на 3 — ровно четверть окружности: 360° / 4 = 90°."
+  },
+  {
+    id: "L3", domain: "logic", level: 0, express: true,
+    q: "Алексей выше Бориса, но ниже Виктора. Дмитрий ниже Бориса. Кто самый высокий?",
+    options: ["Алексей", "Борис", "Виктор", "Дмитрий"],
+    ans: 2,
+    exp: "Строим цепочку по росту: Виктор > Алексей > Борис > Дмитрий. Самый высокий — Виктор."
+  },
+  {
+    id: "L4", domain: "logic", level: 1, express: true,
+    q: "5 одинаковых станков за 5 минут изготавливают 5 деталей. Сколько минут нужно 100 таким же станкам на 100 деталей?",
+    options: ["1 минута", "5 минут", "20 минут", "100 минут"],
+    ans: 1,
+    exp: "Каждый станок работает параллельно и делает 1 деталь за 5 минут. Значит 100 станков сделают 100 деталей тоже за 5 минут."
+  },
+  {
+    id: "L5", domain: "logic", level: 1, express: false,
+    q: "На стандартном игральном кубике сумма точек на противоположных гранях равна 7. Сверху 2, спереди 3. Сколько на нижней грани?",
+    options: ["4", "5", "6", "1"],
+    ans: 1,
+    exp: "Нижняя грань противоположна верхней: 7 − 2 = 5."
+  },
+  {
+    id: "L6", domain: "logic", level: 1, express: false,
+    q: "В клубе 20 человек: 12 играют в шахматы, 11 — в теннис, и каждый играет хотя бы в одну из этих игр. Сколько играют в обе?",
+    options: ["2", "3", "4", "5"],
+    ans: 1,
+    exp: "По формуле включений-исключений: |A ∩ B| = 12 + 11 − 20 = 3 человека."
+  },
+  {
+    id: "L7", domain: "logic", level: 2, express: false,
+    q: "Вы стоите лицом на север. Поворачиваетесь на 90° направо, затем на 180° и ещё на 90° налево. Куда вы смотрите теперь?",
+    options: ["На север", "На восток", "На юг", "На запад"],
+    ans: 2,
+    exp: "Север (0°) + 90° → Восток (90°) + 180° → Запад (270°) − 90° → Юг (180°)."
+  },
+  {
+    id: "L8", domain: "logic", level: 2, express: true,
+    q: "В мешке 6 красных, 5 синих и 4 зелёных шара. Сколько минимум шаров нужно достать вслепую, чтобы гарантированно получить 2 шара одного цвета?",
+    options: ["3", "4", "7", "12"],
+    ans: 1,
+    exp: "По принципу Дирихле: в худшем случае первые 3 шара будут разных цветов, но 4-й гарантированно совпадёт с одним из них."
+  }
+];
+
+const LEVEL_WEIGHT = [1.0, 1.25, 1.5];
+const HIST_KEY = "psy_iq_test_v1";
+const SCHEMA = "psy-iq-test-v1";
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function erfApprox(x) {
+  const sign = x < 0 ? -1 : 1;
+  const ax = Math.abs(x);
+  const t = 1 / (1 + 0.3275911 * ax);
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+  return sign * y;
+}
+
+function iqToPercentile(iq) {
+  const z = (iq - 100) / 15;
+  const p = 0.5 * (1 + erfApprox(z / Math.SQRT2)) * 100;
+  return Math.max(1, Math.min(99.9, Math.round(p * 10) / 10));
+}
+
+function classifyIq(iq) {
+  if (iq >= 130) return { label: "Очень высокий уровень", note: "Выдающийся результат по скорости и точности абстрактного и логического анализа." };
+  if (iq >= 115) return { label: "Выше среднего", note: "Уверенное решение многошаговых закономерностей, аналогий и логических задач." };
+  if (iq >= 90) return { label: "Средний диапазон (норма)", note: "Сбалансированный уровень когнитивных навыков, типичный для большинства взрослых." };
+  if (iq >= 80) return { label: "Ниже среднего", note: "Возможны спешка, усталость или непривычный формат задач — попробуйте перепройти в спокойном темпе." };
+  return { label: "Базовый / много пропусков", note: "Высокая доля ошибок или пропущенных заданий. Результат отражает только текущую попытку." };
+}
+
+function roundShares100(weights) {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (!sum) return weights.map(() => 0);
+  const exact = weights.map(w => (w / sum) * 1000);
+  const fl = exact.map(Math.floor);
+  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
+  exact.map((e, i) => ({ i, frac: e - fl[i] }))
+    .sort((a, b) => b.frac - a.frac || a.i - b.i)
+    .slice(0, rem)
+    .forEach(o => fl[o.i]++);
+  return fl.map(x => Math.round(x) / 10);
+}
+
+function computeIqResult(qList, userAnswers, durationMs, mode) {
+  let correct = 0, answered = 0, skipped = 0;
+  let wEarned = 0, wMax = 0;
+  const byDomain = {};
+  DOMAINS.forEach(d => { byDomain[d.id] = { correct: 0, total: 0, skipped: 0 }; });
+
+  const details = qList.map((q, i) => {
+    const a = userAnswers[i];
+    const w = LEVEL_WEIGHT[q.level] || 1;
+    wMax += w;
+    byDomain[q.domain].total++;
+    const isSkipped = a === null || a === undefined;
+    const isRight = !isSkipped && a === q.ans;
+    if (isSkipped) { skipped++; byDomain[q.domain].skipped++; }
+    else { answered++; }
+    if (isRight) { correct++; wEarned += w; byDomain[q.domain].correct++; }
+    return { id: q.id, domain: q.domain, chosen: isSkipped ? null : a, ans: q.ans, isRight, isSkipped };
+  });
+
+  const weightedAcc = wMax > 0 ? (wEarned / wMax) : 0;
+  const rawIq = weightedAcc <= 0.25
+    ? 70 + (weightedAcc / 0.25) * 12
+    : 82 + ((weightedAcc - 0.25) / 0.75) * 63;
+  const iq = Math.round(Math.max(70, Math.min(145, rawIq)));
+  const percentile = iqToPercentile(iq);
+  const band = classifyIq(iq);
+
+  const rawDomainWeights = DOMAINS.map(d => byDomain[d.id].correct);
+  const shares = roundShares100(rawDomainWeights.some(x => x > 0) ? rawDomainWeights : [1, 1, 1, 1]);
+  const domains = DOMAINS.map((d, i) => {
+    const b = byDomain[d.id];
+    const pct = b.total > 0 ? Math.round((b.correct / b.total) * 100) : 0;
+    return {
+      id: d.id, name: d.name, short: d.short, color: d.color,
+      correct: b.correct, total: b.total, skipped: b.skipped,
+      pct, share: shares[i]
+    };
+  });
+
+  const ms = Math.max(0, Number(durationMs) || 0);
+  return {
+    date: new Date().toISOString(),
+    mode: mode || (qList.length === 16 ? "express" : "full"),
+    total: qList.length,
+    answered,
+    skipped,
+    correct,
+    accuracyPct: qList.length ? Math.round((correct / qList.length) * 100) : 0,
+    iq,
+    percentile,
+    band: band.label,
+    bandNote: band.note,
+    domains,
+    details,
+    durationMs: ms,
+    durationClock: typeof PsyTimer !== "undefined" ? PsyTimer.formatClock(ms) : "00:00",
+    durationHuman: typeof PsyTimer !== "undefined" ? PsyTimer.formatHuman(ms) : "0 сек",
+    paceText: typeof PsyTimer !== "undefined" ? PsyTimer.formatPace(ms, qList.length) : ""
+  };
+}
+
+if (typeof document !== "undefined") {
+  const $ = id => document.getElementById(id);
+  let activeMode = "full";
+  let activeQs = [];
+  let answers = [];
+  let qIdx = 0;
+  let lastResult = null;
+  let reviewFilter = "all";
+
+  const sw = PsyTimer.create({
+    onTick(snap) {
+      $("timerClock").textContent = "⏱ " + snap.clock;
+      $("timerPill").classList.toggle("paused", snap.paused);
+      $("pauseBtn").textContent = snap.paused ? "Продолжить" : "Пауза";
+      $("pauseVeil").hidden = !snap.paused;
+      $("quizBody").hidden = snap.paused;
+    }
+  });
+
+  function show(id) {
+    ["intro", "quiz", "result"].forEach(k => { $(k).hidden = k !== id; });
+  }
+  function readHist() {
+    try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; }
+  }
+  function saveHist(r) {
+    const h = readHist(); h.unshift(r);
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); } catch {}
+  }
+
+  function renderQuiz() {
+    show("quiz");
+    const q = activeQs[qIdx];
+    const dom = DOMAINS.find(d => d.id === q.domain);
+    const done = answers.filter(a => a !== null).length;
+    $("qCounter").textContent = `Задание ${qIdx + 1} из ${activeQs.length} · Отвечено ${done}/${activeQs.length}`;
+    $("qDomainTag").textContent = dom.short;
+    $("qDomainTag").style.color = dom.color;
+    $("qBar").style.width = Math.round(((qIdx + 1) / activeQs.length) * 100) + "%";
+    $("qText").textContent = q.q;
+    $("prevBtn").disabled = qIdx === 0;
+    $("nextBtn").textContent = qIdx === activeQs.length - 1 ? "Завершить и узнать IQ →" : "Далее →";
+
+    const mHost = $("matrixHost");
+    if (q.matrix) {
+      mHost.innerHTML = `<div class="matrix-wrap">${q.matrix.map(c => `<div class="m-cell">${drawCellSvg(c)}</div>`).join("")}<div class="m-cell qmark">?</div></div>`;
+    } else {
+      mHost.innerHTML = "";
+    }
+
+    const chBox = $("choices");
+    chBox.innerHTML = "";
+    if (q.svgOptions) {
+      chBox.className = "choices svg-grid";
+      q.svgOptions.forEach((spec, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice svg-choice" + (answers[qIdx] === idx ? " sel" : "");
+        b.innerHTML = `<span style="font-size:12px;color:var(--muted);margin-bottom:4px">Вариант ${idx + 1}</span>${drawCellSvg(spec)}`;
+        b.addEventListener("click", () => { answers[qIdx] = idx; renderQuiz(); });
+        chBox.appendChild(b);
+      });
+    } else {
+      chBox.className = "choices";
+      q.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice" + (answers[qIdx] === idx ? " sel" : "");
+        b.textContent = `${idx + 1}. ${opt}`;
+        b.addEventListener("click", () => { answers[qIdx] = idx; renderQuiz(); });
+        chBox.appendChild(b);
+      });
+    }
+
+    const dots = $("navDots");
+    dots.innerHTML = activeQs.map((_, i) => `<button type="button" class="dot ${i === qIdx ? "cur" : ""} ${answers[i] !== null ? "ans" : ""}" data-go="${i}">${i + 1}</button>`).join("");
+    dots.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { qIdx = Number(b.dataset.go); renderQuiz(); }));
+  }
+
+  function renderBellCurve(iq) {
+    const W = 460, H = 250, padL = 32, padR = 32, baseY = 198, topY = 34;
+    const minIq = 55, maxIq = 145;
+    const xOf = v => padL + ((v - minIq) / (maxIq - minIq)) * (W - padL - padR);
+    const yOf = v => {
+      const z = (v - 100) / 15;
+      return baseY - Math.exp(-0.5 * z * z) * (baseY - topY);
+    };
+
+    const pts = [];
+    for (let v = minIq; v <= maxIq; v += 1) pts.push(`${xOf(v).toFixed(1)},${yOf(v).toFixed(1)}`);
+    const areaPts = `${xOf(minIq).toFixed(1)},${baseY} ` + pts.join(" ") + ` ${xOf(maxIq).toFixed(1)},${baseY}`;
+
+    const fillPts = [];
+    for (let v = minIq; v <= iq; v += 1) fillPts.push(`${xOf(v).toFixed(1)},${yOf(v).toFixed(1)}`);
+    const userArea = `${xOf(minIq).toFixed(1)},${baseY} ` + fillPts.join(" ") + ` ${xOf(iq).toFixed(1)},${baseY}`;
+
+    const ticks = [70, 85, 100, 115, 130, 145];
+    const ux = xOf(iq), uy = yOf(iq);
+    $("bellSvg").innerHTML =
+      `<polygon points="${areaPts}" fill="rgba(96,165,250,0.12)" stroke="none"/>` +
+      `<polygon points="${userArea}" fill="rgba(110,231,183,0.24)" stroke="none"/>` +
+      `<polyline points="${pts.join(" ")}" fill="none" stroke="#60a5fa" stroke-width="2.5"/>` +
+      `<line x1="${padL}" y1="${baseY}" x2="${W - padR}" y2="${baseY}" stroke="#2d4f3d" stroke-width="1.5"/>` +
+      ticks.map(t => `<line x1="${xOf(t).toFixed(1)}" y1="${baseY}" x2="${xOf(t).toFixed(1)}" y2="${baseY + 6}" stroke="#5b8470"/><text x="${xOf(t).toFixed(1)}" y="${baseY + 22}" text-anchor="middle" fill="#a6bdb2" font-size="11.5">${t}</text>`).join("") +
+      `<line x1="${ux.toFixed(1)}" y1="${topY - 8}" x2="${ux.toFixed(1)}" y2="${baseY}" stroke="#6ee7b7" stroke-width="2" stroke-dasharray="4 3"/>` +
+      `<circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="5.5" fill="#6ee7b7" stroke="#070c0a" stroke-width="2"/>` +
+      `<rect x="${Math.max(36, Math.min(W - 126, ux - 45)).toFixed(1)}" y="4" width="90" height="24" rx="7" fill="#143a2b" stroke="#6ee7b7"/>` +
+      `<text x="${Math.max(81, Math.min(W - 81, ux)).toFixed(1)}" y="20" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">IQ ${iq}</text>`;
+  }
+
+  function polar(cx, cy, r, deg) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+  function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
+    const span = eDeg - sDeg;
+    if (span >= 359.99) return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+    const [x1, y1] = polar(cx, cy, rOut, sDeg), [x2, y2] = polar(cx, cy, rOut, eDeg);
+    const [x3, y3] = polar(cx, cy, rIn, eDeg), [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const lg = span > 180 ? 1 : 0;
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+  }
+
+  function renderPie(res) {
+    const cx = 190, cy = 190, rOut = 146, rIn = 84;
+    let angle = 0, parts = [];
+    res.domains.forEach(d => {
+      const sweep = (d.share / 100) * 360;
+      if (sweep > 0.2) {
+        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${d.color}" stroke="#070c0a" stroke-width="2.5"><title>${esc(d.name)}: ${d.share.toFixed(1)}%</title></path>`);
+        if (sweep >= 22) {
+          const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2);
+          parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#06120c" font-size="12" font-weight="800">${Math.round(d.share)}%</text>`);
+        }
+      }
+      angle += sweep;
+    });
+    parts.push(`<text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="#a6bdb2" font-size="11.5">РАСЧЁТНЫЙ IQ</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 18}" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="800">${res.iq}</text>`);
+    parts.push(`<text x="${cx}" y="${cy + 38}" text-anchor="middle" fill="#6ee7b7" font-size="12.5" font-weight="700">${res.correct}/${res.total} верно</text>`);
+    $("pieSvg").innerHTML = parts.join("");
+    $("pieLegend").innerHTML = res.domains.map(d =>
+      `<div class="legend-item"><span class="legend-dot" style="background:${d.color}"></span><span>${esc(d.short)}: <strong>${d.correct}/${d.total}</strong> (${d.pct}%)</span></div>`
+    ).join("");
+  }
+
+  function renderReview(res) {
+    const list = (res.details || []).filter(d => reviewFilter === "all" || !d.isRight);
+    const box = $("reviewList");
+    if (!list.length) {
+      box.innerHTML = '<div class="notice">Ошибок и пропусков нет — все задания решены верно!</div>';
+      return;
+    }
+    box.innerHTML = list.map(item => {
+      const q = QUESTIONS.find(x => x.id === item.id);
+      if (!q) return "";
+      const chosenTxt = item.isSkipped ? "Пропущено (Остаток)" : (q.options ? q.options[item.chosen] : `Вариант ${item.chosen + 1}`);
+      const rightTxt = q.options ? q.options[q.ans] : `Вариант ${q.ans + 1}`;
+      return `<div class="review-item ${item.isRight ? "ok" : "bad"}">
+        <strong>${item.id}. ${esc(q.q)}</strong>
+        <div style="margin-top:4px;color:${item.isRight ? "#6ee7b7" : "#fca5a5"}">Ваш ответ: ${esc(chosenTxt)} · Правильный: <strong>${esc(rightTxt)}</strong></div>
+        <div style="margin-top:4px;color:var(--muted)">${esc(q.exp)}</div>
+      </div>`;
+    }).join("");
+  }
+
+  function renderHist() {
+    const hist = readHist();
+    const box = $("histList");
+    if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
+    box.innerHTML = hist.slice(0, 12).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · IQ <strong>${h.iq}</strong> (${h.correct}/${h.total}) · ⏱ ${esc(h.durationClock || PsyTimer.formatClock(h.durationMs || 0))}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
+    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => {
+      const item = hist[Number(b.dataset.oh)];
+      if (item) renderResult(item, true);
+    }));
+  }
+
+  function renderResult(res, skipSave) {
+    lastResult = res;
+    if (!skipSave) saveHist(res);
+    show("result");
+
+    $("resSummary").textContent = `${res.band}. ${res.bandNote}${res.skipped ? ` Пропущено (Остаток): ${res.skipped} из ${res.total}.` : ""}`;
+    $("kpiGrid").innerHTML =
+      `<div class="kpi"><div class="lbl">Расчётный IQ</div><div class="val" style="color:var(--accent)">${res.iq}</div><div class="sub">${esc(res.band)}</div></div>` +
+      `<div class="kpi"><div class="lbl">Процентиль</div><div class="val" style="color:var(--soft)">${res.percentile}%</div><div class="sub">Выше ~${res.percentile}% выборки</div></div>` +
+      `<div class="kpi"><div class="lbl">Точность</div><div class="val">${res.correct} / ${res.total}</div><div class="sub">${res.accuracyPct}% верных ответов</div></div>` +
+      `<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--warn)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(res.durationHuman)}${res.paceText ? " · " + esc(res.paceText) : ""}</div></div>`;
+
+    renderBellCurve(res.iq);
+    renderPie(res);
+
+    $("domainBars").innerHTML = res.domains.map(d => {
+      const meta = DOMAINS.find(x => x.id === d.id);
+      return `<div class="bar-item"><div class="bar-head"><span style="color:${d.color}">${esc(d.name)}</span><span>${d.correct}/${d.total} (${d.pct}%) · вклад ${d.share.toFixed(1)}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${d.pct}%;background:${d.color}"></div></div><div class="bar-desc">${esc(meta.desc)}</div></div>`;
+    }).join("");
+
+    renderReview(res);
+    renderHist();
+  }
+
+  function finishTest() {
+    const ms = sw.stop();
+    const res = computeIqResult(activeQs, answers, ms, activeMode);
+    renderResult(res, false);
+  }
+
+  function startTest(mode) {
+    activeMode = mode;
+    activeQs = mode === "express" ? QUESTIONS.filter(q => q.express) : QUESTIONS.slice();
+    answers = new Array(activeQs.length).fill(null);
+    qIdx = 0;
+    sw.start(false);
+    renderQuiz();
+    $("qText").focus();
+  }
+
+  function exportVisual(kind) {
+    if (!lastResult || !window.PsyExport) return;
+    const cfg = {
+      filename: "iq-test-" + new Date().toISOString().slice(0, 10),
+      title: "Тест на определение уровня IQ",
+      subtitle: `IQ: ${lastResult.iq} (процентиль ${lastResult.percentile}%) · Верно: ${lastResult.correct}/${lastResult.total} · Время: ${lastResult.durationClock}`,
+      charts: [
+        { el: "#bellSvg", caption: "Положение на кривой нормального распределения" },
+        { el: "#pieSvg", caption: "Вклад 4 когнитивных субтестов (%)" }
+      ],
+      metrics: lastResult.domains.map(d => ({ label: d.name, value: `${d.correct}/${d.total} (${d.pct}%)`, pct: d.pct })),
+      notes: [
+        `Уровень: ${lastResult.band}.`,
+        `Время прохождения теста: ${lastResult.durationClock} (${lastResult.durationHuman}, ${lastResult.paceText}).`
+      ],
+      disclaimer: "YUGATNEO-ACADEMY · Локальная ориентировочная оценка IQ. Не является официальным сертификатом WAIS/Mensa."
+    };
+    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  }
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importJson(file) {
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const obj = JSON.parse(String(r.result));
+        const payload = obj && obj.schema === SCHEMA ? obj.result : obj;
+        if (!payload || typeof payload.iq !== "number" || !Array.isArray(payload.domains)) throw new Error("Неверная схема JSON");
+        renderResult(payload, false);
+      } catch (e) { alert("Ошибка импорта JSON: " + (e.message || e)); }
+    };
+    r.readAsText(file);
+  }
+
+  $("startExpressBtn").addEventListener("click", () => startTest("express"));
+  $("startFullBtn").addEventListener("click", () => startTest("full"));
+  $("pauseBtn").addEventListener("click", () => sw.toggle());
+  $("resumePauseBtn").addEventListener("click", () => sw.resume());
+  $("prevBtn").addEventListener("click", () => { if (qIdx > 0) { qIdx--; renderQuiz(); } });
+  $("skipBtn").addEventListener("click", () => { answers[qIdx] = null; if (qIdx < activeQs.length - 1) { qIdx++; renderQuiz(); } else finishTest(); });
+  $("nextBtn").addEventListener("click", () => { if (qIdx < activeQs.length - 1) { qIdx++; renderQuiz(); } else finishTest(); });
+  $("finishEarlyBtn").addEventListener("click", () => {
+    const left = answers.filter(a => a === null).length;
+    if (!left || confirm(`Осталось без ответа ${left} заданий (пойдут в Остаток). Завершить тест сейчас?`)) finishTest();
+  });
+  $("retakeBtn").addEventListener("click", () => startTest(activeMode));
+  $("revAllBtn").addEventListener("click", () => { reviewFilter = "all"; if (lastResult) renderReview(lastResult); });
+  $("revErrBtn").addEventListener("click", () => { reviewFilter = "err"; if (lastResult) renderReview(lastResult); });
+  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
+  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
+  $("printBtn").addEventListener("click", () => window.print());
+  $("expJsonBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    downloadBlob(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult }, null, 2)], { type: "application/json" }), "iq-test-" + new Date().toISOString().slice(0, 10) + ".json");
+  });
+  $("expCsvBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const rows = [["Субтест", "Верно", "Всего", "Точность_%", "Вклад_%"]];
+    lastResult.domains.forEach(d => rows.push([d.name, d.correct, d.total, d.pct, d.share.toFixed(1)]));
+    rows.push(["Итоговый IQ", lastResult.iq, lastResult.percentile + "% процентиль", lastResult.durationClock, lastResult.durationHuman]);
+    downloadBlob(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "iq-test-" + new Date().toISOString().slice(0, 10) + ".csv");
+  });
+  $("impJsonIntro").addEventListener("change", e => { importJson(e.target.files[0]); e.target.value = ""; });
+  $("impJsonRes").addEventListener("change", e => { importJson(e.target.files[0]); e.target.value = ""; });
+  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить историю результатов IQ?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
+
+  const h = readHist();
+  if (h.length) {
+    $("openLastBtn").hidden = false;
+    $("openLastBtn").addEventListener("click", () => renderResult(h[0], true));
+  }
+
+  document.addEventListener("keydown", e => {
+    if ($("quiz").hidden || sw.isPaused()) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key >= "1" && e.key <= "4") { answers[qIdx] = Number(e.key) - 1; renderQuiz(); }
+    else if (e.key === "ArrowLeft" && qIdx > 0) { qIdx--; renderQuiz(); }
+    else if (e.key === "ArrowRight") { if (qIdx < activeQs.length - 1) { qIdx++; renderQuiz(); } else finishTest(); }
+  });
+}
+
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { DOMAINS, QUESTIONS, computeIqResult, iqToPercentile, roundShares100 };
+}
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>
