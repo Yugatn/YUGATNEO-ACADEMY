@@ -177,7 +177,7 @@
     var st = document.createElement("style");
     st.id = "psy-timer-auto-css";
     st.textContent = [
-      ".psy-timer-hud{position:fixed;right:14px;bottom:14px;z-index:9400;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,20,16,.94);border:1px solid rgba(110,231,183,.38);box-shadow:0 10px 28px rgba(0,0,0,.45);color:#eef7f5;font:600 13px/1.2 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;backdrop-filter:blur(8px)}",
+      ".psy-timer-hud{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:2147480400;display:flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(10,20,16,.94);border:1px solid rgba(110,231,183,.38);box-shadow:0 10px 28px rgba(0,0,0,.45);color:#eef7f5;font:600 13px/1.2 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;backdrop-filter:blur(8px)}",
       ".psy-timer-hud.is-finished{border-color:#6ee7b7;background:rgba(14,34,26,.96)}",
       ".psy-timer-hud.is-paused{border-color:#fbbf24}",
       ".psy-timer-dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:none}",
@@ -332,12 +332,17 @@
     });
 
     function onFirstInteraction(e) {
-      if (e.target && e.target.closest && (e.target.closest("#psyTimerAutoHud") || e.target.closest("#psy-menu-root"))) {
+      if (
+        e.target &&
+        e.target.closest &&
+        (e.target.closest("#psyTimerAutoHud") || e.target.closest("#psyMethodMenu") || e.target.closest("#psyWheelQuickNav"))
+      ) {
         return;
       }
       var target = e.target;
-      var txt = (target && target.textContent ? target.textContent : "").toLowerCase();
-      if (txt.indexOf("заново") !== -1 || txt.indexOf("сначала") !== -1 || txt.indexOf("повторить") !== -1 || txt.indexOf("новый тест") !== -1) {
+      var btnEl = target && target.closest ? target.closest("button, a") : null;
+      var txt = (btnEl && btnEl.textContent ? btnEl.textContent : "").toLowerCase();
+      if (btnEl && (txt.indexOf("заново") !== -1 || txt.indexOf("сначала") !== -1 || txt.indexOf("повторить") !== -1 || txt.indexOf("новый тест") !== -1)) {
         bannerShown = false;
         var oldBanner = document.querySelector(".psy-timer-result-banner");
         if (oldBanner) oldBanner.remove();

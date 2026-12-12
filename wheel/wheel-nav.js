@@ -107,7 +107,30 @@
         { label: "Опросник Кеттелла (16PF)", path: "cattell/", cat: "psy", tags: "кеттелл 16pf", keys: ["cattell_history_v1", "cattell_saved_v2"] },
         { label: "Мотивация по Герчикову", path: "gerchikov/", cat: "psy", tags: "герчиков мотивация", keys: ["gerchikov_history_v1"] },
         { label: "Субъективная секунда (время)", path: "time-perception/", cat: "psy", tags: "время восприятие тайминг" },
-        { label: "Все 75+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
+        { label: "Психогеометрия Деллингер (расш.)", path: "dellinger/", cat: "psy", tags: "деллингер психогеометрия фигуры" },
+        { label: "Цветовой тест + Темперамент Белова", path: "color-temperament-test/", cat: "psy", tags: "цвет темперамент белов предпочтения" },
+        { label: "Колесо оценки кандидата", path: "candidate-wheel/", cat: "psy", tags: "кандидат оценка карьера компетенции собеседование" },
+        { label: "Рефлексия гибких навыков", path: "skills/", cat: "psy", tags: "гибкие навыки soft skills компетенции" },
+        { label: "Активность и здоровье", path: "activity-health/", cat: "psy", tags: "здоровье активность привычки энергия" },
+        { label: "Трудовая деятельность и отношения", path: "work-relations/", cat: "psy", tags: "работа коллектив отношения карьера" },
+        { label: "Adaptive Skill Trainer", path: "trainer/", cat: "psy", tags: "тренажёр навыки ситуации возраст" },
+        { label: "Социометрия Морено", path: "psychology/moreno-sociometry/", cat: "psy", tags: "морено социометрия группа связи социограмма" },
+        { label: "Тренажер Югатна — возрастная психология", path: "psychology/life-quest/", cat: "psy", tags: "возрастная квест развитие семья югатн" },
+        { label: "PSY LAB — тренажёр психолога", path: "psychology/psychologist-lab/", cat: "psy", tags: "тренажёр психолог кейсы консультации" },
+        { label: "Мотивация по Герчикову (30 п.)", path: "psychology/motivation-wheel/", cat: "psy", tags: "герчиков мотивация колесо работа" },
+        { label: "Формула темперамента Белова (классика)", path: "psychology/belov-temperament/", cat: "psy", tags: "белов темперамент формула" },
+        { label: "Психогеометрия (компактная)", path: "psychology/psychogeometry/", cat: "psy", tags: "психогеометрия фигуры деллингер" },
+        { label: "Цветовой тест Люшера", path: "psychology/luscher-color/?v=2.3&mode=6", cat: "psy", tags: "люшер цвет предпочтения" },
+        { label: "IQ Lab — тест мышления", path: "psychology/iq-lab/", cat: "psy", tags: "iq мышление логика задачи тренажёр" },
+        { label: "Диалог с собой 2.0 — коучинг", path: "psychology/coaching/", cat: "psy", tags: "коучинг вопросы саморефлексия диалог" },
+        { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", cat: "psy", tags: "рефлексия дневник письменные вопросы" },
+        { label: "Дом, дерево, человек (ДДЧ)", path: "psychology/house-tree-person/?v=2.1", cat: "psy", tags: "проективная рисунок дом дерево человек ддч" },
+        { label: "Несуществующее животное", path: "psychology/imaginary-animal/?v=1.0", cat: "psy", tags: "проективная рисунок животное" },
+        { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", cat: "psy", tags: "проективная рисунок дождь стресс" },
+        { label: "Рисунок семьи", path: "psychology/family-drawing/?v=1.0", cat: "psy", tags: "проективная рисунок семья отношения" },
+        { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", cat: "psy", tags: "проективная предложения письменная" },
+        { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
+        { label: "Все 100+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]
     }
   ];
@@ -134,6 +157,7 @@
     }
     const idx = location.pathname.indexOf("/wheel/");
     if (idx !== -1) return location.origin + location.pathname.slice(0, idx + 1);
+    if (location.pathname.indexOf("/YUGATNEO-ACADEMY/") === 0) return location.origin + "/YUGATNEO-ACADEMY/";
     return location.pathname.indexOf("/psy-tools/") === 0 ? location.origin + "/psy-tools/" : location.origin + "/";
   }
 
@@ -170,21 +194,62 @@
     return "none";
   }
 
+  let cachedSearchEngine = null;
+  function getSearchEngine() {
+    if (root && root.PsySearch && typeof root.PsySearch.scoreMatch === "function") return root.PsySearch;
+    if (cachedSearchEngine) return cachedSearchEngine;
+    if (typeof require === "function") {
+      try {
+        cachedSearchEngine = require("../assets/psy-search.js");
+        return cachedSearchEngine;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function fallbackNormalize(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/([а-яa-z])\1+/g, "$1")
+      .replace(/[^a-zа-я0-9]+/g, " ")
+      .trim();
+  }
+
+  function scoreItem(query, item) {
+    const eng = getSearchEngine();
+    if (eng) {
+      return eng.scoreMatch(query, { title: item.label || "", tags: item.tags || "", path: item.path || "" });
+    }
+    const qTokens = fallbackNormalize(query).split(" ").filter(Boolean);
+    if (!qTokens.length) return 1;
+    const hay = fallbackNormalize((item.label || "") + " " + (item.tags || "") + " " + (item.path || ""));
+    for (let i = 0; i < qTokens.length; i++) {
+      if (hay.indexOf(qTokens[i]) === -1) return 0;
+    }
+    return fallbackNormalize(item.label || "").indexOf(qTokens[0]) !== -1 ? 100 : 50;
+  }
+
   function filterSections(query, cat) {
-    const q = String(query || "").trim().toLowerCase();
+    const q = String(query || "").trim();
     const active = cat || "all";
     const out = [];
     for (let s = 0; s < SECTIONS.length; s++) {
       const sec = SECTIONS[s];
-      const matched = [];
+      const scored = [];
       for (let i = 0; i < sec.items.length; i++) {
         const it = sec.items[i];
-        const catOk = active === "all" || it.cat === active || (active === "wheels" && (it.cat === "wheels" || it.cat === "nav"));
-        const textOk = !q || (it.label + " " + (it.tags || "")).toLowerCase().indexOf(q) !== -1;
-        if (catOk && textOk) matched.push(it);
+        const catOk = q.length > 0 || active === "all" || it.cat === active || (active === "wheels" && (it.cat === "wheels" || it.cat === "nav"));
+        if (!catOk) continue;
+        const sc = q.length > 0 ? scoreItem(q, it) : 1;
+        if (sc > 0) scored.push({ item: it, score: sc, idx: i });
       }
-      if (matched.length) out.push({ id: sec.id, title: sec.title, items: matched });
+      if (scored.length) {
+        if (q.length > 0) scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+        out.push({ id: sec.id, title: sec.title, topScore: scored[0].score, items: scored.map(function (x) { return x.item; }) });
+      }
     }
+    if (q.length > 0) out.sort(function (a, b) { return b.topScore - a.topScore; });
     return out;
   }
 
@@ -393,7 +458,12 @@
       "#psyWheelQuickNav .wn-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}",
       "#psyWheelQuickNav .wn-title{font-size:14px;font-weight:800;color:#9edbd4}",
       "#psyWheelQuickNav .wn-close{background:#182a42;border:1px solid #3c5978;color:#eaf5ff;border-radius:8px;min-height:30px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer}",
-      "#psyWheelQuickNav .wn-search{width:100%;padding:8px 11px;border-radius:10px;border:1px solid #3c5978;background:#09111d;color:#eaf5ff;font:inherit;font-size:13.5px}",
+      "#psyWheelQuickNav .wn-search-wrap{position:relative;display:flex;align-items:center}",
+      "#psyWheelQuickNav .wn-search{width:100%;padding:8px 32px 8px 11px;border-radius:10px;border:1px solid #3c5978;background:#09111d;color:#eaf5ff;font:inherit;font-size:13.5px}",
+      "#psyWheelQuickNav .wn-clear{position:absolute;right:6px;background:#182a42;border:1px solid #3c5978;color:#eaf5ff;border-radius:7px;width:22px;height:22px;padding:0;line-height:1;font-size:12px;cursor:pointer;display:grid;place-items:center}",
+      "#psyWheelQuickNav .wn-clear[hidden]{display:none!important}",
+      "#psyWheelQuickNav .wn-hint{margin-top:6px;font-size:11.5px;color:#9edbd4}",
+      "#psyWheelQuickNav .wn-hint[hidden]{display:none!important}",
       "#psyWheelQuickNav .wn-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}",
       "#psyWheelQuickNav .wn-chip{padding:4px 9px;border-radius:999px;border:1px solid #35506d;background:#14253b;color:#b7cadf;font:inherit;font-size:11.5px;cursor:pointer}",
       "#psyWheelQuickNav .wn-chip[aria-pressed=true]{background:#216e64;color:#fff;border-color:#78ddd1;font-weight:700}",
@@ -430,8 +500,9 @@
     const head = document.createElement("div");
     head.className = "wn-head";
     head.innerHTML =
-      '<div class="wn-head-row"><span class="wn-title">Колёса баланса и методики · PSY-TOOLS</span><button type="button" class="wn-close" aria-label="Закрыть меню">✕</button></div>' +
-      '<input type="search" class="wn-search" placeholder="Поиск колеса или методики (здоровье, добродетели, сон...)" aria-label="Поиск">' +
+      '<div class="wn-head-row"><span class="wn-title">Колёса баланса и методики · YUGATNEO</span><button type="button" class="wn-close" aria-label="Закрыть меню">✕</button></div>' +
+      '<div class="wn-search-wrap"><input type="search" class="wn-search" placeholder="Поиск колеса или методики (IQ, Деллингер, здоровье, сон...)" aria-label="Поиск" autocomplete="off"><button type="button" class="wn-clear" aria-label="Очистить поиск" hidden>✕</button></div>' +
+      '<div class="wn-hint" hidden>Поиск по всем колёсам и методикам (опечатки, ё/е, синонимы)</div>' +
       '<div class="wn-chips" role="group" aria-label="Фильтр"></div>';
 
     const body = document.createElement("div");
@@ -449,6 +520,8 @@
     document.body.appendChild(nav);
 
     const searchInput = head.querySelector(".wn-search");
+    const clearBtn = head.querySelector(".wn-clear");
+    const hintEl = head.querySelector(".wn-hint");
     const chipsBox = head.querySelector(".wn-chips");
     const closeBtn = head.querySelector(".wn-close");
     const countEl = foot.querySelector("#wnCount");
@@ -463,6 +536,7 @@
       btn.setAttribute("aria-pressed", String(ch.id === activeCat));
       btn.addEventListener("click", function () {
         activeCat = ch.id;
+        if (searchInput.value) searchInput.value = "";
         chipsBox.querySelectorAll(".wn-chip").forEach(function (b, idx) {
           b.setAttribute("aria-pressed", String(CHIPS[idx].id === activeCat));
         });
@@ -473,7 +547,10 @@
 
     function renderList() {
       body.replaceChildren();
-      const filtered = filterSections(searchInput.value, activeCat);
+      const qVal = (searchInput.value || "").trim();
+      clearBtn.hidden = !qVal;
+      hintEl.hidden = !qVal;
+      const filtered = filterSections(qVal, activeCat);
       let count = 0;
       if (!filtered.length) {
         const p = document.createElement("p");
@@ -525,6 +602,30 @@
     toggle.addEventListener("click", function () { setOpen(panel.hidden); });
     closeBtn.addEventListener("click", function () { setOpen(false); toggle.focus(); });
     searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        const firstLink = body.querySelector("a");
+        if (firstLink) {
+          ev.preventDefault();
+          location.href = firstLink.href;
+        }
+      }
+    });
+    clearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      renderList();
+      searchInput.focus();
+    });
+
+    if (!root.PsySearch && !document.getElementById("psy-search-loader")) {
+      const ss = document.createElement("script");
+      ss.id = "psy-search-loader";
+      ss.src = new URL("assets/psy-search.js?v=1", baseHref).href;
+      ss.onload = function () {
+        if (searchInput.value) renderList();
+      };
+      document.head.appendChild(ss);
+    }
 
     document.addEventListener("pointerdown", function (event) {
       if (!panel.hidden && !nav.contains(event.target)) setOpen(false);

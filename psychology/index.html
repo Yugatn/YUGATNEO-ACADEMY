@@ -78,7 +78,22 @@ footer a{color:var(--accent)}
 </section>
 
 <div style="margin:18px 0 8px;display:grid;gap:10px" aria-label="Поиск и фильтр методик">
-  <input id="catSearch" type="search" placeholder="Поиск методики по названию или теме (например: стресс, сон, диалог, решения, OCEAN)..." style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#101713;color:#fff;font:inherit">
+  <div style="position:relative;display:flex;align-items:center">
+    <input id="catSearch" type="search" placeholder="Поиск по всем методикам и колёсам: IQ, Деллингер, Герчиков, Белов, Роршах, МАК, Люшер, сон..." autocomplete="off" style="width:100%;padding:11px 38px 11px 14px;border-radius:12px;border:1px solid var(--line);background:#101713;color:#fff;font:inherit">
+    <button id="catSearchClear" type="button" aria-label="Очистить поиск" hidden style="position:absolute;right:8px;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:#151e18;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:13px;padding:0">✕</button>
+  </div>
+  <div id="catScopeHint" hidden style="font-size:12.5px;color:var(--accent)">Поиск идёт по всему каталогу методик и колёс (с учётом опечаток, ё/е, раскладки и синонимов).</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)" aria-label="Частые запросы">
+    <span>Часто ищут:</span>
+    <button type="button" class="cat-qtag" data-q="IQ" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">IQ</button>
+    <button type="button" class="cat-qtag" data-q="Деллингер" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Деллингер</button>
+    <button type="button" class="cat-qtag" data-q="Герчиков" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Герчиков</button>
+    <button type="button" class="cat-qtag" data-q="Белов" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Белов</button>
+    <button type="button" class="cat-qtag" data-q="Психотипы" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Психотипы</button>
+    <button type="button" class="cat-qtag" data-q="Роршах" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Роршах</button>
+    <button type="button" class="cat-qtag" data-q="МАК" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">МАК</button>
+    <button type="button" class="cat-qtag" data-q="Колесо" style="padding:4px 9px;border-radius:999px;border:1px dashed var(--line);background:#101713;color:var(--accent);font:inherit;font-size:12px;cursor:pointer">Колёса</button>
+  </div>
   <div id="catFilters" style="display:flex;gap:8px;flex-wrap:wrap">
     <button type="button" class="cat-chip" data-cat="all" aria-pressed="true" style="padding:7px 12px;border-radius:999px;border:1px solid var(--accent);background:#204b30;color:#fff;font:inherit;font-size:13px;cursor:pointer">Все</button>
     <button type="button" class="cat-chip" data-cat="wheels" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Колёса баланса (18)</button>
@@ -89,129 +104,135 @@ footer a{color:var(--accent)}
     <button type="button" class="cat-chip" data-cat="practice" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Тренажёры и проективные</button>
   </div>
   <div id="catCount" style="font-size:13px;color:var(--muted)" role="status" aria-live="polite"></div>
+  <div id="catEmpty" hidden style="padding:18px;border:1px dashed var(--line);border-radius:14px;background:#101713;text-align:center">
+    <p style="margin:0 auto 10px;color:#fff">По запросу <strong id="catEmptyQ"></strong> ничего не найдено.</p>
+    <button id="catEmptyReset" type="button" style="padding:8px 14px;border-radius:10px;border:1px solid var(--accent);background:#204b30;color:#fff;font:inherit;font-weight:700;cursor:pointer">Показать все методики</button>
+  </div>
 </div>
 
 <h2>Новые актуальные методики (50 инструментов)</h2>
 <p>Современные многомерные инструменты самоисследования: баланс выгорания и ресурсов, стратегии в конфликте, Big Five (OCEAN), эмоциональная гранулярность, компас ценностей, копинг-стратегии, когнитивные искажения, привязанность и границы, прокрастинация и фокус.</p>
 <div class="grid">
-  <a class="item" href="./burnout-energy/"><span class="symbol" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания <span class="tag-new">NEW</span></strong><small>24 пункта · модель JD-R · 6 шкал · матрица «Нагрузка × Ресурс» · история и CSV</small></span></a>
-  <a class="item" href="./conflict-styles/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Стили поведения в конфликте <span class="tag-new">NEW</span></strong><small>30 сбалансированных дилемм · 5 стратегий · 3 контекста · двухосевая карта</small></span></a>
-  <a class="item" href="./big-five-facets/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Пятифакторный профиль (OCEAN) <span class="tag-new">NEW</span></strong><small>50 утверждений · 5 факторов и 10 граней · биполярный спектр · динамика</small></span></a>
-  <a class="item" href="./emotional-compass/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Эмоциональный компас <span class="tag-new">NEW</span></strong><small>20 пунктов + 8 практических кейсов · 4 контура · словарь 36 оттенков чувств</small></span></a>
-  <a class="item" href="./values-compass/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Компас ценностей и действий <span class="tag-new">NEW</span></strong><small>10 ценностей круга Шварца · ACT-согласованность · карта разрывов и напряжений</small></span></a>
-  <a class="item" href="./coping-strategies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Копинг-стратегии в стрессе <span class="tag-new">NEW</span></strong><small>32 пункта · 8 стратегий совладания · выбор контекста · роза копинга</small></span></a>
-  <a class="item" href="./cognitive-traps/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Когнитивные искажения и рефрейминг <span class="tag-new">NEW</span></strong><small>24 пункта · 12 искажений КПТ · интерактивный журнал «Мысль → Факты → Остаток»</small></span></a>
-  <a class="item" href="./attachment-boundaries/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Привязанность и личные границы <span class="tag-new">NEW</span></strong><small>28 пунктов · 2D-карта тревоги и избегания · 4 контура границ · формулы диалога</small></span></a>
-  <a class="item" href="./procrastination-focus/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Прокрастинация и архитектура внимания <span class="tag-new">NEW</span></strong><small>24 пункта · 6 механизмов откладывания · конструктор и таймер 5-минутного старта</small></span></a>
-  <a class="item" href="./resilience-adaptability/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Психологическая устойчивость и адаптивность <span class="tag-new">NEW</span></strong><small>24 пункта · 6 опор восстановления · Остаток · личный протокол опоры в шторм · PNG/PDF</small></span></a>
-  <a class="item" href="./decision-biases/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Архитектура решений и искажения выбора <span class="tag-new">NEW</span></strong><small>12 сценариев + 12 пунктов · 6 эвристик выбора · премортем-чеклист Клейна · PNG/PDF</small></span></a>
-  <a class="item" href="./sleep-recovery/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Ритм восстановления, сна и цифровой нагрузки <span class="tag-new">NEW</span></strong><small>24 пункта (Ru-SATED) · циркадный круг · мягкий 7-дневный эксперимент · PNG/PDF</small></span></a>
-  <a class="item" href="./communication-compass/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Компас диалога, эмпатии и обратной связи <span class="tag-new">NEW</span></strong><small>16 пунктов + 8 кейсов · 4 контура · конструктор бережного сообщения · PNG/PDF</small></span></a>
-  <a class="item" href="./gerchikov-modern/"><span class="symbol" aria-hidden="true">◕</span><span><strong>Трудовая мотивация по Герчикову (современная, %) <span class="tag-new">NEW</span></strong><small>25 современных ситуаций · 5 типов · доли в % и круговая диаграмма · радар · PNG/PDF</small></span></a>
-  <a class="item" href="./belov-modern/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента А. Белова (современная, %) <span class="tag-new">NEW</span></strong><small>80 современных утверждений · точная формула Т = Х%+С%+Ф%+М% = 100% · круговая диаграмма · PNG/PDF</small></span></a>
-  <a class="item" href="./psychotypes/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Профиль психотипов (8 радикалов характера) <span class="tag-new">NEW</span></strong><small>40 утверждений · 8 радикалов в % на круговой диаграмме · 8-осевой радар · стиль диалога · PNG/PDF</small></span></a>
-  <a class="item" href="./cognitive-rigidity/"><span class="symbol" aria-hidden="true">⟳</span><span><strong>Уровень ригидности и гибкости мышления <span class="tag-new">NEW</span></strong><small>30 утверждений + 4 мини-кейса · 5 измерений в % · круговая диаграмма · тренажёр «Разморозка правила»</small></span></a>
-  <a class="item" href="./impostor-calibration/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Синдром самозванца и калибровка компетентности <span class="tag-new">NEW</span></strong><small>24 пункта · 4 механизма в % и круговая диаграмма · дневник фактов компетентности · PNG/PDF</small></span></a>
-  <a class="item" href="./locus-control/"><span class="symbol" aria-hidden="true">⊕</span><span><strong>Локус контроля и зона влияния <span class="tag-new">NEW</span></strong><small>24 пункта · 6 сфер жизни · интернальность vs экстернальность (100%) · матрица кругов влияния</small></span></a>
-  <a class="item" href="./stress-triggers/"><span class="symbol" aria-hidden="true">∿</span><span><strong>Карта триггеров стресса и телесных сигналов <span class="tag-new">NEW</span></strong><small>24 пункта · 4 канала стресса в % и круговая диаграмма · личный 3-минутный план стабилизации</small></span></a>
-  <a class="item" href="./perfectionism-profile/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Профиль перфекционизма (адаптивный vs дезадаптивный) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 оси перфекционизма в % и круговая диаграмма · разграничение стандартов и страха ошибки · PNG/PDF</small></span></a>
-  <a class="item" href="./attention-executive/"><span class="symbol" aria-hidden="true">⊞</span><span><strong>Исполнительные функции и рабочая память <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 контуров самоорганизации в % · круговая диаграмма + радар · тренажёр опоры внимания</small></span></a>
-  <a class="item" href="./critical-thinking/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Критическое мышление и информационная гигиена <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 опор критического анализа в % · круговая диаграмма + радар · протокол проверки новости</small></span></a>
-  <a class="item" href="./learning-styles/"><span class="symbol" aria-hidden="true">▤</span><span><strong>Метапознание и стратегии обучения <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 научно-обоснованных контура обучения в % · круговая диаграмма + радар · план освоения навыка</small></span></a>
-  <a class="item" href="./creativity-divergent/"><span class="symbol" aria-hidden="true">✧</span><span><strong>Творческий стиль и дивергентное мышление <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура креативности в % · круговая диаграмма + радар · инкубатор одной идеи</small></span></a>
-  <a class="item" href="./uncertainty-tolerance/"><span class="symbol" aria-hidden="true">◌</span><span><strong>Толерантность к неопределённости <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры в неизвестности в % · круговая диаграмма + радар · карта известных и неизвестных</small></span></a>
-  <a class="item" href="./rumination-worry/"><span class="symbol" aria-hidden="true">↺</span><span><strong>Руминация, тревожные циклы и выход в действие <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура мысленной жвачки в % · круговая диаграмма + радар · протокол «Стоп-цикл»</small></span></a>
-  <a class="item" href="./digital-wellbeing/"><span class="symbol" aria-hidden="true">📱</span><span><strong>Цифровая гигиена и дофаминовая нагрузка <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура цифровой нагрузки в % · круговая диаграмма + радар · протокол офлайн-границ</small></span></a>
-  <a class="item" href="./habit-architecture/"><span class="symbol" aria-hidden="true">⬡</span><span><strong>Архитектура привычек и автоматизмов <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры устойчивых привычек в % · круговая диаграмма + радар · конструктор петли привычки</small></span></a>
-  <a class="item" href="./chronotype-energy/"><span class="symbol" aria-hidden="true">☀</span><span><strong>Хронотип и суточные окна продуктивности <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура суточной энергии в % · круговая диаграмма + радар · карта дня по биоритму</small></span></a>
-  <a class="item" href="./self-compassion/"><span class="symbol" aria-hidden="true">♡</span><span><strong>Самосострадание vs внутренний критик (К. Нефф) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры самосострадания в % · круговая диаграмма + радар · письмо поддержки себе</small></span></a>
-  <a class="item" href="./time-perspective/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Временная перспектива (Ф. Зимбардо, совр.) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 ориентаций во времени в % · круговая диаграмма + радар · калибровка горизонта</small></span></a>
-  <a class="item" href="./flow-engagement/"><span class="symbol" aria-hidden="true">≈</span><span><strong>Поток и вовлечённость в деятельность <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 условия состояния потока в % · круговая диаграмма + радар · рецепт входа в поток</small></span></a>
-  <a class="item" href="./assertiveness-rights/"><span class="symbol" aria-hidden="true">⊜</span><span><strong>Ассертивность и уверенная коммуникация <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры ассертивности в % · круговая диаграмма + радар · тренажёр спокойного «нет»</small></span></a>
-  <a class="item" href="./trust-safety/"><span class="symbol" aria-hidden="true">🛡</span><span><strong>Психологическая безопасность и доверие в команде <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры безопасности в % · круговая диаграмма + радар · шаг укрепления доверия</small></span></a>
-  <a class="item" href="./empathy-contours/"><span class="symbol" aria-hidden="true">◑</span><span><strong>Контуры эмпатии и защита от эмоционального заражения <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура эмпатии в % · круговая диаграмма + радар · практика «Моё / Чужое»</small></span></a>
-  <a class="item" href="./social-energy/"><span class="symbol" aria-hidden="true">🔋</span><span><strong>Социальная батарейка и баланс интро-/экстраверсии <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 режима социальной энергии в % · круговая диаграмма + радар · расписание контактов</small></span></a>
-  <a class="item" href="./manipulation-shield/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Устойчивость к манипуляциям и газлайтингу <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры психологической защиты в % · круговая диаграмма + радар · протокол проверки фактов</small></span></a>
-  <a class="item" href="./love-care-languages/"><span class="symbol" aria-hidden="true">❀</span><span><strong>Языки заботы, поддержки и признания <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 каналов заботы в % · круговая диаграмма + радар · памятка для близких</small></span></a>
-  <a class="item" href="./negotiation-style/"><span class="symbol" aria-hidden="true">≍</span><span><strong>Переговорный профиль и поиск взаимовыгодных решений <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры сильных переговоров в % · круговая диаграмма + радар · лист подготовки к переговорам</small></span></a>
-  <a class="item" href="./career-anchors/"><span class="symbol" aria-hidden="true">⚓</span><span><strong>Якоря карьеры (Э. Шейн, современная редакция) <span class="tag-new">NEW</span></strong><small>24 пункта · 6 карьерных якорей в % · круговая диаграмма + 6-осевой радар · фильтр вакансий и проектов</small></span></a>
-  <a class="item" href="./leadership-styles/"><span class="symbol" aria-hidden="true">♛</span><span><strong>Современные стили лидерства и влияния <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 стилей лидерства в % · круговая диаграмма + 5-осевой радар · выбор стиля под контекст</small></span></a>
-  <a class="item" href="./team-roles/"><span class="symbol" aria-hidden="true">⬡</span><span><strong>Командные роли (в традиции Белбина, совр.) <span class="tag-new">NEW</span></strong><small>24 пункта · 6 современных командных ролей в % · круговая диаграмма + 6-осевой радар · профиль роли</small></span></a>
-  <a class="item" href="./self-efficacy/"><span class="symbol" aria-hidden="true">▲</span><span><strong>Самоэффективность и агентность (А. Бандура) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры агентности в % · круговая диаграмма + радар · копилка преодолений</small></span></a>
-  <a class="item" href="./meaning-purpose/"><span class="symbol" aria-hidden="true">✶</span><span><strong>Осмысленность жизни и горизонт целей <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры осмысленности в % · круговая диаграмма + радар · карта живых смыслов</small></span></a>
-  <a class="item" href="./change-readiness/"><span class="symbol" aria-hidden="true">⤢</span><span><strong>Готовность к переменам и навигация переходов <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры в переменах в % · круговая диаграмма + радар · карта личного перехода</small></span></a>
-  <a class="item" href="./financial-psychology/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Финансовая психология и денежные сценарии <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 денежных паттерна в % · круговая диаграмма + радар · личное правило спокойных финансов</small></span></a>
-  <a class="item" href="./boundary-audit/"><span class="symbol" aria-hidden="true">▢</span><span><strong>Аудит 5 контуров личных границ <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ</small></span></a>
-  <a class="item" href="./inner-roles-transactional/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Внутренние эго-состояния (Родитель / Взрослый / Ребёнок) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого</small></span></a>
-  <a class="item" href="./life-satisfaction/"><span class="symbol" aria-hidden="true">☼</span><span><strong>Индекс субъективного благополучия (PERMA+) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»</small></span></a>
+  <a class="item" data-tags="Баланс ресурсов и выгорания (JD-R) выгорание усталость стресс энергия работа ресурсы" href="./burnout-energy/"><span class="symbol" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания <span class="tag-new">NEW</span></strong><small>24 пункта · модель JD-R · 6 шкал · матрица «Нагрузка × Ресурс» · история и CSV</small></span></a>
+  <a class="item" data-tags="Стили поведения в конфликте конфликт спор переговоры отношения работа" href="./conflict-styles/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Стили поведения в конфликте <span class="tag-new">NEW</span></strong><small>30 сбалансированных дилемм · 5 стратегий · 3 контекста · двухосевая карта</small></span></a>
+  <a class="item" data-tags="Пятифакторный профиль (OCEAN) личность big five ocean черты характер" href="./big-five-facets/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Пятифакторный профиль (OCEAN) <span class="tag-new">NEW</span></strong><small>50 утверждений · 5 факторов и 10 граней · биполярный спектр · динамика</small></span></a>
+  <a class="item" data-tags="Эмоциональный компас эмоции чувства регуляция кейсы гранулярность" href="./emotional-compass/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Эмоциональный компас <span class="tag-new">NEW</span></strong><small>20 пунктов + 8 практических кейсов · 4 контура · словарь 36 оттенков чувств</small></span></a>
+  <a class="item" data-tags="Компас ценностей и действий ценности смысл шварц act выбор цели" href="./values-compass/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Компас ценностей и действий <span class="tag-new">NEW</span></strong><small>10 ценностей круга Шварца · ACT-согласованность · карта разрывов и напряжений</small></span></a>
+  <a class="item" data-tags="Копинг-стратегии в стрессе копинг стресс совладание напряжение" href="./coping-strategies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Копинг-стратегии в стрессе <span class="tag-new">NEW</span></strong><small>32 пункта · 8 стратегий совладания · выбор контекста · роза копинга</small></span></a>
+  <a class="item" data-tags="Когнитивные искажения и рефрейминг искажения кпт мысли тревога рефрейминг" href="./cognitive-traps/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Когнитивные искажения и рефрейминг <span class="tag-new">NEW</span></strong><small>24 пункта · 12 искажений КПТ · интерактивный журнал «Мысль → Факты → Остаток»</small></span></a>
+  <a class="item" data-tags="Привязанность и личные границы привязанность границы близость отношения тревога" href="./attachment-boundaries/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Привязанность и личные границы <span class="tag-new">NEW</span></strong><small>28 пунктов · 2D-карта тревоги и избегания · 4 контура границ · формулы диалога</small></span></a>
+  <a class="item" data-tags="Прокрастинация и архитектура внимания прокрастинация фокус внимание откладывание таймер" href="./procrastination-focus/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Прокрастинация и архитектура внимания <span class="tag-new">NEW</span></strong><small>24 пункта · 6 механизмов откладывания · конструктор и таймер 5-минутного старта</small></span></a>
+  <a class="item" data-tags="Психологическая устойчивость и адаптивность устойчивость адаптивность восстановление кризис опора" href="./resilience-adaptability/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Психологическая устойчивость и адаптивность <span class="tag-new">NEW</span></strong><small>24 пункта · 6 опор восстановления · Остаток · личный протокол опоры в шторм · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Архитектура решений и искажения выбора решения выбор эвристики риски премортем рациональность" href="./decision-biases/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Архитектура решений и искажения выбора <span class="tag-new">NEW</span></strong><small>12 сценариев + 12 пунктов · 6 эвристик выбора · премортем-чеклист Клейна · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Ритм восстановления, сна и цифровой нагрузки сон восстановление усталость экран циркадный режим" href="./sleep-recovery/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Ритм восстановления, сна и цифровой нагрузки <span class="tag-new">NEW</span></strong><small>24 пункта (Ru-SATED) · циркадный круг · мягкий 7-дневный эксперимент · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Компас диалога, эмпатии и обратной связи диалог общение эмпатия обратная связь просьба конфликт" href="./communication-compass/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Компас диалога, эмпатии и обратной связи <span class="tag-new">NEW</span></strong><small>16 пунктов + 8 кейсов · 4 контура · конструктор бережного сообщения · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Трудовая мотивация по Герчикову (совр., %) герчиков мотивация работа проценты круговая диаграмма карьера" href="./gerchikov-modern/"><span class="symbol" aria-hidden="true">◕</span><span><strong>Трудовая мотивация по Герчикову (современная, %) <span class="tag-new">NEW</span></strong><small>25 современных ситуаций · 5 типов · доли в % и круговая диаграмма · радар · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Формула темперамента А. Белова (совр., %) белов темперамент формула холерик сангвиник флегматик меланхолик проценты диаграмма" href="./belov-modern/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента А. Белова (современная, %) <span class="tag-new">NEW</span></strong><small>80 современных утверждений · точная формула Т = Х%+С%+Ф%+М% = 100% · круговая диаграмма · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Профиль психотипов (8 радикалов характера) психотип психотипы радикалы характер личность проценты диаграмма" href="./psychotypes/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Профиль психотипов (8 радикалов характера) <span class="tag-new">NEW</span></strong><small>40 утверждений · 8 радикалов в % на круговой диаграмме · 8-осевой радар · стиль диалога · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Уровень ригидности и гибкости мышления ригидность гибкость мышление установки инертность кейсы переключение" href="./cognitive-rigidity/"><span class="symbol" aria-hidden="true">⟳</span><span><strong>Уровень ригидности и гибкости мышления <span class="tag-new">NEW</span></strong><small>30 утверждений + 4 мини-кейса · 5 измерений в % · круговая диаграмма · тренажёр «Разморозка правила»</small></span></a>
+  <a class="item" data-tags="Синдром самозванца и калибровка компетентности самозванец компетентность перфекционизм обесценивание достижения карьера" href="./impostor-calibration/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Синдром самозванца и калибровка компетентности <span class="tag-new">NEW</span></strong><small>24 пункта · 4 механизма в % и круговая диаграмма · дневник фактов компетентности · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Локус контроля и зона влияния локус контроля интернальность экстернальность роттер влияние ответственность" href="./locus-control/"><span class="symbol" aria-hidden="true">⊕</span><span><strong>Локус контроля и зона влияния <span class="tag-new">NEW</span></strong><small>24 пункта · 6 сфер жизни · интернальность vs экстернальность (100%) · матрица кругов влияния</small></span></a>
+  <a class="item" data-tags="Карта триггеров стресса и телесных сигналов стресс триггеры тело сигналы стабилизация перегрузка" href="./stress-triggers/"><span class="symbol" aria-hidden="true">∿</span><span><strong>Карта триггеров стресса и телесных сигналов <span class="tag-new">NEW</span></strong><small>24 пункта · 4 канала стресса в % и круговая диаграмма · личный 3-минутный план стабилизации</small></span></a>
+  <a class="item" data-tags="Профиль перфекционизма (адаптивный vs дезадаптивный) перфекционизм стандарты страх ошибки критика идеальность" href="./perfectionism-profile/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Профиль перфекционизма (адаптивный vs дезадаптивный) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 оси перфекционизма в % и круговая диаграмма · разграничение стандартов и страха ошибки · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Исполнительные функции и рабочая память внимание исполнительные функции память фокус планирование" href="./attention-executive/"><span class="symbol" aria-hidden="true">⊞</span><span><strong>Исполнительные функции и рабочая память <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 контуров самоорганизации в % · круговая диаграмма + радар · тренажёр опоры внимания</small></span></a>
+  <a class="item" data-tags="Критическое мышление и информационная гигиена критическое мышление факты источники манипуляции аргументы" href="./critical-thinking/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Критическое мышление и информационная гигиена <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 опор критического анализа в % · круговая диаграмма + радар · протокол проверки новости</small></span></a>
+  <a class="item" data-tags="Метапознание и стратегии обучения обучение метапознание память учёба конспекты практика" href="./learning-styles/"><span class="symbol" aria-hidden="true">▤</span><span><strong>Метапознание и стратегии обучения <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 научно-обоснованных контура обучения в % · круговая диаграмма + радар · план освоения навыка</small></span></a>
+  <a class="item" data-tags="Творческий стиль и дивергентное мышление креативность творчество идеи дивергентное мышление инновации" href="./creativity-divergent/"><span class="symbol" aria-hidden="true">✧</span><span><strong>Творческий стиль и дивергентное мышление <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура креативности в % · круговая диаграмма + радар · инкубатор одной идеи</small></span></a>
+  <a class="item" data-tags="Толерантность к неопределённости неопределённость неизвестность тревога планирование адаптация" href="./uncertainty-tolerance/"><span class="symbol" aria-hidden="true">◌</span><span><strong>Толерантность к неопределённости <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры в неизвестности в % · круговая диаграмма + радар · карта известных и неизвестных</small></span></a>
+  <a class="item" data-tags="Руминация, тревожные циклы и выход в действие руминация тревога навязчивые мысли переживания жвачка" href="./rumination-worry/"><span class="symbol" aria-hidden="true">↺</span><span><strong>Руминация, тревожные циклы и выход в действие <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура мысленной жвачки в % · круговая диаграмма + радар · протокол «Стоп-цикл»</small></span></a>
+  <a class="item" data-tags="Цифровая гигиена и дофаминовая нагрузка цифровая гигиена телефон дофамин скроллинг экран fomo соцсети" href="./digital-wellbeing/"><span class="symbol" aria-hidden="true">📱</span><span><strong>Цифровая гигиена и дофаминовая нагрузка <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура цифровой нагрузки в % · круговая диаграмма + радар · протокол офлайн-границ</small></span></a>
+  <a class="item" data-tags="Архитектура привычек и автоматизмов привычки дисциплина автоматизмы триггеры система срывы" href="./habit-architecture/"><span class="symbol" aria-hidden="true">⬡</span><span><strong>Архитектура привычек и автоматизмов <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры устойчивых привычек в % · круговая диаграмма + радар · конструктор петли привычки</small></span></a>
+  <a class="item" data-tags="Хронотип и суточные окна продуктивности хронотип энергия жаворонок сова биоритмы продуктивность расписание" href="./chronotype-energy/"><span class="symbol" aria-hidden="true">☀</span><span><strong>Хронотип и суточные окна продуктивности <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура суточной энергии в % · круговая диаграмма + радар · карта дня по биоритму</small></span></a>
+  <a class="item" data-tags="Самосострадание vs внутренний критик (К. Нефф) самосострадание самокритик поддержка доброта нефф принятие" href="./self-compassion/"><span class="symbol" aria-hidden="true">♡</span><span><strong>Самосострадание vs внутренний критик (К. Нефф) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры самосострадания в % · круговая диаграмма + радар · письмо поддержки себе</small></span></a>
+  <a class="item" data-tags="Временная перспектива (Ф. Зимбардо, совр.) временная перспектива зимбардо прошлое настоящее будущее баланс" href="./time-perspective/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Временная перспектива (Ф. Зимбардо, совр.) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 ориентаций во времени в % · круговая диаграмма + радар · калибровка горизонта</small></span></a>
+  <a class="item" data-tags="Поток и вовлечённость в деятельность поток вовлечённость чиксентмихайи интерес вдохновение процесс" href="./flow-engagement/"><span class="symbol" aria-hidden="true">≈</span><span><strong>Поток и вовлечённость в деятельность <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 условия состояния потока в % · круговая диаграмма + радар · рецепт входа в поток</small></span></a>
+  <a class="item" data-tags="Ассертивность и уверенная коммуникация ассертивность уверенность границы отказ нет просьба критика" href="./assertiveness-rights/"><span class="symbol" aria-hidden="true">⊜</span><span><strong>Ассертивность и уверенная коммуникация <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры ассертивности в % · круговая диаграмма + радар · тренажёр спокойного «нет»</small></span></a>
+  <a class="item" data-tags="Психологическая безопасность и доверие в команде психологическая безопасность доверие команда открытость ошибки коллектив" href="./trust-safety/"><span class="symbol" aria-hidden="true">🛡</span><span><strong>Психологическая безопасность и доверие в команде <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры безопасности в % · круговая диаграмма + радар · шаг укрепления доверия</small></span></a>
+  <a class="item" data-tags="Контуры эмпатии и защита от эмоционального заражения эмпатия сопереживание границы заражение понимание забота" href="./empathy-contours/"><span class="symbol" aria-hidden="true">◑</span><span><strong>Контуры эмпатии и защита от эмоционального заражения <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 контура эмпатии в % · круговая диаграмма + радар · практика «Моё / Чужое»</small></span></a>
+  <a class="item" data-tags="Социальная батарейка и баланс интро-/экстраверсии социальная батарейка интроверсия экстраверсия общение уединение" href="./social-energy/"><span class="symbol" aria-hidden="true">🔋</span><span><strong>Социальная батарейка и баланс интро-/экстраверсии <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 режима социальной энергии в % · круговая диаграмма + радар · расписание контактов</small></span></a>
+  <a class="item" data-tags="Устойчивость к манипуляциям и газлайтингу манипуляции газлайтинг давление вина границы защита факты" href="./manipulation-shield/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Устойчивость к манипуляциям и газлайтингу <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры психологической защиты в % · круговая диаграмма + радар · протокол проверки фактов</small></span></a>
+  <a class="item" data-tags="Языки заботы, поддержки и признания языки любви забота поддержка близость признание внимание время" href="./love-care-languages/"><span class="symbol" aria-hidden="true">❀</span><span><strong>Языки заботы, поддержки и признания <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 каналов заботы в % · круговая диаграмма + радар · памятка для близких</small></span></a>
+  <a class="item" data-tags="Переговорный профиль и поиск взаимовыгодных решений переговоры сделки win-win интересы позиция аргументация" href="./negotiation-style/"><span class="symbol" aria-hidden="true">≍</span><span><strong>Переговорный профиль и поиск взаимовыгодных решений <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры сильных переговоров в % · круговая диаграмма + радар · лист подготовки к переговорам</small></span></a>
+  <a class="item" data-tags="Якоря карьеры (Э. Шейн, современная редакция) якоря карьеры шейн карьера профессия автономия управление стабильность" href="./career-anchors/"><span class="symbol" aria-hidden="true">⚓</span><span><strong>Якоря карьеры (Э. Шейн, современная редакция) <span class="tag-new">NEW</span></strong><small>24 пункта · 6 карьерных якорей в % · круговая диаграмма + 6-осевой радар · фильтр вакансий и проектов</small></span></a>
+  <a class="item" data-tags="Современные стили лидерства и влияния лидерство управление стиль влияния команда коучинг визионер" href="./leadership-styles/"><span class="symbol" aria-hidden="true">♛</span><span><strong>Современные стили лидерства и влияния <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 стилей лидерства в % · круговая диаграмма + 5-осевой радар · выбор стиля под контекст</small></span></a>
+  <a class="item" data-tags="Командные роли (в традиции Белбина, совр.) командные роли белбин команда генератор аналитик координатор реализатор" href="./team-roles/"><span class="symbol" aria-hidden="true">⬡</span><span><strong>Командные роли (в традиции Белбина, совр.) <span class="tag-new">NEW</span></strong><small>24 пункта · 6 современных командных ролей в % · круговая диаграмма + 6-осевой радар · профиль роли</small></span></a>
+  <a class="item" data-tags="Самоэффективность и агентность (А. Бандура) самоэффективность агентность бандура уверенность преодоление инициатива" href="./self-efficacy/"><span class="symbol" aria-hidden="true">▲</span><span><strong>Самоэффективность и агентность (А. Бандура) <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры агентности в % · круговая диаграмма + радар · копилка преодолений</small></span></a>
+  <a class="item" data-tags="Осмысленность жизни и горизонт целей смысл жизни цели франкл предназначение вклад горизонт" href="./meaning-purpose/"><span class="symbol" aria-hidden="true">✶</span><span><strong>Осмысленность жизни и горизонт целей <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры осмысленности в % · круговая диаграмма + радар · карта живых смыслов</small></span></a>
+  <a class="item" data-tags="Готовность к переменам и навигация переходов перемены адаптация переходы гибкость трансформация кризис" href="./change-readiness/"><span class="symbol" aria-hidden="true">⤢</span><span><strong>Готовность к переменам и навигация переходов <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 опоры в переменах в % · круговая диаграмма + радар · карта личного перехода</small></span></a>
+  <a class="item" data-tags="Финансовая психология и денежные сценарии финансы деньги денежные сценарии траты тревога накопления бюджет" href="./financial-psychology/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Финансовая психология и денежные сценарии <span class="tag-new">NEW</span></strong><small>20 пунктов · 4 денежных паттерна в % · круговая диаграмма + радар · личное правило спокойных финансов</small></span></a>
+  <a class="item" data-tags="Аудит 5 контуров личных границ границы аудит личные границы время работа цифровые тело эмоции" href="./boundary-audit/"><span class="symbol" aria-hidden="true">▢</span><span><strong>Аудит 5 контуров личных границ <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 контуров границ в % · круговая диаграмма + 5-осевой радар · план защиты границ</small></span></a>
+  <a class="item" data-tags="Внутренние эго-состояния (Родитель / Взрослый / Ребёнок) эго-состояния берн родитель взрослый ребёнок транзактный анализ" href="./inner-roles-transactional/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Внутренние эго-состояния (Родитель / Взрослый / Ребёнок) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 эго-состояний в % · круговая диаграмма + 5-осевой радар · переключение во Взрослого</small></span></a>
+  <a class="item" data-tags="Индекс субъективного благополучия (PERMA+) благополучие счастье perma селигман удовлетворённость баланс жизни" href="./life-satisfaction/"><span class="symbol" aria-hidden="true">☼</span><span><strong>Индекс субъективного благополучия (PERMA+) <span class="tag-new">NEW</span></strong><small>20 пунктов · 5 опор благополучия в % · круговая диаграмма + 5-осевой радар · план «Маленький плюс»</small></span></a>
 </div>
 
 <h2>Психологические тесты, тренажёры и рефлексия</h2>
 <p>Перенесённый раздел самопознания из YUGATNEO: социометрия, возрастная психология, тренажёр психолога, мотивация, темперамент, психогеометрия, цветовые предпочтения, коучинг и письменная рефлексия.</p>
 <div class="grid">
-  <a class="item" href="./moreno-sociometry/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Социометрия Морено</strong><small>Группы до 40 участников · социоматрица · интерактивная социограмма · показатели · CSV</small></span></a>
-  <a class="item" href="./life-quest/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Тренажер Югатна — возрастная психология</strong><small>30 уровней · 6 мини-игр · личный маршрут · мышление и рефлексия</small></span></a>
-  <a class="item" href="./psychologist-lab/"><span class="symbol" aria-hidden="true">Ψ</span><span><strong>PSY LAB — тренажёр психолога</strong><small>98 заданий · 4 симуляции · когнитивные искажения · бумажный дневник · v5.0</small></span></a>
-  <a class="item" href="./motivation-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Мотивация по Герчикову (версия 30 пунктов)</strong><small>30 утверждений · пять шкал · колесо мотивации</small></span></a>
-  <a class="item" href="./belov-temperament/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента Белова</strong><small>80 утверждений · четыре темперамента · круговая диаграмма</small></span></a>
-  <a class="item" href="./psychogeometry/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (компактная)</strong><small>Пять фигур · порядок предпочтений · диаграмма</small></span></a>
-  <a class="item" href="./luscher-color/?v=2.3&amp;mode=6"><span class="symbol" aria-hidden="true">▦</span><span><strong>Цветовой тест Люшера</strong><small>4, 6 или 8 цветов · версия 2.3 · две серии и сравнение рангов</small></span></a>
-  <a class="item" href="./iq-test/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Тест на определение уровня IQ (32 задания + матрицы 3×3)</strong><small>Матрицы Равена, числа, вербалика, логика · IQ 70–145 · кривая Гаусса · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./iq-lab/"><span class="symbol" aria-hidden="true">▧</span><span><strong>IQ Lab — тест мышления</strong><small>48 заданий в банке · четыре режима · три уровня сложности</small></span></a>
-  <a class="item" href="./coaching/"><span class="symbol" aria-hidden="true">✎</span><span><strong>Диалог с собой 2.0 — коучинг</strong><small>16 тем · 48 ситуаций · 242 вопроса · три режима</small></span></a>
-  <a class="item" href="./therapy-reflection/?v=7.1"><span class="symbol" aria-hidden="true">✎</span><span><strong>Письменная рефлексия — психологические вопросы</strong><small>36 тем · 72 ситуации · 441 вопрос и пункт · конструктор · версия 7.1</small></span></a>
+  <a class="item" data-tags="Социометрия Морено морено социометрия группа связи социограмма" href="./moreno-sociometry/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Социометрия Морено</strong><small>Группы до 40 участников · социоматрица · интерактивная социограмма · показатели · CSV</small></span></a>
+  <a class="item" data-tags="Тренажер Югатна — возрастная психология возрастная квест развитие семья" href="./life-quest/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Тренажер Югатна — возрастная психология</strong><small>30 уровней · 6 мини-игр · личный маршрут · мышление и рефлексия</small></span></a>
+  <a class="item" data-tags="PSY LAB — тренажёр психолога тренажёр психолог кейсы консультации" href="./psychologist-lab/"><span class="symbol" aria-hidden="true">Ψ</span><span><strong>PSY LAB — тренажёр психолога</strong><small>98 заданий · 4 симуляции · когнитивные искажения · бумажный дневник · v5.0</small></span></a>
+  <a class="item" data-tags="Мотивация по Герчикову (30 п.) герчиков мотивация колесо работа" href="./motivation-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Мотивация по Герчикову (версия 30 пунктов)</strong><small>30 утверждений · пять шкал · колесо мотивации</small></span></a>
+  <a class="item" data-tags="Формула темперамента Белова белов темперамент формула" href="./belov-temperament/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента Белова</strong><small>80 утверждений · четыре темперамента · круговая диаграмма</small></span></a>
+  <a class="item" data-tags="Психогеометрия (компактная) психогеометрия фигуры деллингер" href="./psychogeometry/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (компактная)</strong><small>Пять фигур · порядок предпочтений · диаграмма</small></span></a>
+  <a class="item" data-tags="Цветовой тест Люшера люшер цвет предпочтения" href="./luscher-color/?v=2.3&amp;mode=6"><span class="symbol" aria-hidden="true">▦</span><span><strong>Цветовой тест Люшера</strong><small>4, 6 или 8 цветов · версия 2.3 · две серии и сравнение рангов</small></span></a>
+  <a class="item" data-tags="Тест на определение уровня IQ (32 задания + матрицы 3×3) iq интеллект матрицы равен логика числа вербалика секундомер" href="./iq-test/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Тест на определение уровня IQ (32 задания + матрицы 3×3)</strong><small>Матрицы Равена, числа, вербалика, логика · IQ 70–145 · кривая Гаусса · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="IQ Lab — тест мышления iq мышление логика задачи тренажёр" href="./iq-lab/"><span class="symbol" aria-hidden="true">▧</span><span><strong>IQ Lab — тест мышления</strong><small>48 заданий в банке · четыре режима · три уровня сложности</small></span></a>
+  <a class="item" data-tags="Диалог с собой 2.0 — коучинг коучинг вопросы саморефлексия диалог" href="./coaching/"><span class="symbol" aria-hidden="true">✎</span><span><strong>Диалог с собой 2.0 — коучинг</strong><small>16 тем · 48 ситуаций · 242 вопроса · три режима</small></span></a>
+  <a class="item" data-tags="Письменная рефлексия рефлексия дневник письменные вопросы" href="./therapy-reflection/?v=7.1"><span class="symbol" aria-hidden="true">✎</span><span><strong>Письменная рефлексия — психологические вопросы</strong><small>36 тем · 72 ситуации · 441 вопрос и пункт · конструктор · версия 7.1</small></span></a>
 </div>
 
 <h2>Проективные методики (11 инструментов)</h2>
 <p>Рисуночные и письменные упражнения: наблюдения, первичная интерпретация, вопросы и экспорт. Авторские адаптации, не диагностика.</p>
 <div class="grid">
-  <a class="item" href="./susan-dellinger/"><span class="symbol" aria-hidden="true">△</span><span><strong>Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций)</strong><small>5 геометрических фигур · быстрый и полный режимы · круговая диаграмма 100% · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./rorschach-inkblots/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Проективный тест Роршаха (10 симметричных пятен)</strong><small>10 авторских пятен · латентность реакции · детерминанты и локализация (%) · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./tat-stories/"><span class="symbol" aria-hidden="true">▦</span><span><strong>Тематический апперцептивный тест (ТАТ — 8 сцен)</strong><small>8 сюжетных сцен · ведущие мотивы и вектор исхода (%) · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./szondi-portraits/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Проективный тест Сонди (выбор симпатий и антипатий)</strong><small>4 серии × 8 архетипических образов · баланс + / − / ± · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./metaphor-cards/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Метафорические ассоциативные карты (МАК — 24 карты)</strong><small>24 художественные SVG-карты · 3 расклада в открытую или вслепую · секундомер · PNG/PDF</small></span></a>
-  <a class="item" href="./cactus-tree-test/"><span class="symbol" aria-hidden="true">✿</span><span><strong>Проективный тест «Кактус» и «Дерево Коха» (Холст)</strong><small>Встроенное рисование + протокол 10 признаков · секундомер · экспорт рисунка и отчёта PNG/PDF</small></span></a>
-  <a class="item" href="./house-tree-person/?v=2.1"><span class="symbol" aria-hidden="true">⌂</span><span><strong>Дом, дерево, человек</strong><small>82 признака · первичная интерпретация · экспорт · версия 2.1</small></span></a>
-  <a class="item" href="./imaginary-animal/?v=1.0"><span class="symbol" aria-hidden="true">✧</span><span><strong>Несуществующее животное</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
-  <a class="item" href="./person-in-rain/?v=1.0"><span class="symbol" aria-hidden="true">☂</span><span><strong>Человек под дождём</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
-  <a class="item" href="./family-drawing/?v=1.0"><span class="symbol" aria-hidden="true">♧</span><span><strong>Рисунок семьи</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
-  <a class="item" href="./sentence-completion/?v=1.0"><span class="symbol" aria-hidden="true">…</span><span><strong>Незаконченные предложения</strong><small>24 признака · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" data-tags="Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций) деллингер сьюзен психогеометрия фигуры квадрат треугольник круг зигзаг проективная" href="./susan-dellinger/"><span class="symbol" aria-hidden="true">△</span><span><strong>Тест Сьюзен Деллингер (Психогеометрия + 15 ситуаций)</strong><small>5 геометрических фигур · быстрый и полный режимы · круговая диаграмма 100% · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Проективный тест Роршаха (10 симметричных пятен) роршах пятна проективная ассоциации детерминанты" href="./rorschach-inkblots/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Проективный тест Роршаха (10 симметричных пятен)</strong><small>10 авторских пятен · латентность реакции · детерминанты и локализация (%) · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Тематический апперцептивный тест (ТАТ — 8 сцен) тат сцены сюжеты мотивы проективная" href="./tat-stories/"><span class="symbol" aria-hidden="true">▦</span><span><strong>Тематический апперцептивный тест (ТАТ — 8 сцен)</strong><small>8 сюжетных сцен · ведущие мотивы и вектор исхода (%) · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Проективный тест Сонди (выбор симпатий и антипатий) сонди портреты маски симпатии антипатии проективная" href="./szondi-portraits/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Проективный тест Сонди (выбор симпатий и антипатий)</strong><small>4 серии × 8 архетипических образов · баланс + / − / ± · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Метафорические ассоциативные карты (МАК — 24 карты) мак метафорические карты расклад проективная ассоциации" href="./metaphor-cards/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Метафорические ассоциативные карты (МАК — 24 карты)</strong><small>24 художественные SVG-карты · 3 расклада в открытую или вслепую · секундомер · PNG/PDF</small></span></a>
+  <a class="item" data-tags="Проективный тест «Кактус» и «Дерево Коха» (холст) кактус дерево коха рисунок холст проективная" href="./cactus-tree-test/"><span class="symbol" aria-hidden="true">✿</span><span><strong>Проективный тест «Кактус» и «Дерево Коха» (Холст)</strong><small>Встроенное рисование + протокол 10 признаков · секундомер · экспорт рисунка и отчёта PNG/PDF</small></span></a>
+  <a class="item" data-tags="Дом, дерево, человек проективная рисунок дом дерево человек" href="./house-tree-person/?v=2.1"><span class="symbol" aria-hidden="true">⌂</span><span><strong>Дом, дерево, человек</strong><small>82 признака · первичная интерпретация · экспорт · версия 2.1</small></span></a>
+  <a class="item" data-tags="Несуществующее животное проективная рисунок животное" href="./imaginary-animal/?v=1.0"><span class="symbol" aria-hidden="true">✧</span><span><strong>Несуществующее животное</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" data-tags="Человек под дождём проективная рисунок дождь стресс" href="./person-in-rain/?v=1.0"><span class="symbol" aria-hidden="true">☂</span><span><strong>Человек под дождём</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" data-tags="Рисунок семьи проективная рисунок семья отношения" href="./family-drawing/?v=1.0"><span class="symbol" aria-hidden="true">♧</span><span><strong>Рисунок семьи</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" data-tags="Незаконченные предложения проективная предложения письменная" href="./sentence-completion/?v=1.0"><span class="symbol" aria-hidden="true">…</span><span><strong>Незаконченные предложения</strong><small>24 признака · первичная интерпретация · экспорт</small></span></a>
 </div>
 
 <h2>Базовые усовершенствованные методики PSY-TOOLS</h2>
 <p>Расширенные самостоятельные версии с историей динамики, вторичными показателями, экспортом CSV/JSON/PDF и контролем остатка модели.</p>
 <div class="grid">
-  <a class="item" href="../cattell/"><span class="symbol" aria-hidden="true">▤</span><span><strong>Опросник Кеттелла (16PF · 185 заданий)</strong><small>16 первичных + 5 вторичных факторов · автосохранение · история и сравнение</small></span></a>
-  <a class="item" href="../gerchikov/"><span class="symbol" aria-hidden="true">◬</span><span><strong>Мотивация по Герчикову (25 пунктов)</strong><small>Индекс дифференцированности · рефлексия · история · CSV/TXT/JSON</small></span></a>
-  <a class="item" href="../dellinger/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (расширенная)</strong><small>SVG-диаграмма рангов · отмена шага · история · подробные комбинации</small></span></a>
-  <a class="item" href="../color-temperament-test/"><span class="symbol" aria-hidden="true">▧</span><span><strong>Цветовой тест + Темперамент Белова</strong><small>5 этапов · исследовательская гипотеза связи · история · CSV/TXT/PDF</small></span></a>
-  <a class="item" href="../candidate-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Колесо оценки кандидата</strong><small>Многомерный профиль · статус «Остаток (не проверялось)» · сравнение</small></span></a>
-  <a class="item" href="../skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Рефлексия гибких навыков</strong><small>Самооценка компетенций, сравнение с партнёром и экспорт</small></span></a>
-  <a class="item" href="../time-perception/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Лаборатория субъективного времени</strong><small>Произведение, воспроизведение и оценка длительности · XLSX/CSV</small></span></a>
-  <a class="item" href="../trainer/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Adaptive Skill Trainer</strong><small>16 жизненных ситуаций для 4 возрастных групп · коучинг и практика</small></span></a>
+  <a class="item" data-tags="Опросник Кеттелла (16PF · 185 п.) кеттелл 16pf личность факторы" href="../cattell/"><span class="symbol" aria-hidden="true">▤</span><span><strong>Опросник Кеттелла (16PF · 185 заданий)</strong><small>16 первичных + 5 вторичных факторов · автосохранение · история и сравнение</small></span></a>
+  <a class="item" data-tags="Мотивация по Герчикову (25 п.) герчиков мотивация работа карьера" href="../gerchikov/"><span class="symbol" aria-hidden="true">◬</span><span><strong>Мотивация по Герчикову (25 пунктов)</strong><small>Индекс дифференцированности · рефлексия · история · CSV/TXT/JSON</small></span></a>
+  <a class="item" data-tags="Психогеометрия Деллингер (расш.) деллингер психогеометрия фигуры" href="../dellinger/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (расширенная)</strong><small>SVG-диаграмма рангов · отмена шага · история · подробные комбинации</small></span></a>
+  <a class="item" data-tags="Цветовой тест + Темперамент Белова цвет темперамент белов предпочтения" href="../color-temperament-test/"><span class="symbol" aria-hidden="true">▧</span><span><strong>Цветовой тест + Темперамент Белова</strong><small>5 этапов · исследовательская гипотеза связи · история · CSV/TXT/PDF</small></span></a>
+  <a class="item" data-tags="Колесо оценки кандидата кандидат оценка карьера компетенции собеседование" href="../candidate-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Колесо оценки кандидата</strong><small>Многомерный профиль · статус «Остаток (не проверялось)» · сравнение</small></span></a>
+  <a class="item" data-tags="Рефлексия гибких навыков гибкие навыки soft skills компетенции" href="../skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Рефлексия гибких навыков</strong><small>Самооценка компетенций, сравнение с партнёром и экспорт</small></span></a>
+  <a class="item" data-tags="Лаборатория субъективного времени время восприятие хронометрия эксперимент" href="../time-perception/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Лаборатория субъективного времени</strong><small>Произведение, воспроизведение и оценка длительности · XLSX/CSV</small></span></a>
+  <a class="item" data-tags="Adaptive Skill Trainer тренажёр навыки ситуации возраст" href="../trainer/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Adaptive Skill Trainer</strong><small>16 жизненных ситуаций для 4 возрастных групп · коучинг и практика</small></span></a>
+  <a class="item" data-tags="Активность и здоровье здоровье активность привычки энергия" href="../activity-health/"><span class="symbol" aria-hidden="true">⌁</span><span><strong>Активность и здоровье</strong><small>Наблюдение за привычками, физической активностью, сном и энергией</small></span></a>
+  <a class="item" data-tags="Трудовая деятельность и отношения работа коллектив отношения карьера" href="../work-relations/"><span class="symbol" aria-hidden="true">↔</span><span><strong>Трудовая деятельность и отношения</strong><small>Исследование профессионального взаимодействия, ролей и климата в коллективе</small></span></a>
 </div>
 
 <h2>Колёса баланса (18 инструментов)</h2>
 <p>Полный набор колёс баланса из раздела <code>wheel/</code>: общее колесо сфер жизни, конструктор своего колеса, 9 детализированных сфер жизни, 6 тематических колёс и личный кабинет с экспортом PNG/PDF/JSON.</p>
 <div class="grid">
-  <a class="item" href="../wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Основное колесо баланса</strong><small>9 сфер жизни · цели, заметки, календарь, история · PNG/PDF/JSON</small></span></a>
-  <a class="item" href="../wheel/custom/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Конструктор своего колеса</strong><small>Свои лучи и расширяемый каталог · цели, история · PNG/PDF/SVG</small></span></a>
-  <a class="item" href="../wheel/cabinet.html"><span class="symbol" aria-hidden="true">◐</span><span><strong>Личный кабинет колёс баланса</strong><small>Сводка по всем 18 колёсам · история, дневник, экспорт PDF/JSON</small></span></a>
-  <a class="item" href="../wheel/health/"><span class="symbol" aria-hidden="true">♥</span><span><strong>Колесо: Здоровье</strong><small>Сон, питание, энергия, профилактика, телесный комфорт · детализация</small></span></a>
-  <a class="item" href="../wheel/work/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Колесо: Работа и карьера</strong><small>Нагрузка, заработок, коллеги, руководство, рост · детализация</small></span></a>
-  <a class="item" href="../wheel/finance/"><span class="symbol" aria-hidden="true">◆</span><span><strong>Колесо: Финансы</strong><small>Доходы, расходы, финансовая устойчивость и управление ресурсами</small></span></a>
-  <a class="item" href="../wheel/relationships/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Колесо: Отношения и семья</strong><small>Близость, доверие, поддержка и качество взаимодействия</small></span></a>
-  <a class="item" href="../wheel/social/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Колесо: Друзья и общение</strong><small>Социальная включённость, окружение и поддерживающие связи</small></span></a>
-  <a class="item" href="../wheel/development/"><span class="symbol" aria-hidden="true">▲</span><span><strong>Колесо: Личное развитие</strong><small>Обучение, навыки, знания и траектория роста</small></span></a>
-  <a class="item" href="../wheel/rest/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Колесо: Отдых и восстановление</strong><small>Досуг, паузы, восстановление и баланс нагрузки</small></span></a>
-  <a class="item" href="../wheel/creativity/"><span class="symbol" aria-hidden="true">✺</span><span><strong>Колесо: Творчество и самореализация</strong><small>Создание нового, самовыражение и творческая практика</small></span></a>
-  <a class="item" href="../wheel/self_awareness/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Колесо: Самоосознание и рефлексия</strong><small>Ценности, эмоции, наблюдение за внутренними процессами</small></span></a>
-  <a class="item" href="../wheel/dependencies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Колесо привычек и зависимостей</strong><small>14 вариантов частоты и статуса, право не отвечать · без диагнозов</small></span></a>
-  <a class="item" href="../wheel/virtues/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Колесо добродетелей · этика и VIA</strong><small>Сократ, Платон, Аристотель, этика добродетелей и 24 силы VIA</small></span></a>
-  <a class="item" href="../wheel/soft-skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Гибкие навыки детей (6–16 лет)</strong><small>Возрастные программы, 4 или 12 направлений, упражнения и история</small></span></a>
-  <a class="item" href="../wheel/fear/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Колесо страхов</strong><small>Исследование отношений со страхами и возвращение себе выбора</small></span></a>
-  <a class="item" href="../wheel/sexuality/"><span class="symbol" aria-hidden="true">◌</span><span><strong>Колесо сексуальности</strong><small>Влечение, близость, взаимность, удовлетворённость и безопасность</small></span></a>
-  <a class="item" href="../wheel/destructiveness/"><span class="symbol" aria-hidden="true">△</span><span><strong>Колесо деструктивности</strong><small>Бережное самонаблюдение за деструктивными импульсами и реакциями</small></span></a>
+  <a class="item" data-tags="Основное колесо баланса колесо баланса сферы жизни цели история" href="../wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Основное колесо баланса</strong><small>9 сфер жизни · цели, заметки, календарь, история · PNG/PDF/JSON</small></span></a>
+  <a class="item" data-tags="Конструктор своего колеса конструктор своё колесо лучи каталог" href="../wheel/custom/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Конструктор своего колеса</strong><small>Свои лучи и расширяемый каталог · цели, история · PNG/PDF/SVG</small></span></a>
+  <a class="item" data-tags="Личный кабинет колёс колёса кабинет сводка история экспорт" href="../wheel/cabinet.html"><span class="symbol" aria-hidden="true">◐</span><span><strong>Личный кабинет колёс баланса</strong><small>Сводка по всем 18 колёсам · история, дневник, экспорт PDF/JSON</small></span></a>
+  <a class="item" data-tags="Колесо: Здоровье колесо здоровье сон питание энергия тело" href="../wheel/health/"><span class="symbol" aria-hidden="true">♥</span><span><strong>Колесо: Здоровье</strong><small>Сон, питание, энергия, профилактика, телесный комфорт · детализация</small></span></a>
+  <a class="item" data-tags="Колесо: Работа и карьера колесо работа карьера нагрузка коллеги" href="../wheel/work/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Колесо: Работа и карьера</strong><small>Нагрузка, заработок, коллеги, руководство, рост · детализация</small></span></a>
+  <a class="item" data-tags="Колесо: Финансы колесо финансы доход расходы устойчивость" href="../wheel/finance/"><span class="symbol" aria-hidden="true">◆</span><span><strong>Колесо: Финансы</strong><small>Доходы, расходы, финансовая устойчивость и управление ресурсами</small></span></a>
+  <a class="item" data-tags="Колесо: Отношения и семья колесо отношения семья близость партнёр" href="../wheel/relationships/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Колесо: Отношения и семья</strong><small>Близость, доверие, поддержка и качество взаимодействия</small></span></a>
+  <a class="item" data-tags="Колесо: Друзья и общение колесо друзья общение социальная жизнь" href="../wheel/social/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Колесо: Друзья и общение</strong><small>Социальная включённость, окружение и поддерживающие связи</small></span></a>
+  <a class="item" data-tags="Колесо: Личное развитие колесо развитие обучение навыки рост" href="../wheel/development/"><span class="symbol" aria-hidden="true">▲</span><span><strong>Колесо: Личное развитие</strong><small>Обучение, навыки, знания и траектория роста</small></span></a>
+  <a class="item" data-tags="Колесо: Отдых и восстановление колесо отдых восстановление досуг пауза" href="../wheel/rest/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Колесо: Отдых и восстановление</strong><small>Досуг, паузы, восстановление и баланс нагрузки</small></span></a>
+  <a class="item" data-tags="Колесо: Творчество и самореализация колесо творчество самовыражение идеи" href="../wheel/creativity/"><span class="symbol" aria-hidden="true">✺</span><span><strong>Колесо: Творчество и самореализация</strong><small>Создание нового, самовыражение и творческая практика</small></span></a>
+  <a class="item" data-tags="Колесо: Самоосознание и рефлексия колесо самоосознание рефлексия ценности" href="../wheel/self_awareness/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Колесо: Самоосознание и рефлексия</strong><small>Ценности, эмоции, наблюдение за внутренними процессами</small></span></a>
+  <a class="item" data-tags="Колесо привычек и зависимостей колесо привычки зависимости частота контроль" href="../wheel/dependencies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Колесо привычек и зависимостей</strong><small>14 вариантов частоты и статуса, право не отвечать · без диагнозов</small></span></a>
+  <a class="item" data-tags="Колесо добродетелей (этика и VIA) колесо добродетели этика сократ аристотель via" href="../wheel/virtues/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Колесо добродетелей · этика и VIA</strong><small>Сократ, Платон, Аристотель, этика добродетелей и 24 силы VIA</small></span></a>
+  <a class="item" data-tags="Гибкие навыки детей (6–16 лет) колесо дети гибкие навыки soft skills развитие" href="../wheel/soft-skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Гибкие навыки детей (6–16 лет)</strong><small>Возрастные программы, 4 или 12 направлений, упражнения и история</small></span></a>
+  <a class="item" data-tags="Колесо страхов колесо страхи тревога выбор опора" href="../wheel/fear/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Колесо страхов</strong><small>Исследование отношений со страхами и возвращение себе выбора</small></span></a>
+  <a class="item" data-tags="Колесо сексуальности колесо сексуальность близость взаимность границы" href="../wheel/sexuality/"><span class="symbol" aria-hidden="true">◌</span><span><strong>Колесо сексуальности</strong><small>Влечение, близость, взаимность, удовлетворённость и безопасность</small></span></a>
+  <a class="item" data-tags="Колесо деструктивности колесо деструктивность импульсы реакции самонаблюдение" href="../wheel/destructiveness/"><span class="symbol" aria-hidden="true">△</span><span><strong>Колесо деструктивности</strong><small>Бережное самонаблюдение за деструктивными импульсами и реакциями</small></span></a>
 </div>
 
 <footer>
@@ -219,6 +240,7 @@ footer a{color:var(--accent)}
   <a href="../">← Вернуться на главную страницу PSY-TOOLS</a> · <a href="./profile-hub.html">Кабинет самонаблюдения</a> · <a href="./qa.html">Проверка публикации (QA)</a>
 </footer>
 </main>
+<script src="../assets/psy-search.js?v=1"></script>
 <script>
 "use strict";
 (function(){
@@ -275,11 +297,40 @@ footer a{color:var(--accent)}
   };
 
   const input = document.getElementById("catSearch");
+  const clearBtn = document.getElementById("catSearchClear");
+  const scopeHint = document.getElementById("catScopeHint");
+  const emptyBox = document.getElementById("catEmpty");
+  const emptyQ = document.getElementById("catEmptyQ");
+  const emptyReset = document.getElementById("catEmptyReset");
   const chips = [...document.querySelectorAll(".cat-chip")];
+  const grids = [...document.querySelectorAll("main > .grid")];
   const items = [...document.querySelectorAll(".grid .item")];
   const countEl = document.getElementById("catCount");
   const goalRecs = document.getElementById("goalRecs");
   let activeCat = "all";
+
+  const gridBlocks = grids.map(grid => {
+    const prevP = grid.previousElementSibling && grid.previousElementSibling.tagName === "P" ? grid.previousElementSibling : null;
+    const prevH2 = (prevP ? prevP.previousElementSibling : grid.previousElementSibling);
+    const heading = prevH2 && prevH2.tagName === "H2" ? prevH2 : null;
+    const gridItems = [...grid.querySelectorAll(".item")].map((a, origIdx) => {
+      const strongEl = a.querySelector("strong");
+      const smallEl = a.querySelector("small");
+      const itemObj = {
+        title: strongEl ? strongEl.textContent : "",
+        desc: smallEl ? smallEl.textContent : "",
+        tags: a.getAttribute("data-tags") || "",
+        path: a.getAttribute("href") || ""
+      };
+      return {
+        el: a,
+        origIdx,
+        fallbackText: (itemObj.title + " " + itemObj.desc + " " + itemObj.tags + " " + itemObj.path).toLowerCase().replace(/ё/g, "е"),
+        searchIdx: window.PsySearch ? window.PsySearch.prepareIndex(itemObj) : null
+      };
+    });
+    return { grid, heading, intro: prevP, items: gridItems };
+  });
 
   function itemMatchesCat(a, cat) {
     if (cat === "all") return true;
@@ -287,21 +338,61 @@ footer a{color:var(--accent)}
     return (CAT_MAP[cat] || []).some(slug => href.includes(slug));
   }
 
+  function scoreItem(q, entry) {
+    if (!q) return 1;
+    if (window.PsySearch && entry.searchIdx) {
+      return window.PsySearch.scoreMatch(q, entry.searchIdx);
+    }
+    const toks = q.toLowerCase().replace(/ё/g, "е").split(/\s+/).filter(Boolean);
+    return toks.every(t => entry.fallbackText.includes(t)) ? 50 : 0;
+  }
+
   function applyFilter() {
-    const q = (input.value || "").trim().toLowerCase();
+    const q = (input.value || "").trim();
+    const isSearching = q.length > 0;
+    if (clearBtn) clearBtn.hidden = !isSearching;
+    if (scopeHint) scopeHint.hidden = !isSearching;
     let shown = 0;
-    items.forEach(a => {
-      const text = (a.textContent || "").toLowerCase();
-      const ok = itemMatchesCat(a, activeCat) && (!q || text.includes(q));
-      a.hidden = !ok;
-      if (ok) shown++;
+
+    gridBlocks.forEach(block => {
+      const matched = [];
+      block.items.forEach(entry => {
+        const catOk = isSearching || itemMatchesCat(entry.el, activeCat);
+        const sc = catOk ? scoreItem(q, entry) : 0;
+        const ok = catOk && sc > 0;
+        entry.el.hidden = !ok;
+        if (ok) {
+          shown++;
+          matched.push({ entry, score: sc });
+        }
+      });
+
+      if (isSearching) {
+        matched.sort((a, b) => b.score - a.score || a.entry.origIdx - b.entry.origIdx);
+        matched.forEach(m => block.grid.appendChild(m.entry.el));
+      } else {
+        block.items.forEach(entry => block.grid.appendChild(entry.el));
+      }
+
+      const hasAny = matched.length > 0;
+      block.grid.hidden = !hasAny;
+      if (block.heading) block.heading.hidden = !hasAny;
+      if (block.intro) block.intro.hidden = !hasAny;
     });
-    countEl.textContent = q || activeCat !== "all" ? ("Показано методик: " + shown + " из " + items.length) : ("Всего в каталоге: " + items.length + " инструментов");
+
+    if (emptyBox) {
+      emptyBox.hidden = shown > 0;
+      if (emptyQ) emptyQ.textContent = "«" + q + "»";
+    }
+    countEl.textContent = isSearching
+      ? ("Найдено методик: " + shown + " из " + items.length)
+      : (activeCat !== "all" ? ("Показано методик: " + shown + " из " + items.length) : ("Всего в каталоге: " + items.length + " инструментов"));
   }
 
   chips.forEach(btn => {
     btn.addEventListener("click", () => {
       activeCat = btn.getAttribute("data-cat") || "all";
+      if (input.value) input.value = "";
       chips.forEach(c => {
         const on = c === btn;
         c.setAttribute("aria-pressed", String(on));
@@ -327,7 +418,51 @@ footer a{color:var(--accent)}
     });
   });
 
+  document.querySelectorAll(".cat-qtag").forEach(btn => {
+    btn.addEventListener("click", () => {
+      input.value = btn.getAttribute("data-q") || btn.textContent || "";
+      applyFilter();
+      input.focus();
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      applyFilter();
+      input.focus();
+    });
+  }
+
+  if (emptyReset) {
+    emptyReset.addEventListener("click", () => {
+      input.value = "";
+      activeCat = "all";
+      chips.forEach(c => {
+        const on = c.getAttribute("data-cat") === "all";
+        c.setAttribute("aria-pressed", String(on));
+        c.style.background = on ? "#204b30" : "#151e18";
+        c.style.color = on ? "#fff" : "var(--muted)";
+        c.style.borderColor = on ? "var(--accent)" : "var(--line)";
+      });
+      applyFilter();
+      input.focus();
+    });
+  }
+
   input.addEventListener("input", applyFilter);
+  input.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && input.value) {
+      input.value = "";
+      applyFilter();
+    } else if (ev.key === "Enter") {
+      const firstVisible = document.querySelector(".grid .item:not([hidden])");
+      if (firstVisible) {
+        ev.preventDefault();
+        location.href = firstVisible.href;
+      }
+    }
+  });
   applyFilter();
 })();
 </script>

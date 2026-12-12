@@ -125,7 +125,15 @@
         { label: "Цветовой тест Люшера", path: "psychology/luscher-color/?v=2.3&mode=6", tags: "люшер цвет предпочтения", cat: "identity" },
         { label: "IQ Lab — тест мышления", path: "psychology/iq-lab/", tags: "iq мышление логика задачи тренажёр", cat: "mind", keys: ["yugatneo-iq-v2-history"], draftKeys: ["yugatneo-iq-v2"] },
         { label: "Диалог с собой 2.0 — коучинг", path: "psychology/coaching/", tags: "коучинг вопросы саморефлексия диалог", cat: "practice" },
-        { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", tags: "рефлексия дневник письменные вопросы", cat: "practice" }
+        { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", tags: "рефлексия дневник письменные вопросы", cat: "practice" },
+        { label: "Мировые часы (часовые пояса)", path: "mini-apps/world-clock/", tags: "мировые часы время часовые пояса встречи", cat: "practice" },
+        { label: "Песочные часы (таймер)", path: "mini-apps/sand-clock/", tags: "песочные часы интервальный таймер фокус", cat: "practice" },
+        { label: "Таймер упражнений", path: "mini-apps/exercise-timer/", tags: "таймер упражнений интервалы спорт цели", cat: "practice" },
+        { label: "Возраст и стаж (калькулятор)", path: "mini-apps/age-tenure/", tags: "возраст стаж календарный калькулятор работа", cat: "practice" },
+        { label: "Квадрат Пифагора", path: "mini-apps/pythagoras/", tags: "квадрат пифагора нумерология дата рождения", cat: "practice" },
+        { label: "Натальная карта", path: "mini-apps/natal-chart/", tags: "натальная карта астрология планеты", cat: "practice" },
+        { label: "Время и звонки · CRM", path: "mini-apps/client-desk/", tags: "время звонки crm клиенты расписание", cat: "practice" },
+        { label: "Конструктор сообщений · CRM", path: "mini-apps/message-builder/", tags: "конструктор сообщений crm шаблоны возражения", cat: "practice" }
       ]
     },
     {
@@ -169,6 +177,7 @@
         } catch (e) {}
       }
     }
+    if (location.pathname.indexOf("/YUGATNEO-ACADEMY/") === 0) return location.origin + "/YUGATNEO-ACADEMY/";
     return location.pathname.indexOf("/psy-tools/") === 0 ? location.origin + "/psy-tools/" : location.origin + "/";
   }
 
@@ -218,20 +227,77 @@
     return "none";
   }
 
+  let cachedSearchEngine = null;
+  function getSearchEngine() {
+    if (root && root.PsySearch && typeof root.PsySearch.scoreMatch === "function") {
+      return root.PsySearch;
+    }
+    if (cachedSearchEngine) return cachedSearchEngine;
+    if (typeof require === "function") {
+      try {
+        cachedSearchEngine = require("./psy-search.js");
+        return cachedSearchEngine;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function fallbackNormalize(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/ё/g, "е")
+      .replace(/([а-яa-z])\1+/g, "$1")
+      .replace(/[^a-zа-я0-9]+/g, " ")
+      .trim();
+  }
+
+  function scoreItem(query, item) {
+    const eng = getSearchEngine();
+    if (eng) {
+      return eng.scoreMatch(query, {
+        title: item.label || "",
+        tags: item.tags || "",
+        path: item.path || ""
+      });
+    }
+    const qTokens = fallbackNormalize(query).split(" ").filter(Boolean);
+    if (!qTokens.length) return 1;
+    const hay = fallbackNormalize((item.label || "") + " " + (item.tags || "") + " " + (item.path || ""));
+    for (let i = 0; i < qTokens.length; i++) {
+      if (hay.indexOf(qTokens[i]) === -1) return 0;
+    }
+    return fallbackNormalize(item.label || "").indexOf(qTokens[0]) !== -1 ? 100 : 50;
+  }
+
   function filterSections(query, cat) {
-    const q = String(query || "").trim().toLowerCase();
+    const q = String(query || "").trim();
     const activeCat = cat || "all";
     const out = [];
     for (let s = 0; s < MENU_SECTIONS.length; s++) {
       const sec = MENU_SECTIONS[s];
-      const matched = [];
+      const scored = [];
       for (let i = 0; i < sec.items.length; i++) {
         const it = sec.items[i];
-        const catOk = activeCat === "all" || it.cat === activeCat || (sec.id === "nav" && !q);
-        const textOk = !q || (it.label + " " + (it.tags || "")).toLowerCase().indexOf(q) !== -1;
-        if (catOk && textOk) matched.push(it);
+        // When typing a search query, search across ALL categories so nothing gets hidden by a chip lock
+        const catOk = q.length > 0 || activeCat === "all" || it.cat === activeCat || sec.id === "nav";
+        if (!catOk) continue;
+        const sc = q.length > 0 ? scoreItem(q, it) : 1;
+        if (sc > 0) scored.push({ item: it, score: sc, idx: i });
       }
-      if (matched.length) out.push({ id: sec.id, title: sec.title, items: matched });
+      if (scored.length) {
+        if (q.length > 0) {
+          scored.sort(function (a, b) { return b.score - a.score || a.idx - b.idx; });
+        }
+        out.push({
+          id: sec.id,
+          title: sec.title,
+          topScore: scored[0].score,
+          items: scored.map(function (x) { return x.item; })
+        });
+      }
+    }
+    if (q.length > 0) {
+      out.sort(function (a, b) { return b.topScore - a.topScore; });
     }
     return out;
   }
@@ -263,7 +329,13 @@
       "#psyMethodMenu .pm-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}",
       "#psyMethodMenu .pm-title{font-size:14.5px;font-weight:800;color:#83e9a5;letter-spacing:.03em}",
       "#psyMethodMenu .pm-close{background:#18271e;border:1px solid #31583e;color:#dcebe2;border-radius:8px;min-height:30px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer}",
-      "#psyMethodMenu .pm-search{width:100%;padding:8px 11px;border-radius:10px;border:1px solid #31583e;background:#080d0a;color:#eef6f1;font:inherit;font-size:13.5px}",
+      "#psyMethodMenu .pm-search-wrap{position:relative;display:flex;align-items:center}",
+      "#psyMethodMenu .pm-search{width:100%;padding:8px 32px 8px 11px;border-radius:10px;border:1px solid #31583e;background:#080d0a;color:#eef6f1;font:inherit;font-size:13.5px}",
+      "#psyMethodMenu .pm-clear{position:absolute;right:6px;background:#1a2d22;border:1px solid #31583e;color:#cfe7d8;border-radius:7px;width:22px;height:22px;padding:0;line-height:1;font-size:12px;cursor:pointer;display:grid;place-items:center}",
+      "#psyMethodMenu .pm-clear[hidden]{display:none!important}",
+      "#psyMethodMenu .pm-hint{margin-top:6px;font-size:11.5px;color:#83e9a5}",
+      "#psyMethodMenu .pm-hint[hidden]{display:none!important}",
+      "#psyMethodMenu .pm-empty-btn{margin-top:8px;padding:7px 11px;border-radius:9px;border:1px solid #83e9a5;background:#19422a;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}",
       "#psyMethodMenu .pm-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}",
       "#psyMethodMenu .pm-chip{padding:4px 9px;border-radius:999px;border:1px solid #2b4a36;background:#142019;color:#a7bcc0;font:inherit;font-size:11.5px;cursor:pointer}",
       "#psyMethodMenu .pm-chip[aria-pressed=true]{background:#204b30;color:#fff;border-color:#83e9a5;font-weight:700}",
@@ -301,8 +373,9 @@
     const head = document.createElement("div");
     head.className = "pm-head";
     head.innerHTML =
-      '<div class="pm-head-row"><span class="pm-title">Выбор методики · PSY-TOOLS</span><button type="button" class="pm-close" aria-label="Закрыть меню">✕</button></div>' +
-      '<input type="search" class="pm-search" placeholder="Поиск (колесо, сон, стресс, Кеттелл, добродетели...)" aria-label="Поиск методики">' +
+      '<div class="pm-head-row"><span class="pm-title">Выбор методики · YUGATNEO / PSY-TOOLS</span><button type="button" class="pm-close" aria-label="Закрыть меню">✕</button></div>' +
+      '<div class="pm-search-wrap"><input type="search" class="pm-search" placeholder="Поиск: IQ, Деллингер, Герчиков, Белов, Роршах, МАК, колесо..." aria-label="Поиск методики" autocomplete="off"><button type="button" class="pm-clear" aria-label="Очистить поиск" hidden>✕</button></div>' +
+      '<div class="pm-hint" hidden>Поиск идёт по всем методикам (с учётом опечаток, ё/е и синонимов)</div>' +
       '<div class="pm-chips" role="group" aria-label="Фильтр по теме"></div>';
 
     const body = document.createElement("div");
@@ -320,6 +393,8 @@
     document.body.appendChild(wrap);
 
     const searchInput = head.querySelector(".pm-search");
+    const clearBtn = head.querySelector(".pm-clear");
+    const hintEl = head.querySelector(".pm-hint");
     const chipsBox = head.querySelector(".pm-chips");
     const closeBtn = head.querySelector(".pm-close");
     const countEl = foot.querySelector("#psyMenuCount");
@@ -334,6 +409,7 @@
       btn.setAttribute("aria-pressed", String(ch.id === activeCat));
       btn.addEventListener("click", function () {
         activeCat = ch.id;
+        if (searchInput.value) searchInput.value = "";
         chipsBox.querySelectorAll(".pm-chip").forEach(function (b, idx) {
           b.setAttribute("aria-pressed", String(CATEGORY_CHIPS[idx].id === activeCat));
         });
@@ -344,13 +420,33 @@
 
     function renderList() {
       body.replaceChildren();
-      const filtered = filterSections(searchInput.value, activeCat);
+      const qVal = (searchInput.value || "").trim();
+      clearBtn.hidden = !qVal;
+      hintEl.hidden = !qVal;
+      const filtered = filterSections(qVal, activeCat);
       let totalShown = 0;
       if (!filtered.length) {
+        const emptyWrap = document.createElement("div");
+        emptyWrap.style.cssText = "color:#9da9bb;font-size:13px;padding:12px 6px";
         const empty = document.createElement("p");
-        empty.style.cssText = "color:#9da9bb;font-size:13px;padding:12px 6px;margin:0";
-        empty.textContent = "По этому запросу методик не найдено. Попробуйте очистить поиск.";
-        body.appendChild(empty);
+        empty.style.margin = "0";
+        empty.textContent = "По запросу «" + qVal + "» ничего не найдено. Попробуйте другое слово или сбросьте поиск.";
+        const resetB = document.createElement("button");
+        resetB.type = "button";
+        resetB.className = "pm-empty-btn";
+        resetB.textContent = "Показать все методики";
+        resetB.addEventListener("click", function () {
+          searchInput.value = "";
+          activeCat = "all";
+          chipsBox.querySelectorAll(".pm-chip").forEach(function (b, idx) {
+            b.setAttribute("aria-pressed", String(CATEGORY_CHIPS[idx].id === "all"));
+          });
+          renderList();
+          searchInput.focus();
+        });
+        emptyWrap.appendChild(empty);
+        emptyWrap.appendChild(resetB);
+        body.appendChild(emptyWrap);
         countEl.textContent = "0 найдено";
         return;
       }
@@ -406,6 +502,30 @@
       toggle.focus();
     });
     searchInput.addEventListener("input", renderList);
+    searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        const firstLink = body.querySelector("a.pm-link");
+        if (firstLink) {
+          ev.preventDefault();
+          location.href = firstLink.href;
+        }
+      }
+    });
+    clearBtn.addEventListener("click", function () {
+      searchInput.value = "";
+      renderList();
+      searchInput.focus();
+    });
+
+    if (!root.PsySearch && !document.getElementById("psy-search-loader")) {
+      const ss = document.createElement("script");
+      ss.id = "psy-search-loader";
+      ss.src = new URL("assets/psy-search.js?v=1", baseHref).href;
+      ss.onload = function () {
+        if (searchInput.value) renderList();
+      };
+      document.head.appendChild(ss);
+    }
 
     document.addEventListener("pointerdown", function (ev) {
       if (!drawer.hidden && !wrap.contains(ev.target)) {

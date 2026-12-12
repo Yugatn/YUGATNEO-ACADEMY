@@ -114,6 +114,7 @@ h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:re
 </ul></section>
 <div class="note">Принцип использования: сначала фиксировать текущее состояние, затем определить желаемое направление и повторять оценку через время, чтобы видеть изменения. Все колёса поддерживают экспорт PNG и PDF. Результаты доступны в <a href="./cabinet.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">личном кабинете колёс</a> и <a href="../psychology/profile-hub.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">едином кабинете PSY-TOOLS</a>. <a href="./qa.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">Проверить публикацию всех колёс (22 страницы)</a>.</div>
 </main>
+<script src="../assets/psy-search.js?v=1"></script>
 <script>
 "use strict";
 (function(){
@@ -164,20 +165,26 @@ h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:re
   });
 
   function applyFilter(){
-    const q = (input.value || "").trim().toLowerCase();
+    const q = (input.value || "").trim();
+    const isSearching = q.length > 0;
     let shown = 0;
     cards.forEach(a => {
       const cat = a.getAttribute("data-cat");
-      const ok = (activeCat === "all" || cat === activeCat) && (!q || a.textContent.toLowerCase().includes(q));
+      const catOk = isSearching || activeCat === "all" || cat === activeCat;
+      const qOk = !isSearching || (window.PsySearch
+        ? window.PsySearch.matches(q, { title: a.textContent || "", path: a.getAttribute("href") || "" })
+        : (a.textContent || "").toLowerCase().replace(/ё/g, "е").includes(q.toLowerCase().replace(/ё/g, "е")));
+      const ok = catOk && qOk;
       a.hidden = !ok;
       if(ok) shown++;
     });
-    meta.textContent = "Показано: " + shown + " из " + cards.length + " · Заполнено локально: " + filledCount + " колёс";
+    meta.textContent = (isSearching ? ("Найдено: " + shown) : ("Показано: " + shown)) + " из " + cards.length + " · Заполнено локально: " + filledCount + " колёс";
   }
 
   chips.forEach(btn => {
     btn.addEventListener("click", () => {
       activeCat = btn.getAttribute("data-cat") || "all";
+      if(input.value) input.value = "";
       chips.forEach(c => c.setAttribute("aria-pressed", String(c === btn)));
       applyFilter();
     });

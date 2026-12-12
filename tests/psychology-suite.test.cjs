@@ -1111,3 +1111,79 @@ test("Wave 6: universal stopwatch (psy-timer.js), IQ test (32 items + Raven matr
     assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `wheel-nav includes ${slug}`);
   }
 });
+
+test("Wave 7: smart offline search (PsySearch), full catalog coverage on index.html/psychology/wheel-nav, category-unlock during search, and stopwatch HUD fixes", () => {
+  // 1. assets/psy-search.js checks
+  const searchSrc = read("assets/psy-search.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|https?:\/\//.test(searchSrc), "psy-search.js has zero network/external URLs");
+  const PsySearch = require(path.join(ROOT, "assets/psy-search.js"));
+
+  assert.ok(PsySearch.matches("Делингер", { title: "Тест Сьюзен Деллингер", desc: "Психогеометрия" }), "doubled letter normalization: Делингер -> Деллингер");
+  assert.ok(PsySearch.matches("Кеттел", { title: "Опросник Кеттелла (16PF)", desc: "16 факторов" }), "doubled letter normalization: Кеттел -> Кеттелла");
+  assert.ok(PsySearch.matches("дождем", { title: "Человек под дождём", desc: "рисунок" }), "ё/е normalization: дождем -> дождём");
+  assert.ok(PsySearch.matches("колеса здоровья", { title: "Колесо: Здоровье", desc: "сон питание энергия" }), "multi-word + ё/е: колеса здоровья");
+  assert.ok(PsySearch.matches("тест на определение уровня iq", { title: "Тест на определение уровня IQ", desc: "матрицы Равена" }), "stop-word tolerance + multi-word IQ");
+  assert.ok(PsySearch.matches("айкью", { title: "Тест на определение уровня IQ", desc: "матрицы" }), "Russian synonym: айкью -> IQ");
+  assert.ok(PsySearch.matches("биг файв", { title: "Пятифакторный профиль (OCEAN)", desc: "личность" }), "Russian synonym: биг файв -> OCEAN");
+  assert.ok(PsySearch.matches("зонди", { title: "Проективный тест Сонди", desc: "симпатии антипатии" }), "synonym: зонди -> Сонди");
+  assert.ok(PsySearch.matches("мак", { title: "Метафорические ассоциативные карты (МАК)", desc: "24 карты" }), "synonym: мак -> МАК");
+  assert.ok(PsySearch.matches("ltkkbyuth", { title: "Тест Сьюзен Деллингер", desc: "Психогеометрия" }), "wrong layout EN->RU: ltkkbyuth -> Деллингер");
+  assert.ok(PsySearch.matches("uthxbrjd", { title: "Трудовая мотивация по Герчикову", desc: "работа" }), "wrong layout EN->RU: uthxbrjd -> Герчиков");
+  assert.ok(PsySearch.matches("шй", { title: "Тест на определение уровня IQ", desc: "матрицы" }), "wrong layout RU->EN: шй -> IQ");
+  assert.ok(PsySearch.matches("рошах", { title: "Проективный тест Роршаха", desc: "10 пятен" }), "typo tolerance: рошах -> Роршах");
+  assert.ok(PsySearch.matches("герчеков", { title: "Трудовая мотивация по Герчикову", desc: "работа" }), "typo tolerance: герчеков -> Герчиков");
+  assert.ok(PsySearch.matches("выгарание", { title: "Баланс ресурсов и выгорания (JD-R)", desc: "стресс" }), "typo tolerance: выгарание -> выгорание");
+  assert.ok(PsySearch.matches("ригиднасть", { title: "Уровень ригидности и гибкости мышления", desc: "установки" }), "typo tolerance: ригиднасть -> ригидность");
+  assert.equal(PsySearch.matches("zz_nonexistent_query_999", { title: "Тест Сьюзен Деллингер", desc: "фигуры" }), false, "nonexistent query does not match");
+
+  // 2. psy-menu.js category-unlock + smart search
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const delFromWheels = menu.filterSections("Делингер", "wheels");
+  assert.ok(delFromWheels.some(s => s.items.some(i => i.path === "psychology/susan-dellinger/")), "psy-menu unlocks category filter during search (Делингер while on wheels chip)");
+  const iqFromEnergy = menu.filterSections("айкью", "energy");
+  assert.ok(iqFromEnergy.some(s => s.items.some(i => i.path === "psychology/iq-test/")), "psy-menu finds IQ by Russian synonym across categories");
+  const layoutFromAll = menu.filterSections("ltkkbyuth", "all");
+  assert.ok(layoutFromAll.some(s => s.items.some(i => i.path === "psychology/susan-dellinger/")), "psy-menu handles wrong keyboard layout");
+  const fearFromMind = menu.filterSections("колесо страхов", "mind");
+  assert.ok(fearFromMind.some(s => s.items.some(i => i.path === "wheel/fear/")), "psy-menu finds wheel/fear/ across categories");
+
+  // 3. wheel/wheel-nav.js full coverage + smart search
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  const luscherInWheelNav = wnav.filterSections("люшер", "spheres");
+  assert.ok(luscherInWheelNav.some(s => s.items.some(i => i.path.startsWith("psychology/luscher-color/"))), "wheel-nav finds Люшер even when spheres chip is active");
+  const delInWheelNav = wnav.filterSections("Делингер", "spheres");
+  assert.ok(delInWheelNav.some(s => s.items.some(i => i.path === "psychology/susan-dellinger/")), "wheel-nav finds Susan Dellinger with 1-л typo");
+
+  // 4. index.html full coverage (zero missing menu tools) + smart search wiring
+  const rootIndex = read("index.html");
+  new vm.Script(extractInlineScript(rootIndex));
+  assert.match(rootIndex, /assets\/psy-search\.js/, "index.html loads psy-search.js");
+  assert.match(rootIndex, /id="homeSearchClear"/, "index.html includes clear search button");
+  assert.match(rootIndex, /id="homeEmpty"/, "index.html includes empty-state reset block");
+  const homeToolHrefs = new Set([...rootIndex.matchAll(/<a class="tool"[^>]*href="([^"]+)"/g)].map(m => m[1].replace(/^\.\//, "").split("?")[0]));
+  for (const sec of menu.MENU_SECTIONS) {
+    for (const it of sec.items) {
+      const clean = it.path.split("?")[0];
+      if (!clean || clean === "psychology/profile-hub.html") continue;
+      assert.ok(homeToolHrefs.has(clean), `index.html #homeToolsGrid contains ${clean} so homepage search finds it`);
+    }
+  }
+
+  // 5. psychology/index.html full coverage + smart search wiring
+  const psyIdx = read("psychology/index.html");
+  new vm.Script(extractInlineScript(psyIdx));
+  assert.match(psyIdx, /assets\/psy-search\.js/, "psychology/index.html loads psy-search.js");
+  assert.ok(psyIdx.includes("../activity-health/"), "psychology/index.html includes activity-health");
+  assert.ok(psyIdx.includes("../work-relations/"), "psychology/index.html includes work-relations");
+  assert.match(psyIdx, /block\.heading\.hidden/, "psychology/index.html hides empty section headings during search");
+
+  // 6. wheel/hub.html smart search wiring
+  const hubHtml = read("wheel/hub.html");
+  new vm.Script(extractInlineScript(hubHtml));
+  assert.match(hubHtml, /assets\/psy-search\.js/, "wheel/hub.html loads psy-search.js");
+
+  // 7. assets/psy-timer.js HUD overlap & selector fixes
+  const timerSrc = read("assets/psy-timer.js");
+  assert.match(timerSrc, /\.psy-timer-hud\{position:fixed;left:14px;/, "psy-timer HUD sits on bottom-left so it never overlaps right-side menu button");
+  assert.ok(timerSrc.includes("#psyMethodMenu") && timerSrc.includes("#psyWheelQuickNav"), "psy-timer ignores clicks inside menu and wheel-nav");
+});
