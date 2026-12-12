@@ -1,0 +1,406 @@
+(function (root) {
+  "use strict";
+
+  const MENU_SECTIONS = [
+    {
+      id: "nav",
+      title: "Навигация",
+      items: [
+        { label: "Главная PSY-TOOLS", path: "", tags: "главная философия начало", cat: "all" },
+        { label: "Каталог всех методик", path: "psychology/", tags: "каталог список все методики", cat: "all" },
+        { label: "Кабинет самонаблюдения", path: "psychology/profile-hub.html", tags: "кабинет профиль архив json остаток", cat: "all" },
+        { label: "Колёса баланса (хаб)", path: "wheel/hub.html", tags: "колёса баланс сферы жизни хаб", cat: "wheels" },
+        { label: "Личный кабинет колёс", path: "wheel/cabinet.html", tags: "колёса кабинет сводка история экспорт", cat: "wheels" },
+        { label: "Исследования (9 потоков)", path: "research/", tags: "исследования потоки сознание", cat: "all" },
+        { label: "QA-проверка публикации", path: "psychology/qa.html", tags: "qa проверка тесты статус", cat: "all" }
+      ]
+    },
+    {
+      id: "wheels",
+      title: "Колёса баланса (18)",
+      items: [
+        { label: "Основное колесо баланса", path: "wheel/", tags: "колесо баланса сферы жизни цели история", cat: "wheels", keys: ["wheelBalanceV3Values"] },
+        { label: "Конструктор своего колеса", path: "wheel/custom/", tags: "конструктор своё колесо лучи каталог", cat: "wheels", keys: ["wheelBalanceCustomV1"] },
+        { label: "Колесо: Здоровье", path: "wheel/health/", tags: "колесо здоровье сон питание энергия тело", cat: "wheels", keys: ["wheelNestedV2_health_Values"] },
+        { label: "Колесо: Работа и карьера", path: "wheel/work/", tags: "колесо работа карьера нагрузка коллеги", cat: "wheels", keys: ["wheelNestedV2_work_Values"] },
+        { label: "Колесо: Финансы", path: "wheel/finance/", tags: "колесо финансы доход расходы устойчивость", cat: "wheels", keys: ["wheelNestedV2_finance_Values"] },
+        { label: "Колесо: Отношения и семья", path: "wheel/relationships/", tags: "колесо отношения семья близость партнёр", cat: "wheels", keys: ["wheelNestedV2_relationships_Values"] },
+        { label: "Колесо: Друзья и общение", path: "wheel/social/", tags: "колесо друзья общение социальная жизнь", cat: "wheels", keys: ["wheelNestedV2_social_Values"] },
+        { label: "Колесо: Личное развитие", path: "wheel/development/", tags: "колесо развитие обучение навыки рост", cat: "wheels", keys: ["wheelNestedV2_development_Values"] },
+        { label: "Колесо: Отдых и восстановление", path: "wheel/rest/", tags: "колесо отдых восстановление досуг пауза", cat: "wheels", keys: ["wheelNestedV2_rest_Values"] },
+        { label: "Колесо: Творчество и самореализация", path: "wheel/creativity/", tags: "колесо творчество самовыражение идеи", cat: "wheels", keys: ["wheelNestedV2_creativity_Values"] },
+        { label: "Колесо: Самоосознание и рефлексия", path: "wheel/self_awareness/", tags: "колесо самоосознание рефлексия ценности", cat: "wheels", keys: ["wheelBalanceSelfAwarenessValues"] },
+        { label: "Колесо привычек и зависимостей", path: "wheel/dependencies/", tags: "колесо привычки зависимости частота контроль", cat: "wheels", keys: ["psyToolsHabitFrequencyV1"] },
+        { label: "Колесо добродетелей (этика и VIA)", path: "wheel/virtues/", tags: "колесо добродетели этика сократ аристотель via", cat: "wheels", keys: ["wheelBalanceVirtuesV1"] },
+        { label: "Гибкие навыки детей (6–16 лет)", path: "wheel/soft-skills/", tags: "колесо дети гибкие навыки soft skills развитие", cat: "wheels", keys: ["psyToolsSoftSkillsV1"] },
+        { label: "Колесо страхов", path: "wheel/fear/", tags: "колесо страхи тревога выбор опора", cat: "wheels", keys: ["wheelFearV3Values"] },
+        { label: "Колесо сексуальности", path: "wheel/sexuality/", tags: "колесо сексуальность близость взаимность границы", cat: "wheels", keys: ["wheelSexualityV3Values"] },
+        { label: "Колесо деструктивности", path: "wheel/destructiveness/", tags: "колесо деструктивность импульсы реакции самонаблюдение", cat: "wheels", keys: ["wheelDestructivenessV3Values"] },
+        { label: "Хаб и QA всех колёс баланса", path: "wheel/hub.html", tags: "колесо хаб каталог все колёса", cat: "wheels" }
+      ]
+    },
+    {
+      id: "new",
+      title: "Новые актуальные методики (13)",
+      items: [
+        { label: "Баланс ресурсов и выгорания (JD-R)", path: "psychology/burnout-energy/", tags: "выгорание усталость стресс энергия работа ресурсы", cat: "energy", keys: ["psy_burnout_history_v1"], draftKeys: ["psy_burnout_draft_v1"] },
+        { label: "Стили поведения в конфликте", path: "psychology/conflict-styles/", tags: "конфликт спор переговоры отношения работа", cat: "relations", keys: ["psy_conflict_history_v1"], draftKeys: ["psy_conflict_draft_v1"] },
+        { label: "Пятифакторный профиль (OCEAN)", path: "psychology/big-five-facets/", tags: "личность big five ocean черты характер", cat: "identity", keys: ["psy_big5_history_v1"], draftKeys: ["psy_big5_draft_v1"] },
+        { label: "Эмоциональный компас", path: "psychology/emotional-compass/", tags: "эмоции чувства регуляция кейсы гранулярность", cat: "relations", keys: ["psy_emo_compass_hist_v1"], draftKeys: ["psy_emo_compass_draft_v1"] },
+        { label: "Компас ценностей и действий", path: "psychology/values-compass/", tags: "ценности смысл шварц act выбор цели", cat: "identity", keys: ["psy_values_compass_hist_v1"], draftKeys: ["psy_values_compass_state_v1"] },
+        { label: "Копинг-стратегии в стрессе", path: "psychology/coping-strategies/", tags: "копинг стресс совладание напряжение", cat: "energy", keys: ["psy_coping_hist_v1"], draftKeys: ["psy_coping_draft_v1"] },
+        { label: "Когнитивные искажения и рефрейминг", path: "psychology/cognitive-traps/", tags: "искажения кпт мысли тревога рефрейминг", cat: "mind", keys: ["psy_cog_traps_hist_v1"], draftKeys: ["psy_cog_traps_draft_v1"] },
+        { label: "Привязанность и личные границы", path: "psychology/attachment-boundaries/", tags: "привязанность границы близость отношения тревога", cat: "relations", keys: ["psy_attach_bounds_hist_v1"], draftKeys: ["psy_attach_bounds_draft_v1"] },
+        { label: "Прокрастинация и архитектура внимания", path: "psychology/procrastination-focus/", tags: "прокрастинация фокус внимание откладывание таймер", cat: "mind", keys: ["psy_procrast_hist_v1"], draftKeys: ["psy_procrast_draft_v1"] },
+        { label: "Психологическая устойчивость и адаптивность", path: "psychology/resilience-adaptability/", tags: "устойчивость адаптивность восстановление кризис опора", cat: "energy", keys: ["psy_resilience_hist_v1"], draftKeys: ["psy_resilience_draft_v1"] },
+        { label: "Архитектура решений и искажения выбора", path: "psychology/decision-biases/", tags: "решения выбор эвристики риски премортем рациональность", cat: "mind", keys: ["psy_decision_biases_hist_v1"], draftKeys: ["psy_decision_biases_draft_v1"] },
+        { label: "Ритм восстановления, сна и цифровой нагрузки", path: "psychology/sleep-recovery/", tags: "сон восстановление усталость экран циркадный режим", cat: "energy", keys: ["psy_sleep_recovery_hist_v1"], draftKeys: ["psy_sleep_recovery_draft_v1"] },
+        { label: "Компас диалога, эмпатии и обратной связи", path: "psychology/communication-compass/", tags: "диалог общение эмпатия обратная связь просьба конфликт", cat: "relations", keys: ["psy_comm_compass_hist_v1"], draftKeys: ["psy_comm_compass_draft_v1"] }
+      ]
+    },
+    {
+      id: "core",
+      title: "Базовые методики PSY-TOOLS (10)",
+      items: [
+        { label: "Опросник Кеттелла (16PF · 185 п.)", path: "cattell/", tags: "кеттелл 16pf личность факторы", cat: "identity", keys: ["cattell_history_v1", "cattell_saved_v2"], draftKeys: ["cattell_draft_v3"] },
+        { label: "Мотивация по Герчикову (25 п.)", path: "gerchikov/", tags: "герчиков мотивация работа карьера", cat: "identity", keys: ["gerchikov_history_v1"], draftKeys: ["psyGerbV4"] },
+        { label: "Психогеометрия Деллингер (расш.)", path: "dellinger/", tags: "деллингер психогеометрия фигуры", cat: "identity", keys: ["dellinger_history_v1"] },
+        { label: "Цветовой тест + Темперамент Белова", path: "color-temperament-test/", tags: "цвет темперамент белов предпочтения", cat: "identity", keys: ["color_temp_history_v1"], draftKeys: ["eugene_color_temp_test_v3"] },
+        { label: "Колесо оценки кандидата", path: "candidate-wheel/", tags: "кандидат оценка карьера компетенции собеседование", cat: "identity", keys: ["candidate_wheel_records_v1"] },
+        { label: "Рефлексия гибких навыков", path: "skills/", tags: "гибкие навыки soft skills компетенции", cat: "identity", keys: ["psyV6A", "psyV6"] },
+        { label: "Активность и здоровье", path: "activity-health/", tags: "здоровье активность привычки энергия", cat: "energy", keys: ["activityHealthWheelV1Journal", "activityHealthWheelV1Values"] },
+        { label: "Трудовая деятельность и отношения", path: "work-relations/", tags: "работа коллектив отношения карьера", cat: "relations", keys: ["workRelationsWheelV1Journal", "workRelationsWheelV1Values"] },
+        { label: "Лаборатория субъективного времени", path: "time-perception/", tags: "время восприятие хронометрия эксперимент", cat: "mind" },
+        { label: "Adaptive Skill Trainer", path: "trainer/", tags: "тренажёр навыки ситуации возраст", cat: "practice" }
+      ]
+    },
+    {
+      id: "yugatneo",
+      title: "Тренажёры и рефлексия YUGATNEO (10)",
+      items: [
+        { label: "Социометрия Морено", path: "psychology/moreno-sociometry/", tags: "морено социометрия группа связи социограмма", cat: "relations" },
+        { label: "Тренажер Югатна — возрастная психология", path: "psychology/life-quest/", tags: "возрастная квест развитие семья", cat: "practice", keys: ["yugatna-life-quest-experiments-v1"] },
+        { label: "PSY LAB — тренажёр психолога", path: "psychology/psychologist-lab/", tags: "тренажёр психолог кейсы консультации", cat: "practice" },
+        { label: "Мотивация по Герчикову (30 п.)", path: "psychology/motivation-wheel/", tags: "герчиков мотивация колесо работа", cat: "identity", draftKeys: ["yugatneo-motivation-wheel-v2"] },
+        { label: "Формула темперамента Белова", path: "psychology/belov-temperament/", tags: "белов темперамент формула", cat: "identity" },
+        { label: "Психогеометрия (компактная)", path: "psychology/psychogeometry/", tags: "психогеометрия фигуры деллингер", cat: "identity" },
+        { label: "Цветовой тест Люшера", path: "psychology/luscher-color/?v=2.3&mode=6", tags: "люшер цвет предпочтения", cat: "identity" },
+        { label: "IQ Lab — тест мышления", path: "psychology/iq-lab/", tags: "iq мышление логика задачи тренажёр", cat: "mind", keys: ["yugatneo-iq-v2-history"], draftKeys: ["yugatneo-iq-v2"] },
+        { label: "Диалог с собой 2.0 — коучинг", path: "psychology/coaching/", tags: "коучинг вопросы саморефлексия диалог", cat: "practice" },
+        { label: "Письменная рефлексия", path: "psychology/therapy-reflection/?v=7.1", tags: "рефлексия дневник письменные вопросы", cat: "practice" }
+      ]
+    },
+    {
+      id: "projective",
+      title: "Проективные методики (5)",
+      items: [
+        { label: "Дом, дерево, человек", path: "psychology/house-tree-person/?v=2.1", tags: "проективная рисунок дом дерево человек", cat: "practice" },
+        { label: "Несуществующее животное", path: "psychology/imaginary-animal/?v=1.0", tags: "проективная рисунок животное", cat: "practice" },
+        { label: "Человек под дождём", path: "psychology/person-in-rain/?v=1.0", tags: "проективная рисунок дождь стресс", cat: "practice" },
+        { label: "Рисунок семьи", path: "psychology/family-drawing/?v=1.0", tags: "проективная рисунок семья отношения", cat: "practice" },
+        { label: "Незаконченные предложения", path: "psychology/sentence-completion/?v=1.0", tags: "проективная предложения письменная", cat: "practice" }
+      ]
+    }
+  ];
+
+  const CATEGORY_CHIPS = [
+    { id: "all", label: "Все" },
+    { id: "wheels", label: "Колёса баланса" },
+    { id: "energy", label: "Стресс и сон" },
+    { id: "mind", label: "Мысли и решения" },
+    { id: "relations", label: "Отношения и диалог" },
+    { id: "identity", label: "Личность и карьера" },
+    { id: "practice", label: "Проективные и тренажёры" }
+  ];
+
+  function detectBaseUrl() {
+    if (typeof document === "undefined") return "./";
+    const scripts = document.querySelectorAll("script[src]");
+    for (let i = scripts.length - 1; i >= 0; i--) {
+      const raw = scripts[i].getAttribute("src") || "";
+      if (raw.indexOf("assets/psy-menu.js") !== -1) {
+        try {
+          const full = new URL(raw, location.href);
+          return new URL("../", full).href;
+        } catch (e) {}
+      }
+    }
+    return location.pathname.indexOf("/psy-tools/") === 0 ? location.origin + "/psy-tools/" : location.origin + "/";
+  }
+
+  function hasMeaningfulValue(raw) {
+    if (!raw || raw.length <= 2 || raw === "[]" || raw === "{}") return false;
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.some(function (v) {
+          return v !== null && v !== undefined && v !== "";
+        });
+      }
+      if (parsed && typeof parsed === "object") {
+        if (Array.isArray(parsed.wheels)) {
+          return parsed.wheels.some(function (w) {
+            return w && Array.isArray(w.rays) && w.rays.some(function (r) { return r && r.value !== null && r.value !== undefined; });
+          });
+        }
+        if (parsed.records && typeof parsed.records === "object") {
+          return Object.keys(parsed.records).length > 0;
+        }
+        if (parsed.entries && typeof parsed.entries === "object") {
+          return Object.keys(parsed.entries).length > 0;
+        }
+        return Object.keys(parsed).length > 0;
+      }
+      return Boolean(parsed);
+    } catch (e) {
+      return raw.length > 2;
+    }
+  }
+
+  function itemLocalStatus(item) {
+    if (typeof localStorage === "undefined") return "none";
+    const keys = item.keys || [];
+    for (let i = 0; i < keys.length; i++) {
+      try {
+        if (hasMeaningfulValue(localStorage.getItem(keys[i]))) return "done";
+      } catch (e) {}
+    }
+    const dKeys = item.draftKeys || [];
+    for (let i = 0; i < dKeys.length; i++) {
+      try {
+        if (hasMeaningfulValue(localStorage.getItem(dKeys[i]))) return "draft";
+      } catch (e) {}
+    }
+    return "none";
+  }
+
+  function filterSections(query, cat) {
+    const q = String(query || "").trim().toLowerCase();
+    const activeCat = cat || "all";
+    const out = [];
+    for (let s = 0; s < MENU_SECTIONS.length; s++) {
+      const sec = MENU_SECTIONS[s];
+      const matched = [];
+      for (let i = 0; i < sec.items.length; i++) {
+        const it = sec.items[i];
+        const catOk = activeCat === "all" || it.cat === activeCat || (sec.id === "nav" && !q);
+        const textOk = !q || (it.label + " " + (it.tags || "")).toLowerCase().indexOf(q) !== -1;
+        if (catOk && textOk) matched.push(it);
+      }
+      if (matched.length) out.push({ id: sec.id, title: sec.title, items: matched });
+    }
+    return out;
+  }
+
+  function normalizePath(href) {
+    try {
+      const u = new URL(href, location.href);
+      return u.pathname.replace(/index\.html$/, "");
+    } catch (e) {
+      return href;
+    }
+  }
+
+  function mount() {
+    if (typeof document === "undefined" || document.getElementById("psyMethodMenu")) return;
+    const baseHref = detectBaseUrl();
+    const currentPath = normalizePath(location.href);
+
+    const style = document.createElement("style");
+    style.textContent = [
+      "#psyMethodMenu{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;z-index:2147480500;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif;color:#eef6f1}",
+      "#psyMethodMenu *{box-sizing:border-box}",
+      "#psyMethodMenu .pm-toggle{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 16px;background:#19422a;color:#fff;border:2px solid #83e9a5;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.55);font:inherit;font-weight:700;cursor:pointer}",
+      "#psyMethodMenu .pm-toggle:hover{background:#215838}",
+      "#psyMethodMenu .pm-toggle:focus-visible,#psyMethodMenu a:focus-visible,#psyMethodMenu button:focus-visible,#psyMethodMenu input:focus-visible{outline:3px solid #83e9a5;outline-offset:2px}",
+      "#psyMethodMenu .pm-drawer{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom,0px));right:14px;width:min(390px,calc(100vw - 28px));max-height:min(78vh,680px);display:flex;flex-direction:column;background:#0d1410;border:1px solid #3c6d4d;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.78);overflow:hidden}",
+      "#psyMethodMenu .pm-drawer[hidden]{display:none!important}",
+      "#psyMethodMenu .pm-head{padding:13px 14px 10px;border-bottom:1px solid #264230;background:#101b14}",
+      "#psyMethodMenu .pm-head-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}",
+      "#psyMethodMenu .pm-title{font-size:14.5px;font-weight:800;color:#83e9a5;letter-spacing:.03em}",
+      "#psyMethodMenu .pm-close{background:#18271e;border:1px solid #31583e;color:#dcebe2;border-radius:8px;min-height:30px;padding:2px 9px;font:inherit;font-size:13px;cursor:pointer}",
+      "#psyMethodMenu .pm-search{width:100%;padding:8px 11px;border-radius:10px;border:1px solid #31583e;background:#080d0a;color:#eef6f1;font:inherit;font-size:13.5px}",
+      "#psyMethodMenu .pm-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}",
+      "#psyMethodMenu .pm-chip{padding:4px 9px;border-radius:999px;border:1px solid #2b4a36;background:#142019;color:#a7bcc0;font:inherit;font-size:11.5px;cursor:pointer}",
+      "#psyMethodMenu .pm-chip[aria-pressed=true]{background:#204b30;color:#fff;border-color:#83e9a5;font-weight:700}",
+      "#psyMethodMenu .pm-body{overflow:auto;overscroll-behavior:contain;padding:8px 12px 14px;flex:1}",
+      "#psyMethodMenu .pm-sec-title{margin:11px 4px 5px!important;font:700 11px/1.25 system-ui,sans-serif!important;text-transform:uppercase!important;letter-spacing:.06em!important;color:#83e9a5!important}",
+      "#psyMethodMenu .pm-sec-title:first-child{margin-top:3px!important}",
+      "#psyMethodMenu .pm-link{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:8px 10px!important;border-radius:10px!important;text-decoration:none!important;color:#e8f3ec!important;font:13.5px/1.35 system-ui,sans-serif!important;background:transparent!important;border:0!important;margin:1px 0!important}",
+      "#psyMethodMenu .pm-link:hover{background:#192d21!important;color:#fff!important}",
+      "#psyMethodMenu .pm-link[aria-current=page]{background:#204b30!important;color:#fff!important;font-weight:700!important}",
+      "#psyMethodMenu .pm-dot{width:8px;height:8px;border-radius:50%;flex:0 0 8px}",
+      "#psyMethodMenu .pm-dot.done{background:#83e9a5}",
+      "#psyMethodMenu .pm-dot.draft{background:#f5c57a}",
+      "#psyMethodMenu .pm-dot.none{background:#304238}",
+      "#psyMethodMenu .pm-foot{padding:8px 12px;border-top:1px solid #223b2b;background:#0b110d;font-size:11.5px;color:#93a89d;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}",
+      "@media print{#psyMethodMenu{display:none!important}}"
+    ].join("\n");
+    document.head.appendChild(style);
+
+    const wrap = document.createElement("nav");
+    wrap.id = "psyMethodMenu";
+    wrap.setAttribute("aria-label", "Меню выбора психологической методики и колёс баланса");
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "pm-toggle";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "psyMethodDrawer");
+    toggle.innerHTML = '<span aria-hidden="true">☰</span><span>Меню методик</span>';
+
+    const drawer = document.createElement("div");
+    drawer.id = "psyMethodDrawer";
+    drawer.className = "pm-drawer";
+    drawer.hidden = true;
+
+    const head = document.createElement("div");
+    head.className = "pm-head";
+    head.innerHTML =
+      '<div class="pm-head-row"><span class="pm-title">Выбор методики · PSY-TOOLS</span><button type="button" class="pm-close" aria-label="Закрыть меню">✕</button></div>' +
+      '<input type="search" class="pm-search" placeholder="Поиск (колесо, сон, стресс, Кеттелл, добродетели...)" aria-label="Поиск методики">' +
+      '<div class="pm-chips" role="group" aria-label="Фильтр по теме"></div>';
+
+    const body = document.createElement("div");
+    body.className = "pm-body";
+
+    const foot = document.createElement("div");
+    foot.className = "pm-foot";
+    foot.innerHTML = '<span>● есть замеры · ◐ черновик · Alt+M</span><span id="psyMenuCount"></span>';
+
+    drawer.appendChild(head);
+    drawer.appendChild(body);
+    drawer.appendChild(foot);
+    wrap.appendChild(drawer);
+    wrap.appendChild(toggle);
+    document.body.appendChild(wrap);
+
+    const searchInput = head.querySelector(".pm-search");
+    const chipsBox = head.querySelector(".pm-chips");
+    const closeBtn = head.querySelector(".pm-close");
+    const countEl = foot.querySelector("#psyMenuCount");
+
+    let activeCat = "all";
+
+    CATEGORY_CHIPS.forEach(function (ch) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pm-chip";
+      btn.textContent = ch.label;
+      btn.setAttribute("aria-pressed", String(ch.id === activeCat));
+      btn.addEventListener("click", function () {
+        activeCat = ch.id;
+        chipsBox.querySelectorAll(".pm-chip").forEach(function (b, idx) {
+          b.setAttribute("aria-pressed", String(CATEGORY_CHIPS[idx].id === activeCat));
+        });
+        renderList();
+      });
+      chipsBox.appendChild(btn);
+    });
+
+    function renderList() {
+      body.replaceChildren();
+      const filtered = filterSections(searchInput.value, activeCat);
+      let totalShown = 0;
+      if (!filtered.length) {
+        const empty = document.createElement("p");
+        empty.style.cssText = "color:#9da9bb;font-size:13px;padding:12px 6px;margin:0";
+        empty.textContent = "По этому запросу методик не найдено. Попробуйте очистить поиск.";
+        body.appendChild(empty);
+        countEl.textContent = "0 найдено";
+        return;
+      }
+      filtered.forEach(function (sec) {
+        const h = document.createElement("div");
+        h.className = "pm-sec-title";
+        h.textContent = sec.title;
+        body.appendChild(h);
+        sec.items.forEach(function (it) {
+          totalShown++;
+          const a = document.createElement("a");
+          a.className = "pm-link";
+          const targetUrl = new URL(it.path, baseHref).href;
+          a.href = targetUrl;
+          if (normalizePath(targetUrl) === currentPath) {
+            a.setAttribute("aria-current", "page");
+          }
+          const span = document.createElement("span");
+          span.textContent = it.label;
+          a.appendChild(span);
+
+          if (it.keys || it.draftKeys) {
+            const st = itemLocalStatus(it);
+            const dot = document.createElement("span");
+            dot.className = "pm-dot " + st;
+            dot.title = st === "done" ? "Есть локальные замеры" : (st === "draft" ? "Есть черновик" : "Ещё не пройдено (Остаток)");
+            a.appendChild(dot);
+          }
+          body.appendChild(a);
+        });
+      });
+      countEl.textContent = totalShown + " пунктов";
+    }
+
+    function setOpen(open) {
+      drawer.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) {
+        renderList();
+        const cur = body.querySelector('[aria-current="page"]');
+        if (cur && cur.scrollIntoView) {
+          try { cur.scrollIntoView({ block: "nearest" }); } catch (e) {}
+        }
+        searchInput.focus();
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(drawer.hidden);
+    });
+    closeBtn.addEventListener("click", function () {
+      setOpen(false);
+      toggle.focus();
+    });
+    searchInput.addEventListener("input", renderList);
+
+    document.addEventListener("pointerdown", function (ev) {
+      if (!drawer.hidden && !wrap.contains(ev.target)) {
+        setOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !drawer.hidden) {
+        setOpen(false);
+        toggle.focus();
+      } else if (ev.altKey && (ev.key === "m" || ev.key === "M" || ev.key === "ь" || ev.key === "Ь")) {
+        ev.preventDefault();
+        setOpen(drawer.hidden);
+      }
+    });
+
+    root.PsyMethodMenu = {
+      open: function () { setOpen(true); },
+      close: function () { setOpen(false); },
+      toggle: function () { setOpen(drawer.hidden); },
+      sections: MENU_SECTIONS,
+      filterSections: filterSections
+    };
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      MENU_SECTIONS: MENU_SECTIONS,
+      CATEGORY_CHIPS: CATEGORY_CHIPS,
+      filterSections: filterSections,
+      hasMeaningfulValue: hasMeaningfulValue
+    };
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", mount, { once: true });
+    } else {
+      mount();
+    }
+  }
+})(typeof window !== "undefined" ? window : globalThis);

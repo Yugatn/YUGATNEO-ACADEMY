@@ -622,3 +622,137 @@ test("Wave 2 parity: all 13 new methodologies support PNG/PDF/JSON import, catal
     assert.match(html, /id="pdfDirect"/, `${m} includes direct PDF export`);
   }
 });
+
+test("assets/psy-menu.js: zero network calls, all menu links resolve on disk, search/filter works, mounted across 41 pages", () => {
+  const src = read("assets/psy-menu.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(src), "psy-menu.js has zero network requests");
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  assert.equal(menu.MENU_SECTIONS.length, 6);
+  assert.ok(menu.CATEGORY_CHIPS.length >= 6);
+
+  let totalLinks = 0;
+  for (const sec of menu.MENU_SECTIONS) {
+    for (const item of sec.items) {
+      totalLinks++;
+      const cleanPath = item.path.split("?")[0];
+      const full = cleanPath === ""
+        ? path.join(ROOT, "index.html")
+        : (cleanPath.endsWith("/") ? path.join(ROOT, cleanPath, "index.html") : path.join(ROOT, cleanPath));
+      assert.ok(fs.existsSync(full), `Menu link target exists: ${item.path} -> ${full}`);
+    }
+  }
+  assert.ok(totalLinks >= 62, "menu covers full catalog including 18 balance wheels");
+
+  const sleepRes = menu.filterSections("сон", "all");
+  assert.ok(sleepRes.some(s => s.items.some(i => i.path === "psychology/sleep-recovery/")), "search finds sleep-recovery");
+  const emptyRes = menu.filterSections("zz_no_such_tool_999", "all");
+  assert.equal(emptyRes.length, 0, "empty search returns []");
+
+  const mountedPages = [
+    "index.html",
+    "psychology/index.html",
+    "psychology/profile-hub.html",
+    "psychology/qa.html",
+    "cattell/index.html",
+    "gerchikov/index.html",
+    "dellinger/index.html",
+    "color-temperament-test/index.html",
+    "candidate-wheel/index.html",
+    "skills/index.html",
+    "activity-health/index.html",
+    "work-relations/index.html",
+    "trainer/index.html"
+  ];
+  for (const rel of mountedPages) {
+    const html = read(rel);
+    assert.match(html, /assets\/psy-menu\.js/, `${rel} mounts psy-menu.js`);
+  }
+  const catalog = read("psychology/index.html");
+  assert.match(catalog, /id="goalButtons"/, "psychology/index.html has guided methodology selector");
+  new vm.Script(extractInlineScript(catalog));
+});
+
+test("Balance Wheels (wheel/) ecosystem: unified nav, universal PNG/PDF export, full cabinet discovery, profile-hub and catalog integration", () => {
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  assert.equal(menu.hasMeaningfulValue("[null,null,null]"), false, "psy-menu respects UNKNOWN != ABSENT for null-only arrays");
+  assert.equal(menu.hasMeaningfulValue("[null,7,null]"), true, "psy-menu detects partially rated wheel");
+  const wheelFiltered = menu.filterSections("", "wheels");
+  assert.ok(wheelFiltered.some(s => s.id === "wheels" && s.items.length === 18), "psy-menu includes all 18 wheel links");
+
+  // wheel/wheel-nav.js checks
+  const wnavSrc = read("wheel/wheel-nav.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(wnavSrc), "wheel-nav.js has zero network calls");
+  assert.match(wnavSrc, /assets\/psy-export\.js/, "wheel-nav.js wires universal PNG/PDF export");
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  assert.equal(wnav.hasMeaningfulValue("[null,null]"), false, "wheel-nav respects UNKNOWN != ABSENT");
+  for (const sec of wnav.SECTIONS) {
+    for (const item of sec.items) {
+      const cleanPath = item.path.split("?")[0];
+      const full = cleanPath === ""
+        ? path.join(ROOT, "index.html")
+        : (cleanPath.endsWith("/") ? path.join(ROOT, cleanPath, "index.html") : path.join(ROOT, cleanPath));
+      assert.ok(fs.existsSync(full), `wheel-nav target exists on disk: ${item.path}`);
+    }
+  }
+
+  // wheel/hub.html checks
+  const hubHtml = read("wheel/hub.html");
+  new vm.Script(extractInlineScript(hubHtml));
+  assert.match(hubHtml, /id="hubSearch"/, "wheel/hub.html has instant search");
+  assert.match(hubHtml, /id="all-wheels"/, "wheel/hub.html preserves required QA ID all-wheels");
+  assert.match(hubHtml, /id="wheels-list"/, "wheel/hub.html preserves required QA ID wheels-list");
+  assert.ok(!hubHtml.includes('href="/psy-tools/'), "wheel/hub.html uses portable relative links");
+
+  // wheel/cabinet.html checks
+  const cabHtml = read("wheel/cabinet.html");
+  new vm.Script(extractInlineScript(cabHtml));
+  assert.match(cabHtml, /id="exportPdfBtn"/, "wheel/cabinet.html includes PDF summary export");
+  for (const keyName of [
+    "wheelFearV3Values",
+    "wheelSexualityV3Values",
+    "wheelDestructivenessV3Values",
+    "wheelBalanceSelfAwarenessValues",
+    "wheelBalanceCustomV1",
+    "wheelBalanceVirtuesV1",
+    "psyToolsHabitFrequencyV1",
+    "psyToolsSoftSkillsV1"
+  ]) {
+    assert.ok(cabHtml.includes(keyName), `wheel/cabinet.html discovers ${keyName}`);
+  }
+
+  // psychology/index.html checks (including .goal-btn regression!)
+  const catHtml = read("psychology/index.html");
+  new vm.Script(extractInlineScript(catHtml));
+  assert.match(catHtml, /data-cat="wheels"/, "psychology/index.html has Balance Wheels category filter");
+  assert.match(catHtml, /data-goal="balance"/, "psychology/index.html has Balance Wheels goal preset");
+  assert.match(catHtml, /href="\.\.\/wheel\/custom\/"/, "psychology/index.html lists wheel constructor");
+  assert.match(catHtml, /href="\.\.\/wheel\/virtues\/"/, "psychology/index.html lists virtues wheel");
+  const goalPos = catHtml.indexOf('document.querySelectorAll(".goal-btn")');
+  const chipClosePos = catHtml.indexOf("applyFilter();\n    });\n  });");
+  assert.ok(goalPos > chipClosePos && chipClosePos > 0, ".goal-btn handler is NOT nested inside .cat-chip click handler");
+
+  // psychology/profile-hub.html checks (UNKNOWN != ABSENT + Balance Wheels)
+  const phHtml = read("psychology/profile-hub.html");
+  const phScript = extractInlineScript(phHtml);
+  new vm.Script(phScript);
+  assert.match(phHtml, /group:\s*"Колёса баланса"/, "profile-hub.html includes Balance Wheels group");
+  assert.match(phHtml, /data-filter="wheels"/, "profile-hub.html has Balance Wheels filter chip");
+  const { inspectRegistry, applyBackupPayload } = loadLogicInVm(phHtml, ["inspectRegistry", "applyBackupPayload"]);
+  applyBackupPayload({
+    schema: "psy-tools-local-hub-v1",
+    data: {
+      wheelBalanceV3Values: "[null,null,null,null,null,null,null,null,null]",
+      wheelNestedV2_health_Values: "[8,7,null,6,9,7,null,8]",
+      wheelFearV3Values: "[5,4,6]"
+    }
+  });
+  const rep = inspectRegistry();
+  const mainW = rep.items.find(i => i.meta.id === "wheel-main");
+  const healthW = rep.items.find(i => i.meta.id === "wheel-health");
+  const fearW = rep.items.find(i => i.meta.id === "wheel-fear");
+  assert.equal(mainW.state, "unknown", "all-null wheel array stays UNKNOWN (Residual)");
+  assert.equal(healthW.state, "data", "partially rated wheel array is detected as data");
+  assert.match(healthW.summary, /6\/8/, "health wheel summary reports 6/8 rated rays");
+  assert.match(healthW.summary, /Остаток: 2/, "health wheel summary explicitly reports 2 Residual rays");
+  assert.equal(fearW.state, "data", "thematic wheel (fear) is detected in unified profile-hub");
+});

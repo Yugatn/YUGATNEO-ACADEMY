@@ -61,10 +61,27 @@ footer a{color:var(--accent)}
   <span class="wheel-action">Открыть →</span>
 </a>
 
+<section style="border:1px solid #46815a;border-radius:16px;background:#101713;padding:16px 18px;margin:18px 0" aria-label="Помощник выбора методики">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+    <strong style="font-size:17px;color:#fff">С какой методики начать? Выберите актуальный запрос</strong>
+    <button type="button" onclick="if(window.PsyMethodMenu)PsyMethodMenu.open();" style="padding:7px 12px;border-radius:10px;border:1px solid var(--accent);background:#204b30;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer">☰ Открыть полное меню</button>
+  </div>
+  <div id="goalButtons" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="goal-btn" data-goal="fatigue" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">⚡ Усталость, стресс или сбой сна</button>
+    <button type="button" class="goal-btn" data-goal="relations" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">⇄ Сложный разговор, границы или конфликт</button>
+    <button type="button" class="goal-btn" data-goal="focus" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">⚖ Застрял(а) в мыслях, выборе или делах</button>
+    <button type="button" class="goal-btn" data-goal="self" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">❖ Понять свои черты, ценности и мотивацию</button>
+    <button type="button" class="goal-btn" data-goal="practice" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">✎ Тренажёры, коучинг и проективные</button>
+    <button type="button" class="goal-btn" data-goal="balance" style="padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#151e18;color:#eef6f1;font:inherit;font-size:13.5px;cursor:pointer">◉ Оценить баланс сфер жизни и привычек</button>
+  </div>
+  <div id="goalRecs" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px" hidden></div>
+</section>
+
 <div style="margin:18px 0 8px;display:grid;gap:10px" aria-label="Поиск и фильтр методик">
   <input id="catSearch" type="search" placeholder="Поиск методики по названию или теме (например: стресс, сон, диалог, решения, OCEAN)..." style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#101713;color:#fff;font:inherit">
   <div id="catFilters" style="display:flex;gap:8px;flex-wrap:wrap">
     <button type="button" class="cat-chip" data-cat="all" aria-pressed="true" style="padding:7px 12px;border-radius:999px;border:1px solid var(--accent);background:#204b30;color:#fff;font:inherit;font-size:13px;cursor:pointer">Все</button>
+    <button type="button" class="cat-chip" data-cat="wheels" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Колёса баланса (18)</button>
     <button type="button" class="cat-chip" data-cat="energy" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Энергия, сон и стресс</button>
     <button type="button" class="cat-chip" data-cat="mind" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Мышление и решения</button>
     <button type="button" class="cat-chip" data-cat="relations" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Эмоции, диалог и границы</button>
@@ -130,6 +147,29 @@ footer a{color:var(--accent)}
   <a class="item" href="../trainer/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Adaptive Skill Trainer</strong><small>16 жизненных ситуаций для 4 возрастных групп · коучинг и практика</small></span></a>
 </div>
 
+<h2>Колёса баланса (18 инструментов)</h2>
+<p>Полный набор колёс баланса из раздела <code>wheel/</code>: общее колесо сфер жизни, конструктор своего колеса, 9 детализированных сфер жизни, 6 тематических колёс и личный кабинет с экспортом PNG/PDF/JSON.</p>
+<div class="grid">
+  <a class="item" href="../wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Основное колесо баланса</strong><small>9 сфер жизни · цели, заметки, календарь, история · PNG/PDF/JSON</small></span></a>
+  <a class="item" href="../wheel/custom/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Конструктор своего колеса</strong><small>Свои лучи и расширяемый каталог · цели, история · PNG/PDF/SVG</small></span></a>
+  <a class="item" href="../wheel/cabinet.html"><span class="symbol" aria-hidden="true">◐</span><span><strong>Личный кабинет колёс баланса</strong><small>Сводка по всем 18 колёсам · история, дневник, экспорт PDF/JSON</small></span></a>
+  <a class="item" href="../wheel/health/"><span class="symbol" aria-hidden="true">♥</span><span><strong>Колесо: Здоровье</strong><small>Сон, питание, энергия, профилактика, телесный комфорт · детализация</small></span></a>
+  <a class="item" href="../wheel/work/"><span class="symbol" aria-hidden="true">◈</span><span><strong>Колесо: Работа и карьера</strong><small>Нагрузка, заработок, коллеги, руководство, рост · детализация</small></span></a>
+  <a class="item" href="../wheel/finance/"><span class="symbol" aria-hidden="true">◆</span><span><strong>Колесо: Финансы</strong><small>Доходы, расходы, финансовая устойчивость и управление ресурсами</small></span></a>
+  <a class="item" href="../wheel/relationships/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Колесо: Отношения и семья</strong><small>Близость, доверие, поддержка и качество взаимодействия</small></span></a>
+  <a class="item" href="../wheel/social/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Колесо: Друзья и общение</strong><small>Социальная включённость, окружение и поддерживающие связи</small></span></a>
+  <a class="item" href="../wheel/development/"><span class="symbol" aria-hidden="true">▲</span><span><strong>Колесо: Личное развитие</strong><small>Обучение, навыки, знания и траектория роста</small></span></a>
+  <a class="item" href="../wheel/rest/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Колесо: Отдых и восстановление</strong><small>Досуг, паузы, восстановление и баланс нагрузки</small></span></a>
+  <a class="item" href="../wheel/creativity/"><span class="symbol" aria-hidden="true">✺</span><span><strong>Колесо: Творчество и самореализация</strong><small>Создание нового, самовыражение и творческая практика</small></span></a>
+  <a class="item" href="../wheel/self_awareness/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Колесо: Самоосознание и рефлексия</strong><small>Ценности, эмоции, наблюдение за внутренними процессами</small></span></a>
+  <a class="item" href="../wheel/dependencies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Колесо привычек и зависимостей</strong><small>14 вариантов частоты и статуса, право не отвечать · без диагнозов</small></span></a>
+  <a class="item" href="../wheel/virtues/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Колесо добродетелей · этика и VIA</strong><small>Сократ, Платон, Аристотель, этика добродетелей и 24 силы VIA</small></span></a>
+  <a class="item" href="../wheel/soft-skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Гибкие навыки детей (6–16 лет)</strong><small>Возрастные программы, 4 или 12 направлений, упражнения и история</small></span></a>
+  <a class="item" href="../wheel/fear/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Колесо страхов</strong><small>Исследование отношений со страхами и возвращение себе выбора</small></span></a>
+  <a class="item" href="../wheel/sexuality/"><span class="symbol" aria-hidden="true">◌</span><span><strong>Колесо сексуальности</strong><small>Влечение, близость, взаимность, удовлетворённость и безопасность</small></span></a>
+  <a class="item" href="../wheel/destructiveness/"><span class="symbol" aria-hidden="true">△</span><span><strong>Колесо деструктивности</strong><small>Бережное самонаблюдение за деструктивными импульсами и реакциями</small></span></a>
+</div>
+
 <footer>
   Методики представляют собой цифровые адаптации для саморефлексии и учебных задач, не являются валидированными клиническими диагностическими тестами и не заменяют профессиональную помощь (Модель ≠ Реальность). Ответы обрабатываются локально в браузере.<br>
   <a href="../">← Вернуться на главную страницу PSY-TOOLS</a> · <a href="./profile-hub.html">Кабинет самонаблюдения</a> · <a href="./qa.html">Проверка публикации (QA)</a>
@@ -139,16 +179,57 @@ footer a{color:var(--accent)}
 "use strict";
 (function(){
   const CAT_MAP = {
-    energy: ["burnout-energy","coping-strategies","resilience-adaptability","sleep-recovery","activity-health"],
-    mind: ["cognitive-traps","procrastination-focus","decision-biases","iq-lab","time-perception"],
-    relations: ["conflict-styles","emotional-compass","attachment-boundaries","communication-compass","moreno-sociometry","work-relations"],
-    identity: ["big-five-facets","values-compass","cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","motivation-wheel","belov-temperament","psychogeometry","luscher-color"],
-    practice: ["life-quest","psychologist-lab","coaching","therapy-reflection","house-tree-person","imaginary-animal","person-in-rain","family-drawing","sentence-completion","trainer"]
+    wheels: ["../wheel/"],
+    energy: ["burnout-energy","coping-strategies","resilience-adaptability","sleep-recovery","activity-health","../wheel/health/","../wheel/rest/"],
+    mind: ["cognitive-traps","procrastination-focus","decision-biases","iq-lab","time-perception","../wheel/fear/","../wheel/self_awareness/"],
+    relations: ["conflict-styles","emotional-compass","attachment-boundaries","communication-compass","moreno-sociometry","work-relations","../wheel/relationships/","../wheel/social/","../wheel/sexuality/"],
+    identity: ["big-five-facets","values-compass","cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","motivation-wheel","belov-temperament","psychogeometry","luscher-color","../wheel/work/","../wheel/finance/","../wheel/development/","../wheel/creativity/","../wheel/virtues/"],
+    practice: ["life-quest","psychologist-lab","coaching","therapy-reflection","house-tree-person","imaginary-animal","person-in-rain","family-drawing","sentence-completion","trainer","../wheel/custom/","../wheel/soft-skills/","../wheel/dependencies/","../wheel/destructiveness/"]
   };
+  const GOALS = {
+    fatigue: [
+      { title: "Баланс ресурсов и выгорания", href: "./burnout-energy/", why: "Проверить соотношение нагрузки и опор (JD-R)." },
+      { title: "Ритм восстановления и сна", href: "./sleep-recovery/", why: "Увидеть утечки энергии в сне и вечерних экранах." },
+      { title: "Колесо: Здоровье", href: "../wheel/health/", why: "Разложить физическое состояние, сон и питание по лучам." },
+      { title: "Колесо: Отдых и восстановление", href: "../wheel/rest/", why: "Проверить баланс нагрузки и качественного отдыха." }
+    ],
+    relations: [
+      { title: "Компас диалога и обратной связи", href: "./communication-compass/", why: "Собрать бережное сообщение без давления и ярлыков." },
+      { title: "Стили поведения в конфликте", href: "./conflict-styles/", why: "Увидеть привычные стратегии в работе, семье и стрессе." },
+      { title: "Привязанность и личные границы", href: "./attachment-boundaries/", why: "Разобрать дистанцию, тревогу и 4 контура границ." },
+      { title: "Колесо: Отношения и семья", href: "../wheel/relationships/", why: "Оценить опоры и точки внимания в близких отношениях." }
+    ],
+    focus: [
+      { title: "Прокрастинация и фокус", href: "./procrastination-focus/", why: "Найти механизм откладывания и запустить 5-мин старт." },
+      { title: "Архитектура решений", href: "./decision-biases/", why: "Проверить важное решение через эвристики и премортем." },
+      { title: "Когнитивные искажения КПТ", href: "./cognitive-traps/", why: "Отделить автоматическую мысль от фактов и Остатка." },
+      { title: "Колесо страхов", href: "../wheel/fear/", why: "Разобрать, какие страхи влияют на выбор и действия." }
+    ],
+    self: [
+      { title: "Компас ценностей и действий", href: "./values-compass/", why: "Сверить 10 ценностей Шварца с реальными делами." },
+      { title: "Пятифакторный профиль OCEAN", href: "./big-five-facets/", why: "Многомерный спектр 5 факторов и 10 граней." },
+      { title: "Колесо добродетелей · этика и VIA", href: "../wheel/virtues/", why: "Оценить поступки через 5 философских и VIA-моделей." },
+      { title: "Опросник Кеттелла (16PF)", href: "../cattell/", why: "Глубокий 16-факторный срез и 5 вторичных факторов." }
+    ],
+    practice: [
+      { title: "Диалог с собой 2.0 — коучинг", href: "./coaching/", why: "242 вопроса для спокойного самостоятельного разбора." },
+      { title: "Письменная рефлексия", href: "./therapy-reflection/?v=7.1", why: "36 тем и 441 вопрос для дневниковой практики." },
+      { title: "Тренажер Югатна", href: "./life-quest/", why: "30 уровней возрастной психологии и 6 мини-игр." },
+      { title: "Гибкие навыки детей (6–16 лет)", href: "../wheel/soft-skills/", why: "Возрастные колёса развития и практические упражнения." }
+    ],
+    balance: [
+      { title: "Основное колесо баланса", href: "../wheel/", why: "Сделать общий срез 9 сфер жизни с целями и PNG/PDF." },
+      { title: "Конструктор своего колеса", href: "../wheel/custom/", why: "Собрать индивидуальное колесо из своих лучей." },
+      { title: "Колесо привычек и зависимостей", href: "../wheel/dependencies/", why: "Спокойно зафиксировать частоту привычек и контроль." },
+      { title: "Личный кабинет колёс баланса", href: "../wheel/cabinet.html", why: "Увидеть все сохранённые колёса, историю и экспорт PDF." }
+    ]
+  };
+
   const input = document.getElementById("catSearch");
   const chips = [...document.querySelectorAll(".cat-chip")];
   const items = [...document.querySelectorAll(".grid .item")];
   const countEl = document.getElementById("catCount");
+  const goalRecs = document.getElementById("goalRecs");
   let activeCat = "all";
 
   function itemMatchesCat(a, cat) {
@@ -182,9 +263,25 @@ footer a{color:var(--accent)}
       applyFilter();
     });
   });
+
+  document.querySelectorAll(".goal-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const g = btn.getAttribute("data-goal");
+      document.querySelectorAll(".goal-btn").forEach(b => {
+        const on = b === btn;
+        b.style.borderColor = on ? "var(--accent)" : "var(--line)";
+        b.style.background = on ? "#204b30" : "#151e18";
+      });
+      const list = GOALS[g] || [];
+      goalRecs.hidden = !list.length;
+      goalRecs.innerHTML = list.map(r => `<a href="${r.href}" style="display:block;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#151e18;color:#fff;text-decoration:none"><strong style="display:block;font-size:14.5px;color:var(--accent)">${r.title} →</strong><small style="display:block;color:var(--muted);font-size:12.5px;margin-top:4px">${r.why}</small></a>`).join("");
+    });
+  });
+
   input.addEventListener("input", applyFilter);
   applyFilter();
 })();
 </script>
+<script defer src="../assets/psy-menu.js?v=1"></script>
 </body>
 </html>

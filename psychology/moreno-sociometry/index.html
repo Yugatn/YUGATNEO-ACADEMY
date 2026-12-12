@@ -244,4 +244,5 @@ if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker
 $('checkAppUpdate').onclick=async()=>{if(!pwaRegistration)return;try{await pwaRegistration.update();pwaState();$('pwaHint').textContent='Проверка обновления выполнена. Если новая версия готова, появится кнопка применения.'}catch{$('pwaHint').textContent='Не удалось проверить обновление. Проверьте подключение.'}};
 $('applyAppUpdate').onclick=()=>{let worker=pwaRegistration?.waiting;if(!worker)return;if(!confirm('Применить обновление и перезагрузить приложение? Несохранённое исследование будет потеряно. Сначала создайте резервную копию.'))return;pwaUpdateRequested=true;worker.postMessage({type:'MORENO_ACTIVATE'})};
 </script><script src="../../assets/psy-export.js?v=1"></script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
 </body></html>

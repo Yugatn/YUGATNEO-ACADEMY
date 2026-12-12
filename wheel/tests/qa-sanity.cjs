@@ -12,7 +12,7 @@ new vm.Script(match[1],{filename:"wheel/qa.html"});
 const matchSpecs=[...match[1].matchAll(/\{path:"([^"]+)",kind:"([^"]+)"(?:,ids:\[([^\]]+)\])?\}/g)];
 assert.equal(matchSpecs.length,22,"exactly 22 wheel QA routes");
 const paths=matchSpecs.map(m=>m[1]);
-assert.equal(new Set(paths).size,23,"all route paths unique");
+assert.equal(new Set(paths).size,22,"all route paths unique");
 assert.ok(paths.includes("dependencies/"),"habits included");
 assert.ok(paths.includes("virtues/detail.html"),"nested virtues included");
 assert.ok(paths.includes("custom/"),"constructor included");
@@ -36,7 +36,7 @@ for(const m of matchSpecs){
   }
   pagesChecked++;
 }
-for(const f of ["wheel/dependencies/catalog.js","wheel/custom/catalog.js","wheel/virtues/data.js","wheel/wheel-nav.js]){
+for(const f of ["wheel/dependencies/catalog.js","wheel/custom/catalog.js","wheel/virtues/data.js","wheel/wheel-nav.js"]){
   const full=path.join(root,f);assert.ok(fs.existsSync(full),"missing local JS "+f);new vm.Script(fs.readFileSync(full,"utf8"),{filename:f});
 }
 for(const f of ["wheel/wheel-engine.js","wheel/wheel-draw.js"]){

@@ -67,6 +67,7 @@ footer a{color:var(--accent)}
     <a href="../">← Главная PSY-TOOLS</a>
     <a href="./">Каталог методик</a>
     <a href="./profile-hub.html" aria-current="page">Кабинет самонаблюдения</a>
+    <a href="../wheel/cabinet.html">◉ Кабинет колёс баланса</a>
     <a href="./qa.html">Проверка публикации (QA)</a>
   </nav>
 
@@ -105,6 +106,7 @@ footer a{color:var(--accent)}
       <button class="chip" data-filter="data" aria-pressed="false" type="button">Есть замеры (<span id="cntData">0</span>)</button>
       <button class="chip" data-filter="draft" aria-pressed="false" type="button">Только черновик (<span id="cntDraft">0</span>)</button>
       <button class="chip" data-filter="unknown" aria-pressed="false" type="button">Остаток / не пройдено (<span id="cntUnk">0</span>)</button>
+      <button class="chip" data-filter="wheels" aria-pressed="false" type="button">Колёса баланса (<span id="cntWheels">0</span>)</button>
     </div>
     <div id="cardsRoot" class="grid"></div>
   </section>
@@ -411,6 +413,85 @@ const REGISTRY = [
     historyKeys: [],
     draftKeys: ["yugatneo-motivation-wheel-v2"],
     summarize: () => "Сохранён локальный прогресс ответов"
+  },
+  ...[
+    ["wheel-main", "Основное колесо баланса", "../wheel/", "wheelBalanceV3Values", ["wheelBalanceV3Values:history", "wheelBalanceV3Journal", "wheelBalanceV3Improvements"]],
+    ["wheel-health", "Колесо: Здоровье", "../wheel/health/", "wheelNestedV2_health_Values", ["wheelNestedV2_health_Values:history", "wheelNestedV2_health_Journal"]],
+    ["wheel-work", "Колесо: Работа и карьера", "../wheel/work/", "wheelNestedV2_work_Values", ["wheelNestedV2_work_Values:history", "wheelNestedV2_work_Journal"]],
+    ["wheel-finance", "Колесо: Финансы", "../wheel/finance/", "wheelNestedV2_finance_Values", ["wheelNestedV2_finance_Values:history", "wheelNestedV2_finance_Journal"]],
+    ["wheel-relationships", "Колесо: Отношения и семья", "../wheel/relationships/", "wheelNestedV2_relationships_Values", ["wheelNestedV2_relationships_Values:history", "wheelNestedV2_relationships_Journal"]],
+    ["wheel-social", "Колесо: Друзья и общение", "../wheel/social/", "wheelNestedV2_social_Values", ["wheelNestedV2_social_Values:history", "wheelNestedV2_social_Journal"]],
+    ["wheel-development", "Колесо: Личное развитие", "../wheel/development/", "wheelNestedV2_development_Values", ["wheelNestedV2_development_Values:history", "wheelNestedV2_development_Journal"]],
+    ["wheel-rest", "Колесо: Отдых и восстановление", "../wheel/rest/", "wheelNestedV2_rest_Values", ["wheelNestedV2_rest_Values:history", "wheelNestedV2_rest_Journal"]],
+    ["wheel-creativity", "Колесо: Творчество и самореализация", "../wheel/creativity/", "wheelNestedV2_creativity_Values", ["wheelNestedV2_creativity_Values:history", "wheelNestedV2_creativity_Journal"]],
+    ["wheel-self-awareness", "Колесо: Самоосознание и рефлексия", "../wheel/self_awareness/", "wheelBalanceSelfAwarenessValues", ["wheelBalanceSelfAwarenessValues:history", "wheelNestedV2_self_awareness_Journal"]],
+    ["wheel-fear", "Колесо страхов", "../wheel/fear/", "wheelFearV3Values", ["wheelFearV3Values:history"]],
+    ["wheel-sexuality", "Колесо сексуальности", "../wheel/sexuality/", "wheelSexualityV3Values", ["wheelSexualityV3Values:history"]],
+    ["wheel-destructiveness", "Колесо деструктивности", "../wheel/destructiveness/", "wheelDestructivenessV3Values", ["wheelDestructivenessV3Values:history"]]
+  ].map(([id, title, href, valKey, extraKeys]) => ({
+    id,
+    group: "Колёса баланса",
+    title,
+    href,
+    historyKeys: [valKey],
+    draftKeys: extraKeys,
+    summarize: (arr) => {
+      if (!Array.isArray(arr)) return "Локальные оценки колеса сохранены";
+      const rated = arr.filter((v) => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v))).map(Number);
+      if (!rated.length) return "Остаток (UNKNOWN): лучи ещё не оценены";
+      const avg = (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1);
+      const unk = arr.length - rated.length;
+      return `Оценено лучей: ${rated.length}/${arr.length} · среднее ${avg}` + (unk ? ` · Остаток: ${unk}` : "");
+    }
+  })),
+  {
+    id: "wheel-custom",
+    group: "Колёса баланса",
+    title: "Конструктор своего колеса",
+    href: "../wheel/custom/",
+    historyKeys: ["wheelBalanceCustomV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const wheels = rawObj && Array.isArray(rawObj.wheels) ? rawObj.wheels : [];
+      const active = wheels.filter((w) => w && Array.isArray(w.rays) && w.rays.some((r) => r && r.value !== null && r.value !== undefined));
+      return active.length ? `Собственных колёс с оценками: ${active.length}` : "Сохранена конфигурация конструктора";
+    }
+  },
+  {
+    id: "wheel-dependencies",
+    group: "Колёса баланса",
+    title: "Колесо привычек и зависимостей",
+    href: "../wheel/dependencies/",
+    historyKeys: ["psyToolsHabitFrequencyV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.entries && typeof rawObj.entries === "object" ? Object.keys(rawObj.entries).length : 0;
+      return `Заполнено областей частоты: ${n} · без диагнозов`;
+    }
+  },
+  {
+    id: "wheel-virtues",
+    group: "Колёса баланса",
+    title: "Колесо добродетелей · этика и VIA",
+    href: "../wheel/virtues/",
+    historyKeys: ["wheelBalanceVirtuesV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.records && typeof rawObj.records === "object" ? Object.keys(rawObj.records).length : 0;
+      return `Активных этических моделей: ${n}`;
+    }
+  },
+  {
+    id: "wheel-soft-skills",
+    group: "Колёса баланса",
+    title: "Гибкие навыки детей (6–16 лет)",
+    href: "../wheel/soft-skills/",
+    historyKeys: ["psyToolsSoftSkillsV1"],
+    draftKeys: [],
+    summarize: (_hist, _sec, rawObj) => {
+      const n = rawObj && rawObj.records && typeof rawObj.records === "object" ? Object.keys(rawObj.records).length : 0;
+      return `Профилей наблюдений: ${n}`;
+    }
   }
 ];
 
@@ -463,17 +544,31 @@ function inspectRegistry() {
         totalBytes += raw.length * 2;
         const parsed = readJson(k);
         if (Array.isArray(parsed)) {
-          if (parsed.length > 0) {
+          const nonEmpty = parsed.filter((v) => v !== null && v !== undefined && v !== "");
+          if (nonEmpty.length > 0) {
             hasData = true;
-            count += parsed.length;
-            const d = extractDate(parsed[0]);
+            const isScalarScores = nonEmpty.every((v) => typeof v === "number" || typeof v === "string");
+            count += isScalarScores ? 1 : nonEmpty.length;
+            const d = extractDate(nonEmpty[0]);
             if (d && (!lastDate || d > lastDate)) lastDate = d;
           }
-        } else if (parsed && typeof parsed === "object" && Object.keys(parsed).length > 0) {
-          hasData = true;
-          count = Math.max(count, 1);
-          const d = extractDate(parsed);
-          if (d && (!lastDate || d > lastDate)) lastDate = d;
+        } else if (parsed && typeof parsed === "object") {
+          let objHasData = false;
+          if (Array.isArray(parsed.wheels)) {
+            objHasData = parsed.wheels.some((w) => w && Array.isArray(w.rays) && w.rays.some((r) => r && r.value !== null && r.value !== undefined));
+          } else if (parsed.records && typeof parsed.records === "object") {
+            objHasData = Object.keys(parsed.records).length > 0;
+          } else if (parsed.entries && typeof parsed.entries === "object") {
+            objHasData = Object.keys(parsed.entries).length > 0;
+          } else {
+            objHasData = Object.keys(parsed).length > 0;
+          }
+          if (objHasData) {
+            hasData = true;
+            count = Math.max(count, 1);
+            const d = extractDate(parsed);
+            if (d && (!lastDate || d > lastDate)) lastDate = d;
+          }
         }
       }
     }
@@ -483,14 +578,14 @@ function inspectRegistry() {
       const raw = readRaw(k);
       if (raw !== null) {
         totalBytes += raw.length * 2;
-        if (raw.length > 2) hasDraft = true;
+        if (raw.length > 2 && raw !== "[]" && raw !== "{}") hasDraft = true;
       }
     }
 
     const state = hasData ? "data" : (hasDraft ? "draft" : "unknown");
     let summary = "";
     if (hasData) {
-      try { summary = meta.summarize(histArray, secondaryVal) || "Локальные данные сохранены"; }
+      try { summary = meta.summarize(histArray, secondaryVal, primaryVal) || "Локальные данные сохранены"; }
       catch (e) { summary = "Локальные данные сохранены"; }
     } else if (hasDraft) {
       summary = "Есть незавершённый черновик — можно продолжить с места остановки.";
@@ -585,8 +680,14 @@ function renderHub() {
   $("cntData").textContent = String(report.dataCount);
   $("cntDraft").textContent = String(report.draftCount);
   $("cntUnk").textContent = String(report.unkCount);
+  const wheelsCnt = report.items.filter((it) => it.meta.group === "Колёса баланса").length;
+  if ($("cntWheels")) $("cntWheels").textContent = String(wheelsCnt);
 
-  const visible = report.items.filter((it) => currentFilter === "all" || it.state === currentFilter);
+  const visible = report.items.filter((it) => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "wheels") return it.meta.group === "Колёса баланса";
+    return it.state === currentFilter;
+  });
   const root = $("cardsRoot");
   if (!visible.length) {
     root.innerHTML = `<div class="card"><p style="margin:0">По выбранному фильтру пока нет методик.</p></div>`;
@@ -707,5 +808,6 @@ $("clearAllBtn").addEventListener("click", () => {
 
 renderHub();
 </script>
+<script defer src="../assets/psy-menu.js?v=1"></script>
 </body>
 </html>

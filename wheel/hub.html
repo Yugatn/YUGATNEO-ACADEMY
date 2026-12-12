@@ -8,80 +8,183 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:#0b1120;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-body{padding:18px}.wrap{max-width:900px;margin:auto}
-h1{text-align:center;font-size:30px;margin:10px 0 6px}.lead{text-align:center;color:#aab4c3;line-height:1.55;margin:0 auto 22px;max-width:700px}
-h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-a{display:block;text-decoration:none;color:#fff;background:#111a2e;border:1px solid #26324a;border-radius:16px;padding:15px;transition:.18s}
-a:hover{border-color:#526789;transform:translateY(-1px)}.name{font-weight:750;font-size:16px}.desc{color:#9da9bb;font-size:13px;line-height:1.4;margin-top:5px}
+body{padding:18px}.wrap{max-width:940px;margin:auto}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13px}
+.topnav a,.topnav button{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#111a2e;border:1px solid #26324a;color:#c9dcf7;text-decoration:none;font:inherit;cursor:pointer}
+.topnav a:hover,.topnav button:hover{border-color:#78ddd1;color:#fff}
+.topnav .accent{background:#183a36;border-color:#78ddd1;color:#fff;font-weight:700}
+h1{text-align:center;font-size:30px;margin:10px 0 6px}.lead{text-align:center;color:#aab4c3;line-height:1.55;margin:0 auto 18px;max-width:720px}
+.filter-bar{display:grid;gap:10px;margin:0 0 20px;padding:14px;border-radius:16px;background:#10192b;border:1px solid #26324a}
+.filter-bar input{width:100%;padding:10px 13px;border-radius:11px;border:1px solid #30425f;background:#0a101f;color:#fff;font:inherit;font-size:14px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid #2c3e5a;background:#142038;color:#b2c2d9;font:inherit;font-size:12.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#216e64;border-color:#78ddd1;color:#fff;font-weight:700}
+.filter-meta{font-size:12.5px;color:#8fa0b8}
+h2{font-size:19px;margin:22px 0 10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px}
+.grid a{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#fff;background:#111a2e;border:1px solid #26324a;border-radius:16px;padding:15px;transition:.18s}
+.grid a:hover{border-color:#526789;transform:translateY(-1px)}
+.grid a[hidden]{display:none!important}
+.name{font-weight:750;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.desc{color:#9da9bb;font-size:13px;line-height:1.4;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:11.5px;padding:3px 9px;border-radius:999px;width:fit-content;border:1px solid #2b3b55;color:#93a6c2;background:#0d1526}
+.badge.done{border-color:#3a8a7e;color:#93efe3;background:#112c2b}
 .note{margin-top:22px;padding:14px;border-radius:14px;background:#10192b;border:1px solid #26324a;color:#aab4c3;font-size:13px;line-height:1.5}
+#wheels-list a{color:#9db8df;text-decoration:none}
+#wheels-list a:hover{text-decoration:underline}
 </style>
 </head>
 <body><main class="wrap">
-<nav style="margin-bottom:12px;font-size:13px;color:#7f8da3"><a href="/psy-tools/" style="display:inline;background:none;border:0;padding:0;color:#9db8df">psy-tools</a> / Колесо баланса / Хаб</nav>
+<nav class="topnav" aria-label="Навигация по проекту">
+  <a href="../">← Главная PSY-TOOLS</a>
+  <a href="../psychology/">Каталог методик</a>
+  <a href="../psychology/profile-hub.html">◐ Единый кабинет</a>
+  <a href="./cabinet.html">📊 Кабинет колёс</a>
+  <button type="button" class="accent" onclick="if(window.PsyMethodMenu)PsyMethodMenu.open();">☰ Меню методик и колёс</button>
+</nav>
 <h1>Колёса баланса</h1>
-<p class="lead">Инструменты самооценки и рефлексии. Оценки помогают наблюдать динамику состояния и формулировать направления для развития; они не являются диагностикой.</p>
-<h2>Личный кабинет</h2>
-<div class="grid">
-<a href="./cabinet.html"><div class="name">Мои результаты</div><div class="desc">Сводка по всем колёсам, история, дневник, экспорт и импорт данных на этом устройстве.</div></a>
+<p class="lead">18 инструментов самооценки и рефлексии с локальным сохранением, историей и экспортом PNG/PDF/JSON. Оценки отражают текущее субъективное восприятие и не являются диагностикой; неоценённые лучи остаются открытыми (Остаток, UNKNOWN ≠ ABSENT).</p>
+
+<section class="filter-bar" aria-label="Поиск и фильтр колёс баланса">
+  <input id="hubSearch" type="search" placeholder="Найти колесо по теме (здоровье, работа, финансы, привычки, добродетели, страхи, конструктор...)" aria-label="Поиск колеса баланса">
+  <div class="chips" role="group" aria-label="Категории колёс">
+    <button type="button" class="chip" data-cat="all" aria-pressed="true">Все колёса</button>
+    <button type="button" class="chip" data-cat="core" aria-pressed="false">Основное, конструктор и кабинет</button>
+    <button type="button" class="chip" data-cat="spheres" aria-pressed="false">Сферы жизни (9)</button>
+    <button type="button" class="chip" data-cat="thematic" aria-pressed="false">Тематические (6)</button>
+  </div>
+  <div class="filter-meta" id="hubMeta" role="status" aria-live="polite"></div>
+</section>
+
+<h2 data-sec="core">Личный кабинет и старт</h2>
+<div class="grid" data-sec="core">
+<a href="./cabinet.html" data-cat="core"><div class="name">Мои результаты · кабинет колёс</div><div class="desc">Сводка по всем колёсам баланса (включая сферы, конструктор, привычки, добродетели, страхи), история, дневник, экспорт PDF и JSON.</div></a>
+<a href="./" data-cat="core" data-key="wheelBalanceV3Values"><div class="name">Основное колесо баланса</div><div class="desc">Общая оценка 9 сфер жизни с целями, заметками, календарём, историей и переходом к детализации каждого луча.</div></a>
+<a href="./custom/" data-cat="core" data-key="wheelBalanceCustomV1"><div class="name">Конструктор своего колеса</div><div class="desc">Выберите важные для себя характеристики из каталога, добавьте собственные лучи, сохраните оценки, цели, историю и PNG/PDF.</div></a>
 </div>
-<h2>Основное колесо</h2>
-<div class="grid">
-<a href="./"><div class="name">Колесо баланса</div><div class="desc">Общая оценка сфер жизни с целями, заметками и историей.</div></a>
+
+<h2 data-sec="spheres">Сферы жизни (9 колёс)</h2>
+<div class="grid" data-sec="spheres">
+<a href="./health/" data-cat="spheres" data-key="wheelNestedV2_health_Values"><div class="name">Здоровье</div><div class="desc">Физическое состояние, сон, питание, энергия, профилактика и восстановление.</div></a>
+<a href="./work/" data-cat="spheres" data-key="wheelNestedV2_work_Values"><div class="name">Работа и карьера</div><div class="desc">Профессиональная сфера, нагрузка, заработок, коллеги и рост.</div></a>
+<a href="./finance/" data-cat="spheres" data-key="wheelNestedV2_finance_Values"><div class="name">Финансы</div><div class="desc">Финансовая устойчивость, доходы, расходы и управление ресурсами.</div></a>
+<a href="./relationships/" data-cat="spheres" data-key="wheelNestedV2_relationships_Values"><div class="name">Отношения и семья</div><div class="desc">Близкие отношения, доверие, поддержка и качество взаимодействия.</div></a>
+<a href="./social/" data-cat="spheres" data-key="wheelNestedV2_social_Values"><div class="name">Социальная жизнь</div><div class="desc">Друзья, общение, окружение и социальная включённость.</div></a>
+<a href="./development/" data-cat="spheres" data-key="wheelNestedV2_development_Values"><div class="name">Личное развитие</div><div class="desc">Обучение, навыки, знания и личностный рост.</div></a>
+<a href="./rest/" data-cat="spheres" data-key="wheelNestedV2_rest_Values"><div class="name">Отдых и восстановление</div><div class="desc">Восстановление, свободное время, досуг и баланс нагрузки.</div></a>
+<a href="./creativity/" data-cat="spheres" data-key="wheelNestedV2_creativity_Values"><div class="name">Творчество и самореализация</div><div class="desc">Создание нового, самовыражение и творческая практика.</div></a>
+<a href="./self_awareness/" data-cat="spheres" data-key="wheelBalanceSelfAwarenessValues"><div class="name">Самоосознание и рефлексия</div><div class="desc">Наблюдение за собой, ценностями, эмоциями и внутренними процессами.</div></a>
 </div>
-<h2>Своё колесо баланса</h2>
-<div class="grid">
-<a href="./custom/"><div class="name">Конструктор колеса баланса</div><div class="desc">Выберите важные для себя характеристики из расширяемого каталога, добавьте собственные лучи, сохраните оценки, цели и историю.</div></a>
+
+<h2 data-sec="thematic">Тематические колёса (6)</h2>
+<div class="grid" data-sec="thematic">
+<a href="./dependencies/" data-cat="thematic" data-key="psyToolsHabitFrequencyV1"><div class="name">Привычки и возможные зависимости</div><div class="desc">14 вариантов частоты и статуса опыта, включая право не отвечать; вопросы о контроле без диагнозов.</div></a>
+<a href="./virtues/" data-cat="thematic" data-key="wheelBalanceVirtuesV1"><div class="name">Колесо добродетелей · этика и VIA</div><div class="desc">Сократ, Платон, Аристотель, современная этика добродетелей и 24 сильные стороны VIA.</div></a>
+<a href="./soft-skills/" data-cat="thematic" data-key="psyToolsSoftSkillsV1"><div class="name">Гибкие навыки детей · 6–16 лет</div><div class="desc">Возрастные программы на основе открытых материалов Ukids, 4 или 12 направлений и история наблюдений.</div></a>
+<a href="./fear/" data-cat="thematic" data-key="wheelFearV3Values"><div class="name">Страхи</div><div class="desc">Исследование отношений со страхами: что за ними стоит и как вернуть себе выбор.</div></a>
+<a href="./sexuality/" data-cat="thematic" data-key="wheelSexualityV3Values"><div class="name">Сексуальность</div><div class="desc">Влечение, желание, близость, взаимность, удовлетворённость и безопасность.</div></a>
+<a href="./destructiveness/" data-cat="thematic" data-key="wheelDestructivenessV3Values"><div class="name">Деструктивность</div><div class="desc">Наблюдение за деструктивными мыслями, импульсами и реакциями.</div></a>
 </div>
-<h2>Сферы жизни</h2>
-<div class="grid">
-<a href="./health/"><div class="name">Здоровье</div><div class="desc">Физическое состояние, восстановление и связанные привычки.</div></a>
-<a href="./work/"><div class="name">Работа</div><div class="desc">Профессиональная сфера и рабочая реализация.</div></a>
-<a href="./finance/"><div class="name">Финансы</div><div class="desc">Финансовая устойчивость и управление ресурсами.</div></a>
-<a href="./relationships/"><div class="name">Отношения</div><div class="desc">Близкие отношения и качество взаимодействия.</div></a>
-<a href="./social/"><div class="name">Социальная жизнь</div><div class="desc">Общение, окружение и социальная включённость.</div></a>
-<a href="./development/"><div class="name">Развитие</div><div class="desc">Обучение, навыки и личностное развитие.</div></a>
-<a href="./rest/"><div class="name">Отдых</div><div class="desc">Восстановление, свободное время и баланс нагрузки.</div></a>
-<a href="./creativity/"><div class="name">Творчество</div><div class="desc">Создание нового, самовыражение и творческая практика.</div></a>
-<a href="./self_awareness/"><div class="name">Самоосознание</div><div class="desc">Наблюдение за собой, ценностями и внутренними процессами.</div></a>
+
+<h2 data-sec="core">Связанные инструменты PSY-TOOLS</h2>
+<div class="grid" data-sec="core">
+<a href="../time-perception/" data-cat="core"><div class="name">Субъективная секунда · тайминг</div><div class="desc">Касание, удержание или пробел; секунды и минуты, серии измерений, история, экспорт в Excel и Google Таблицы.</div></a>
+<a href="../psychology/" data-cat="core"><div class="name">Каталог психологических методик (40+)</div><div class="desc">Выгорание, сон, устойчивость, решения, диалог, OCEAN, 16PF Кеттелла, социометрия и проективные техники.</div></a>
+<a href="../psychology/profile-hub.html" data-cat="core"><div class="name">Единый кабинет самонаблюдения</div><div class="desc">Общая карта прогресса, Остаток и единый JSON-бэкап по методикам и колёсам баланса.</div></a>
 </div>
-<h2>Привычки и частота поведения</h2>
-<div class="grid"><a href="./dependencies/"><div class="name">Колесо привычек и возможных зависимостей</div><div class="desc">14 вариантов обычной частоты и статуса опыта — от нескольких раз в день до многолетнего воздержания, включая право не отвечать; дополнительные вопросы о контроле без диагнозов.</div></a></div>
-<h2>Этика и добродетели</h2>
-<div class="grid">
-<a href="./virtues/"><div class="name">Колесо добродетелей · философия и характер</div><div class="desc">Сократ, Платон, Аристотель, современная этика добродетелей и 24 сильные стороны VIA. Самооценка поступков, вопросы и история прогресса.</div></a>
-</div>
-<h2>Развитие гибких навыков детей</h2>
-<div class="grid">
-<a href="./soft-skills/"><div class="name">Колесо гибких навыков · 6–16 лет</div><div class="desc">Возрастные программы на основе открытых материалов Ukids, 4 или 12 направлений, упражнения, история наблюдений и локальное сохранение.</div></a>
-</div>
-<h2>Лаборатория восприятия времени</h2>
-<div class="grid"><a href="/psy-tools/time-perception/"><div class="name">Субъективная секунда · тайминг</div><div class="desc">Касание, удержание или пробел; секунды и минуты, серии измерений, история, экспорт в Excel и Google Таблицы.</div></a></div>
-<h2>Тематические колёса</h2>
-<div class="grid">
-<a href="./fear/"><div class="name">Страхи</div><div class="desc">Исследование отношений со страхами: что за ними стоит и как вернуть себе выбор.</div></a>
-<a href="./sexuality/"><div class="name">Сексуальность</div><div class="desc">Влечение, желание, близость, взаимность, удовлетворённость и безопасность.</div></a>
-<a href="./destructiveness/"><div class="name">Деструктивность</div><div class="desc">Наблюдение за деструктивными мыслями, импульсами и реакциями.</div></a>
-</div>
-<section aria-labelledby="all-wheels"><h2 id="all-wheels">Все колёса</h2><ul id="wheels-list" style="line-height:1.8;color:#aab4c3;padding-left:22px">
-<li><a href="/psy-tools/wheel/cabinet.html">Личный кабинет</a> — результаты, история, экспорт</li>
-<li><a href="/psy-tools/wheel/">Колесо баланса</a> — общая оценка сфер жизни</li>
-<li><a href="/psy-tools/wheel/custom/">Конструктор колеса</a> — собственные характеристики и оценки</li>
-<li><a href="/psy-tools/wheel/health/">Здоровье</a> — физическое состояние и восстановление</li>
-<li><a href="/psy-tools/wheel/work/">Работа</a> — профессиональная сфера и реализация</li>
-<li><a href="/psy-tools/wheel/finance/">Финансы</a> — финансовая устойчивость и ресурсы</li>
-<li><a href="/psy-tools/wheel/relationships/">Отношения</a> — близкие отношения и взаимодействие</li>
-<li><a href="/psy-tools/wheel/social/">Социальная жизнь</a> — общение и окружение</li>
-<li><a href="/psy-tools/wheel/development/">Развитие</a> — обучение и навыки</li>
-<li><a href="/psy-tools/wheel/rest/">Отдых</a> — восстановление и свободное время</li>
-<li><a href="/psy-tools/wheel/creativity/">Творчество</a> — самовыражение и создание нового</li>
-<li><a href="/psy-tools/wheel/self_awareness/">Самоосознание</a> — наблюдение за собой и внутренними процессами</li>
-<li><a href="/psy-tools/wheel/fear/">Страхи</a> — исследование отношений со страхами</li>
-<li><a href="/psy-tools/wheel/sexuality/">Сексуальность</a> — влечение, близость, взаимность и безопасность</li>
-<li><a href="/psy-tools/wheel/destructiveness/">Деструктивность</a> — наблюдение за деструктивными мыслями и импульсами</li>
-<li><a href="/psy-tools/wheel/soft-skills/">Гибкие навыки детей</a> — возрастные колёса от 6 до 16 лет</li>
-<li><a href="/psy-tools/wheel/virtues/">Колесо добродетелей</a> — пять философских и исследовательских моделей</li>
-<li><a href="/psy-tools/wheel/dependencies/">Частота привычек</a> — отдельные частотные и статусные ответы</li>
+
+<section aria-labelledby="all-wheels"><h2 id="all-wheels">Все колёса (список)</h2><ul id="wheels-list" style="line-height:1.8;color:#aab4c3;padding-left:22px">
+<li><a href="./cabinet.html">Личный кабинет</a> — результаты, история, экспорт PDF и JSON</li>
+<li><a href="./">Колесо баланса</a> — общая оценка сфер жизни</li>
+<li><a href="./custom/">Конструктор колеса</a> — собственные характеристики и оценки</li>
+<li><a href="./health/">Здоровье</a> — физическое состояние и восстановление</li>
+<li><a href="./work/">Работа</a> — профессиональная сфера и реализация</li>
+<li><a href="./finance/">Финансы</a> — финансовая устойчивость и ресурсы</li>
+<li><a href="./relationships/">Отношения</a> — близкие отношения и взаимодействие</li>
+<li><a href="./social/">Социальная жизнь</a> — общение и окружение</li>
+<li><a href="./development/">Развитие</a> — обучение и навыки</li>
+<li><a href="./rest/">Отдых</a> — восстановление и свободное время</li>
+<li><a href="./creativity/">Творчество</a> — самовыражение и создание нового</li>
+<li><a href="./self_awareness/">Самоосознание</a> — наблюдение за собой и внутренними процессами</li>
+<li><a href="./fear/">Страхи</a> — исследование отношений со страхами</li>
+<li><a href="./sexuality/">Сексуальность</a> — влечение, близость, взаимность и безопасность</li>
+<li><a href="./destructiveness/">Деструктивность</a> — наблюдение за деструктивными мыслями и импульсами</li>
+<li><a href="./soft-skills/">Гибкие навыки детей</a> — возрастные колёса от 6 до 16 лет</li>
+<li><a href="./virtues/">Колесо добродетелей</a> — пять философских и исследовательских моделей</li>
+<li><a href="./dependencies/">Частота привычек</a> — отдельные частотные и статусные ответы</li>
 </ul></section>
-<div class="note">Принцип использования: сначала фиксировать текущее состояние, затем определить желаемое направление и повторять оценку через время, чтобы видеть изменения. Результаты доступны в <a href="./cabinet.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">личном кабинете</a>. <a href="./qa.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">Проверить публикацию всех колёс (22 страницы)</a>.</div>
-</main><script defer src="/psy-tools/wheel/wheel-nav.js"></script>
+<div class="note">Принцип использования: сначала фиксировать текущее состояние, затем определить желаемое направление и повторять оценку через время, чтобы видеть изменения. Все колёса поддерживают экспорт PNG и PDF. Результаты доступны в <a href="./cabinet.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">личном кабинете колёс</a> и <a href="../psychology/profile-hub.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">едином кабинете PSY-TOOLS</a>. <a href="./qa.html" style="display:inline;background:none;border:0;padding:0;color:#9db8df">Проверить публикацию всех колёс (22 страницы)</a>.</div>
+</main>
+<script>
+"use strict";
+(function(){
+  const cards = Array.from(document.querySelectorAll(".grid a[data-cat]"));
+  const chips = Array.from(document.querySelectorAll(".chip"));
+  const input = document.getElementById("hubSearch");
+  const meta = document.getElementById("hubMeta");
+  let activeCat = "all";
+
+  function inspectKey(key){
+    try{
+      const raw = localStorage.getItem(key);
+      if(!raw) return null;
+      const p = JSON.parse(raw);
+      if(Array.isArray(p)){
+        const rated = p.filter(v => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v)));
+        if(!rated.length) return null;
+        return "● " + rated.length + "/" + p.length + " оценено";
+      }
+      if(p && typeof p === "object"){
+        if(Array.isArray(p.wheels)){
+          const active = p.wheels.filter(w => w && Array.isArray(w.rays) && w.rays.some(r => r && r.value !== null && r.value !== undefined));
+          return active.length ? ("● колёс с оценками: " + active.length) : null;
+        }
+        if(p.records && typeof p.records === "object"){
+          const n = Object.keys(p.records).length;
+          return n ? ("● записей: " + n) : null;
+        }
+        if(p.entries && typeof p.entries === "object"){
+          const n = Object.keys(p.entries).length;
+          return n ? ("● отмечено сфер: " + n) : null;
+        }
+      }
+    }catch(e){}
+    return null;
+  }
+
+  let filledCount = 0;
+  cards.forEach(a => {
+    const key = a.getAttribute("data-key");
+    if(!key) return;
+    const status = inspectKey(key);
+    const badge = document.createElement("span");
+    badge.className = "badge" + (status ? " done" : "");
+    badge.textContent = status || "○ Остаток (не заполнено)";
+    if(status) filledCount++;
+    a.appendChild(badge);
+  });
+
+  function applyFilter(){
+    const q = (input.value || "").trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(a => {
+      const cat = a.getAttribute("data-cat");
+      const ok = (activeCat === "all" || cat === activeCat) && (!q || a.textContent.toLowerCase().includes(q));
+      a.hidden = !ok;
+      if(ok) shown++;
+    });
+    meta.textContent = "Показано: " + shown + " из " + cards.length + " · Заполнено локально: " + filledCount + " колёс";
+  }
+
+  chips.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-cat") || "all";
+      chips.forEach(c => c.setAttribute("aria-pressed", String(c === btn)));
+      applyFilter();
+    });
+  });
+  input.addEventListener("input", applyFilter);
+  applyFilter();
+})();
+</script>
+<script defer src="./wheel-nav.js"></script>
 </body></html>

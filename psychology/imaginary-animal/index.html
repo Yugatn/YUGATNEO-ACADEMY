@@ -32,4 +32,5 @@ function output(){const r=report(state),total=D.groups.reduce((n,g)=>n+g.items.l
 $("closePrimary").onclick=()=>{const d=$("primaryDialog");if(typeof d.close==="function")d.close();else d.removeAttribute("open")};
 function render(){if(state.step===0)intro();else if(state.step===5)output();else checklist(state.step-1)}
 render();
-</script></body></html>
+</script><script defer src="../../assets/psy-menu.js?v=1"></script>
+</body></html>
