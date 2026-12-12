@@ -777,7 +777,7 @@ test("Wave 4 (7 new percentage + pie-chart methodologies): syntax, zero network,
   const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
 
   const newSection = menu.MENU_SECTIONS.find(s => s.id === "new");
-  assert.ok(newSection && newSection.items.length === 20, "psy-menu 'new' section has all 20 methodologies");
+  assert.ok(newSection && newSection.items.length === 50, "psy-menu 'new' section has all 50 methodologies");
 
   for (const sp of specs) {
     const rel = `psychology/${sp.slug}/index.html`;
@@ -853,4 +853,93 @@ test("Wave 4 (7 new percentage + pie-chart methodologies): syntax, zero network,
   }
   const untouched = hubReport.items.find(i => i.meta.id === "stress-triggers");
   assert.ok(untouched && untouched.state === "unknown", "profile-hub keeps untouched new tool as UNKNOWN (Residual)");
+});
+
+test("Wave 5: top methodologies menu + bottom Ambivalent Solipsism spoiler on index.html, psy-engine.js, and 50 modern methodologies", () => {
+  // 1. index.html layout checks
+  const rootIndex = read("index.html");
+  new vm.Script(extractInlineScript(rootIndex));
+  const menuPos = rootIndex.indexOf('id="tools-menu"');
+  const toolsPos = rootIndex.indexOf('id="tools"');
+  const spoilerPos = rootIndex.indexOf('<details id="ambivalent-solipsism"');
+  const conceptPos = rootIndex.indexOf('id="concept"');
+  const lawsPos = rootIndex.indexOf('id="laws"');
+  assert.ok(menuPos > 0 && toolsPos > menuPos, "index.html places methodologies menu at the top");
+  assert.ok(spoilerPos > toolsPos, "index.html moves Ambivalent Solipsism below the methodologies menu");
+  assert.ok(conceptPos > spoilerPos && lawsPos > spoilerPos, "Ambivalent Solipsism sections live inside bottom spoiler");
+  assert.ok(!/<details\s+id="ambivalent-solipsism"[^>]*\bopen\b/.test(rootIndex), "Ambivalent Solipsism spoiler is collapsed by default");
+  assert.match(rootIndex, /id="homeSearch"/, "index.html has instant search in top menu");
+  assert.match(rootIndex, /id="homeCatFilters"/, "index.html has category filter chips in top menu");
+
+  // 2. assets/psy-engine.js checks
+  const engineSrc = read("assets/psy-engine.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(engineSrc), "assets/psy-engine.js has zero network calls");
+  const engine = require(path.join(ROOT, "assets/psy-engine.js"));
+  assert.equal(typeof engine.computeResult, "function");
+  assert.equal(typeof engine.roundShares100, "function");
+
+  // 3. Verify all 30 Wave-5 methodologies (bringing total modern methodologies to 50)
+  const wave5Slugs = [
+    "perfectionism-profile", "attention-executive", "critical-thinking", "learning-styles", "creativity-divergent",
+    "uncertainty-tolerance", "rumination-worry", "digital-wellbeing", "habit-architecture", "chronotype-energy",
+    "self-compassion", "time-perspective", "flow-engagement", "assertiveness-rights", "trust-safety",
+    "empathy-contours", "social-energy", "manipulation-shield", "love-care-languages", "negotiation-style",
+    "career-anchors", "leadership-styles", "team-roles", "self-efficacy", "meaning-purpose",
+    "change-readiness", "financial-psychology", "boundary-audit", "inner-roles-transactional", "life-satisfaction"
+  ];
+
+  const catalog = read("psychology/index.html");
+  const qaHtml = read("psychology/qa.html");
+  const profileHub = read("psychology/profile-hub.html");
+  const readme = read("README.md");
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  const newSection = menu.MENU_SECTIONS.find(s => s.id === "new");
+  assert.equal(newSection.items.length, 50, "psy-menu exposes exactly 50 modern methodologies");
+
+  const seenKeys = new Set();
+  for (const slug of wave5Slugs) {
+    const rel = `psychology/${slug}/index.html`;
+    const html = read(rel);
+    const js = extractInlineScript(html);
+    new vm.Script(js);
+    assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(js), `${rel} has zero network calls`);
+    assert.match(html, /assets\/yugatneo-theme\.css/, `${rel} links shared theme`);
+    assert.match(html, /assets\/psy-export\.js/, `${rel} links psy-export.js`);
+    assert.match(html, /assets\/psy-engine\.js/, `${rel} links psy-engine.js`);
+    assert.match(html, /assets\/psy-menu\.js/, `${rel} links psy-menu.js`);
+
+    // Extract CONFIG inside isolated sandbox
+    let captured = null;
+    const sb = { window: { PsyEngine: { mount(c) { captured = c; } } } };
+    vm.runInNewContext(js, sb, { timeout: 1000 });
+    assert.ok(captured && captured.slug === slug, `${slug} passes valid CONFIG to PsyEngine.mount`);
+    assert.ok(captured.items.length >= 20, `${slug} has at least 20 modern items`);
+    assert.ok(captured.scales.length >= 4, `${slug} has at least 4 scales`);
+    assert.ok(!seenKeys.has(captured.histKey), `${slug} has unique histKey ${captured.histKey}`);
+    seenKeys.add(captured.histKey);
+
+    // Compute realistic answers -> 100.0% pie shares
+    const mixed = captured.items.map((_, i) => [5, 4, 3, 2, 4, 1][i % 6]);
+    const res = engine.computeResult(captured, mixed);
+    const sumShare = Math.round(res.scales.reduce((a, s) => a + s.share, 0) * 10) / 10;
+    assert.equal(sumShare, 100, `${slug} pie shares sum to 100.0%`);
+    assert.equal(res.unkCount, 0, `${slug} has 0 residual when all answered`);
+
+    // Compute all-Residual -> intensities stay null (UNKNOWN != ABSENT)
+    const allUnk = new Array(captured.items.length).fill(0);
+    const unkRes = engine.computeResult(captured, allUnk);
+    assert.equal(unkRes.unkCount, captured.items.length, `${slug} tracks all Residual items`);
+    assert.equal(unkRes.overallPct, null, `${slug} keeps overallPct null under UNKNOWN != ABSENT`);
+    assert.ok(unkRes.scales.every(s => s.intensity === null), `${slug} keeps all scale intensities null`);
+
+    // Full wiring checks
+    assert.ok(rootIndex.includes(`./psychology/${slug}/`), `index.html links ${slug}`);
+    assert.ok(catalog.includes(`./${slug}/`), `psychology/index.html links ${slug}`);
+    assert.ok(qaHtml.includes(`./${slug}/`), `psychology/qa.html lists ${slug}`);
+    assert.ok(profileHub.includes(captured.histKey), `profile-hub.html tracks ${captured.histKey}`);
+    assert.ok(readme.includes(`./psychology/${slug}/`), `README.md documents ${slug}`);
+    assert.ok(newSection.items.some(i => i.path === `psychology/${slug}/`), `psy-menu includes ${slug}`);
+    assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === `psychology/${slug}/`)), `wheel-nav includes ${slug}`);
+  }
 });

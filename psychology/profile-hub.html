@@ -392,6 +392,396 @@ const REGISTRY = [
     }
   },
   {
+    id: "perfectionism-profile",
+    group: "Новые актуальные",
+    title: "Профиль перфекционизма (адаптивный vs дезадаптивный)",
+    href: "./perfectionism-profile/",
+    historyKeys: ["psy_perfectionism_hist_v1"],
+    draftKeys: ["psy_perfectionism_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "attention-executive",
+    group: "Новые актуальные",
+    title: "Исполнительные функции и рабочая память",
+    href: "./attention-executive/",
+    historyKeys: ["psy_exec_func_hist_v1"],
+    draftKeys: ["psy_exec_func_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "critical-thinking",
+    group: "Новые актуальные",
+    title: "Критическое мышление и информационная гигиена",
+    href: "./critical-thinking/",
+    historyKeys: ["psy_crit_think_hist_v1"],
+    draftKeys: ["psy_crit_think_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "learning-styles",
+    group: "Новые актуальные",
+    title: "Метапознание и стратегии обучения",
+    href: "./learning-styles/",
+    historyKeys: ["psy_learning_meta_hist_v1"],
+    draftKeys: ["psy_learning_meta_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "creativity-divergent",
+    group: "Новые актуальные",
+    title: "Творческий стиль и дивергентное мышление",
+    href: "./creativity-divergent/",
+    historyKeys: ["psy_creativity_hist_v1"],
+    draftKeys: ["psy_creativity_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "uncertainty-tolerance",
+    group: "Новые актуальные",
+    title: "Толерантность к неопределённости",
+    href: "./uncertainty-tolerance/",
+    historyKeys: ["psy_uncertainty_hist_v1"],
+    draftKeys: ["psy_uncertainty_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "rumination-worry",
+    group: "Новые актуальные",
+    title: "Руминация, тревожные циклы и выход в действие",
+    href: "./rumination-worry/",
+    historyKeys: ["psy_rumination_hist_v1"],
+    draftKeys: ["psy_rumination_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "digital-wellbeing",
+    group: "Новые актуальные",
+    title: "Цифровая гигиена и дофаминовая нагрузка",
+    href: "./digital-wellbeing/",
+    historyKeys: ["psy_digital_well_hist_v1"],
+    draftKeys: ["psy_digital_well_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "habit-architecture",
+    group: "Новые актуальные",
+    title: "Архитектура привычек и автоматизмов",
+    href: "./habit-architecture/",
+    historyKeys: ["psy_habit_arch_hist_v1"],
+    draftKeys: ["psy_habit_arch_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "chronotype-energy",
+    group: "Новые актуальные",
+    title: "Хронотип и суточные окна продуктивности",
+    href: "./chronotype-energy/",
+    historyKeys: ["psy_chronotype_hist_v1"],
+    draftKeys: ["psy_chronotype_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "self-compassion",
+    group: "Новые актуальные",
+    title: "Самосострадание vs внутренний критик (К. Нефф)",
+    href: "./self-compassion/",
+    historyKeys: ["psy_self_compassion_hist_v1"],
+    draftKeys: ["psy_self_compassion_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "time-perspective",
+    group: "Новые актуальные",
+    title: "Временная перспектива (Ф. Зимбардо, совр.)",
+    href: "./time-perspective/",
+    historyKeys: ["psy_time_persp_hist_v1"],
+    draftKeys: ["psy_time_persp_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "flow-engagement",
+    group: "Новые актуальные",
+    title: "Поток и вовлечённость в деятельность",
+    href: "./flow-engagement/",
+    historyKeys: ["psy_flow_eng_hist_v1"],
+    draftKeys: ["psy_flow_eng_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "assertiveness-rights",
+    group: "Новые актуальные",
+    title: "Ассертивность и уверенная коммуникация",
+    href: "./assertiveness-rights/",
+    historyKeys: ["psy_assertiveness_hist_v1"],
+    draftKeys: ["psy_assertiveness_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "trust-safety",
+    group: "Новые актуальные",
+    title: "Психологическая безопасность и доверие в команде",
+    href: "./trust-safety/",
+    historyKeys: ["psy_trust_safety_hist_v1"],
+    draftKeys: ["psy_trust_safety_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "empathy-contours",
+    group: "Новые актуальные",
+    title: "Контуры эмпатии и защита от эмоционального заражения",
+    href: "./empathy-contours/",
+    historyKeys: ["psy_empathy_hist_v1"],
+    draftKeys: ["psy_empathy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "social-energy",
+    group: "Новые актуальные",
+    title: "Социальная батарейка и баланс интро-/экстраверсии",
+    href: "./social-energy/",
+    historyKeys: ["psy_social_energy_hist_v1"],
+    draftKeys: ["psy_social_energy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "manipulation-shield",
+    group: "Новые актуальные",
+    title: "Устойчивость к манипуляциям и газлайтингу",
+    href: "./manipulation-shield/",
+    historyKeys: ["psy_manip_shield_hist_v1"],
+    draftKeys: ["psy_manip_shield_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "love-care-languages",
+    group: "Новые актуальные",
+    title: "Языки заботы, поддержки и признания",
+    href: "./love-care-languages/",
+    historyKeys: ["psy_care_lang_hist_v1"],
+    draftKeys: ["psy_care_lang_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "negotiation-style",
+    group: "Новые актуальные",
+    title: "Переговорный профиль и поиск взаимовыгодных решений",
+    href: "./negotiation-style/",
+    historyKeys: ["psy_negotiation_hist_v1"],
+    draftKeys: ["psy_negotiation_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "career-anchors",
+    group: "Новые актуальные",
+    title: "Якоря карьеры (Э. Шейн, современная редакция)",
+    href: "./career-anchors/",
+    historyKeys: ["psy_career_anchors_hist_v1"],
+    draftKeys: ["psy_career_anchors_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "leadership-styles",
+    group: "Новые актуальные",
+    title: "Современные стили лидерства и влияния",
+    href: "./leadership-styles/",
+    historyKeys: ["psy_leadership_hist_v1"],
+    draftKeys: ["psy_leadership_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "team-roles",
+    group: "Новые актуальные",
+    title: "Командные роли (в традиции Белбина, совр.)",
+    href: "./team-roles/",
+    historyKeys: ["psy_team_roles_hist_v1"],
+    draftKeys: ["psy_team_roles_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "self-efficacy",
+    group: "Новые актуальные",
+    title: "Самоэффективность и агентность (А. Бандура)",
+    href: "./self-efficacy/",
+    historyKeys: ["psy_self_efficacy_hist_v1"],
+    draftKeys: ["psy_self_efficacy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "meaning-purpose",
+    group: "Новые актуальные",
+    title: "Осмысленность жизни и горизонт целей",
+    href: "./meaning-purpose/",
+    historyKeys: ["psy_meaning_hist_v1"],
+    draftKeys: ["psy_meaning_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "change-readiness",
+    group: "Новые актуальные",
+    title: "Готовность к переменам и навигация переходов",
+    href: "./change-readiness/",
+    historyKeys: ["psy_change_ready_hist_v1"],
+    draftKeys: ["psy_change_ready_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "financial-psychology",
+    group: "Новые актуальные",
+    title: "Финансовая психология и денежные сценарии",
+    href: "./financial-psychology/",
+    historyKeys: ["psy_fin_psy_hist_v1"],
+    draftKeys: ["psy_fin_psy_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "boundary-audit",
+    group: "Новые актуальные",
+    title: "Аудит 5 контуров личных границ",
+    href: "./boundary-audit/",
+    historyKeys: ["psy_boundary_audit_hist_v1"],
+    draftKeys: ["psy_boundary_audit_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "inner-roles-transactional",
+    group: "Новые актуальные",
+    title: "Внутренние эго-состояния (Родитель / Взрослый / Ребёнок)",
+    href: "./inner-roles-transactional/",
+    historyKeys: ["psy_ego_states_hist_v1"],
+    draftKeys: ["psy_ego_states_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
+    id: "life-satisfaction",
+    group: "Новые актуальные",
+    title: "Индекс субъективного благополучия (PERMA+)",
+    href: "./life-satisfaction/",
+    historyKeys: ["psy_perma_hist_v1"],
+    draftKeys: ["psy_perma_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Индекс: ${latest.overallPct ?? "Ост."}% · Ведущая ось: ${latest.top || "—"} (${Number(latest.topShare || 0).toFixed(1)}%)`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",
