@@ -352,16 +352,23 @@
           const mx = PAD + 22 + col * (colW + colGap);
           const my = cursorY + 52 + row * metricRowH;
 
-          ctx.fillStyle = palette.ink;
-          ctx.font = "600 15px " + FONT_STACK;
-          const labelText = String(m.label || "");
-          ctx.fillText(labelText, mx, my + 14);
-
           const valText = String(m.value !== undefined ? m.value : (m.pct !== undefined ? m.pct + "%" : ""));
           ctx.fillStyle = palette.accent;
           ctx.font = "700 15px " + FONT_STACK;
           const vw = ctx.measureText(valText).width;
           ctx.fillText(valText, mx + colW - vw, my + 14);
+
+          ctx.fillStyle = palette.ink;
+          ctx.font = "600 15px " + FONT_STACK;
+          let labelText = String(m.label || "");
+          const maxLabelW = Math.max(80, colW - vw - 14);
+          if (ctx.measureText(labelText).width > maxLabelW) {
+            while (labelText.length > 4 && ctx.measureText(labelText + "…").width > maxLabelW) {
+              labelText = labelText.slice(0, -1);
+            }
+            labelText = labelText.trimEnd() + "…";
+          }
+          ctx.fillText(labelText, mx, my + 14);
 
           if (typeof m.pct === "number" && !Number.isNaN(m.pct)) {
             const pctClamped = Math.max(0, Math.min(100, m.pct));
@@ -590,10 +597,23 @@
     });
   }
 
+  function exportSvg(svgElOrSelector, filename) {
+    const el = typeof svgElOrSelector === "string" ? document.querySelector(svgElOrSelector) : svgElOrSelector;
+    if (!el || (el.tagName || "").toLowerCase() !== "svg") return false;
+    const clone = el.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    const xml = resolveCssVars(new XMLSerializer().serializeToString(clone));
+    const blob = new Blob([xml], { type: "image/svg+xml;charset=utf-8" });
+    const fileBase = (filename || "psy-tools-diagram").replace(/\.svg$/i, "");
+    triggerDownload(blob, fileBase + ".svg");
+    return true;
+  }
+
   const api = {
     composeReportCanvas: composeReportCanvas,
     exportPng: exportPng,
     exportPdf: exportPdf,
+    exportSvg: exportSvg,
     buildPdfFromJpeg: buildPdfFromJpeg,
     base64ToBytes: base64ToBytes
   };

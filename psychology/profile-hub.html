@@ -247,6 +247,58 @@ const REGISTRY = [
     }
   },
   {
+    id: "resilience-adaptability",
+    group: "Новые актуальные",
+    title: "Психологическая устойчивость и адаптивность",
+    href: "./resilience-adaptability/",
+    historyKeys: ["psy_resilience_hist_v1", "psy_resilience_proto_v1"],
+    draftKeys: ["psy_resilience_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён локальный протокол опоры";
+      return `Опора: ${latest.strongest || "—"} · Точка роста: ${latest.growth || "—"}`;
+    }
+  },
+  {
+    id: "decision-biases",
+    group: "Новые актуальные",
+    title: "Архитектура решений и искажения выбора",
+    href: "./decision-biases/",
+    historyKeys: ["psy_decision_biases_hist_v1", "psy_decision_premortem_v1"],
+    draftKeys: ["psy_decision_biases_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён локальный премортем-чеклист";
+      return `Ведущая эвристика: ${latest.top || "—"} (${latest.topPct ?? "—"}%)`;
+    }
+  },
+  {
+    id: "sleep-recovery",
+    group: "Новые актуальные",
+    title: "Ритм восстановления, сна и цифровой нагрузки",
+    href: "./sleep-recovery/",
+    historyKeys: ["psy_sleep_recovery_hist_v1", "psy_sleep_recovery_plan_v1"],
+    draftKeys: ["psy_sleep_recovery_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "Сохранён 7-дневный план восстановления";
+      return `Точка внимания: ${latest.bottleneck || "—"}`;
+    }
+  },
+  {
+    id: "communication-compass",
+    group: "Новые актуальные",
+    title: "Компас диалога, эмпатии и обратной связи",
+    href: "./communication-compass/",
+    historyKeys: ["psy_comm_compass_hist_v1"],
+    draftKeys: ["psy_comm_compass_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      return `Сильный контур диалога: ${latest.top || "—"}`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",

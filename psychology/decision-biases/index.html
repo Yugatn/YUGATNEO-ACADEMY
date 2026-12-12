@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Архитектура решений и искажения выбора: 12 поведенческих дилемм + 12 пунктов самонаблюдения, 6 осей, Премортем-чеклист Г. Клейна, экспорт PNG/PDF/JSON/CSV.">
+<title>Архитектура решений и искажения выбора · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 56px}
+main{max-width:960px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.q-text{font-size:clamp(17.5px,2.8vw,21px);line-height:1.4;color:var(--text);margin:12px 0 16px;min-height:60px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;line-height:1.4}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+.chart-box svg{width:100%;height:auto;max-width:660px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:12.5px;color:var(--muted)}
+input[type=text],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c130f;color:var(--text);font:inherit;font-size:14px;margin-bottom:8px}
+textarea{min-height:68px;resize:vertical}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box{background:#fff;color:#111;border-color:#999}p,.bar-desc{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / DECISION BIASES LAB</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Архитектура решений и искажения выбора</h1>
+  <p>Гибридная лаборатория рационального выбора: 12 поведенческих сценариев + 12 пунктов самонаблюдения по 6 эвристикам решений и интерактивный премортем-чеклист Гэри Клейна.</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">Зачем исследовать эвристики выбора</h2>
+    <p>Когнитивные эвристики — не «глупость», а быстрые способы экономить внимание. В повседневности они полезны, но в важных решениях (карьера, финансы, отношения, проекты) могут незаметно искажать оценку рисков. Методика сопоставляет <strong>фактический выбор в 12 сценариях</strong> с <strong>вашим самонаблюдением</strong>.</p>
+    <div class="notice">
+      <strong>Принцип «Модель ≠ Реальность»:</strong> тест не измеряет интеллект и не выносит оценок «рациональный / нерациональный». Он помогает увидеть типовые «слепые пятна» и усилить проверку фактов и Остатка перед важным шагом. Все данные локальны.
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      Найден незавершённый черновик.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+        <button id="discardBtn" type="button">Сбросить</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">Начать лабораторию (24 шага)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn">Импорт JSON<input id="impJsonIntro" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden>
+    <div class="q-meta">
+      <span id="qCounter">1 / 24</span>
+      <span id="qKind">Поведенческий сценарий</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
+    <div class="row">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <span id="keyHint" style="font-size:12.5px;color:var(--muted)">Клавиши: 1–3 / 1–5 · ← / →</span>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Карта уязвимости к эвристикам выбора</h2>
+    <p id="resSummary"></p>
+
+    <div class="chart-box">
+      <h3 style="margin-top:0">Сопоставление: выбор в сценариях (янтарь) vs самонаблюдение (голубой)</h3>
+      <svg id="biasSvg" viewBox="0 0 660 320" role="img" aria-label="Диаграмма шести эвристик принятия решений"></svg>
+    </div>
+
+    <div id="barsRoot" class="bars"></div>
+
+    <div class="panel" style="background:var(--panel2)">
+      <h3 style="margin-top:0">Премортем-чеклист важного решения (Гэри Клейн)</h3>
+      <p style="font-size:13.5px">Мысленно перенеситесь на 6 месяцев вперёд и предположите, что решение не дало ожидаемого результата. Это снижает эффект сверхоптимизма и открывает «Остаток».</p>
+      <label for="pmDecision" style="font-size:13px">Решение, которое я сейчас обдумываю</label>
+      <input id="pmDecision" type="text" placeholder="Например: сменить направление работы / запустить проект / переехать...">
+      <label for="pmRisks" style="font-size:13px">Если через 6 месяцев оно провалится — какие 2–3 причины наиболее вероятны?</label>
+      <textarea id="pmRisks" placeholder="1) Недооценка сроков или усталости... 2) Скрытые условия..."></textarea>
+      <label for="pmResidual" style="font-size:13px">Что находится в Остатке (чего я пока не знаю, но принимаю за факт)?</label>
+      <textarea id="pmResidual" placeholder="Какие данные нужно проверить до необратимого шага?"></textarea>
+      <label for="pmStep" style="font-size:13px">Минимальный обратимый тест на ближайшие 7 дней</label>
+      <input id="pmStep" type="text" placeholder="Небольшая проверка реальности без крупных потерь">
+      <div class="row" style="margin-top:6px">
+        <button id="savePmBtn" class="primary" type="button">Сохранить премортем</button>
+        <span id="pmStatus" style="font-size:13px;color:var(--accent)"></span>
+      </div>
+    </div>
+
+    <div>
+      <h3>История замеров</h3>
+      <div id="histList" class="hist-list"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <label class="btn">Импорт JSON<input id="impJsonBtn" type="file" accept="application/json,.json" hidden></label>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Удалить данные</button>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Научно-методические ориентиры:</strong> Kahneman, D., &amp; Tversky, A. (1979) — Prospect Theory; Tversky, A., &amp; Kahneman, D. (1974) — Judgment under Uncertainty: Heuristics and Biases (<a href="https://pubmed.ncbi.nlm.nih.gov/17835457/" target="_blank" rel="noopener">PubMed</a>); Klein, G. (2007) — Performing a Project Premortem (Harvard Business Review); Tetlock, P. E. (2015) — Superforecasting.<br>
+    Локальная обработка в браузере без отправки данных.
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const BIASES = [
+  { id: "sunk", name: "Невозвратные затраты и потери", short: "Потери / Sunk Cost", guard: "Спрашивайте: «Если бы я начинал(а) с нуля сегодня, выбрал(а) бы я это снова?»" },
+  { id: "anchor", name: "Якорение и фрейминг", short: "Якорение", guard: "Сравнивайте минимум с 2–3 независимыми ориентирами, переформулируя проценты в абсолютные числа." },
+  { id: "confirm", name: "Склонность к подтверждению", short: "Подтверждение", guard: "Намеренно ищите лучший аргумент против собственной любимой гипотезы." },
+  { id: "plan", name: "Иллюзия планирования", short: "Планирование", guard: "Опирайтесь на «внешний взгляд»: сколько аналогичные задачи реально занимали раньше + буфер 30%." },
+  { id: "status", name: "Статус-кво и страх упущенного", short: "Статус-кво / FOMO", guard: "Оценивайте цену бездействия наравне с ценой изменения и давайте себе паузу 24 часа при спешке." },
+  { id: "social", name: "Социальное доказательство", short: "Давление группы", guard: "Сначала фиксируйте собственную оценку письменно, и только потом сверяйте с мнением большинства." }
+];
+
+// Each scenario: 3 options with biasWeight (0 = calibrated, 1 = moderate bias pull, 2 = strong bias pull)
+const SCENARIOS = [
+  { b: "sunk", q: "Вы оплатили дорогой годовой курс, но после месяца поняли, что программа слабая и не решает вашу задачу. Что ближе к вашей первой реакции?", opts: [
+    { w: 2, t: "Дойду до конца любой ценой — иначе деньги и уже потраченный месяц пропадут зря." },
+    { w: 1, t: "Потерплю ещё пару месяцев, вдруг дальше станет полезнее." },
+    { w: 0, t: "Оценю будущую отдачу времени: если пользы нет, остановлюсь и перенаправлю время на лучшее решение." }
+  ]},
+  { b: "sunk", q: "Вы 4 месяца развиваете идею, но тесты показывают слабый интерес. Новая альтернатива выглядит перспективнее. Как поступите?", opts: [
+    { w: 2, t: "Вложу ещё ресурсов в старую идею — слишком много сил уже отдано." },
+    { w: 1, t: "Попробую тянуть обе параллельно, не закрывая старую." },
+    { w: 0, t: "Зафиксирую уроки из опыта и переключусь на вариант с лучшим прогнозом." }
+  ]},
+  { b: "anchor", q: "На переговорах собеседник первым называет цену вдвое выше рынка, а затем «делает скидку 30%». Как это влияет на вашу оценку?", opts: [
+    { w: 2, t: "Скидка 30% ощущается как выгодная уступка, и я склонен(на) согласиться ближе к ней." },
+    { w: 1, t: "Торгуюсь от их новой цифры, стараясь сбить ещё немного." },
+    { w: 0, t: "Игнорирую стартовую цифру и возвращаюсь к собственному расчёту рыночной ценности." }
+  ]},
+  { b: "anchor", q: "Два метода лечения описаны по-разному: «выживаемость 90%» vs «риск неудачи 10%». Первая формулировка кажется заметно безопаснее?", opts: [
+    { w: 2, t: "Да, «90% успеха» сразу вызывает гораздо больше доверия." },
+    { w: 1, t: "Эмоционально чувствую разницу, хотя понимаю, что цифры близки." },
+    { w: 0, t: "Автоматически перевожу обе формулировки в одно и то же соотношение 9 из 10." }
+  ]},
+  { b: "confirm", q: "Вы почти уверены в правильности своего решения и открываете поиск, чтобы проверить его. Какие материалы читаете внимательнее?", opts: [
+    { w: 2, t: "Те, что подтверждают мой выбор — критика кажется поверхностной." },
+    { w: 1, t: "Читаю разное, но контраргументы проверяю гораздо строже, чем аргументы «за»." },
+    { w: 0, t: "Целенаправленно ищу 2–3 сильных разбора, почему мой выбор может оказаться ошибочным." }
+  ]},
+  { b: "confirm", q: "Коллега, чья позиция вам не близка, высказывает неожиданное замечание к вашему плану. Ваша первая внутренняя реакция?", opts: [
+    { w: 2, t: "Сразу ищу слабые места в его словах, чтобы защитить свой план." },
+    { w: 1, t: "Формально выслушиваю, но остаюсь при своём мнении." },
+    { w: 0, t: "Отделяю личное отношение от содержания и уточняю, какие факты стоят за замечанием." }
+  ]},
+  { b: "plan", q: "Нужно оценить срок нового проекта, похожего на прежние, которые обычно затягивались на 40%. Какой срок вы назовёте?", opts: [
+    { w: 2, t: "Оптимистичный «если всё пойдёт идеально» — в этот раз я точно успею." },
+    { w: 1, t: "Добавлю символический запас 5–10% на всякий случай." },
+    { w: 0, t: "Возьму реальную статистику прошлых сроков и заложу реалистичный буфер." }
+  ]},
+  { b: "plan", q: "Сколько дел вы обычно планируете на насыщенный рабочий день?", opts: [
+    { w: 2, t: "Максимум возможного — без пауз и переключений." },
+    { w: 1, t: "Чуть больше, чем обычно успеваю, чтобы «подстегнуть» себя." },
+    { w: 0, t: "2–3 ключевых приоритета с учётом непредвиденных задач и восстановления." }
+  ]},
+  { b: "status", q: "Сервис или привычный формат работы стал заметно хуже, но переход на альтернативу требует одного вечера настройки. Что обычно происходит?", opts: [
+    { w: 2, t: "Месяцами остаюсь на старом варианте, просто чтобы не менять привычное." },
+    { w: 1, t: "Откладываю переход до момента, пока ситуация не станет совсем критичной." },
+    { w: 0, t: "Сравниваю разовую цену перехода с регулярными потерями и планирую спокойный переезд." }
+  ]},
+  { b: "status", q: "Появляется предложение с таймером «только сегодня, осталось 2 места». Как это влияет на решение?", opts: [
+    { w: 2, t: "Резко усиливает желание взять прямо сейчас, чтобы не упустить." },
+    { w: 1, t: "Создаёт суету и подталкивает сократить проверку условий." },
+    { w: 0, t: "Искусственная срочность — повод взять паузу и проверить, нужно ли мне это без таймера." }
+  ]},
+  { b: "social", q: "На обсуждении 5 человек подряд уверенно поддерживают идею, в которой вы видите серьёзный риск. Как вы поступаете?", opts: [
+    { w: 2, t: "Молчу и присоединяюсь — раз все уверены, наверное, я ошибаюсь." },
+    { w: 1, t: "Смягчаю сомнение до нейтрального вопроса, не озвучивая риск прямо." },
+    { w: 0, t: "Спокойно формулирую конкретный риск и предлагаю проверить его фактами." }
+  ]},
+  { b: "social", q: "Популярный тренд активно хвалят в соцсетях и знакомые, но объективных данных о его пользе мало. Как вы реагируете?", opts: [
+    { w: 2, t: "Быстро пробую — «столько людей не могут ошибаться»." },
+    { w: 1, t: "Популярность заметно повышает моё доверие, даже без проверки." },
+    { w: 0, t: "Отделяю массовость обсуждения от проверяемых доказательств и моих реальных задач." }
+  ]}
+];
+
+const SELF_ITEMS = [
+  { b: "sunk", t: "Мне тяжело закрывать проекты или привычки, в которые уже вложено много времени." },
+  { b: "sunk", t: "Мысль о возможной потере тревожит меня сильнее, чем радует равный по размеру выигрыш." },
+  { b: "anchor", t: "Первая услышанная цифра или оценка долго остаётся точкой отсчёта в моих рассуждениях." },
+  { b: "anchor", t: "Тон подачи и «упаковка» информации заметно меняют мою уверенность в фактах." },
+  { b: "confirm", t: "После формирования первого впечатления я чаще замечаю подтверждения, чем исключения." },
+  { b: "confirm", t: "Мне внутренне дискомфортно искать сильные доказательства против своего убеждения." },
+  { b: "plan", t: "Я регулярно недооцениваю реальное время и энергию, необходимые для новых задач." },
+  { b: "plan", t: "Когда задача понятна в общих чертах, я склонен(на) завышать уверенность в своём прогнозе." },
+  { b: "status", t: "Я часто оставляю неудобный статус-кво из-за нежелания тратить силы на перестройку." },
+  { b: "status", t: "Ощущение «я сейчас упущу редкий шанс» способно подтолкнуть меня к поспешному шагу." },
+  { b: "social", t: "Уверенное единодушие группы заставляет меня сомневаться в собственных наблюдениях." },
+  { b: "social", t: "Высокий рейтинг или массовая популярность решения сильно снижают мою критичность." }
+];
+
+const SELF_CHOICES = [
+  { v: 0, label: "1 — Почти никогда" },
+  { v: 1, label: "2 — Редко" },
+  { v: 2, label: "3 — Иногда" },
+  { v: 3, label: "4 — Часто" },
+  { v: 4, label: "5 — Очень часто" }
+];
+
+const TOTAL_STEPS = SCENARIOS.length + SELF_ITEMS.length;
+const DRAFT_KEY = "psy_decision_biases_draft_v1";
+const HIST_KEY = "psy_decision_biases_hist_v1";
+const PM_KEY = "psy_decision_premortem_v1";
+
+let scenAns = Array(SCENARIOS.length).fill(null);
+let selfAns = Array(SELF_ITEMS.length).fill(null);
+let step = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateBiases(scA, sfA){
+  const by = {};
+  BIASES.forEach(b => { by[b.id] = { scRaw: 0, sfRaw: 0 }; });
+  SCENARIOS.forEach((sc, i) => {
+    const pick = scA[i];
+    if (pick !== null && sc.opts[pick]) by[sc.b].scRaw += sc.opts[pick].w;
+  });
+  SELF_ITEMS.forEach((it, i) => {
+    by[it.b].sfRaw += (sfA[i] ?? 0);
+  });
+  const list = BIASES.map(b => {
+    const scPct = Math.round((by[b.id].scRaw / 4) * 100);
+    const sfPct = Math.round((by[b.id].sfRaw / 8) * 100);
+    const blindGap = scPct - sfPct;
+    return { ...b, scPct, sfPct, avgPct: Math.round((scPct + sfPct) / 2), blindGap };
+  }).sort((a, b) => b.avgPct - a.avgPct);
+  const blindSpot = list.slice().sort((a, b) => b.blindGap - a.blindGap)[0];
+  return { list, by, blindSpot };
+}
+
+function drawChart(calc){
+  const rowH = 44, top = 26, labelX = 195, barW = 390;
+  let svg = `<text x="${labelX}" y="16" fill="#f5c57a" font-size="11.5">■ Сценарии (0–100%)</text><text x="${labelX + 160}" y="16" fill="#7cc8f8" font-size="11.5">■ Самонаблюдение (0–100%)</text>`;
+  calc.list.forEach((b, i) => {
+    const y = top + i * rowH;
+    svg += `<text x="${labelX - 10}" y="${y + 22}" fill="#e5f2ea" font-size="12.5" text-anchor="end">${esc(b.short)}</text>`;
+    svg += `<rect x="${labelX}" y="${y + 6}" width="${barW}" height="10" rx="4" fill="#1c2b22"/>`;
+    svg += `<rect x="${labelX}" y="${y + 6}" width="${Math.max(4, Math.round(barW * b.scPct / 100))}" height="10" rx="4" fill="#f5c57a"/>`;
+    svg += `<text x="${labelX + barW + 8}" y="${y + 15}" fill="#f5c57a" font-size="11">${b.scPct}%</text>`;
+    svg += `<rect x="${labelX}" y="${y + 20}" width="${barW}" height="10" rx="4" fill="#1c2b22"/>`;
+    svg += `<rect x="${labelX}" y="${y + 20}" width="${Math.max(4, Math.round(barW * b.sfPct / 100))}" height="10" rx="4" fill="#7cc8f8"/>`;
+    svg += `<text x="${labelX + barW + 8}" y="${y + 29}" fill="#7cc8f8" font-size="11">${b.sfPct}%</text>`;
+  });
+  $("biasSvg").innerHTML = svg;
+}
+
+function renderStep(){
+  const isScen = step < SCENARIOS.length;
+  $("qCounter").textContent = `${step + 1} / ${TOTAL_STEPS}`;
+  $("qKind").textContent = isScen ? "Часть 1 · Поведенческий сценарий" : "Часть 2 · Самонаблюдение";
+  $("qBar").style.width = `${Math.round(((step + 1) / TOTAL_STEPS) * 100)}%`;
+  const box = $("choices");
+  if (isScen) {
+    const sc = SCENARIOS[step];
+    $("qText").textContent = sc.q;
+    const cur = scenAns[step];
+    box.innerHTML = sc.opts.map((o, i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="${cur === i}">${i + 1}. ${esc(o.t)}</button>`).join("");
+    box.querySelectorAll(".choice").forEach(btn => {
+      btn.onclick = () => { scenAns[step] = Number(btn.getAttribute("data-i")); safeSet(DRAFT_KEY, { step, scenAns, selfAns }); renderStep(); };
+    });
+    $("nextBtn").disabled = scenAns[step] === null;
+  } else {
+    const si = step - SCENARIOS.length;
+    const it = SELF_ITEMS[si];
+    $("qText").textContent = it.t;
+    const cur = selfAns[si];
+    box.innerHTML = SELF_CHOICES.map(c => `<button type="button" class="choice" data-v="${c.v}" aria-pressed="${cur === c.v}">${esc(c.label)}</button>`).join("");
+    box.querySelectorAll(".choice").forEach(btn => {
+      btn.onclick = () => { selfAns[si] = Number(btn.getAttribute("data-v")); safeSet(DRAFT_KEY, { step, scenAns, selfAns }); renderStep(); };
+    });
+    $("nextBtn").disabled = selfAns[si] === null;
+  }
+  $("prevBtn").disabled = step === 0;
+  $("nextBtn").textContent = step === TOTAL_STEPS - 1 ? "Показать карту →" : "Далее →";
+}
+
+function loadPremortem(){
+  const pm = safeGet(PM_KEY) || {};
+  $("pmDecision").value = pm.decision || "";
+  $("pmRisks").value = pm.risks || "";
+  $("pmResidual").value = pm.residual || "";
+  $("pmStep").value = pm.step || "";
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateBiases(scenAns, selfAns);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+
+  const top = lastCalc.list[0];
+  const bs = lastCalc.blindSpot;
+  $("resSummary").textContent = `Наиболее заметное притяжение эвристики: «${top.name}» (сценарии ${top.scPct}% · самонаблюдение ${top.sfPct}%).` + (bs && bs.blindGap >= 25 ? ` Возможная «слепая зона»: «${bs.name}» проявляется в сценариях сильнее (+${bs.blindGap} п.п.), чем ощущается субъективно.` : " Самонаблюдение в целом близко к фактическим выборам в сценариях.");
+
+  drawChart(lastCalc);
+  $("barsRoot").innerHTML = lastCalc.list.map(b => `
+    <div class="bar-item">
+      <div class="bar-head"><span>${esc(b.name)}</span><span>Сценарии ${b.scPct}% · Самонабл. ${b.sfPct}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${b.avgPct}%;background:${b.avgPct >= 65 ? "#f5c57a" : "#83e9a5"}"></div></div>
+      <div class="bar-desc"><strong>Страховка:</strong> ${esc(b.guard)}</div>
+    </div>
+  `).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date: new Date().toISOString(), top: top.name, topPct: top.avgPct, scenAns: scenAns.slice(), selfAns: selfAns.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  loadPremortem();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  $("histList").innerHTML = hist.length
+    ? hist.map((h, i) => `<div class="hist-item"><span>${new Date(h.date).toLocaleString("ru-RU")} · Ведущая эвристика: ${esc(h.top)} (${h.topPct}%)</span><button type="button" data-open-hist="${i}">Открыть</button></div>`).join("")
+    : `<p style="font-size:13.5px">Пока сохранён только текущий срез.</p>`;
+  $("histList").querySelectorAll("[data-open-hist]").forEach(b => {
+    b.onclick = () => {
+      const it = hist[Number(b.getAttribute("data-open-hist"))];
+      if (it && Array.isArray(it.scenAns) && Array.isArray(it.selfAns)) { scenAns = it.scenAns.slice(); selfAns = it.selfAns.slice(); showResult(false); }
+    };
+  });
+}
+
+function dl(name, content, type){
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildExportCfg(){
+  const pm = safeGet(PM_KEY) || {};
+  return {
+    filename: "decision-biases-" + new Date().toISOString().slice(0, 10),
+    title: "Архитектура решений и искажения выбора",
+    subtitle: lastCalc ? ("Ведущая эвристика: " + lastCalc.list[0].name + " (" + lastCalc.list[0].avgPct + "%)") : "",
+    charts: [{ el: "#biasSvg", caption: "Сравнение: выбор в 12 сценариях vs самонаблюдение" }],
+    metrics: lastCalc ? lastCalc.list.map(b => ({
+      label: b.short,
+      value: "Сцен. " + b.scPct + "% · Само " + b.sfPct + "%",
+      pct: b.avgPct,
+      color: b.avgPct >= 65 ? "#f5c57a" : "#83e9a5"
+    })) : [],
+    notes: [
+      pm.decision ? ("Премортем решения: " + pm.decision) : "",
+      pm.residual ? ("Зафиксированный Остаток: " + pm.residual) : "",
+      pm.step ? ("Обратимый тест на 7 дней: " + pm.step) : ""
+    ].filter(Boolean)
+  };
+}
+
+function handleJsonImport(fileInput){
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(String(r.result || "{}"));
+      if (!Array.isArray(data.scenAns) || !Array.isArray(data.selfAns)) throw new Error("Неверный JSON-файл методики архитектуры решений.");
+      scenAns = data.scenAns.slice(0, SCENARIOS.length);
+      selfAns = data.selfAns.slice(0, SELF_ITEMS.length);
+      if (data.premortem && typeof data.premortem === "object") safeSet(PM_KEY, data.premortem);
+      showResult(false);
+    } catch (e) { alert("Ошибка импорта JSON: " + e.message); }
+    finally { fileInput.value = ""; }
+  };
+  r.readAsText(f, "utf-8");
+}
+
+$("startBtn").onclick = () => { scenAns = Array(SCENARIOS.length).fill(null); selfAns = Array(SELF_ITEMS.length).fill(null); step = 0; $("intro").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if (d) { scenAns = d.scenAns || scenAns; selfAns = d.selfAns || selfAns; step = Math.min(TOTAL_STEPS - 1, d.step || 0); } $("intro").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openLastBtn").onclick = () => { const h = safeGet(HIST_KEY) || []; if (h[0]) { scenAns = h[0].scenAns.slice(); selfAns = h[0].selfAns.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if (step > 0) { step--; renderStep(); } };
+$("nextBtn").onclick = () => { if (step < TOTAL_STEPS - 1) { step++; renderStep(); } else { showResult(true); } };
+$("editBtn").onclick = () => { $("result").hidden = true; $("quiz").hidden = false; step = 0; renderStep(); };
+$("againBtn").onclick = () => { scenAns = Array(SCENARIOS.length).fill(null); selfAns = Array(SELF_ITEMS.length).fill(null); step = 0; $("result").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("clearBtn").onclick = () => { if (!confirm("Удалить данные лаборатории решений и премортем?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); safeDel(PM_KEY); $("result").hidden = true; $("intro").hidden = false; boot(); };
+$("savePmBtn").onclick = () => {
+  safeSet(PM_KEY, { decision: $("pmDecision").value.trim(), risks: $("pmRisks").value.trim(), residual: $("pmResidual").value.trim(), step: $("pmStep").value.trim() });
+  $("pmStatus").textContent = "Премортем сохранён локально.";
+};
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("printBtn").onclick = () => window.print();
+$("expJsonBtn").onclick = () => dl("decision-biases.json", JSON.stringify({ tool: "Архитектура решений · PSY-TOOLS", date: new Date().toISOString(), profile: lastCalc, premortem: safeGet(PM_KEY) || {}, scenAns, selfAns }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Эвристика", "Сценарии %", "Самонаблюдение %", "Среднее %"], ...lastCalc.list.map(b => [b.name, b.scPct, b.sfPct, b.avgPct])];
+  dl("decision-biases.csv", "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["АРХИТЕКТУРА РЕШЕНИЙ И ИСКАЖЕНИЯ ВЫБОРА (PSY-TOOLS)", "Дата: " + new Date().toLocaleString("ru-RU"), "", ...lastCalc.list.map(b => `- ${b.name}: сценарии ${b.scPct}% | самонаблюдение ${b.sfPct}%`), "", "Ограничение: учебно-рефлексивная лаборатория, не тест интеллекта."];
+  dl("decision-biases.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+$("impJsonIntro").onchange = function(){ handleJsonImport(this); };
+$("impJsonBtn").onchange = function(){ handleJsonImport(this); };
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (step < SCENARIOS.length && e.key >= "1" && e.key <= "3") { scenAns[step] = Number(e.key) - 1; safeSet(DRAFT_KEY, { step, scenAns, selfAns }); renderStep(); }
+  else if (step >= SCENARIOS.length && e.key >= "1" && e.key <= "5") { selfAns[step - SCENARIOS.length] = Number(e.key) - 1; safeSet(DRAFT_KEY, { step, scenAns, selfAns }); renderStep(); }
+  else if (e.key === "ArrowLeft" && step > 0) { step--; renderStep(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && !$("nextBtn").disabled) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  $("resumeBox").hidden = !(d && Array.isArray(d.scenAns));
+  const h = safeGet(HIST_KEY) || [];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

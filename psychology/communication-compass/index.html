@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Компас диалога, эмпатии и обратной связи: 18 пунктов + 6 диалоговых кейсов, 4 контура общения, конструктор бережного сообщения без принуждения, экспорт PNG/PDF/JSON/CSV.">
+<title>Компас диалога и обратной связи · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 56px}
+main{max-width:960px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.q-text{font-size:clamp(17.5px,2.8vw,21px);line-height:1.4;color:var(--text);margin:12px 0 16px;min-height:58px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;line-height:1.4}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+.chart-box svg{width:100%;height:auto;max-width:440px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--accent)}
+.bar-desc{font-size:12.5px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+input[type=text],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c130f;color:var(--text);font:inherit;font-size:14px}
+.preview-msg{background:#0b130e;border:1px solid var(--accent);border-radius:12px;padding:13px 15px;color:#eaf6ef;font-size:14.5px;line-height:1.55;margin:10px 0;white-space:pre-wrap}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.preview-msg{background:#fff;color:#111;border-color:#999}p,.bar-desc{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / COMMUNICATION &amp; DIALOGUE COMPASS</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Компас диалога, эмпатии и обратной связи</h1>
+  <p>Практическое исследование 4 контуров уважительного общения (16 пунктов самонаблюдения + 8 диалоговых кейсов) и конструктор бережного сообщения в логике «Другой — реален».</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">Диалог как встреча двух субъектов</h2>
+    <p>Когда привычная картина мира сталкивается с чужим взглядом, легко перейти к ярлыкам, защите или скрытому принуждению. Этот компас помогает увидеть, как вы сочетаете <strong>ясность фактов</strong>, <strong>активное слушание</strong>, <strong>прямые просьбы без давления</strong> и <strong>ремонт контакта</strong> после напряжения.</p>
+    <div class="notice">
+      <strong>Принцип «Другой — реален»:</strong> ни одна техника общения не даёт права управлять другим человеком. Уважительная просьба всегда оставляет собеседнику свободу сказать «нет» и сохраняет его субъектность (Остаток). Все расчёты выполняются локально.
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      Найден незавершённый черновик.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+        <button id="discardBtn" type="button">Сбросить</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">Начать исследование (24 шага)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn">Импорт JSON<input id="impJsonIntro" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden>
+    <div class="q-meta">
+      <span id="qCounter">1 / 24</span>
+      <span id="qPart">Часть 1 · Самонаблюдение</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
+    <div class="row">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 / 1–3 · ← / →</span>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Профиль диалога и обратной связи</h2>
+    <p id="resSummary"></p>
+
+    <div class="chart-box">
+      <h3 style="margin-top:0">Компас 4 контуров: самонаблюдение (зелёный) vs кейсы (голубой)</h3>
+      <svg id="compassSvg" viewBox="0 0 420 350" role="img" aria-label="Четырёхосевой компас диалога и обратной связи"></svg>
+    </div>
+
+    <div id="barsRoot" class="bars"></div>
+
+    <div class="panel" style="background:var(--panel2)">
+      <h3 style="margin-top:0">Конструктор бережного сообщения (Факт → Чувство → Потребность → Просьба → Остаток Другого)</h3>
+      <p style="font-size:13.5px">Соберите сложную реплику заранее, чтобы отделить наблюдаемый факт от оценки личности и сохранить свободу ответа собеседника:</p>
+      <div class="grid2">
+        <div>
+          <label for="msgFact" style="font-size:13px">1. Наблюдаемый факт (без ярлыков)</label>
+          <input id="msgFact" type="text" placeholder="Когда встреча началась на 20 минут позже без предупреждения...">
+        </div>
+        <div>
+          <label for="msgFeel" style="font-size:13px">2. Моё переживание (Я-сообщение)</label>
+          <input id="msgFeel" type="text" placeholder="я почувствовал(а) напряжение и спешку...">
+        </div>
+        <div>
+          <label for="msgNeed" style="font-size:13px">3. Что для меня важно</label>
+          <input id="msgNeed" type="text" placeholder="потому что мне важно предсказуемо планировать день...">
+        </div>
+        <div>
+          <label for="msgReq" style="font-size:13px">4. Конкретная просьба (не требование)</label>
+          <input id="msgReq" type="text" placeholder="мог(ла) бы ты в следующий раз писать за 10 минут, если задерживаешься?">
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <label for="msgOther" style="font-size:13px">5. Пространство для перспективы Другого (Остаток)</label>
+        <input id="msgOther" type="text" value="Как это выглядит с твоей стороны и подойдёт ли тебе такой вариант?">
+      </div>
+      <div id="msgPreview" class="preview-msg">Заполните поля выше, чтобы увидеть собранный черновик сообщения.</div>
+      <div class="row">
+        <button id="copyMsgBtn" class="primary" type="button">Скопировать черновик</button>
+        <span id="copyStatus" style="font-size:13px;color:var(--accent)"></span>
+      </div>
+    </div>
+
+    <div>
+      <h3>История замеров</h3>
+      <div id="histList" class="hist-list"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <label class="btn">Импорт JSON<input id="impJsonBtn" type="file" accept="application/json,.json" hidden></label>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Удалить данные</button>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Научно-методические ориентиры:</strong> Rogers, C. R., &amp; Farson, R. E. (1957) — Active Listening; Rosenberg, M. B. (2003) — Nonviolent Communication; Gottman, J. M., &amp; Silver, N. (2015) — Repair Attempts &amp; Constructive Dialogue; Вэгер и соавт. — психология эмпатического диалога (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=active+listening+empathy+communication+skills" target="_blank" rel="noopener">PubMed</a>).<br>
+    Ответы и черновики сообщений остаются локально в браузере.
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const CONTOURS = [
+  { id: "facts", name: "Факты без ярлыков", short: "Факты", tip: "Отделение наблюдаемого события от приписывания мотивов и оценок личности." },
+  { id: "listen", name: "Активное слушание Другого", short: "Слушание", tip: "Готовность понять картину мира собеседника до формулировки контраргумента." },
+  { id: "request", name: "Прямая бережная просьба", short: "Просьба", tip: "Ясное озвучивание потребностей без намёков, ультиматумов и давления." },
+  { id: "repair", name: "Деэскалация и ремонт контакта", short: "Ремонт", tip: "Умение вовремя снизить накал, признать свою часть и проверить недопонимание." }
+];
+
+const SELF_ITEMS = [
+  { c: "facts", rev: false, t: "В обратной связи я описываю конкретное действие и его эффект, а не черты характера человека." },
+  { c: "facts", rev: true,  t: "В раздражении я легко перехожу к обобщениям вроде «ты всегда…» или «тебе всё равно»." },
+  { c: "facts", rev: false, t: "Я проверяю свои догадки о мотивах собеседника вопросом, а не принимаю их за факт." },
+  { c: "facts", rev: true,  t: "Когда мне неприятно, я склонен(на) мысленно приписывать другому злой умысел." },
+
+  { c: "listen", rev: false, t: "В сложном разговоре я могу своими словами пересказать позицию собеседника, прежде чем возражать." },
+  { c: "listen", rev: true,  t: "Пока другой говорит, я чаще готовлю ответный аргумент, чем слушаю до конца." },
+  { c: "listen", rev: false, t: "Я допускаю, что переживание другого человека реально, даже если я вижу ситуацию иначе." },
+  { c: "listen", rev: false, t: "Я задаю уточняющие открытые вопросы, когда смысл слов собеседника мне не до конца ясен." },
+
+  { c: "request", rev: false, t: "Я формулирую, чего именно хочу, в виде конкретного и посильного шага." },
+  { c: "request", rev: true,  t: "Я часто ожидаю, что близкие или коллеги «сами догадаются», что мне нужно." },
+  { c: "request", rev: false, t: "Я спокойно воспринимаю отказ собеседника на мою просьбу и готов(а) искать другой вариант." },
+  { c: "request", rev: true,  t: "Чтобы добиться согласия, я иногда использую обиду, молчание или чувство вины." },
+
+  { c: "repair", rev: false, t: "Если разговор накаляется, я могу предложить короткую паузу, чтобы не наговорить лишнего." },
+  { c: "repair", rev: true,  t: "После спора мне крайне трудно первым(ой) сделать шаг к прояснению ситуации." },
+  { c: "repair", rev: false, t: "Я способен(на) прямо признать свою долю неправоты без самобичевания и оправданий." },
+  { c: "repair", rev: false, t: "В тупике я перевожу разговор с поиска виноватого на вопрос «как нам действовать дальше?»." }
+];
+
+// Each case: 3 options with score (2 = constructive dialogue, 1 = partial, 0 = escalatory/avoidant)
+const CASES = [
+  { c: "facts", q: "Коллега второй раз сдал часть общей задачи позже срока. Какая формулировка ближе к конструктивному началу разговора?", opts: [
+    { s: 2, t: "«Два последних этапа пришли на день позже дедлайна, из-за этого сдвинулась проверка. Что помешало и как перестроим сроки?»" },
+    { s: 1, t: "«Ты снова подводишь команду, давай уже соберёмся и сделаем вовремя»." },
+    { s: 0, t: "«Видно, тебе вообще не важен этот проект»." }
+  ]},
+  { c: "facts", q: "Близкий человек отвечает коротко и выглядит хмурым. Как лучше прояснить ситуацию?", opts: [
+    { s: 2, t: "«Замечаю, что ты сегодня тише обычного. У тебя тяжёлый день или между нами что-то произошло?»" },
+    { s: 1, t: "«Почему ты на меня злишься?»" },
+    { s: 0, t: "«Ладно, я тоже буду молчать, пока не отойдёшь»." }
+  ]},
+  { c: "listen", q: "Собеседник эмоционально критикует ваш план, который вы долго готовили. Что поможет сохранить диалог?", opts: [
+    { s: 2, t: "«Слышу, что тебя беспокоит риск перегрузки сроков — верно я понял(а)? Расскажи подробнее, где самое узкое место»." },
+    { s: 1, t: "«Ты не понял(а) идею, я сейчас объясню всё с самого начала»." },
+    { s: 0, t: "«Критиковать легко, предложи сам(а) что-нибудь лучше»." }
+  ]},
+  { c: "listen", q: "Друг делится тревогой из-за перемены работы. Какая реакция лучше поддерживает его субъектность?", opts: [
+    { s: 2, t: "«Похоже, сейчас много неопределённости и это выматывает. Тебе сейчас хочется просто выговориться или вместе разобрать варианты?»" },
+    { s: 1, t: "«Не переживай, всё точно будет отлично, у всех так бывает»." },
+    { s: 0, t: "«Я же говорил(а), не надо было уходить со старого места»." }
+  ]},
+  { c: "request", q: "Вам нужна тишина для важной работы на 2 часа, а дома шумно. Как сформулировать просьбу?", opts: [
+    { s: 2, t: "«Мне нужно закончить отчёт до 16:00. Можем договориться о тишине с 14 до 16, а после я свободен(на)? Подойдёт так?»" },
+    { s: 1, t: "«Здесь вообще невозможно работать, вечно шумно!»" },
+    { s: 0, t: "Молча терпеть, копить злость и потом резко сорваться." }
+  ]},
+  { c: "request", q: "Вы хотите получать более конкретную обратную связь от руководителя. Что сработает лучше?", opts: [
+    { s: 2, t: "«Чтобы быстрее улучшать работу, мне полезны 1–2 конкретных примера раз в неделю. Удобно ли нам выделять на это 10 минут по пятницам?»" },
+    { s: 1, t: "«Вы мне почти ничего не говорите, я не понимаю, хорошо я работаю или нет»." },
+    { s: 0, t: "Ничего не просить и гадать по интонациям." }
+  ]},
+  { c: "repair", q: "В горячем споре вы перебили собеседника и сказали резкую фразу. Что лучше сделать сразу?", opts: [
+    { s: 2, t: "«Стоп, я сейчас перебил(а) и сказал(а) резко — сожалею об этом. Давай выдохнем минуту, и я дослушаю твою мысль»." },
+    { s: 1, t: "«Извини, но ты сам(а) меня довёл(а)»." },
+    { s: 0, t: "Сделать вид, что ничего не произошло, и продолжать давить." }
+  ]},
+  { c: "repair", q: "Разговор зашёл в тупик: оба повторяют одни и те же аргументы по кругу. Какой шаг конструктивнее?", opts: [
+    { s: 2, t: "«Похоже, мы ходим по кругу и устали. Давай зафиксируем, в чём мы уже согласны, и вернёмся к спорной точке завтра со свежей головой»." },
+    { s: 1, t: "Усилить тон, чтобы наконец убедить собеседника." },
+    { s: 0, t: "Резко закрыть тему навсегда: «С тобой бесполезно разговаривать»." }
+  ]}
+];
+
+const SELF_CHOICES = [
+  { v: 0, label: "1 — Почти никогда" },
+  { v: 1, label: "2 — Редко" },
+  { v: 2, label: "3 — Иногда" },
+  { v: 3, label: "4 — Часто" },
+  { v: 4, label: "5 — Почти всегда" }
+];
+
+const TOTAL_STEPS = SELF_ITEMS.length + CASES.length;
+const DRAFT_KEY = "psy_comm_compass_draft_v1";
+const HIST_KEY = "psy_comm_compass_hist_v1";
+
+let selfAns = Array(SELF_ITEMS.length).fill(null);
+let caseAns = Array(CASES.length).fill(null);
+let step = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateDialogue(sfA, csA){
+  const out = {};
+  CONTOURS.forEach(c => { out[c.id] = { selfRaw: 0, caseRaw: 0, selfPct: 0, casePct: 0 }; });
+  SELF_ITEMS.forEach((it, i) => {
+    const raw = sfA[i] ?? 2;
+    const val = it.rev ? (4 - raw) : raw;
+    out[it.c].selfRaw += val;
+  });
+  CASES.forEach((cs, i) => {
+    const pick = csA[i];
+    if (pick !== null && cs.opts[pick]) out[cs.c].caseRaw += cs.opts[pick].s;
+  });
+  CONTOURS.forEach(c => {
+    out[c.id].selfPct = Math.round((out[c.id].selfRaw / 16) * 100);
+    out[c.id].casePct = Math.round((out[c.id].caseRaw / 4) * 100);
+  });
+  return out;
+}
+
+function drawCompass(calc){
+  const cx = 210, cy = 175, R = 108;
+  const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
+  let svg = "";
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    const pts = dirs.map(([dx,dy]) => `${cx + dx * R * f},${cy + dy * R * f}`).join(" ");
+    svg += `<polygon points="${pts}" fill="none" stroke="#2c4937"/>`;
+  });
+  dirs.forEach(([dx,dy], i) => {
+    svg += `<line x1="${cx}" y1="${cy}" x2="${cx + dx * R}" y2="${cy + dy * R}" stroke="#2c4937"/>`;
+    const lx = cx + dx * (R + 30), ly = cy + dy * (R + 22) + 4;
+    svg += `<text x="${lx}" y="${ly}" fill="#e5f2ea" font-size="12" text-anchor="middle">${esc(CONTOURS[i].short)}</text>`;
+  });
+  const sPts = CONTOURS.map((c, i) => `${cx + dirs[i][0] * R * (calc[c.id].selfPct / 100)},${cy + dirs[i][1] * R * (calc[c.id].selfPct / 100)}`).join(" ");
+  const cPts = CONTOURS.map((c, i) => `${cx + dirs[i][0] * R * (calc[c.id].casePct / 100)},${cy + dirs[i][1] * R * (calc[c.id].casePct / 100)}`).join(" ");
+  svg += `<polygon points="${sPts}" fill="#83e9a530" stroke="#83e9a5" stroke-width="2.4"/>`;
+  svg += `<polygon points="${cPts}" fill="#7cc8f828" stroke="#7cc8f8" stroke-width="2.4" stroke-dasharray="6 3"/>`;
+  $("compassSvg").innerHTML = svg;
+}
+
+function renderStep(){
+  const isSelf = step < SELF_ITEMS.length;
+  $("qCounter").textContent = `${step + 1} / ${TOTAL_STEPS}`;
+  $("qPart").textContent = isSelf ? "Часть 1 · Самонаблюдение в общении" : "Часть 2 · Практический диалоговый кейс";
+  $("qBar").style.width = `${Math.round(((step + 1) / TOTAL_STEPS) * 100)}%`;
+  const box = $("choices");
+  if (isSelf) {
+    const it = SELF_ITEMS[step];
+    $("qText").textContent = it.t;
+    const cur = selfAns[step];
+    box.innerHTML = SELF_CHOICES.map(c => `<button type="button" class="choice" data-v="${c.v}" aria-pressed="${cur === c.v}">${esc(c.label)}</button>`).join("");
+    box.querySelectorAll(".choice").forEach(btn => {
+      btn.onclick = () => { selfAns[step] = Number(btn.getAttribute("data-v")); safeSet(DRAFT_KEY, { step, selfAns, caseAns }); renderStep(); };
+    });
+    $("nextBtn").disabled = selfAns[step] === null;
+  } else {
+    const ci = step - SELF_ITEMS.length;
+    const cs = CASES[ci];
+    $("qText").textContent = cs.q;
+    const cur = caseAns[ci];
+    box.innerHTML = cs.opts.map((o, i) => `<button type="button" class="choice" data-i="${i}" aria-pressed="${cur === i}">${i + 1}. ${esc(o.t)}</button>`).join("");
+    box.querySelectorAll(".choice").forEach(btn => {
+      btn.onclick = () => { caseAns[ci] = Number(btn.getAttribute("data-i")); safeSet(DRAFT_KEY, { step, selfAns, caseAns }); renderStep(); };
+    });
+    $("nextBtn").disabled = caseAns[ci] === null;
+  }
+  $("prevBtn").disabled = step === 0;
+  $("nextBtn").textContent = step === TOTAL_STEPS - 1 ? "Показать компас →" : "Далее →";
+}
+
+function updateMsgPreview(){
+  const parts = [
+    $("msgFact").value.trim(),
+    $("msgFeel").value.trim(),
+    $("msgNeed").value.trim(),
+    $("msgReq").value.trim(),
+    $("msgOther").value.trim()
+  ].filter(Boolean);
+  $("msgPreview").textContent = parts.length ? parts.join(" ") : "Заполните поля выше, чтобы увидеть собранный черновик сообщения.";
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateDialogue(selfAns, caseAns);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+
+  const ranked = CONTOURS.map(c => ({ ...c, avg: Math.round((lastCalc[c.id].selfPct + lastCalc[c.id].casePct) / 2) })).sort((a, b) => b.avg - a.avg);
+  $("resSummary").textContent = `Самый устойчивый контур диалога: «${ranked[0].name}» (${ranked[0].avg}%). Зона внимания для практики: «${ranked[ranked.length - 1].name}» (${ranked[ranked.length - 1].avg}%).`;
+
+  drawCompass(lastCalc);
+  $("barsRoot").innerHTML = CONTOURS.map(c => `
+    <div class="bar-item">
+      <div class="bar-head"><span>${esc(c.name)}</span><span>Само ${lastCalc[c.id].selfPct}% · Кейсы ${lastCalc[c.id].casePct}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round((lastCalc[c.id].selfPct + lastCalc[c.id].casePct) / 2)}%"></div></div>
+      <div class="bar-desc">${esc(c.tip)}</div>
+    </div>
+  `).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date: new Date().toISOString(), top: ranked[0].name, selfAns: selfAns.slice(), caseAns: caseAns.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  updateMsgPreview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  $("histList").innerHTML = hist.length
+    ? hist.map((h, i) => `<div class="hist-item"><span>${new Date(h.date).toLocaleString("ru-RU")} · Опора: ${esc(h.top)}</span><button type="button" data-open-hist="${i}">Открыть</button></div>`).join("")
+    : `<p style="font-size:13.5px">Пока сохранён только текущий срез.</p>`;
+  $("histList").querySelectorAll("[data-open-hist]").forEach(b => {
+    b.onclick = () => {
+      const it = hist[Number(b.getAttribute("data-open-hist"))];
+      if (it && Array.isArray(it.selfAns) && Array.isArray(it.caseAns)) { selfAns = it.selfAns.slice(); caseAns = it.caseAns.slice(); showResult(false); }
+    };
+  });
+}
+
+function dl(name, content, type){
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildExportCfg(){
+  const draftMsg = $("msgPreview").textContent;
+  return {
+    filename: "communication-compass-" + new Date().toISOString().slice(0, 10),
+    title: "Компас диалога, эмпатии и обратной связи",
+    subtitle: "Гибридный профиль: 16 пунктов самонаблюдения + 8 диалоговых кейсов",
+    charts: [{ el: "#compassSvg", caption: "Четыре контура диалога: самонаблюдение и кейсы" }],
+    metrics: lastCalc ? CONTOURS.map(c => ({
+      label: c.name,
+      value: "Само " + lastCalc[c.id].selfPct + "% · Кейсы " + lastCalc[c.id].casePct + "%",
+      pct: Math.round((lastCalc[c.id].selfPct + lastCalc[c.id].casePct) / 2)
+    })) : [],
+    notes: [
+      draftMsg && !draftMsg.startsWith("Заполните") ? ("Черновик бережного сообщения: " + draftMsg) : "Диалог начинается с признания реальности опыта Другого и права сказать «нет»."
+    ]
+  };
+}
+
+function handleJsonImport(fileInput){
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(String(r.result || "{}"));
+      if (!Array.isArray(data.selfAns) || !Array.isArray(data.caseAns)) throw new Error("Неверный JSON-файл Компаса диалога.");
+      selfAns = data.selfAns.slice(0, SELF_ITEMS.length);
+      caseAns = data.caseAns.slice(0, CASES.length);
+      showResult(false);
+    } catch (e) { alert("Ошибка импорта JSON: " + e.message); }
+    finally { fileInput.value = ""; }
+  };
+  r.readAsText(f, "utf-8");
+}
+
+["msgFact", "msgFeel", "msgNeed", "msgReq", "msgOther"].forEach(id => $(id).addEventListener("input", updateMsgPreview));
+$("copyMsgBtn").onclick = () => {
+  const txt = $("msgPreview").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => { $("copyStatus").textContent = "Скопировано в буфер обмена."; }).catch(() => { $("copyStatus").textContent = "Выделите и скопируйте текст вручную."; });
+  } else {
+    $("copyStatus").textContent = "Выделите и скопируйте текст вручную.";
+  }
+};
+
+$("startBtn").onclick = () => { selfAns = Array(SELF_ITEMS.length).fill(null); caseAns = Array(CASES.length).fill(null); step = 0; $("intro").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if (d) { selfAns = d.selfAns || selfAns; caseAns = d.caseAns || caseAns; step = Math.min(TOTAL_STEPS - 1, d.step || 0); } $("intro").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openLastBtn").onclick = () => { const h = safeGet(HIST_KEY) || []; if (h[0]) { selfAns = h[0].selfAns.slice(); caseAns = h[0].caseAns.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if (step > 0) { step--; renderStep(); } };
+$("nextBtn").onclick = () => { if (step < TOTAL_STEPS - 1) { step++; renderStep(); } else { showResult(true); } };
+$("editBtn").onclick = () => { $("result").hidden = true; $("quiz").hidden = false; step = 0; renderStep(); };
+$("againBtn").onclick = () => { selfAns = Array(SELF_ITEMS.length).fill(null); caseAns = Array(CASES.length).fill(null); step = 0; $("result").hidden = true; $("quiz").hidden = false; renderStep(); };
+$("clearBtn").onclick = () => { if (!confirm("Удалить локальные данные Компаса диалога?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden = true; $("intro").hidden = false; boot(); };
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("printBtn").onclick = () => window.print();
+$("expJsonBtn").onclick = () => dl("communication-compass.json", JSON.stringify({ tool: "Компас диалога · PSY-TOOLS", date: new Date().toISOString(), profile: lastCalc, selfAns, caseAns }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Контур", "Самонаблюдение %", "Кейсы %"], ...CONTOURS.map(c => [c.name, lastCalc[c.id].selfPct, lastCalc[c.id].casePct])];
+  dl("communication-compass.csv", "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["КОМПАС ДИАЛОГА И ОБРАТНОЙ СВЯЗИ (PSY-TOOLS)", "Дата: " + new Date().toLocaleString("ru-RU"), "", ...CONTOURS.map(c => `- ${c.name}: самонаблюдение ${lastCalc[c.id].selfPct}% | кейсы ${lastCalc[c.id].casePct}%`), "", "Ограничение: инструмент саморефлексии, не оценка личности."];
+  dl("communication-compass.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+$("impJsonIntro").onchange = function(){ handleJsonImport(this); };
+$("impJsonBtn").onchange = function(){ handleJsonImport(this); };
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (step < SELF_ITEMS.length && e.key >= "1" && e.key <= "5") { selfAns[step] = Number(e.key) - 1; safeSet(DRAFT_KEY, { step, selfAns, caseAns }); renderStep(); }
+  else if (step >= SELF_ITEMS.length && e.key >= "1" && e.key <= "3") { caseAns[step - SELF_ITEMS.length] = Number(e.key) - 1; safeSet(DRAFT_KEY, { step, selfAns, caseAns }); renderStep(); }
+  else if (e.key === "ArrowLeft" && step > 0) { step--; renderStep(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && !$("nextBtn").disabled) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  $("resumeBox").hidden = !(d && Array.isArray(d.selfAns));
+  const h = safeGet(HIST_KEY) || [];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

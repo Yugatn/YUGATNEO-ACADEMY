@@ -61,7 +61,20 @@ footer a{color:var(--accent)}
   <span class="wheel-action">Открыть →</span>
 </a>
 
-<h2>Новые актуальные методики (9 инструментов)</h2>
+<div style="margin:18px 0 8px;display:grid;gap:10px" aria-label="Поиск и фильтр методик">
+  <input id="catSearch" type="search" placeholder="Поиск методики по названию или теме (например: стресс, сон, диалог, решения, OCEAN)..." style="width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#101713;color:#fff;font:inherit">
+  <div id="catFilters" style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="cat-chip" data-cat="all" aria-pressed="true" style="padding:7px 12px;border-radius:999px;border:1px solid var(--accent);background:#204b30;color:#fff;font:inherit;font-size:13px;cursor:pointer">Все</button>
+    <button type="button" class="cat-chip" data-cat="energy" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Энергия, сон и стресс</button>
+    <button type="button" class="cat-chip" data-cat="mind" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Мышление и решения</button>
+    <button type="button" class="cat-chip" data-cat="relations" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Эмоции, диалог и границы</button>
+    <button type="button" class="cat-chip" data-cat="identity" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Личность, ценности и карьера</button>
+    <button type="button" class="cat-chip" data-cat="practice" aria-pressed="false" style="padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#151e18;color:var(--muted);font:inherit;font-size:13px;cursor:pointer">Тренажёры и проективные</button>
+  </div>
+  <div id="catCount" style="font-size:13px;color:var(--muted)" role="status" aria-live="polite"></div>
+</div>
+
+<h2>Новые актуальные методики (13 инструментов)</h2>
 <p>Современные многомерные инструменты самоисследования: баланс выгорания и ресурсов, стратегии в конфликте, Big Five (OCEAN), эмоциональная гранулярность, компас ценностей, копинг-стратегии, когнитивные искажения, привязанность и границы, прокрастинация и фокус.</p>
 <div class="grid">
   <a class="item" href="./burnout-energy/"><span class="symbol" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания <span class="tag-new">NEW</span></strong><small>24 пункта · модель JD-R · 6 шкал · матрица «Нагрузка × Ресурс» · история и CSV</small></span></a>
@@ -73,6 +86,10 @@ footer a{color:var(--accent)}
   <a class="item" href="./cognitive-traps/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Когнитивные искажения и рефрейминг <span class="tag-new">NEW</span></strong><small>24 пункта · 12 искажений КПТ · интерактивный журнал «Мысль → Факты → Остаток»</small></span></a>
   <a class="item" href="./attachment-boundaries/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Привязанность и личные границы <span class="tag-new">NEW</span></strong><small>28 пунктов · 2D-карта тревоги и избегания · 4 контура границ · формулы диалога</small></span></a>
   <a class="item" href="./procrastination-focus/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Прокрастинация и архитектура внимания <span class="tag-new">NEW</span></strong><small>24 пункта · 6 механизмов откладывания · конструктор и таймер 5-минутного старта</small></span></a>
+  <a class="item" href="./resilience-adaptability/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Психологическая устойчивость и адаптивность <span class="tag-new">NEW</span></strong><small>24 пункта · 6 опор восстановления · Остаток · личный протокол опоры в шторм · PNG/PDF</small></span></a>
+  <a class="item" href="./decision-biases/"><span class="symbol" aria-hidden="true">⚖</span><span><strong>Архитектура решений и искажения выбора <span class="tag-new">NEW</span></strong><small>12 сценариев + 12 пунктов · 6 эвристик выбора · премортем-чеклист Клейна · PNG/PDF</small></span></a>
+  <a class="item" href="./sleep-recovery/"><span class="symbol" aria-hidden="true">☾</span><span><strong>Ритм восстановления, сна и цифровой нагрузки <span class="tag-new">NEW</span></strong><small>24 пункта (Ru-SATED) · циркадный круг · мягкий 7-дневный эксперимент · PNG/PDF</small></span></a>
+  <a class="item" href="./communication-compass/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Компас диалога, эмпатии и обратной связи <span class="tag-new">NEW</span></strong><small>16 пунктов + 8 кейсов · 4 контура · конструктор бережного сообщения · PNG/PDF</small></span></a>
 </div>
 
 <h2>Психологические тесты, тренажёры и рефлексия</h2>
@@ -118,5 +135,56 @@ footer a{color:var(--accent)}
   <a href="../">← Вернуться на главную страницу PSY-TOOLS</a> · <a href="./profile-hub.html">Кабинет самонаблюдения</a> · <a href="./qa.html">Проверка публикации (QA)</a>
 </footer>
 </main>
+<script>
+"use strict";
+(function(){
+  const CAT_MAP = {
+    energy: ["burnout-energy","coping-strategies","resilience-adaptability","sleep-recovery","activity-health"],
+    mind: ["cognitive-traps","procrastination-focus","decision-biases","iq-lab","time-perception"],
+    relations: ["conflict-styles","emotional-compass","attachment-boundaries","communication-compass","moreno-sociometry","work-relations"],
+    identity: ["big-five-facets","values-compass","cattell","gerchikov","dellinger","color-temperament-test","candidate-wheel","skills","motivation-wheel","belov-temperament","psychogeometry","luscher-color"],
+    practice: ["life-quest","psychologist-lab","coaching","therapy-reflection","house-tree-person","imaginary-animal","person-in-rain","family-drawing","sentence-completion","trainer"]
+  };
+  const input = document.getElementById("catSearch");
+  const chips = [...document.querySelectorAll(".cat-chip")];
+  const items = [...document.querySelectorAll(".grid .item")];
+  const countEl = document.getElementById("catCount");
+  let activeCat = "all";
+
+  function itemMatchesCat(a, cat) {
+    if (cat === "all") return true;
+    const href = a.getAttribute("href") || "";
+    return (CAT_MAP[cat] || []).some(slug => href.includes(slug));
+  }
+
+  function applyFilter() {
+    const q = (input.value || "").trim().toLowerCase();
+    let shown = 0;
+    items.forEach(a => {
+      const text = (a.textContent || "").toLowerCase();
+      const ok = itemMatchesCat(a, activeCat) && (!q || text.includes(q));
+      a.hidden = !ok;
+      if (ok) shown++;
+    });
+    countEl.textContent = q || activeCat !== "all" ? ("Показано методик: " + shown + " из " + items.length) : ("Всего в каталоге: " + items.length + " инструментов");
+  }
+
+  chips.forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeCat = btn.getAttribute("data-cat") || "all";
+      chips.forEach(c => {
+        const on = c === btn;
+        c.setAttribute("aria-pressed", String(on));
+        c.style.background = on ? "#204b30" : "#151e18";
+        c.style.color = on ? "#fff" : "var(--muted)";
+        c.style.borderColor = on ? "var(--accent)" : "var(--line)";
+      });
+      applyFilter();
+    });
+  });
+  input.addEventListener("input", applyFilter);
+  applyFilter();
+})();
+</script>
 </body>
 </html>

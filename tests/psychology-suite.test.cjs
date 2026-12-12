@@ -495,3 +495,130 @@ test("all 9 new methodologies, profile-hub, 8 core methodologies, moreno and iq-
     assert.match(html, /exportPdf/, `${rel} wires PDF export`);
   }
 });
+
+test("resilience-adaptability methodology: 24 balanced items, 6 pillars, Residual exclusion and zero network calls", () => {
+  const html = read("psychology/resilience-adaptability/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /assets\/psy-export\.js/);
+  assert.match(html, /@media print/);
+  const { ITEMS, PILLARS, calculateResilience } = loadLogicInVm(html, ["ITEMS", "PILLARS", "calculateResilience"]);
+  assert.equal(ITEMS.length, 24);
+  assert.equal(PILLARS.length, 6);
+  assert.equal(ITEMS.filter(i => i.rev).length, 8);
+
+  const maxAns = ITEMS.map(it => (it.rev ? 1 : 5));
+  const hi = calculateResilience(maxAns);
+  for (const p of hi.list) assert.equal(p.pct, 100);
+  assert.equal(hi.unkCount, 0);
+
+  const withResidual = maxAns.slice();
+  withResidual[0] = null;
+  withResidual[1] = null;
+  const res = calculateResilience(withResidual);
+  assert.equal(res.unkCount, 2);
+  assert.equal(res.byPillar.bounce.n, 2);
+  assert.equal(res.byPillar.bounce.pct, 100);
+});
+
+test("decision-biases methodology: 12 scenarios + 12 self items, 6 biases and blindSpot detection", () => {
+  const html = read("psychology/decision-biases/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /assets\/psy-export\.js/);
+  const { SCENARIOS, SELF_ITEMS, BIASES, calculateBiases } = loadLogicInVm(html, ["SCENARIOS", "SELF_ITEMS", "BIASES", "calculateBiases"]);
+  assert.equal(SCENARIOS.length, 12);
+  assert.equal(SELF_ITEMS.length, 12);
+  assert.equal(BIASES.length, 6);
+
+  // Pick calibrated option (index 2, w=0) in all scenarios and 0 in self-report -> 0%
+  const low = calculateBiases(Array(12).fill(2), Array(12).fill(0));
+  for (const b of low.list) {
+    assert.equal(b.scPct, 0);
+    assert.equal(b.sfPct, 0);
+  }
+
+  // Pick biased option (index 0, w=2) for sunk scenarios only, 0 in self-report -> blindSpot = sunk (+100 gap)
+  const scA = SCENARIOS.map(sc => (sc.b === "sunk" ? 0 : 2));
+  const blind = calculateBiases(scA, Array(12).fill(0));
+  assert.equal(blind.blindSpot.id, "sunk");
+  assert.equal(blind.blindSpot.blindGap, 100);
+});
+
+test("sleep-recovery methodology: 24 items, 6 dimensions, Residual handling and reverse scoring", () => {
+  const html = read("psychology/sleep-recovery/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /assets\/psy-export\.js/);
+  const { ITEMS, DIMS, calculateSleepRecovery } = loadLogicInVm(html, ["ITEMS", "DIMS", "calculateSleepRecovery"]);
+  assert.equal(ITEMS.length, 24);
+  assert.equal(DIMS.length, 6);
+
+  const optimal = ITEMS.map(it => (it.rev ? 1 : 5));
+  const res = calculateSleepRecovery(optimal);
+  for (const d of res.list) assert.equal(d.pct, 100);
+
+  const withUnk = optimal.slice();
+  for (let i = 0; i < 4; i++) withUnk[i] = null; // All regularity items Residual
+  const resUnk = calculateSleepRecovery(withUnk);
+  assert.equal(resUnk.unkCount, 4);
+  assert.equal(resUnk.byDim.regularity.pct, null);
+});
+
+test("communication-compass methodology: 16 self items + 8 dialogue cases, 4 contours and scoring", () => {
+  const html = read("psychology/communication-compass/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /assets\/psy-export\.js/);
+  const { SELF_ITEMS, CASES, CONTOURS, calculateDialogue } = loadLogicInVm(html, ["SELF_ITEMS", "CASES", "CONTOURS", "calculateDialogue"]);
+  assert.equal(SELF_ITEMS.length, 16);
+  assert.equal(CASES.length, 8);
+  assert.equal(CONTOURS.length, 4);
+
+  const bestSelf = SELF_ITEMS.map(it => (it.rev ? 0 : 4));
+  const bestCases = CASES.map(() => 0); // index 0 has s=2
+  const res = calculateDialogue(bestSelf, bestCases);
+  for (const c of CONTOURS) {
+    assert.equal(res[c.id].selfPct, 100);
+    assert.equal(res[c.id].casePct, 100);
+  }
+});
+
+test("Wave 2 parity: all 13 new methodologies support PNG/PDF/JSON import, catalog filter works, and migrated charts support direct PDF", () => {
+  const all13 = [
+    "burnout-energy",
+    "conflict-styles",
+    "big-five-facets",
+    "emotional-compass",
+    "values-compass",
+    "coping-strategies",
+    "cognitive-traps",
+    "attachment-boundaries",
+    "procrastination-focus",
+    "resilience-adaptability",
+    "decision-biases",
+    "sleep-recovery",
+    "communication-compass"
+  ];
+  const catalog = read("psychology/index.html");
+  const rootIndex = read("index.html");
+  const readme = read("README.md");
+  assert.match(catalog, /id="catSearch"/, "psychology/index.html includes instant search");
+  assert.match(catalog, /id="catFilters"/, "psychology/index.html includes category filter chips");
+  new vm.Script(extractInlineScript(catalog));
+
+  for (const slug of all13) {
+    const html = read(`psychology/${slug}/index.html`);
+    new vm.Script(extractInlineScript(html));
+    assert.match(html, /assets\/psy-export\.js/, `${slug} loads psy-export.js`);
+    assert.match(html, /expPngBtn/, `${slug} has PNG export button`);
+    assert.match(html, /expPdfBtn/, `${slug} has PDF export button`);
+    assert.match(html, /impJson/, `${slug} supports JSON import`);
+    assert.ok(catalog.includes(`./${slug}/`), `psychology/index.html links ${slug}`);
+    assert.ok(rootIndex.includes(`./psychology/${slug}/`), `index.html links ${slug}`);
+    assert.ok(readme.includes(`./psychology/${slug}/`), `README.md documents ${slug}`);
+  }
+
+  for (const m of ["motivation-wheel", "belov-temperament", "psychogeometry"]) {
+    const html = read(`psychology/${m}/index.html`);
+    new vm.Script(extractInlineScript(html));
+    assert.match(html, /assets\/psy-export\.js/, `${m} loads psy-export.js`);
+    assert.match(html, /id="pdfDirect"/, `${m} includes direct PDF export`);
+  }
+});

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Психологическая устойчивость и адаптивность: 24 пункта (16 прямых + 8 обратных), 6 опор восстановления, Остаток (UNKNOWN), протокол опоры в шторм, экспорт PNG/PDF/JSON/CSV.">
+<title>Психологическая устойчивость и адаптивность · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 56px}
+main{max-width:960px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.q-text{font-size:clamp(18px,3vw,22px);line-height:1.35;color:var(--text);margin:12px 0 16px;min-height:56px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.choice.unk{border-style:dashed;color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.chart-box svg{width:100%;height:auto;max-width:400px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--accent)}
+.bar-desc{font-size:12.5px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+input[type=text],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c130f;color:var(--text);font:inherit;font-size:14px}
+textarea{min-height:76px;resize:vertical}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box{background:#fff;color:#111;border-color:#999}p,.bar-desc{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / RESILIENCE &amp; ADAPTABILITY</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Психологическая устойчивость и адаптивность</h1>
+  <p>Многомерное самоисследование 6 опор восстановления после нагрузок и перемен (24 утверждения: 16 прямых + 8 обратных) и личный протокол опоры в сложный период.</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">Как устроена методика</h2>
+    <p>Устойчивость (resilience) — это не «неуязвимость» и не подавление эмоций, а способность восстанавливаться, адаптироваться и сохранять опоры в условиях неопределённости. Вы оцените 24 утверждения по 5-балльной шкале или отметите <strong>«Не применимо (Остаток)»</strong>, если пункт сейчас не относится к вашему опыту.</p>
+    <div class="notice">
+      <strong>Методологическая честность (Модель ≠ Реальность):</strong> цифровая саморефлексия на основе концепций устойчивости и чувства связности; не является валидированным тестом CD-RISC®/BRS и не заменяет профессиональную психологическую или медицинскую помощь. Все расчёты локальны, данные не отправляются в сеть.
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      Найден незавершённый черновик.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить черновик</button>
+        <button id="discardBtn" type="button">Сбросить черновик</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">Начать исследование (24 пункта)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn">Импорт JSON<input id="impJsonIntro" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden>
+    <div class="q-meta">
+      <span id="qCounter">1 / 24</span>
+      <span id="qPillar">Шкала</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices" role="group" aria-label="Варианты ответа"></div>
+    <div class="row">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Профиль опор устойчивости</h2>
+    <p id="resSummary"></p>
+    <div id="deltaBox" class="notice" hidden></div>
+
+    <div class="charts">
+      <div class="chart-box">
+        <h3 style="margin-top:0">Шесть опор восстановления</h3>
+        <svg id="radarSvg" viewBox="0 0 380 340" role="img" aria-label="Шестиосевая диаграмма опор устойчивости"></svg>
+      </div>
+      <div class="chart-box">
+        <h3 style="margin-top:0">Концептуальная кривая восстановления</h3>
+        <svg id="curveSvg" viewBox="0 0 380 300" role="img" aria-label="Ориентировочная траектория адаптации после спада"></svg>
+      </div>
+    </div>
+
+    <div id="barsRoot" class="bars"></div>
+
+    <div class="panel" style="background:var(--panel2)">
+      <h3 style="margin-top:0">Личный протокол опоры в шторм (сохраняется локально)</h3>
+      <p style="font-size:13.5px">Зафиксируйте конкретные ориентиры, которые помогут в период перегрузки (принцип Закона маленького плюса):</p>
+      <div class="grid2">
+        <div>
+          <label for="protoSignals" style="display:block;font-size:13px;margin-bottom:4px">Ранние сигналы перегрузки (1–3 признака)</label>
+          <textarea id="protoSignals" placeholder="Например: сбой сна, раздражительность на мелочи, откладывание простых писем..."></textarea>
+        </div>
+        <div>
+          <label for="protoAnchors" style="display:block;font-size:13px;margin-bottom:4px">Быстрые якоря восстановления (10–20 минут)</label>
+          <textarea id="protoAnchors" placeholder="Например: прогулка без экрана, стакан воды и тишина, выписать 3 факта на бумагу..."></textarea>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label for="protoSupport" style="display:block;font-size:13px;margin-bottom:4px">Кто или что может поддержать меня (без ожидания спасения)</label>
+        <input id="protoSupport" type="text" placeholder="Имя близкого человека, коллеги, специалиста или регулярная практика">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button id="saveProtoBtn" class="primary" type="button">Сохранить протокол</button>
+        <span id="protoStatus" style="font-size:13px;color:var(--accent)"></span>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>Вопросы для рефлексии (Остаток модели):</strong> какие внешние обстоятельства (сон, здоровье, финансы, нагрузка среды) сейчас влияют на вашу устойчивость сильнее личных установок? Какие опоры работают в работе, но не в личной жизни — и наоборот?
+    </div>
+
+    <div>
+      <h3>История замеров в этом браузере</h3>
+      <div id="histList" class="hist-list"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <label class="btn">Импорт JSON<input id="impJsonBtn" type="file" accept="application/json,.json" hidden></label>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Удалить данные</button>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Научно-методические ориентиры:</strong> Smith, B. W. et al. (2008) — Brief Resilience Scale (<a href="https://pubmed.ncbi.nlm.nih.gov/18696313/" target="_blank" rel="noopener">PubMed</a>); Masten, A. S. (2001) — Ordinary Magic: Resilience processes in development (<a href="https://pubmed.ncbi.nlm.nih.gov/11315249/" target="_blank" rel="noopener">PubMed</a>); Antonovsky, A. (1987) — Salutogenesis &amp; Sense of Coherence; Bonanno, G. A. (2021) — The Flexibility Sequence.<br>
+    Ответы обрабатываются локально в браузере и не передаются в сеть.
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const PILLARS = [
+  { id: "bounce", name: "Скорость восстановления", short: "Восстановление", tip: "Способность приходить в рабочее состояние после спада или неудачи." },
+  { id: "affect", name: "Эмоциональная опора", short: "Эмоц. опора", tip: "Выдерживание сильных переживаний без импульсивного срыва и оцепенения." },
+  { id: "flex", name: "Когнитивная гибкость", short: "Гибкость", tip: "Пересмотр плана и поиск альтернатив, когда прежние правила перестали работать." },
+  { id: "agency", name: "Агентность и влияние", short: "Агентность", tip: "Фокус на зоне реального контроля и маленьких обратимых шагах." },
+  { id: "coherence", name: "Смысловая связность", short: "Смысл", tip: "Ощущение понятности происходящего и личной ценности усилий даже в трудностях." },
+  { id: "support", name: "Опора на связи", short: "Связи", tip: "Готовность просить о помощи и опираться на взаимность без стыда." }
+];
+
+const ITEMS = [
+  { p: "bounce", rev: false, t: "После тяжёлой недели я обычно нахожу способ восстановить силы и вернуться в строй." },
+  { p: "bounce", rev: true,  t: "Неудача или резкий срыв планов надолго выбивает меня из колеи." },
+  { p: "bounce", rev: false, t: "Я относительно быстро перехожу от переживания ошибки к следующему шагу." },
+  { p: "bounce", rev: true,  t: "После стрессового события мне долго трудно вернуть привычный ритм жизни." },
+
+  { p: "affect", rev: false, t: "Даже при сильной тревоге или злости я сохраняю способность замечать, что со мной происходит." },
+  { p: "affect", rev: true,  t: "Под давлением эмоции быстро захватывают меня так, что трудно мыслить ясно." },
+  { p: "affect", rev: false, t: "У меня есть проверенные способы успокоить тело и дыхание в напряжённый момент." },
+  { p: "affect", rev: false, t: "Я позволяю себе прожить дискомфорт, не требуя от себя немедленного «железного» спокойствия." },
+
+  { p: "flex", rev: false, t: "Если первоначальный план рушится, я могу пересобрать подход вместо того, чтобы застрять." },
+  { p: "flex", rev: true,  t: "Высокая неопределённость полностью парализует мою способность действовать." },
+  { p: "flex", rev: false, t: "Я стараюсь различать факты ситуации и свои тревожные предположения о будущем." },
+  { p: "flex", rev: false, t: "Я способен(на) изменить стратегию, если новые данные показывают, что старая не работает." },
+
+  { p: "agency", rev: false, t: "В сложной задаче я выделяю небольшой конкретный шаг, который точно зависит от меня." },
+  { p: "agency", rev: true,  t: "Когда накапливаются трудности, мне кажется, что от моих усилий почти ничего не зависит." },
+  { p: "agency", rev: false, t: "Я умею отделять то, на что могу повлиять сейчас, от того, что находится вне моего контроля." },
+  { p: "agency", rev: false, t: "Даже минимальный прогресс в трудный день помогает мне удерживать ощущение опоры." },
+
+  { p: "coherence", rev: false, t: "Даже в непростой период я понимаю, ради каких ценностей продолжаю двигаться." },
+  { p: "coherence", rev: true,  t: "В периоды перегрузки происходящее кажется мне хаотичным и лишённым смысла." },
+  { p: "coherence", rev: false, t: "Прошлый опыт преодоления трудностей напоминает мне, что кризисы со временем проходят." },
+  { p: "coherence", rev: false, t: "Я могу извлечь полезный опыт из сложного периода без жёсткого самообвинения." },
+
+  { p: "support", rev: false, t: "Когда мне тяжело, я могу прямо попросить поддержки у близких или коллег." },
+  { p: "support", rev: true,  t: "Я стараюсь скрывать, что не справляюсь, потому что обращение за помощью кажется слабостью." },
+  { p: "support", rev: false, t: "В моём окружении есть хотя бы один человек, с которым можно честно обсудить сложную ситуацию." },
+  { p: "support", rev: true,  t: "В стрессе я автоматически закрываюсь от всех и остаюсь с нагрузкой в полной изоляции." }
+];
+
+const CHOICES = [
+  { v: 1, label: "1 — Совсем не про меня" },
+  { v: 2, label: "2 — Скорее нет" },
+  { v: 3, label: "3 — Отчасти / зависит от ситуации" },
+  { v: 4, label: "4 — Скорее да" },
+  { v: 5, label: "5 — Точно про меня" }
+];
+
+const DRAFT_KEY = "psy_resilience_draft_v1";
+const HIST_KEY = "psy_resilience_hist_v1";
+const PROTO_KEY = "psy_resilience_proto_v1";
+
+let answers = Array(ITEMS.length).fill(undefined);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateResilience(ans){
+  const byPillar = {};
+  let unkCount = 0;
+  PILLARS.forEach(p => { byPillar[p.id] = { sum: 0, n: 0, pct: null }; });
+  ITEMS.forEach((it, i) => {
+    const raw = ans[i];
+    if (raw === null || raw === undefined) { unkCount++; return; }
+    const val = it.rev ? (6 - raw) : raw;
+    byPillar[it.p].sum += val;
+    byPillar[it.p].n += 1;
+  });
+  const list = PILLARS.map(p => {
+    const d = byPillar[p.id];
+    const pct = d.n > 0 ? Math.round(((d.sum - d.n) / (d.n * 4)) * 100) : null;
+    d.pct = pct;
+    return { ...p, answered: d.n, pct };
+  });
+  const valid = list.filter(x => x.pct !== null);
+  const sorted = valid.slice().sort((a, b) => b.pct - a.pct);
+  const spread = sorted.length >= 2 ? (sorted[0].pct - sorted[sorted.length - 1].pct) : 0;
+  return { byPillar, list, strongest: sorted[0] || null, growth: sorted[sorted.length - 1] || null, spread, unkCount };
+}
+
+function drawRadar(calc){
+  const cx = 190, cy = 170, R = 108;
+  let svg = "";
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    const pts = PILLARS.map((_, i) => {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / PILLARS.length;
+      return `${(cx + Math.cos(a) * R * f).toFixed(1)},${(cy + Math.sin(a) * R * f).toFixed(1)}`;
+    }).join(" ");
+    svg += `<polygon points="${pts}" fill="none" stroke="#2c4937" stroke-width="1"/>`;
+  });
+  PILLARS.forEach((p, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / PILLARS.length;
+    const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
+    const lx = cx + Math.cos(a) * (R + 28), ly = cy + Math.sin(a) * (R + 22);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#2c4937"/>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" fill="#cfe0d6" font-size="11.5" text-anchor="middle">${esc(p.short)}</text>`;
+  });
+  const polyPts = calc.list.map((p, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / PILLARS.length;
+    const r = p.pct === null ? 0 : (p.pct / 100) * R;
+    return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  svg += `<polygon points="${polyPts}" fill="#83e9a533" stroke="#83e9a5" stroke-width="2.4"/>`;
+  calc.list.forEach((p, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / PILLARS.length;
+    const r = p.pct === null ? 0 : (p.pct / 100) * R;
+    const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
+    svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${p.pct === null ? "#64748b" : "#83e9a5"}"/>`;
+  });
+  $("radarSvg").innerHTML = svg;
+}
+
+function drawCurve(calc){
+  const bounce = calc.byPillar.bounce.pct ?? 50;
+  const affect = calc.byPillar.affect.pct ?? 50;
+  const flex = calc.byPillar.flex.pct ?? 50;
+  const dipY = 235 - Math.round((affect / 100) * 65);
+  const recX = 290 - Math.round((bounce / 100) * 85);
+  const endY = 128 - Math.round(((flex - 50) / 100) * 32);
+  $("curveSvg").innerHTML = `
+    <line x1="42" y1="45" x2="42" y2="250" stroke="#31583e" stroke-width="1.5"/>
+    <line x1="42" y1="250" x2="352" y2="250" stroke="#31583e" stroke-width="1.5"/>
+    <line x1="42" y1="125" x2="352" y2="125" stroke="#476c56" stroke-dasharray="5 5"/>
+    <text x="50" y="118" fill="#9da9bb" font-size="11">Привычный уровень ресурса</text>
+    <path d="M 48 125 C 88 125, 105 ${dipY}, 135 ${dipY} C 175 ${dipY}, ${recX - 25} ${endY}, ${recX} ${endY} L 348 ${endY}" fill="none" stroke="#83e9a5" stroke-width="3"/>
+    <circle cx="135" cy="${dipY}" r="5" fill="#f5c57a"/>
+    <circle cx="${recX}" cy="${endY}" r="5" fill="#7cc8f8"/>
+    <text x="135" y="${dipY + 18}" fill="#f5c57a" font-size="11" text-anchor="middle">Пик спада</text>
+    <text x="${recX}" y="${endY - 12}" fill="#7cc8f8" font-size="11" text-anchor="middle">Точка восстановления</text>
+    <text x="196" y="278" fill="#9da9bb" font-size="11.5" text-anchor="middle">Время после стрессового события (схематично)</text>
+  `;
+}
+
+function renderQuestion(){
+  const it = ITEMS[idx];
+  const p = PILLARS.find(x => x.id === it.p);
+  $("qCounter").textContent = `${idx + 1} / ${ITEMS.length}`;
+  $("qPillar").textContent = p.name;
+  $("qBar").style.width = `${Math.round(((idx + 1) / ITEMS.length) * 100)}%`;
+  $("qText").textContent = it.t;
+  const cur = answers[idx];
+  const box = $("choices");
+  box.innerHTML = CHOICES.map(c => `<button type="button" class="choice" data-v="${c.v}" aria-pressed="${cur === c.v}">${esc(c.label)}</button>`).join("")
+    + `<button type="button" class="choice unk" data-v="null" aria-pressed="${cur === null}">0 — Не применимо сейчас (Остаток / UNKNOWN)</button>`;
+  box.querySelectorAll(".choice").forEach(btn => {
+    btn.onclick = () => {
+      const raw = btn.getAttribute("data-v");
+      answers[idx] = raw === "null" ? null : Number(raw);
+      safeSet(DRAFT_KEY, { idx, answers });
+      renderQuestion();
+    };
+  });
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").disabled = answers[idx] === undefined;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+}
+
+function loadProtocol(){
+  const p = safeGet(PROTO_KEY) || {};
+  $("protoSignals").value = p.signals || "";
+  $("protoAnchors").value = p.anchors || "";
+  $("protoSupport").value = p.support || "";
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateResilience(answers);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+
+  const strongTxt = lastCalc.strongest ? `${lastCalc.strongest.name} (${lastCalc.strongest.pct}%)` : "не определена";
+  const growthTxt = lastCalc.growth ? `${lastCalc.growth.name} (${lastCalc.growth.pct}%)` : "не определена";
+  $("resSummary").textContent = `Ведущая опора сейчас: ${strongTxt}. Наиболее уязвимая точка: ${growthTxt}. Разброс между опорами: ${lastCalc.spread} п.п. Пропущено как Остаток: ${lastCalc.unkCount}.`;
+
+  drawRadar(lastCalc);
+  drawCurve(lastCalc);
+
+  $("barsRoot").innerHTML = lastCalc.list.map(p => `
+    <div class="bar-item">
+      <div class="bar-head"><span>${esc(p.name)}</span><span>${p.pct === null ? "Остаток (не оценивалось)" : p.pct + "%"}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${p.pct ?? 0}%;background:${p.pct === null ? "#55685e" : (p.pct < 45 ? "#f5c57a" : "#83e9a5")}"></div></div>
+      <div class="bar-desc">${esc(p.tip)}</div>
+    </div>
+  `).join("");
+
+  const hist = safeGet(HIST_KEY) || [];
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    hist.unshift({
+      date: new Date().toISOString(),
+      strongest: lastCalc.strongest ? lastCalc.strongest.name : "—",
+      growth: lastCalc.growth ? lastCalc.growth.name : "—",
+      byPillar: Object.fromEntries(lastCalc.list.map(x => [x.id, x.pct])),
+      unkCount: lastCalc.unkCount,
+      answers: answers.slice()
+    });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  loadProtocol();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  const deltaBox = $("deltaBox");
+  if (hist.length >= 2 && hist[1].byPillar) {
+    const diffs = PILLARS.map(p => {
+      const a = lastCalc.byPillar[p.id].pct;
+      const b = hist[1].byPillar[p.id];
+      if (a === null || b === null || b === undefined) return null;
+      const d = a - b;
+      return `${p.short}: ${d > 0 ? "+" + d : d}%`;
+    }).filter(Boolean);
+    deltaBox.hidden = false;
+    deltaBox.textContent = "Динамика относительно предыдущего замера: " + diffs.join(" · ");
+  } else {
+    deltaBox.hidden = true;
+  }
+
+  $("histList").innerHTML = hist.length
+    ? hist.map((h, i) => `<div class="hist-item"><span>${new Date(h.date).toLocaleString("ru-RU")} · Опора: ${esc(h.strongest)} · Точка роста: ${esc(h.growth)}</span><button type="button" data-open-hist="${i}">Открыть</button></div>`).join("")
+    : `<p style="font-size:13.5px">Пока сохранён только текущий срез.</p>`;
+  $("histList").querySelectorAll("[data-open-hist]").forEach(b => {
+    b.onclick = () => {
+      const item = hist[Number(b.getAttribute("data-open-hist"))];
+      if (item && Array.isArray(item.answers)) { answers = item.answers.slice(); showResult(false); }
+    };
+  });
+}
+
+function dl(name, content, type){
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildExportCfg(){
+  const proto = safeGet(PROTO_KEY) || {};
+  return {
+    filename: "resilience-adaptability-" + new Date().toISOString().slice(0, 10),
+    title: "Психологическая устойчивость и адаптивность",
+    subtitle: lastCalc && lastCalc.strongest ? ("Ведущая опора: " + lastCalc.strongest.name + " (" + lastCalc.strongest.pct + "%) · Остаток: " + lastCalc.unkCount) : "",
+    charts: [
+      { el: "#radarSvg", caption: "Шесть опор восстановления" },
+      { el: "#curveSvg", caption: "Схематичная кривая восстановления" }
+    ],
+    metrics: lastCalc ? lastCalc.list.map(p => ({
+      label: p.name,
+      value: p.pct === null ? "Остаток" : (p.pct + "%"),
+      pct: p.pct ?? 0,
+      color: p.pct === null ? "#55685e" : (p.pct < 45 ? "#f5c57a" : "#83e9a5")
+    })) : [],
+    notes: [
+      proto.signals ? ("Ранние сигналы перегрузки: " + proto.signals) : "",
+      proto.anchors ? ("Якоря восстановления: " + proto.anchors) : "",
+      proto.support ? ("Опора поддержки: " + proto.support) : ""
+    ].filter(Boolean)
+  };
+}
+
+function handleJsonImport(fileInput){
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(String(r.result || "{}"));
+      if (!Array.isArray(data.answers) || data.answers.length !== ITEMS.length) throw new Error("Файл не содержит 24 ответа методики устойчивости.");
+      answers = data.answers.slice();
+      if (data.protocol && typeof data.protocol === "object") safeSet(PROTO_KEY, data.protocol);
+      showResult(false);
+    } catch (e) { alert("Ошибка импорта JSON: " + e.message); }
+    finally { fileInput.value = ""; }
+  };
+  r.readAsText(f, "utf-8");
+}
+
+$("startBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if (d && Array.isArray(d.answers)) { answers = d.answers; idx = Math.min(ITEMS.length - 1, d.idx || 0); } $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openLastBtn").onclick = () => { const h = safeGet(HIST_KEY) || []; if (h[0] && Array.isArray(h[0].answers)) { answers = h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if (idx > 0) { idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if (idx < ITEMS.length - 1) { idx++; renderQuestion(); } else { showResult(true); } };
+$("editBtn").onclick = () => { $("result").hidden = true; $("quiz").hidden = false; idx = 0; renderQuestion(); };
+$("againBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("result").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("clearBtn").onclick = () => { if (!confirm("Удалить локальные данные и протокол опоры?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); safeDel(PROTO_KEY); $("result").hidden = true; $("intro").hidden = false; boot(); };
+$("saveProtoBtn").onclick = () => {
+  safeSet(PROTO_KEY, { signals: $("protoSignals").value.trim(), anchors: $("protoAnchors").value.trim(), support: $("protoSupport").value.trim() });
+  $("protoStatus").textContent = "Протокол сохранён локально.";
+};
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("printBtn").onclick = () => window.print();
+$("expJsonBtn").onclick = () => dl("resilience-adaptability.json", JSON.stringify({ tool: "Психологическая устойчивость · PSY-TOOLS", date: new Date().toISOString(), profile: lastCalc, protocol: safeGet(PROTO_KEY) || {}, answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Опора", "Процент", "Отвечено пунктов"], ...lastCalc.list.map(p => [p.name, p.pct === null ? "Остаток" : p.pct + "%", p.answered + "/4"])];
+  dl("resilience-adaptability.csv", "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["ПСИХОЛОГИЧЕСКАЯ УСТОЙЧИВОСТЬ И АДАПТИВНОСТЬ (PSY-TOOLS)", "Дата: " + new Date().toLocaleString("ru-RU"), "", ...lastCalc.list.map(p => `- ${p.name}: ${p.pct === null ? "Остаток" : p.pct + "%"}`), "", "Ограничение: саморефлексия, не клинический диагноз."];
+  dl("resilience-adaptability.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+$("impJsonIntro").onchange = function(){ handleJsonImport(this); };
+$("impJsonBtn").onchange = function(){ handleJsonImport(this); };
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx] = Number(e.key); safeSet(DRAFT_KEY, { idx, answers }); renderQuestion(); }
+  else if (e.key === "0") { answers[idx] = null; safeSet(DRAFT_KEY, { idx, answers }); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== undefined) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  $("resumeBox").hidden = !(d && Array.isArray(d.answers));
+  const h = safeGet(HIST_KEY) || [];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

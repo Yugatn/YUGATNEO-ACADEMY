@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="Ритм восстановления, сна и цифровой нагрузки: 24 пункта (модель Ru-SATED + цифровая гигиена), Остаток (UNKNOWN), циркадный круг, план на 7 дней, экспорт PNG/PDF/JSON/CSV.">
+<title>Ритм восстановления, сна и цифровой нагрузки · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--warn:#f5c57a;--soft:#7cc8f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 56px}
+main{max-width:960px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+nav.topnav a{padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:13.5px}
+nav.topnav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.12;letter-spacing:-.03em;margin:10px 0 8px}
+h2{font-size:clamp(19px,3vw,24px);margin:18px 0 10px}
+h3{font-size:16.5px;margin:12px 0 6px}
+p{color:var(--muted);margin:0 0 12px}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px;margin:14px 0}
+.notice{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14px;color:#d6e5dc;margin:12px 0}
+.warn-box{border-left:3px solid var(--warn);background:#1f1a11;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:#f3dfc0;margin:12px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,label.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:#204b30;border-color:var(--accent);color:#fff}
+button.danger{border-color:#7c3a3a;color:#ffb4b4}
+button:hover,label.btn:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.progress{height:8px;border-radius:999px;background:#1a2820;overflow:hidden;margin:10px 0 16px}
+.progress>i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.q-meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.q-text{font-size:clamp(18px,3vw,22px);line-height:1.35;color:var(--text);margin:12px 0 16px;min-height:56px}
+.choices{display:grid;gap:8px;margin-bottom:14px}
+.choice{text-align:left;justify-content:flex-start;padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.choice[aria-pressed=true]{background:#1e442c;border-color:var(--accent);color:#fff}
+.choice.unk{border-style:dashed;color:var(--muted)}
+.chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:14px 0}
+.chart-box svg{width:100%;height:auto;max-width:440px}
+.bars{display:grid;gap:10px;margin:14px 0}
+.bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px}
+.bar-desc{font-size:12.5px;color:var(--muted)}
+.checklist{display:grid;gap:8px;margin:10px 0}
+.check-opt{display:flex;gap:10px;align-items:flex-start;background:#0c130f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box{background:#fff;color:#111;border-color:#999}p,.bar-desc{color:#333}}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / SLEEP &amp; DIGITAL RECOVERY</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../../">← Главная PSY-TOOLS</a>
+    <a href="../">Каталог методик</a>
+    <a href="../profile-hub.html">Кабинет самонаблюдения</a>
+  </nav>
+
+  <h1>Ритм восстановления, сна и цифровой нагрузки</h1>
+  <p>Самонаблюдение за 6 опорами суточного восстановления (24 пункта по модели Ru-SATED + экранная гигиена) и мягкий 7-дневный эксперимент без перфекционизма.</p>
+
+  <section id="intro" class="panel">
+    <h2 style="margin-top:0">О чём этот срез</h2>
+    <p>Качество дневного внимания, эмоций и устойчивости тесно связано с тем, как распределены сон, микропаузы и вечерняя цифровая нагрузка. Методика помогает увидеть конкретные точки утечки энергии за последние 2 недели — без морализаторства и жёстких запретов.</p>
+    <div class="warn-box">
+      <strong>Важное медицинское ограничение:</strong> это инструмент бытового самонаблюдения, а <strong>не медицинская диагностика</strong>. Стойкая бессонница, храп с остановками дыхания, выраженная дневная сонливость или сменная работа требуют консультации врача (сомнолога/терапевта). Если пункт не относится к вашему режиму — выберите «Не применимо (Остаток)».
+    </div>
+    <div id="resumeBox" class="notice" hidden>
+      Найден незавершённый черновик.
+      <div class="row" style="margin-top:8px">
+        <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+        <button id="discardBtn" type="button">Сбросить</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">Начать наблюдение (24 пункта)</button>
+      <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+      <label class="btn">Импорт JSON<input id="impJsonIntro" type="file" accept="application/json,.json" hidden></label>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel" hidden>
+    <div class="q-meta">
+      <span id="qCounter">1 / 24</span>
+      <span id="qDim">Контур</span>
+    </div>
+    <div class="progress"><i id="qBar"></i></div>
+    <div id="qText" class="q-text" tabindex="-1"></div>
+    <div id="choices" class="choices" role="group" aria-label="Частота"></div>
+    <div class="row">
+      <button id="prevBtn" type="button">← Назад</button>
+      <button id="nextBtn" class="primary" type="button" disabled>Далее →</button>
+      <span style="font-size:12.5px;color:var(--muted)">Клавиши: 1–5 · 0 (Остаток) · ← / →</span>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2 style="margin-top:0">Круг суточного восстановления</h2>
+    <p id="resSummary"></p>
+    <div id="deltaBox" class="notice" hidden></div>
+
+    <div class="chart-box">
+      <h3 style="margin-top:0">Шесть контуров восстановления (0–100%)</h3>
+      <svg id="wheelSvg" viewBox="0 0 420 380" role="img" aria-label="Шестисекторное колесо сна и восстановления"></svg>
+    </div>
+
+    <div id="barsRoot" class="bars"></div>
+
+    <div class="panel" style="background:var(--panel2)">
+      <h3 style="margin-top:0">Мягкий эксперимент на 7 дней (Закон маленького плюса)</h3>
+      <p style="font-size:13.5px">Выберите 1–2 реалистичных микрошага вместо полной перестройки режима:</p>
+      <div id="planList" class="checklist"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="savePlanBtn" class="primary" type="button">Сохранить план</button>
+        <span id="planStatus" style="font-size:13px;color:var(--accent)"></span>
+      </div>
+    </div>
+
+    <div>
+      <h3>История замеров</h3>
+      <div id="histList" class="hist-list"></div>
+    </div>
+
+    <div class="row no-print" style="margin-top:16px">
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="expJsonBtn" type="button">Экспорт JSON</button>
+      <label class="btn">Импорт JSON<input id="impJsonBtn" type="file" accept="application/json,.json" hidden></label>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Удалить данные</button>
+    </div>
+  </section>
+
+  <footer>
+    <strong>Научно-методические ориентиры:</strong> Buysse, D. J. (2014) — Sleep Health: Can we define it? Does it matter? (Ru-SATED framework, <a href="https://pubmed.ncbi.nlm.nih.gov/24470692/" target="_blank" rel="noopener">PubMed</a>); Irish, L. A. et al. (2015) — The role of sleep hygiene in promoting public health (<a href="https://pubmed.ncbi.nlm.nih.gov/25454674/" target="_blank" rel="noopener">PubMed</a>).<br>
+    Все расчёты локальны, без передачи данных в сеть.
+  </footer>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+
+const DIMS = [
+  { id: "regularity", name: "Регулярность ритма", short: "Регулярность", tip: "Близкое время подъёма и отхода ко сну без резкого «социального джетлага»." },
+  { id: "quality", name: "Глубина и удовлетворённость сном", short: "Качество сна", tip: "Субъективное ощущение восстановления после пробуждения и целостность ночи." },
+  { id: "alertness", name: "Дневная ясность и бодрость", short: "Бодрость днём", tip: "Устойчивость внимания в активные часы без постоянных провалов." },
+  { id: "digital", name: "Вечернее торможение и экраны", short: "Цифр. разгрузка", tip: "Переход от потока уведомлений и новостей к спокойному вечернему темпу." },
+  { id: "micro", name: "Дневные микропаузы", short: "Микропаузы", tip: "Короткие передышки для глаз, тела и внимания между рабочими блоками." },
+  { id: "env", name: "Среда и внешние условия", short: "Среда сна", tip: "Темнота, тишина, температура, утренний свет и умеренность кофеина вечером." }
+];
+
+const ITEMS = [
+  { d: "regularity", rev: false, t: "Я встаю примерно в одно и то же время (разброс не более часа) в большинство дней недели." },
+  { d: "regularity", rev: true,  t: "В выходные мой график сна сдвигается на два часа и больше по сравнению с буднями." },
+  { d: "regularity", rev: false, t: "Я ложусь спать в предсказуемое «окно», не дотягивая регулярно до глубокой ночи." },
+  { d: "regularity", rev: false, t: "В первые 30–60 минут после пробуждения я получаю дневной или яркий свет." },
+
+  { d: "quality", rev: false, t: "Утром я в большинстве дней чувствую, что сон действительно восстановил силы." },
+  { d: "quality", rev: true,  t: "Мне требуется больше 30–40 минут, чтобы заснуть, из-за крутящихся мыслей." },
+  { d: "quality", rev: true,  t: "Ночные пробуждения с трудным повторным засыпанием регулярно выматывают меня." },
+  { d: "quality", rev: false, t: "Общая длительность сна обычно соответствует моей личной потребности (чаще 7–9 часов)." },
+
+  { d: "alertness", rev: false, t: "В первой половине дня у меня достаточно ясности для сложных задач." },
+  { d: "alertness", rev: true,  t: "Днём меня регулярно накрывает тяжелая сонливость, мешающая сосредоточиться." },
+  { d: "alertness", rev: true,  t: "Без нескольких порций кофеина или стимуляторов мне крайне трудно сохранять рабочий ритм." },
+  { d: "alertness", rev: false, t: "К вечеру усталость ощущается естественной, а не как болезненное истощение." },
+
+  { d: "digital", rev: true,  t: "В последние 45 минут перед сном я листаю ленты, новости или рабочие чаты в постели." },
+  { d: "digital", rev: false, t: "У меня есть простой вечерний ритуал переключения без рабочих задач (чтение, душ, тишина)." },
+  { d: "digital", rev: false, t: "Уведомления на телефоне отключены или переведены в тихий режим на ночь." },
+  { d: "digital", rev: true,  t: "Рабочие сообщения или тревожные новости вечером надолго «разгоняют» мою нервную систему." },
+
+  { d: "micro", rev: false, t: "В течение дня я делаю короткие паузы (5–10 минут) без экрана и переписок." },
+  { d: "micro", rev: true,  t: "Я работаю подряд по 3–4 часа без перерыва, пока не почувствую сильное утомление." },
+  { d: "micro", rev: false, t: "В моей неделе есть регулярное движение (ходьба, разминка, спорт), помогающее снять напряжение." },
+  { d: "micro", rev: false, t: "Во время обеда или отдыха я действительно отвлекаюсь, а не решаю параллельно срочные дела." },
+
+  { d: "env", rev: false, t: "Спальное место достаточно тёмное, прохладное и комфортное для отдыха." },
+  { d: "env", rev: true,  t: "Шум, свет, неудобство среды или бытовые факторы регулярно прерывают мой сон." },
+  { d: "env", rev: false, t: "Я избегаю кофеина, тяжёлой еды или интенсивных нагрузок непосредственно перед сном." },
+  { d: "env", rev: false, t: "Кровать ассоциируется у меня прежде всего со сном и отдыхом, а не с работой за ноутбуком." }
+];
+
+const CHOICES = [
+  { v: 1, label: "1 — Почти никогда" },
+  { v: 2, label: "2 — Редко" },
+  { v: 3, label: "3 — Иногда" },
+  { v: 4, label: "4 — Часто" },
+  { v: 5, label: "5 — Почти всегда" }
+];
+
+const PLAN_OPTIONS = [
+  "Убирать телефон на зарядку вне вытянутой руки за 30 минут до сна",
+  "Фиксировать стабильное время подъёма (±30 мин) 5 дней подряд",
+  "Делать 2 короткие 5-минутные паузы без экрана в середине рабочего дня",
+  "Переносить последнюю чашку кофеина минимум за 8 часов до сна",
+  "Выходить к дневному свету на 10 минут в первый час после пробуждения",
+  "Выписывать тревожные задачи на лист бумаги вечером, чтобы не держать их в голове"
+];
+
+const DRAFT_KEY = "psy_sleep_recovery_draft_v1";
+const HIST_KEY = "psy_sleep_recovery_hist_v1";
+const PLAN_KEY = "psy_sleep_recovery_plan_v1";
+
+let answers = Array(ITEMS.length).fill(undefined);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateSleepRecovery(ans){
+  const byDim = {};
+  let unkCount = 0;
+  DIMS.forEach(d => { byDim[d.id] = { sum: 0, n: 0, pct: null }; });
+  ITEMS.forEach((it, i) => {
+    const raw = ans[i];
+    if (raw === null || raw === undefined) { unkCount++; return; }
+    const val = it.rev ? (6 - raw) : raw;
+    byDim[it.d].sum += val;
+    byDim[it.d].n += 1;
+  });
+  const list = DIMS.map(d => {
+    const x = byDim[d.id];
+    const pct = x.n > 0 ? Math.round(((x.sum - x.n) / (x.n * 4)) * 100) : null;
+    x.pct = pct;
+    return { ...d, answered: x.n, pct };
+  });
+  const valid = list.filter(x => x.pct !== null);
+  const sorted = valid.slice().sort((a, b) => a.pct - b.pct);
+  return { byDim, list, bottleneck: sorted[0] || null, anchor: sorted[sorted.length - 1] || null, unkCount };
+}
+
+function drawWheel(calc){
+  const cx = 210, cy = 190, R = 122;
+  let svg = "";
+  [0.25, 0.5, 0.75, 1].forEach(f => {
+    svg += `<circle cx="${cx}" cy="${cy}" r="${(R * f).toFixed(1)}" fill="none" stroke="#2c4937" stroke-dasharray="${f === 1 ? "" : "4 4"}"/>`;
+  });
+  const stepA = (2 * Math.PI) / DIMS.length;
+  calc.list.forEach((d, i) => {
+    const a1 = -Math.PI / 2 + i * stepA;
+    const a2 = a1 + stepA;
+    const mid = (a1 + a2) / 2;
+    const r = d.pct === null ? 16 : Math.max(16, (d.pct / 100) * R);
+    const x1 = cx + Math.cos(a1) * r, y1 = cy + Math.sin(a1) * r;
+    const x2 = cx + Math.cos(a2) * r, y2 = cy + Math.sin(a2) * r;
+    const color = d.pct === null ? "#475569" : (d.pct < 45 ? "#f5c57a" : (d.pct < 70 ? "#7cc8f8" : "#83e9a5"));
+    svg += `<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${color}55" stroke="${color}" stroke-width="2"/>`;
+    const lx = cx + Math.cos(mid) * (R + 30), ly = cy + Math.sin(mid) * (R + 24);
+    svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#e5f2ea" font-size="11.5" text-anchor="middle">${esc(d.short)}</text>`;
+    svg += `<text x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" fill="${color}" font-size="11" font-weight="700" text-anchor="middle">${d.pct === null ? "Остаток" : d.pct + "%"}</text>`;
+  });
+  $("wheelSvg").innerHTML = svg;
+}
+
+function renderQuestion(){
+  const it = ITEMS[idx];
+  const d = DIMS.find(x => x.id === it.d);
+  $("qCounter").textContent = `${idx + 1} / ${ITEMS.length}`;
+  $("qDim").textContent = d.name;
+  $("qBar").style.width = `${Math.round(((idx + 1) / ITEMS.length) * 100)}%`;
+  $("qText").textContent = it.t;
+  const cur = answers[idx];
+  const box = $("choices");
+  box.innerHTML = CHOICES.map(c => `<button type="button" class="choice" data-v="${c.v}" aria-pressed="${cur === c.v}">${esc(c.label)}</button>`).join("")
+    + `<button type="button" class="choice unk" data-v="null" aria-pressed="${cur === null}">0 — Не применимо / иной режим (Остаток)</button>`;
+  box.querySelectorAll(".choice").forEach(btn => {
+    btn.onclick = () => {
+      const raw = btn.getAttribute("data-v");
+      answers[idx] = raw === "null" ? null : Number(raw);
+      safeSet(DRAFT_KEY, { idx, answers });
+      renderQuestion();
+    };
+  });
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").disabled = answers[idx] === undefined;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать круг восстановления →" : "Далее →";
+}
+
+function renderPlan(){
+  const saved = new Set(safeGet(PLAN_KEY) || []);
+  $("planList").innerHTML = PLAN_OPTIONS.map((txt, i) => `
+    <label class="check-opt"><input type="checkbox" data-plan="${i}" ${saved.has(txt) ? "checked" : ""}><span>${esc(txt)}</span></label>
+  `).join("");
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateSleepRecovery(answers);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+
+  const bn = lastCalc.bottleneck ? `${lastCalc.bottleneck.name} (${lastCalc.bottleneck.pct}%)` : "не выявлено";
+  const anc = lastCalc.anchor ? `${lastCalc.anchor.name} (${lastCalc.anchor.pct}%)` : "не выявлено";
+  $("resSummary").textContent = `Наибольший резерв для улучшения сейчас: ${bn}. Сильная сторона режима: ${anc}. Пропущено как Остаток: ${lastCalc.unkCount}.`;
+
+  drawWheel(lastCalc);
+  $("barsRoot").innerHTML = lastCalc.list.map(d => `
+    <div class="bar-item">
+      <div class="bar-head"><span>${esc(d.name)}</span><span>${d.pct === null ? "Остаток" : d.pct + "%"}</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${d.pct ?? 0}%;background:${d.pct === null ? "#55685e" : (d.pct < 45 ? "#f5c57a" : "#83e9a5")}"></div></div>
+      <div class="bar-desc">${esc(d.tip)}</div>
+    </div>
+  `).join("");
+
+  const hist = safeGet(HIST_KEY) || [];
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    hist.unshift({
+      date: new Date().toISOString(),
+      bottleneck: lastCalc.bottleneck ? lastCalc.bottleneck.name : "—",
+      byDim: Object.fromEntries(lastCalc.list.map(x => [x.id, x.pct])),
+      answers: answers.slice()
+    });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  renderPlan();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  const deltaBox = $("deltaBox");
+  if (hist.length >= 2 && hist[1].byDim) {
+    const diffs = DIMS.map(d => {
+      const a = lastCalc.byDim[d.id].pct;
+      const b = hist[1].byDim[d.id];
+      if (a === null || b === null || b === undefined) return null;
+      const diff = a - b;
+      return `${d.short}: ${diff > 0 ? "+" + diff : diff}%`;
+    }).filter(Boolean);
+    deltaBox.hidden = false;
+    deltaBox.textContent = "Динамика относительно прошлого замера: " + diffs.join(" · ");
+  } else {
+    deltaBox.hidden = true;
+  }
+
+  $("histList").innerHTML = hist.length
+    ? hist.map((h, i) => `<div class="hist-item"><span>${new Date(h.date).toLocaleString("ru-RU")} · Точка внимания: ${esc(h.bottleneck)}</span><button type="button" data-open-hist="${i}">Открыть</button></div>`).join("")
+    : `<p style="font-size:13.5px">Пока сохранён только текущий срез.</p>`;
+  $("histList").querySelectorAll("[data-open-hist]").forEach(b => {
+    b.onclick = () => {
+      const it = hist[Number(b.getAttribute("data-open-hist"))];
+      if (it && Array.isArray(it.answers)) { answers = it.answers.slice(); showResult(false); }
+    };
+  });
+}
+
+function dl(name, content, type){
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildExportCfg(){
+  const plan = safeGet(PLAN_KEY) || [];
+  return {
+    filename: "sleep-recovery-" + new Date().toISOString().slice(0, 10),
+    title: "Ритм восстановления, сна и цифровой нагрузки",
+    subtitle: lastCalc && lastCalc.bottleneck ? ("Точка внимания: " + lastCalc.bottleneck.name + " (" + lastCalc.bottleneck.pct + "%) · Остаток: " + lastCalc.unkCount) : "",
+    charts: [{ el: "#wheelSvg", caption: "Шестисекторный круг суточного восстановления" }],
+    metrics: lastCalc ? lastCalc.list.map(d => ({
+      label: d.name,
+      value: d.pct === null ? "Остаток" : (d.pct + "%"),
+      pct: d.pct ?? 0,
+      color: d.pct === null ? "#55685e" : (d.pct < 45 ? "#f5c57a" : "#83e9a5")
+    })) : [],
+    notes: plan.length ? ["Выбранные микрошаги на 7 дней: " + plan.join("; ")] : ["Не медицинская диагностика; при стойких нарушениях сна обратитесь к врачу."]
+  };
+}
+
+function handleJsonImport(fileInput){
+  const f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const data = JSON.parse(String(r.result || "{}"));
+      if (!Array.isArray(data.answers) || data.answers.length !== ITEMS.length) throw new Error("Файл не содержит 24 ответа методики сна и восстановления.");
+      answers = data.answers.slice();
+      if (Array.isArray(data.plan)) safeSet(PLAN_KEY, data.plan);
+      showResult(false);
+    } catch (e) { alert("Ошибка импорта JSON: " + e.message); }
+    finally { fileInput.value = ""; }
+  };
+  r.readAsText(f, "utf-8");
+}
+
+$("startBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if (d && Array.isArray(d.answers)) { answers = d.answers; idx = Math.min(ITEMS.length - 1, d.idx || 0); } $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openLastBtn").onclick = () => { const h = safeGet(HIST_KEY) || []; if (h[0] && Array.isArray(h[0].answers)) { answers = h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if (idx > 0) { idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if (idx < ITEMS.length - 1) { idx++; renderQuestion(); } else { showResult(true); } };
+$("editBtn").onclick = () => { $("result").hidden = true; $("quiz").hidden = false; idx = 0; renderQuestion(); };
+$("againBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("result").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("clearBtn").onclick = () => { if (!confirm("Удалить локальные данные ритма восстановления?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); safeDel(PLAN_KEY); $("result").hidden = true; $("intro").hidden = false; boot(); };
+$("savePlanBtn").onclick = () => {
+  const picked = [...$("planList").querySelectorAll("input:checked")].map(inp => PLAN_OPTIONS[Number(inp.getAttribute("data-plan"))]).filter(Boolean);
+  safeSet(PLAN_KEY, picked);
+  $("planStatus").textContent = `Сохранено шагов: ${picked.length}.`;
+};
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("printBtn").onclick = () => window.print();
+$("expJsonBtn").onclick = () => dl("sleep-recovery.json", JSON.stringify({ tool: "Ритм восстановления и сна · PSY-TOOLS", date: new Date().toISOString(), profile: lastCalc, plan: safeGet(PLAN_KEY) || [], answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Контур", "Процент", "Отвечено"], ...lastCalc.list.map(d => [d.name, d.pct === null ? "Остаток" : d.pct + "%", d.answered + "/4"])];
+  dl("sleep-recovery.csv", "\uFEFF" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["РИТМ ВОССТАНОВЛЕНИЯ, СНА И ЦИФРОВОЙ НАГРУЗКИ (PSY-TOOLS)", "Дата: " + new Date().toLocaleString("ru-RU"), "", ...lastCalc.list.map(d => `- ${d.name}: ${d.pct === null ? "Остаток" : d.pct + "%"}`), "", "Ограничение: инструмент самонаблюдения, не медицинская диагностика."];
+  dl("sleep-recovery.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+$("impJsonIntro").onchange = function(){ handleJsonImport(this); };
+$("impJsonBtn").onchange = function(){ handleJsonImport(this); };
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx] = Number(e.key); safeSet(DRAFT_KEY, { idx, answers }); renderQuestion(); }
+  else if (e.key === "0") { answers[idx] = null; safeSet(DRAFT_KEY, { idx, answers }); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== undefined) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  $("resumeBox").hidden = !(d && Array.isArray(d.answers));
+  const h = safeGet(HIST_KEY) || [];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>
