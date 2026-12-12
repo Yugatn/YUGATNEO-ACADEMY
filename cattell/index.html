@@ -87,14 +87,42 @@ footer .disclaimer{opacity:.7;font-size:11px;margin-top:6px}
     canvas{max-width:100%}
     .demo-grid{grid-template-columns:1fr}
 }
+
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.topnav a{color:var(--accent);text-decoration:none;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(16,28,46,.8)}
+.topnav a:hover{border-color:var(--accent)}
+.global-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.global-item{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.global-bar{height:8px;background:#20324b;border-radius:8px;overflow:hidden;margin:8px 0}
+.global-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px}
+.global-poles{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.residual-box{border-left:3px solid var(--accent);background:rgba(94,234,212,.06);padding:14px 16px;border-radius:0 12px 12px 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.reflect-list{margin:10px 0 0;padding-left:20px;line-height:1.6}
+.reflect-list li{margin-bottom:8px}
+.history-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--panel2);font-size:13px}
+.delta-pos{color:#4ade80;font-weight:700}.delta-neg{color:#fb7185;font-weight:700}.delta-zero{color:var(--muted)}
+.compare-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.compare-table th,.compare-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.toolbar-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.resume-banner{background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.35);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  header,.card{background:#fff!important;color:#111!important;border:1px solid #ccc!important;box-shadow:none!important;break-inside:avoid}
+  .topnav,.actions,.toolbar-wrap,#demoCard,#test,#intro,.hint,.modal,.progress-wrap{display:none!important}
+  .muted,.note,.residual-box{color:#333!important}
+}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-
+<nav class="topnav" aria-label="Навигация">
+    <a href="../">← PSY-TOOLS</a>
+    <a href="../psychology/">Каталог методик →</a>
+</nav>
 <header>
     <h1>Личностный профиль</h1>
-    <div class="muted">16PF · 185 заданий · локальная обработка</div>
+    <div class="muted">16PF · 185 заданий · локальная обработка · саморефлексия</div>
     <div class="progress-wrap">
         <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarRole">
             <div class="bar" id="bar"></div>
@@ -107,16 +135,35 @@ footer .disclaimer{opacity:.7;font-size:11px;margin-top:6px}
 
 <section id="intro" class="card">
     <h2>Перед началом</h2>
-    <div class="warning-box">
-        <strong>⚠️ Важно знать заранее</strong><br>
-        Тест состоит из <strong>185 вопросов</strong> и занимает <strong>около 15 минут</strong>.<br>
-        Отвечайте честно и не задумывайтесь слишком долго — первое впечатление обычно точнее.<br><br>
-        <strong>Тест можно пройти только один раз.</strong> После завершения повторное прохождение недоступно.
+    <div id="resumeBanner" class="resume-banner hidden">
+        <strong>Сохранён черновик прохождения</strong>
+        <p class="muted" id="resumeInfo" style="margin:6px 0 12px"></p>
+        <div class="toolbar-wrap" style="margin-top:0">
+            <button class="main" id="resumeDraftBtn" type="button">Продолжить с сохранённого места</button>
+            <button class="main secondary" id="discardDraftBtn" type="button">Начать с 1-го вопроса</button>
+        </div>
     </div>
-    <p class="muted">Выберите один вариант для каждой фразы. Здесь нет «правильных» ответов.</p>
+    <div id="lastResultBanner" class="resume-banner hidden">
+        <strong>Есть сохранённый результат</strong>
+        <p class="muted" id="lastResultInfo" style="margin:6px 0 12px"></p>
+        <div class="toolbar-wrap" style="margin-top:0">
+            <button class="main" id="openSavedBtn" type="button">Открыть последний профиль</button>
+            <button class="main secondary" id="retakeFromIntroBtn" type="button">Пройти новую попытку</button>
+        </div>
+    </div>
+    <div class="warning-box">
+        <strong>Важно знать заранее</strong><br>
+        Опросник состоит из <strong>185 утверждений</strong> и занимает <strong>около 15 минут</strong>.<br>
+        Прогресс автоматически сохраняется локально в браузере после каждого ответа — вы можете сделать паузу и вернуться позже.<br><br>
+        <strong>Методический статус:</strong> это инструмент самоисследования, а не лицензированный бланк 16PF и не клинический диагноз. Шкала 1–10 рассчитывается как условные линейные стэны, без популяционных нормативов.
+    </div>
+    <p class="muted">Выберите один вариант для каждой фразы. Здесь нет «правильных» ответов; результат описывает текущую модель ответов, но не исчерпывает личность.</p>
     <div class="actions">
-        <span></span>
-        <button class="main" id="startBtn">Начать тест</button>
+        <label class="main secondary" style="cursor:pointer;display:inline-flex;align-items:center">
+            Импорт JSON
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden">
+        </label>
+        <button class="main" id="startBtn" type="button">Начать тест</button>
     </div>
 </section>
 
@@ -143,6 +190,27 @@ footer .disclaimer{opacity:.7;font-size:11px;margin-top:6px}
         <p class="muted">Стены — стандартная шкала 1–10 со средним значением около 5.5. Используется в классическом 16PF.</p>
         <canvas id="barChart" width="740" height="560"></canvas>
         <p class="hint">Нажмите на столбик, чтобы увидеть подробное описание</p>
+    </div>
+
+    <div class="card">
+        <h2>Вторичные (глобальные) факторы</h2>
+        <p class="muted">Ориентировочный синтез 16 первичных шкал по пяти общим осям модели Кеттелла. Показывает общее направление профиля, не заменяя первичные шкалы.</p>
+        <div id="globalFactors" class="global-grid"></div>
+    </div>
+
+    <div class="card">
+        <h2>Вопросы для саморефлексии и остаток модели</h2>
+        <div class="residual-box">
+            <strong>Модель ≠ Реальность (Остаток):</strong> опросник фиксирует ваш самоотчёт в конкретный момент и контекст. На ответы влияют усталость, текущая жизненная ситуация и роли, в которых вы себя представляли. Профиль не измеряет способности, ценности и потенциал развития.
+        </div>
+        <ol id="reflectionQuestions" class="reflect-list"></ol>
+    </div>
+
+    <div class="card" id="historyCard">
+        <h2>История попыток и динамика</h2>
+        <p class="muted">Сравнивайте повторные прохождения в сопоставимых условиях, чтобы наблюдать динамику, а не фиксировать «ярлык».</p>
+        <div id="historyList"></div>
+        <div id="compareBox" class="hidden" style="margin-top:14px"></div>
     </div>
 
     <div class="card" id="demoCard">
@@ -209,9 +277,14 @@ footer .disclaimer{opacity:.7;font-size:11px;margin-top:6px}
     <div class="card">
         <h2>Контроль ответа</h2>
         <div id="quality"></div>
-        <div class="actions" style="margin-top:20px">
-            <span></span>
-            <button class="main secondary" id="downloadBtn">Сохранить локально</button>
+        <div class="toolbar-wrap">
+            <button class="main secondary" id="downloadBtn" type="button">Экспорт JSON</button>
+            <button class="main secondary" id="downloadCsvBtn" type="button">Экспорт CSV</button>
+            <button class="main" id="downloadPngBtn" type="button">Скачать PNG</button>
+            <button class="main" id="downloadPdfBtn" type="button">Скачать PDF</button>
+            <button class="main secondary" id="printBtn" type="button">Печать</button>
+            <button class="main" id="retakeBtn" type="button">Пройти заново</button>
+            <button class="main secondary" id="clearAllBtn" type="button" style="border-color:var(--danger);color:#fda4af">Очистить данные</button>
         </div>
     </div>
 </section>
@@ -365,6 +438,38 @@ let modalIsOpen = false;
 
 const DONE_KEY = "cattell_done_v2";
 const SAVED_KEY = "cattell_saved_v2";
+const DRAFT_KEY = "cattell_draft_v3";
+const HISTORY_KEY = "cattell_history_v1";
+const REMOTE_ENABLED = GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("ВСТАВЬТЕ_ID");
+
+function loadDraft() {
+    const raw = safeLSGet(DRAFT_KEY);
+    if (!raw) return null;
+    try {
+        const d = JSON.parse(raw);
+        if (d && Array.isArray(d.answers) && d.answers.some(x => x !== null && x !== undefined)) return d;
+    } catch (e) {}
+    return null;
+}
+function saveDraft() {
+    safeLSSet(DRAFT_KEY, JSON.stringify({ idx, answers, updatedAt: new Date().toISOString() }));
+}
+function clearDraft() { safeLSRemove(DRAFT_KEY); }
+function loadHistory() {
+    const raw = safeLSGet(HISTORY_KEY);
+    if (!raw) return [];
+    try { const arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; } catch (e) { return []; }
+}
+function saveHistory(arr) {
+    safeLSSet(HISTORY_KEY, JSON.stringify(arr.slice(0, 20)));
+}
+function pushHistory(entry) {
+    const hist = loadHistory();
+    if (!hist.some(h => h.date === entry.date)) {
+        hist.unshift(entry);
+        saveHistory(hist);
+    }
+}
 
 /* ============================================================
    БЕЗОПАСНАЯ РАБОТА С localStorage
@@ -620,16 +725,27 @@ function finish() {
     const res = calc();
     lastResults = res;
 
+    clearDraft();
+    const nowIso = new Date().toISOString();
     persistResults({
         answers: answers.slice(),
         results: res,
-        date: new Date().toISOString(),
+        date: nowIso,
         submitted: false
     });
+    pushHistory({
+        date: nowIso,
+        results: res.map(r => ({ code: r.code, name: r.name, sten: r.sten, score: r.score })),
+        answersCount: answers.length
+    });
+    if (!REMOTE_ENABLED) hide("demoCard");
 
     draw(res);
     drawBars(res);
+    renderGlobalFactors(res);
+    renderReflection(res);
     renderDescriptions(res);
+    renderHistory(nowIso);
     quality();
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1189,12 +1305,192 @@ function randomId() {
 /* ============================================================
    ЭКСПОРТ
 ============================================================ */
+
+function calcGlobalFactors(res) {
+    const by = {};
+    res.forEach(r => { by[r.code] = r.sten; });
+    const clamp = v => Math.max(1, Math.min(10, Math.round(v * 10) / 10));
+    const rev = v => 11 - (v || 5.5);
+    return [
+        {
+            name: "Экстраверсия",
+            low: "Интроверсия",
+            high: "Экстраверсия",
+            val: clamp(((by.A || 5.5) + (by.F || 5.5) + (by.H || 5.5) + rev(by.Q2) + rev(by.N)) / 5),
+            note: "Ориентация на социальный контакт и внешнюю активность (A, F, H, −N, −Q2)."
+        },
+        {
+            name: "Эмоциональная напряжённость",
+            low: "Адаптивность",
+            high: "Напряжённость",
+            val: clamp((rev(by.C) + (by.L || 5.5) + (by.O || 5.5) + (by.Q4 || 5.5)) / 4),
+            note: "Субъективная тревожность и реактивность на нагрузку (−C, L, O, Q4)."
+        },
+        {
+            name: "Практическая твёрдость",
+            low: "Восприимчивость",
+            high: "Жёсткая опоры на факты",
+            val: clamp((rev(by.A) + rev(by.I) + rev(by.M) + rev(by.Q1)) / 4),
+            note: "Предпочтение проверяемых фактов эмоциональной и образной открытости (−A, −I, −M, −Q1)."
+        },
+        {
+            name: "Независимость",
+            low: "Согласованность",
+            high: "Автономия",
+            val: clamp(((by.E || 5.5) + (by.H || 5.5) + (by.L || 5.5) + (by.Q1 || 5.5)) / 4),
+            note: "Склонность опираться на собственную позицию и инициативу (E, H, L, Q1)."
+        },
+        {
+            name: "Самоконтроль",
+            low: "Спонтанность",
+            high: "Структурированность",
+            val: clamp(((by.G || 5.5) + (by.Q3 || 5.5) + rev(by.F) + rev(by.M)) / 4),
+            note: "Опора на правила, план и самодисциплину (G, Q3, −F, −M)."
+        }
+    ];
+}
+
+function renderGlobalFactors(res) {
+    const el = $("globalFactors");
+    if (!el) return;
+    const globals = calcGlobalFactors(res);
+    el.innerHTML = globals.map(g => `
+        <div class="global-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+                <strong>${g.name}</strong>
+                <span style="color:var(--accent);font-weight:700">${g.val} / 10</span>
+            </div>
+            <div class="global-bar"><div class="global-fill" style="width:${Math.round(g.val * 10)}%"></div></div>
+            <div class="global-poles"><span>${g.low}</span><span>${g.high}</span></div>
+            <p class="muted" style="font-size:12px;margin:8px 0 0">${g.note}</p>
+        </div>
+    `).join("");
+}
+
+function renderReflection(res) {
+    const el = $("reflectionQuestions");
+    if (!el) return;
+    const sorted = res.slice().sort((a, b) => Math.abs(b.sten - 5.5) - Math.abs(a.sten - 5.5));
+    const top3 = sorted.slice(0, 3);
+    const qs = top3.map(r => {
+        const pole = r.sten >= 6 ? "высокую выраженность" : "низкую выраженность";
+        return `По шкале <strong>${r.code} (${r.name})</strong> модель показала ${pole} (${r.sten} ст.). В каких конкретных ситуациях последнего месяца это помогало вам, а в каких — создавало ограничения?`;
+    });
+    qs.push("В каких ролях или контекстах (семья, работа, стресс, отдых) вы ведёте себя заметно иначе, чем получилось в этом профиле?");
+    qs.push("Какое одно небольшое, безопасное действие («маленький плюс») вы готовы проверить на этой неделе без жёсткого давления на себя?");
+    el.innerHTML = qs.map(q => `<li>${q}</li>`).join("");
+}
+
+function renderHistory(activeDate) {
+    const list = $("historyList");
+    const cmp = $("compareBox");
+    if (!list) return;
+    const hist = loadHistory();
+    if (!hist.length) {
+        list.innerHTML = "<p class=\"muted\">Пока сохранена только текущая попытка.</p>";
+        if (cmp) hide(cmp);
+        return;
+    }
+    list.innerHTML = hist.map((h, i) => {
+        const dt = h.date ? new Date(h.date).toLocaleString("ru-RU") : "Без даты";
+        const isCurrent = h.date === activeDate;
+        return `<div class="history-row">
+            <div><strong>#${hist.length - i}</strong> · ${dt} ${isCurrent ? "<span style=\"color:var(--accent)\">(текущий)</span>" : ""}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${!isCurrent ? `<button type="button" class="main secondary" style="padding:6px 10px;font-size:12px" data-compare-idx="${i}">Сравнить с текущим</button>` : ""}
+            </div>
+        </div>`;
+    }).join("");
+    list.querySelectorAll("[data-compare-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const target = hist[Number(btn.getAttribute("data-compare-idx"))];
+            if (!target || !lastResults) return;
+            const prevMap = {};
+            (target.results || []).forEach(r => { prevMap[r.code] = r.sten; });
+            const rows = lastResults.map(r => {
+                const oldVal = prevMap[r.code];
+                const diff = typeof oldVal === "number" ? r.sten - oldVal : 0;
+                const cls = diff > 0 ? "delta-pos" : diff < 0 ? "delta-neg" : "delta-zero";
+                const sign = diff > 0 ? "+" + diff : String(diff);
+                return `<tr><td>${r.code} · ${r.name}</td><td>${oldVal ?? "—"}</td><td>${r.sten}</td><td class="${cls}">${typeof oldVal === "number" ? sign : "—"}</td></tr>`;
+            }).join("");
+            cmp.innerHTML = `<h3 style="margin:0 0 8px;font-size:16px">Сравнение с попыткой от ${new Date(target.date).toLocaleString("ru-RU")}</h3>
+                <table class="compare-table"><thead><tr><th>Фактор</th><th>Было</th><th>Сейчас</th><th>Δ стэн</th></tr></thead><tbody>${rows}</tbody></table>`;
+            show(cmp);
+        });
+    });
+}
+
+function downloadCSV() {
+    const res = lastResults || calc();
+    const header = ["Код", "Фактор", "Сырой балл", "Процент", "Условный стэн", "Уровень"];
+    const rows = res.map(r => [r.code, r.name, r.raw ?? "", r.score, r.sten, level(r.score)]);
+    const csv = "\uFEFF" + [header, ...rows].map(row => row.map(v => `"${String(v).replace(/"/g, "\"\"")}"`).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "cattell-profile.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+}
+
+function retakeTest() {
+    answers = [];
+    idx = 0;
+    clearDraft();
+    hide("result");
+    hide("intro");
+    show("test");
+    $("qerr").textContent = "";
+    render();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearAllData() {
+    if (!confirm("Удалить все локальные результаты, черновик и историю опросника Кеттелла из этого браузера?")) return;
+    safeLSRemove(DONE_KEY);
+    safeLSRemove(SAVED_KEY);
+    clearDraft();
+    safeLSRemove(HISTORY_KEY);
+    boot();
+}
+
+function importJSON(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || !Array.isArray(parsed.results) || !parsed.results.length) {
+                alert("Файл не содержит корректный массив results.");
+                return;
+            }
+            const mapped = factors.map(f => {
+                const found = parsed.results.find(r => r.code === f.code);
+                const sten = Math.max(1, Math.min(10, Math.round(Number(found && found.sten) || 5)));
+                const score = Math.max(0, Math.min(100, Math.round(Number(found && found.percent) || sten * 10)));
+                return { code: f.code, name: f.name, short: f.short, color: f.color, desc: f.desc, high: f.high, low: f.low, raw: null, score, sten };
+            });
+            const rec = { answers: [], results: mapped, date: parsed.date || new Date().toISOString(), submitted: true };
+            markCompleted();
+            persistResults(rec);
+            showCompletedScreen(rec);
+        } catch (e) {
+            alert("Не удалось прочитать JSON-файл.");
+        }
+    };
+    reader.readAsText(file, "utf-8");
+}
+
 function downloadJSON() {
     const res = lastResults || calc();
     const avgSten = (res.reduce((s, r) => s + r.sten, 0) / res.length).toFixed(1);
     const data = {
         test: 'Личностный профиль — 185 заданий',
-        version: '5.2',
+        version: '5.3',
+        note: 'Условные линейные стэны для саморефлексии; не лицензированный 16PF и не клинический диагноз.',
+        globalFactors: calcGlobalFactors(res),
         date: new Date().toISOString(),
         averageSten: parseFloat(avgSten),
         demographics: demographics,
@@ -1258,7 +1554,40 @@ function bindEvents() {
     $('factorModal').addEventListener('click', (e) => {
         if (e.target === $('factorModal')) closeModal();
     });
-    $('downloadBtn').addEventListener('click', downloadJSON);
+    $("downloadBtn").addEventListener("click", downloadJSON);
+    $("downloadCsvBtn").addEventListener("click", downloadCSV);
+    $("printBtn").addEventListener("click", () => window.print());
+    function buildCattellExportCfg() {
+        const sc = (typeof lastScores !== "undefined" && lastScores) ? lastScores : {};
+        const metrics = Object.keys(sc).slice(0, 16).map(k => ({
+            label: "Фактор " + k,
+            value: sc[k] + " / 10 ст.",
+            pct: Math.round(Number(sc[k] || 0) * 10)
+        }));
+        return {
+            filename: "cattell-16pf-" + new Date().toISOString().slice(0, 10),
+            title: "Опросник Кеттелла (16PF)",
+            subtitle: "16 первичных и 5 вторичных факторов · локальный срез",
+            charts: [
+                { el: "#chart", caption: "Профиль 16 первичных факторов" },
+                { el: "#barChart", caption: "Распределение факторов" }
+            ],
+            metrics: metrics
+        };
+    }
+    $("downloadPngBtn").addEventListener("click", () => window.PsyExport && PsyExport.exportPng(buildCattellExportCfg()));
+    $("downloadPdfBtn").addEventListener("click", () => window.PsyExport && PsyExport.exportPdf(buildCattellExportCfg()));
+    $("retakeBtn").addEventListener("click", retakeTest);
+    $("clearAllBtn").addEventListener("click", clearAllData);
+    $("resumeDraftBtn").addEventListener("click", () => {
+        const d = loadDraft();
+        if (d) { answers = d.answers.slice(); idx = Math.min(questions.length - 1, d.idx || 0); }
+        hide("intro"); show("test"); render(); updateProgress();
+    });
+    $("discardDraftBtn").addEventListener("click", () => { clearDraft(); retakeTest(); });
+    $("openSavedBtn").addEventListener("click", () => { const s = savedResults(); if (s) showCompletedScreen(s); });
+    $("retakeFromIntroBtn").addEventListener("click", retakeTest);
+    $("importJsonInput").addEventListener("change", (e) => { importJSON(e.target.files && e.target.files[0]); e.target.value = ""; });
     document.addEventListener('keydown', handleKeydown);
 }
 
@@ -1269,5 +1598,6 @@ bindEvents();
 setupDemographics();
 boot();
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

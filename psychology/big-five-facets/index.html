@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Пятифакторный профиль (OCEAN) · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--warn:#f0c36d;--danger:#f28482;--blue:#7cc6fe;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:16.5px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,3vw,22px);font-weight:650;color:var(--ink);margin:8px 0 16px;min-height:60px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.opt small{color:var(--muted)}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:12px 0}
+.chart-box{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.chart-box svg{width:100%;height:auto;display:block;margin:auto}
+.factor-card{background:var(--control);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.spectrum{position:relative;height:10px;background:#1d3024;border-radius:99px;margin:10px 0 6px}
+.spectrum-mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#527a61}
+.spectrum-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #080b09}
+.poles{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
+.facet{background:#0d1410;border:1px solid #264331;border-radius:10px;padding:9px 11px;font-size:13px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.chart-box,.factor-card,.facet{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / BIG FIVE OCEAN LAB · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Пятифакторный профиль личности (OCEAN)</h1>
+<p>50 сбалансированных утверждений (25 прямых + 25 обратных) · 5 факторов · 10 граней · биполярная модель без «плохих» полюсов</p>
+
+<section id="intro" class="panel">
+  <h2>О пятифакторной модели</h2>
+  <p>Пятифакторная модель (Big Five / OCEAN) — одна из наиболее воспроизводимых описательных систем в современной психологии индивидуальных различий. Она описывает устойчивые тенденции в пяти независимых координатах: <strong>Открытость опыту (O)</strong>, <strong>Добросовестность (C)</strong>, <strong>Экстраверсия (E)</strong>, <strong>Доброжелательность (A)</strong> и <strong>Эмоциональная чувствительность (N)</strong>.</p>
+  <div class="notice">
+    <strong>Методический статус:</strong> это авторская русскоязычная цифровая адаптация в открытой традиции IPIP для саморефлексии, а <strong>не лицензированный NEO-PI-R</strong> и не инструмент кадрового отбора. У каждого полюса каждой шкалы есть и преимущества, и ограничения — результат не определяет ценность человека и не заменяет живого знакомства.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден черновик прохождения</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button id="startBtn" class="primary" type="button">Начать опросник (50 пунктов)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 50</span>
+    <span class="badge" id="qHint">Клавиши 1–5 · ← / →</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup" aria-label="Степень согласия"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <h2>Биполярный профиль OCEAN и 10 граней</h2>
+    <p id="qualityNote"></p>
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Биполярный спектр 5 факторов</h3>
+        <svg id="spectrumSvg" viewBox="0 0 420 270" role="img" aria-label="Биполярная диаграмма пяти факторов"></svg>
+      </div>
+      <div class="chart-box">
+        <h3>Радар 10 граней</h3>
+        <svg id="facetsSvg" viewBox="0 0 380 340" role="img" aria-label="Десятилучевой радар граней"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Подробный разбор факторов и граней</h2>
+    <div id="factorCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Саморефлексия и остаток модели</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> черта — это вероятностная тенденция, а не жёсткая программа. В разных ролях и жизненных обстоятельствах человек может проявлять противоположный полюс шкалы. Опросник не измеряет убеждения, знания, навыки и свободу выбора.
+    </div>
+    <ol class="reflect" id="reflectList"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров и сравнение</h2>
+    <div id="histList"></div>
+    <div id="cmpWrap" hidden></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Goldberg, L. R. (1992) — Big-Five factor markers; International Personality Item Pool (<a href="https://ipip.ori.org/" target="_blank" rel="noopener">IPIP</a>); McCrae, R. R., &amp; Costa, P. T. (2008) — Five-Factor Theory (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=five+factor+model+personality+reliability" target="_blank" rel="noopener">PubMed</a>).<br>
+  Ответы не передаются на сервер и обрабатываются только в браузере.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const FACTORS = [
+  { code:"O", name:"Открытость опыту", color:"#7cc6fe", low:"Практичность и опора на проверенное", high:"Исследование, идеи и новизна",
+    lowNote:"Опора на факты, конкретику и надёжные методы; меньше распыления на абстракции.",
+    highNote:"Живое любопытство, поиск нестандартных связей, интерес к идеям и новым формам опыта.",
+    facets:[ { id:"O1", name:"Интеллектуальное любопытство" }, { id:"O2", name:"Гибкость взглядов и эстетика" } ] },
+  { code:"C", name:"Добросовестность", color:"#83e9a5", low:"Спонтанность и гибкий темп", high:"Структура, план и надёжность",
+    lowNote:"Свобода импровизации, быстрая перестройка без жёстких рамок; риск хаоса при перегрузке.",
+    highNote:"Системность, последовательность и доведение дел до результата; риск перфекционизма.",
+    facets:[ { id:"C1", name:"Организованность и порядок" }, { id:"C2", name:"Настойчивость и самодисциплина" } ] },
+  { code:"E", name:"Экстраверсия", color:"#f0c36d", low:"Интроверсия и глубина уединения", high:"Социальная энергия и активность",
+    lowNote:"Восстановление в тишине, глубина в узком кругу, вдумчивость перед высказыванием.",
+    highNote:"Заряд от общения, инициативность в контактах, лёгкость включения в групповую динамику.",
+    facets:[ { id:"E1", name:"Общительность и контакт" }, { id:"E2", name:"Инициативность и энергичность" } ] },
+  { code:"A", name:"Доброжелательность", color:"#c49bff", low:"Прямолинейность и автономность", high:"Эмпатия и стремление к согласию",
+    lowNote:"Способность говорить жёсткое «нет», критический взгляд и защита границ; риск резкости.",
+    highNote:"Теплота, бережное внимание к Другому, склонность к кооперации; риск забывать о своих интересах.",
+    facets:[ { id:"A1", name:"Эмпатия и бережность" }, { id:"A2", name:"Доверие и кооперация" } ] },
+  { code:"N", name:"Эмоциональная чувствительность", color:"#f28482", low:"Спокойная устойчивость", high:"Тонкая реактивность и настороженность",
+    lowNote:"Ровный эмоциональный фон, быстрая стабилизация в кризисе; риск недооценить скрытые сигналы стресса.",
+    highNote:"Высокая чувствительность к рискам и оттенкам переживаний; требует бережного режима восстановления.",
+    facets:[ { id:"N1", name:"Тревожная настороженность" }, { id:"N2", name:"Эмоциональная реактивность" } ] }
+];
+
+// 50 items: 10 per factor (5 per facet), 25 direct (rev:false) + 25 reverse (rev:true), interleaved by factor
+const ITEMS = [
+  // Round 1 (direct)
+  { f:"O", fc:"O1", rev:false, t:"Мне нравится разбираться, как устроены сложные идеи, даже если они не нужны прямо сейчас." },
+  { f:"C", fc:"C1", rev:false, t:"Перед сложной задачей я обычно составляю план или разбиваю её на понятные шаги." },
+  { f:"E", fc:"E1", rev:false, t:"В компании новых людей я обычно довольно быстро нахожу темы для разговора." },
+  { f:"A", fc:"A1", rev:false, t:"Я стараюсь замечать, как мои слова и решения отражаются на состоянии других людей." },
+  { f:"N", fc:"N1", rev:false, t:"Перед важными событиями я часто прокручиваю в голове возможные неблагоприятные сценарии." },
+
+  // Round 2 (reverse)
+  { f:"O", fc:"O2", rev:true,  t:"Я предпочитаю привычные маршруты и проверенные способы действий вместо экспериментов." },
+  { f:"C", fc:"C2", rev:true,  t:"Мне бывает трудно удерживать регулярность, когда первый энтузиазм проходит." },
+  { f:"E", fc:"E2", rev:true,  t:"В групповых обсуждениях я чаще наблюдаю и слушаю, чем беру слово первым(ой)." },
+  { f:"A", fc:"A2", rev:true,  t:"Я склонен(на) проверять мотивы людей, прежде чем доверять их обещаниям." },
+  { f:"N", fc:"N2", rev:true,  t:"Даже при резких переменах планов я обычно сохраняю внутреннее спокойствие." },
+
+  // Round 3 (direct)
+  { f:"O", fc:"O2", rev:false, t:"Книги, музыка, архитектура или тонкие художественные образы способны сильно на меня влиять." },
+  { f:"C", fc:"C2", rev:false, t:"Если я пообещал(а) выполнить дело к сроку, то приложу усилия, чтобы сдержать слово." },
+  { f:"E", fc:"E2", rev:false, t:"Мне комфортно брать инициативу на себя, когда группа не может решить, с чего начать." },
+  { f:"A", fc:"A2", rev:false, t:"В совместной работе я обычно исхожу из того, что с людьми можно договориться по-хорошему." },
+  { f:"N", fc:"N2", rev:false, t:"Резкая критика или неожиданная неудача могут надолго выбить меня из равновесия." },
+
+  // Round 4 (reverse)
+  { f:"O", fc:"O1", rev:true,  t:"Долгие теоретические и философские споры быстро кажутся мне оторванными от жизни." },
+  { f:"C", fc:"C1", rev:true,  t:"Рабочие вещи, заметки или файлы у меня нередко лежат в творческом беспорядке." },
+  { f:"E", fc:"E1", rev:true,  t:"Продолжительное интенсивное общение заметно утомляет меня и требует тишины." },
+  { f:"A", fc:"A1", rev:true,  t:"В споре для меня важнее сказать прямую правду, чем смягчить формулировку ради чувств собеседника." },
+  { f:"N", fc:"N1", rev:true,  t:"Я редко переживаю заранее о проблемах, которые ещё не случились." },
+
+  // Round 5 (direct)
+  { f:"O", fc:"O1", rev:false, t:"Я с интересом изучаю точки зрения, которые не совпадают с моей привычной картиной мира." },
+  { f:"C", fc:"C1", rev:false, t:"Мне важно, чтобы сроки, списки и обязательства были чётко зафиксированы." },
+  { f:"E", fc:"E1", rev:false, t:"Активное общение с людьми чаще заряжает меня энергией, чем истощает." },
+  { f:"A", fc:"A1", rev:false, t:"Мне естественно поддерживать человека, который оказался в сложной или неловкой ситуации." },
+  { f:"N", fc:"N1", rev:false, t:"Иногда тревожные мысли возвращаются снова и снова, даже когда я пытаюсь отвлечься." },
+
+  // Round 6 (reverse)
+  { f:"O", fc:"O2", rev:true,  t:"Непривычное искусство или экспериментальные форматы редко вызывают у меня живой отклик." },
+  { f:"C", fc:"C2", rev:true,  t:"Если задача становится скучной, я нередко откладываю её до последнего момента." },
+  { f:"E", fc:"E2", rev:true,  t:"Я предпочитаю спокойный, размеренный ритм без постоянного стремления быть в центре внимания." },
+  { f:"A", fc:"A2", rev:true,  t:"В конкурентных ситуациях я в первую очередь защищаю свой интерес, не рассчитывая на взаимность." },
+  { f:"N", fc:"N2", rev:true,  t:"Моё настроение остаётся достаточно ровным даже в напряжённые недели." },
+
+  // Round 7 (direct)
+  { f:"O", fc:"O2", rev:false, t:"Я легко допускаю, что одну и ту же задачу можно решить несколькими нестандартными способами." },
+  { f:"C", fc:"C2", rev:false, t:"Я способен(на) доводить трудоёмкие проекты до конца, даже если результат виден не сразу." },
+  { f:"E", fc:"E2", rev:false, t:"Окружающие нередко замечают во мне живой темп, выразительность и энергичность." },
+  { f:"A", fc:"A2", rev:false, t:"Мне легче искать взаимовыгодное согласие, чем вступать в жёсткое противостояние." },
+  { f:"N", fc:"N2", rev:false, t:"В условиях неопределённости я быстро ощущаю внутреннее напряжение." },
+
+  // Round 8 (reverse)
+  { f:"O", fc:"O1", rev:true,  t:"Мне гораздо комфортнее с конкретной инструкцией, чем с открытым вопросом без готового ответа." },
+  { f:"C", fc:"C1", rev:true,  t:"Я часто действую по ситуации, вместо того чтобы заранее выстраивать расписание." },
+  { f:"E", fc:"E1", rev:true,  t:"Свободный вечер я скорее проведу наедине с собой или одним близким человеком, чем на шумной встрече." },
+  { f:"A", fc:"A1", rev:true,  t:"Мне проще оценивать ситуации отстранённо и логически, не вовлекаясь в чужие переживания." },
+  { f:"N", fc:"N1", rev:true,  t:"Я обычно уверен(а), что справлюсь с неожиданными трудностями по мере их появления." },
+
+  // Round 9 (direct)
+  { f:"O", fc:"O1", rev:false, t:"У меня часто возникают вопросы «а что, если попробовать иначе?» и собственные гипотезы." },
+  { f:"C", fc:"C1", rev:false, t:"Я стараюсь проверять детали и качество своей работы перед тем, как считать её завершённой." },
+  { f:"E", fc:"E1", rev:false, t:"Мне легко знакомиться и завязывать непринуждённый разговор в новой среде." },
+  { f:"A", fc:"A1", rev:false, t:"В разговоре я стремлюсь уважать достоинство собеседника, даже если не согласен(на) с ним." },
+  { f:"N", fc:"N1", rev:false, t:"Я замечаю за собой склонность сомневаться, не упустил(а) ли я какую-то важную угрозу или ошибку." },
+
+  // Round 10 (reverse)
+  { f:"O", fc:"O2", rev:true,  t:"Когда правила и традиции уже работают, я не вижу смысла часто их пересматривать." },
+  { f:"C", fc:"C2", rev:true,  t:"Я могу легко переключиться на новое интересное занятие, оставив прежнее незаконченным." },
+  { f:"E", fc:"E2", rev:true,  t:"Мне некомфортно, когда от меня ждут громкого лидерства или постоянной внешней активности." },
+  { f:"A", fc:"A2", rev:true,  t:"Я спокойно вступаю в острый спор, если считаю позицию другой стороны ошибочной." },
+  { f:"N", fc:"N2", rev:true,  t:"После неприятного разговора я обычно довольно быстро восстанавливаю спокойствие." }
+];
+
+const CHOICES = [
+  { v:1, label:"Совсем не про меня", hint:"1" },
+  { v:2, label:"Скорее нет", hint:"2" },
+  { v:3, label:"Зависит от контекста / средне", hint:"3" },
+  { v:4, label:"Скорее да", hint:"4" },
+  { v:5, label:"Очень похоже на меня", hint:"5" }
+];
+
+const DRAFT_KEY = "psy_big5_draft_v1";
+const HIST_KEY = "psy_big5_history_v1";
+let answers = Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateBig5(ans){
+  const fSum = {}, fCnt = {}, fcSum = {}, fcCnt = {};
+  FACTORS.forEach(f => { fSum[f.code]=0; fCnt[f.code]=0; f.facets.forEach(fc=>{ fcSum[fc.id]=0; fcCnt[fc.id]=0; }); });
+  let neutral = 0, repeats = 0;
+  ITEMS.forEach((it, i) => {
+    const raw = ans[i] || 3;
+    if (raw === 3) neutral++;
+    if (i > 0 && ans[i] === ans[i-1]) repeats++;
+    const scored = it.rev ? (6 - raw) : raw;
+    fSum[it.f] += scored; fCnt[it.f]++;
+    fcSum[it.fc] += scored; fcCnt[it.fc]++;
+  });
+  const factors = {};
+  FACTORS.forEach(f => {
+    const pct = Math.round(((fSum[f.code] - fCnt[f.code]) / (fCnt[f.code] * 4)) * 100);
+    factors[f.code] = {
+      pct,
+      mean: Number((fSum[f.code] / fCnt[f.code]).toFixed(2)),
+      facets: f.facets.map(fc => ({
+        id: fc.id, name: fc.name,
+        pct: Math.round(((fcSum[fc.id] - fcCnt[fc.id]) / (fcCnt[fc.id] * 4)) * 100),
+        mean: Number((fcSum[fc.id] / fcCnt[fc.id]).toFixed(2))
+      }))
+    };
+  });
+  return { factors, neutralPct: Math.round(neutral / ITEMS.length * 100), repeats };
+}
+
+function renderQuestion(){
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qText").textContent = ITEMS[idx].t;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать профиль →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}"><span>${esc(c.label)}</span><small>${c.hint}</small></button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      answers[idx] = Number(btn.dataset.v);
+      safeSet(DRAFT_KEY, { idx, answers });
+      renderQuestion();
+      if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 110);
+    });
+  });
+}
+
+function drawSpectrum(calc){
+  const x0=118, w=200;
+  let s = `<line x1="${x0+w/2}" y1="16" x2="${x0+w/2}" y2="254" stroke="#31583e" stroke-dasharray="4 4"/>`;
+  FACTORS.forEach((f, i) => {
+    const y = 38 + i * 48;
+    const pct = calc.factors[f.code].pct;
+    const px = x0 + (pct / 100) * w;
+    s += `<text x="12" y="${y-10}" fill="${f.color}" font-size="12.5" font-weight="700">${f.code} · ${esc(f.name)}</text>`;
+    s += `<text x="408" y="${y-10}" fill="#eff8f0" font-size="12.5" font-weight="700" text-anchor="end">${pct}%</text>`;
+    s += `<rect x="${x0}" y="${y}" width="${w}" height="8" rx="4" fill="#1c2f23"/>`;
+    const leftX = Math.min(x0+w/2, px), fillW = Math.abs(px - (x0+w/2));
+    s += `<rect x="${leftX.toFixed(1)}" y="${y}" width="${fillW.toFixed(1)}" height="8" rx="4" fill="${f.color}" fill-opacity="0.65"/>`;
+    s += `<circle cx="${px.toFixed(1)}" cy="${y+4}" r="6.5" fill="${f.color}" stroke="#080b09" stroke-width="2"/>`;
+    s += `<text x="${x0-6}" y="${y+7}" fill="#a4b8a9" font-size="10" text-anchor="end">Ниже</text>`;
+    s += `<text x="${x0+w+6}" y="${y+7}" fill="#a4b8a9" font-size="10">Выше</text>`;
+  });
+  $("spectrumSvg").innerHTML = s;
+}
+
+function drawFacetsRadar(calc){
+  const list = [];
+  FACTORS.forEach(f => calc.factors[f.code].facets.forEach(fc => list.push({ ...fc, color:f.color })));
+  const cx=190, cy=170, maxR=112;
+  let s = "";
+  [25,50,75,100].forEach(p => {
+    s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*p/100).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`;
+  });
+  const pts = list.map((fc, i) => {
+    const ang = (i * 2 * Math.PI) / list.length - Math.PI / 2;
+    const x2 = cx + Math.cos(ang)*maxR, y2 = cy + Math.sin(ang)*maxR;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(131,233,165,0.2)"/>`;
+    const lx = cx + Math.cos(ang)*(maxR+24), ly = cy + Math.sin(ang)*(maxR+20);
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${fc.color}" font-size="10.5" font-weight="650" text-anchor="middle" dominant-baseline="middle">${fc.id} (${fc.pct}%)</text>`;
+    const rr = maxR * fc.pct / 100;
+    return [cx + Math.cos(ang)*rr, cy + Math.sin(ang)*rr, fc.color];
+  });
+  s += `<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.18)" stroke="#83e9a5" stroke-width="2"/>`;
+  pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${p[2]}"/>`; });
+  $("facetsSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateBig5(answers);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+  const warn = lastCalc.neutralPct > 55 ? " · Высокая доля ответов «Зависит от контекста» — профиль может отражать гибкость или осторожность оценок." : "";
+  $("qualityNote").textContent = `Заполнено 50/50 пунктов · доля нейтральных ответов: ${lastCalc.neutralPct}%${warn}`;
+
+  drawSpectrum(lastCalc);
+  drawFacetsRadar(lastCalc);
+
+  $("factorCards").innerHTML = FACTORS.map(f => {
+    const d = lastCalc.factors[f.code];
+    const poleText = d.pct < 38 ? f.lowNote : (d.pct > 62 ? f.highNote : "Сбалансированная зона: вы способны гибко обращаться к обоим полюсам в зависимости от задачи.");
+    return `<div class="factor-card">
+      <div class="row between"><strong style="color:${f.color}">${f.code} · ${esc(f.name)}</strong><strong>${d.pct}% (среднее ${d.mean}/5)</strong></div>
+      <div class="spectrum"><div class="spectrum-mid"></div><div class="spectrum-dot" style="left:${d.pct}%;background:${f.color}"></div></div>
+      <div class="poles"><span>← ${esc(f.low)}</span><span>${esc(f.high)} →</span></div>
+      <p style="font-size:13.5px;margin:10px 0 6px">${esc(poleText)}</p>
+      <div class="facets">${d.facets.map(fc => `<div class="facet"><strong>${fc.id} · ${esc(fc.name)}</strong><div style="color:${f.color};font-weight:700;margin-top:3px">${fc.pct}% (${fc.mean}/5)</div></div>`).join("")}</div>
+    </div>`;
+  }).join("");
+
+  const mostPolar = FACTORS.slice().sort((a,b)=>Math.abs(lastCalc.factors[b.code].pct-50)-Math.abs(lastCalc.factors[a.code].pct-50)).slice(0,2);
+  $("reflectList").innerHTML = [
+    `Наиболее выраженный полюс сейчас — «${mostPolar[0].name}» (${lastCalc.factors[mostPolar[0].code].pct}%). В каких ситуациях эта тенденция является вашим ресурсом, а где требует осознанного баланса?`,
+    `Посмотрите на разрыв между двумя гранями внутри одного фактора (если он заметен): в каких ролях проявляется первая грань, а в каких — вторая?`,
+    "Есть ли шкала, по которой вы на работе ведёте себя заметно иначе, чем дома или среди близких друзей?",
+    "Какую одну особенность своего профиля вы хотите использовать бережнее — без попытки «переделать» себя?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), factors:lastCalc.factors, answers:answers.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  $("cmpWrap").hidden = true;
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · O:${h.factors.O.pct}% C:${h.factors.C.pct}% E:${h.factors.E.pct}% A:${h.factors.A.pct}% N:${h.factors.N.pct}%</div>
+      ${i>0 ? `<button type="button" data-cmp="${i}" style="padding:6px 10px;font-size:12px;min-height:34px">Сравнить</button>` : `<span class="badge">текущий</span>`}
+    </div>
+  `).join("");
+  $("histList").querySelectorAll("[data-cmp]").forEach(b => {
+    b.addEventListener("click", () => {
+      const old = hist[Number(b.dataset.cmp)];
+      if (!old || !lastCalc) return;
+      const rows = FACTORS.map(f => {
+        const a = old.factors[f.code].pct, cur = lastCalc.factors[f.code].pct, d = cur - a;
+        return `<tr><td>${f.code} · ${esc(f.name)}</td><td>${a}%</td><td>${cur}%</td><td>${(d>0?"+":"")+d} п.п.</td></tr>`;
+      }).join("");
+      $("cmpWrap").innerHTML = `<h3 style="margin-top:10px">Сравнение с ${esc(new Date(old.date).toLocaleString("ru-RU"))}</h3><table><thead><tr><th>Фактор</th><th>Было</th><th>Сейчас</th><th>Δ</th></tr></thead><tbody>${rows}</tbody></table>`;
+      $("cmpWrap").hidden = false;
+    });
+  });
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d&&Array.isArray(d.answers)){ answers=d.answers; idx=Math.min(ITEMS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]&&Array.isArray(h[0].answers)){ answers=h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===null) return; if(idx<ITEMS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("result").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "big-five-ocean-" + new Date().toISOString().slice(0,10),
+    title: "Пятифакторный профиль личности (OCEAN)",
+    subtitle: "50 утверждений (25 прямых + 25 обратных) · 5 факторов и 10 граней",
+    charts: [
+      { el: "#spectrumSvg", caption: "Биполярный спектр пяти факторов" },
+      { el: "#facetsSvg", caption: "Десятилучевой радар граней" }
+    ],
+    metrics: lastCalc ? FACTORS.map(f => ({
+      label: f.code + " · " + f.name,
+      value: lastCalc.factors[f.code].pct + "% (" + lastCalc.factors[f.code].mean + "/5)",
+      pct: lastCalc.factors[f.code].pct
+    })) : [],
+    notes: lastCalc ? ["Доля нейтральных ответов: " + (lastCalc.neutralPct ?? 0) + "%. Оба полюса каждого фактора имеют адаптивные сильные стороны и контекстные издержки."] : []
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить локальные данные OCEAN?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("big-five-ocean.json", JSON.stringify({ tool:"Пятифакторный профиль OCEAN · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Код","Фактор / Грань","Процент","Среднее (1-5)"]];
+  FACTORS.forEach(f => {
+    const d = lastCalc.factors[f.code];
+    rows.push([f.code, f.name, d.pct, d.mean]);
+    d.facets.forEach(fc => rows.push([fc.id, "  " + fc.name, fc.pct, fc.mean]));
+  });
+  dl("big-five-ocean.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["ПЯТИФАКТОРНЫЙ ПРОФИЛЬ OCEAN (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),""];
+  FACTORS.forEach(f => {
+    const d = lastCalc.factors[f.code];
+    lines.push(`${f.code} · ${f.name}: ${d.pct}% (${d.mean}/5)`);
+    d.facets.forEach(fc => lines.push(`   - ${fc.id} ${fc.name}: ${fc.pct}%`));
+  });
+  lines.push("","Ограничение: цифровая адаптация для саморефлексии, не NEO-PI-R и не диагноз.");
+  dl("big-five-ocean.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx]=Number(e.key); safeSet(DRAFT_KEY,{idx,answers}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.answers.filter(x=>x!==null).length} из ${ITEMS.length} пунктов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

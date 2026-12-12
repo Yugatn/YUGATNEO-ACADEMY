@@ -1,0 +1,497 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const ROOT = path.resolve(__dirname, "..");
+
+function read(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), "utf8");
+}
+
+function extractInlineScript(html) {
+  const matches = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.ok(matches.length > 0, "Expected inline <script>");
+  return matches.map(m => m[1]).join("\n");
+}
+
+function loadLogicInVm(html, exportNames) {
+  const js = extractInlineScript(html);
+  // Strip trailing boot/DOM init lines only by providing minimal mock DOM
+  const noopEl = () => ({
+    hidden: false,
+    disabled: false,
+    innerHTML: "",
+    textContent: "",
+    value: "",
+    style: {},
+    dataset: {},
+    classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+    addEventListener(){},
+    setAttribute(){},
+    querySelector(){ return noopEl(); },
+    querySelectorAll(){ return []; },
+    appendChild(){}
+  });
+  const storage = new Map();
+  const sandbox = {
+    console,
+    Math,
+    Date,
+    JSON,
+    Set,
+    Array,
+    Number,
+    String,
+    Boolean,
+    Object,
+    Blob: class {},
+    URL: { createObjectURL(){ return "blob:test"; }, revokeObjectURL(){} },
+    setTimeout(){},
+    clearTimeout(){},
+    confirm(){ return false; },
+    alert(){},
+    window: { scrollTo(){}, print(){}, addEventListener(){} },
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k)
+    },
+    document: {
+      getElementById: () => noopEl(),
+      querySelector: () => noopEl(),
+      querySelectorAll: () => [],
+      createElement: () => noopEl(),
+      addEventListener(){}
+    }
+  };
+  const suffix = "\n;globalThis.__EXPORTS = { " + exportNames.join(", ") + " };";
+  vm.runInNewContext(js + suffix, sandbox, { timeout: 2000 });
+  return sandbox.__EXPORTS;
+}
+
+test("migrated YUGATNEO psychology catalog and all 15 apps exist with shared theme", () => {
+  assert.ok(fs.existsSync(path.join(ROOT, "assets/yugatneo-theme.css")), "shared theme CSS exists");
+  const migrated = [
+    "moreno-sociometry",
+    "life-quest",
+    "psychologist-lab",
+    "motivation-wheel",
+    "belov-temperament",
+    "psychogeometry",
+    "luscher-color",
+    "iq-lab",
+    "coaching",
+    "therapy-reflection",
+    "house-tree-person",
+    "imaginary-animal",
+    "person-in-rain",
+    "family-drawing",
+    "sentence-completion"
+  ];
+  const catalog = read("psychology/index.html");
+  for (const slug of migrated) {
+    const file = path.join(ROOT, "psychology", slug, "index.html");
+    assert.ok(fs.existsSync(file), `Missing migrated app: ${slug}`);
+    const html = fs.readFileSync(file, "utf8");
+    assert.match(html, /\.\.\/\.\.\/assets\/yugatneo-theme\.css/, `${slug} links local shared CSS`);
+    assert.ok(!html.includes("YUGATNEO_GAME/blob/main"), `${slug} has no stale YUGATNEO_GAME roadmap link`);
+    assert.ok(catalog.includes(`./${slug}/`), `psychology/index.html links to ${slug}`);
+  }
+  const rootIndex = read("index.html");
+  assert.ok(!rootIndex.includes("yugatn.github.io/YUGATNEO_GAME/psychology"), "root index points to local psychology/");
+  assert.ok(rootIndex.includes("./psychology/"), "root index links to ./psychology/");
+});
+
+test("upgraded existing PSY-TOOLS methodologies have valid JS, accessibility, print, nav and epistemic safeguards", () => {
+  const upgraded = [
+    "cattell/index.html",
+    "gerchikov/index.html",
+    "dellinger/index.html",
+    "color-temperament-test/index.html",
+    "candidate-wheel/index.html"
+  ];
+  for (const rel of upgraded) {
+    const html = read(rel);
+    new vm.Script(extractInlineScript(html));
+    assert.ok(!/user-scalable=no/.test(html), `${rel} does not block zoom`);
+    assert.match(html, /@media print/, `${rel} includes print styles`);
+    assert.match(html, /href="\.\.\/"/, `${rel} links back to PSY-TOOLS`);
+    assert.match(html, /href="\.\.\/psychology\/"/, `${rel} links to psychology catalog`);
+    assert.match(html, /text\/csv/, `${rel} supports CSV export`);
+  }
+
+  const cattell = read("cattell/index.html");
+  assert.ok(!cattell.includes("Тест можно пройти только один раз"), "cattell removes single-pass lockout");
+  assert.match(cattell, /calcGlobalFactors/, "cattell computes second-order global factors");
+  assert.match(cattell, /REMOTE_ENABLED/, "cattell guards placeholder GOOGLE_SCRIPT_URL");
+
+  const cand = read("candidate-wheel/index.html");
+  assert.match(cand, /Не проверялось \(Остаток\)/, "candidate-wheel supports UNKNOWN/Residual state");
+  assert.match(cand, /compareRecord/, "candidate-wheel supports visual comparison");
+});
+
+test("burnout-energy methodology: scoring, residual handling, 4 zones and zero network sends", () => {
+  const html = read("psychology/burnout-energy/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /@media print/);
+  const { ITEMS, SCALES, calculateProfile } = loadLogicInVm(html, ["ITEMS", "SCALES", "calculateProfile"]);
+  assert.equal(ITEMS.length, 24);
+  assert.equal(SCALES.length, 6);
+
+  // Steady zone: low load (0), high resources (4)
+  const steadyAns = ITEMS.map(it => (SCALES.find(s => s.id === it.scale).group === "load" ? 0 : 4));
+  const steady = calculateProfile(steadyAns);
+  assert.equal(steady.loadIndex, 0);
+  assert.equal(steady.resourceIndex, 100);
+  assert.equal(steady.zone.id, "steady");
+
+  // Overload zone: high load (4), low resources (0)
+  const overloadAns = ITEMS.map(it => (SCALES.find(s => s.id === it.scale).group === "load" ? 4 : 0));
+  const overload = calculateProfile(overloadAns);
+  assert.equal(overload.loadIndex, 100);
+  assert.equal(overload.resourceIndex, 0);
+  assert.equal(overload.zone.id, "overload");
+
+  // Residual (null) handling: excludes N/A items instead of treating as 0
+  const withNull = steadyAns.slice();
+  withNull[0] = null;
+  withNull[12] = null;
+  const res = calculateProfile(withNull);
+  assert.equal(res.unknownCount, 2);
+  assert.equal(res.byScale.exhaustion.answered, 3);
+  assert.equal(res.byScale.autonomy.answered, 3);
+  assert.equal(res.byScale.autonomy.pct, 100);
+});
+
+test("conflict-styles methodology: 30 balanced pairs across 3 contexts and scoring math", () => {
+  const html = read("psychology/conflict-styles/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  const { PAIRS, STYLE_KEYS, calculateConflict } = loadLogicInVm(html, ["PAIRS", "STYLE_KEYS", "calculateConflict"]);
+  assert.equal(PAIRS.length, 30);
+
+  const counts = {};
+  const ctxCounts = { work: {}, close: {}, stress: {} };
+  for (const p of PAIRS) {
+    counts[p.a] = (counts[p.a] || 0) + 1;
+    counts[p.b] = (counts[p.b] || 0) + 1;
+    ctxCounts[p.ctx][p.a] = (ctxCounts[p.ctx][p.a] || 0) + 1;
+    ctxCounts[p.ctx][p.b] = (ctxCounts[p.ctx][p.b] || 0) + 1;
+  }
+  for (const k of STYLE_KEYS) {
+    assert.equal(counts[k], 12, `${k} appears 12 times total`);
+    assert.equal(ctxCounts.work[k], 4, `${k} appears 4 times in work`);
+    assert.equal(ctxCounts.close[k], 4, `${k} appears 4 times in close`);
+    assert.equal(ctxCounts.stress[k], 4, `${k} appears 4 times in stress`);
+  }
+
+  // Always pick collaborating whenever available
+  const picks = PAIRS.map(p => (p.a === "collaborating" ? "a" : p.b === "collaborating" ? "b" : "a"));
+  const res = calculateConflict(picks);
+  assert.equal(res.total.collaborating, 12);
+  const sum = STYLE_KEYS.reduce((acc, k) => acc + res.total[k], 0);
+  assert.equal(sum, 30);
+});
+
+test("big-five-facets methodology: 50 balanced items (25 direct, 25 reverse) and facet math", () => {
+  const html = read("psychology/big-five-facets/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  const { ITEMS, FACTORS, calculateBig5 } = loadLogicInVm(html, ["ITEMS", "FACTORS", "calculateBig5"]);
+  assert.equal(ITEMS.length, 50);
+  assert.equal(FACTORS.length, 5);
+  assert.equal(ITEMS.filter(i => i.rev).length, 25);
+
+  // Neutral (all 3) -> 50% on every factor and facet
+  const mid = calculateBig5(Array(50).fill(3));
+  for (const f of FACTORS) {
+    assert.equal(mid.factors[f.code].pct, 50);
+    for (const fc of mid.factors[f.code].facets) assert.equal(fc.pct, 50);
+  }
+  assert.equal(mid.neutralPct, 100);
+
+  // Max-aligned answers -> 100% on every factor
+  const maxAns = ITEMS.map(it => (it.rev ? 1 : 5));
+  const hi = calculateBig5(maxAns);
+  for (const f of FACTORS) assert.equal(hi.factors[f.code].pct, 100);
+});
+
+test("emotional-compass methodology: 20 self items + 8 cases + 36 emotion dictionary items", () => {
+  const html = read("psychology/emotional-compass/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  const { SELF_ITEMS, CASES, EMO_DICT, calculateCompass } = loadLogicInVm(html, ["SELF_ITEMS", "CASES", "EMO_DICT", "calculateCompass"]);
+  assert.equal(SELF_ITEMS.length, 20);
+  assert.equal(CASES.length, 8);
+  const dictTotal = Object.values(EMO_DICT).reduce((s, arr) => s + arr.length, 0);
+  assert.equal(dictTotal, 36);
+
+  const bestSelf = SELF_ITEMS.map(it => (it.rev ? 0 : 4));
+  const bestCases = CASES.map(() => 0);
+  const res = calculateCompass(bestSelf, bestCases);
+  for (const k of ["granularity", "attunement", "regulation", "integration"]) {
+    assert.equal(res[k].selfPct, 100);
+    assert.equal(res[k].casePct, 100);
+  }
+});
+
+test("values-compass methodology: 10 Schwartz values, ACT gaps, tensions and Residual exclusion", () => {
+  const html = read("psychology/values-compass/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  const { VALUES, computeValues } = loadLogicInVm(html, ["VALUES", "computeValues"]);
+  assert.equal(VALUES.length, 10);
+
+  const sample = VALUES.map(v => ({
+    imp: (v.id === "self_dir" || v.id === "security") ? 9 : 6,
+    act: v.id === "self_dir" ? 2 : 6,
+    unk: v.id === "power",
+    note: ""
+  }));
+  const res = computeValues(sample);
+  assert.equal(res.unkCount, 1);
+  assert.equal(res.active.length, 9);
+  assert.equal(res.topGaps[0].id, "self_dir");
+  assert.equal(res.topGaps[0].gap, 7);
+  assert.equal(res.tensions.length, 1);
+  assert.deepEqual([res.tensions[0].a.id, res.tensions[0].b.id].sort(), ["security", "self_dir"]);
+});
+
+test("upgraded standalone wheels (skills, activity-health, work-relations) include accessibility, print, CSV and Residual notice", () => {
+  const wheels = [
+    "skills/index.html",
+    "activity-health/index.html",
+    "work-relations/index.html"
+  ];
+  for (const rel of wheels) {
+    const html = read(rel);
+    new vm.Script(extractInlineScript(html));
+    assert.ok(!/user-scalable=no/.test(html), `${rel} does not block zoom`);
+    assert.match(html, /@media print/, `${rel} includes print styles`);
+    assert.match(html, /text\/csv/, `${rel} supports CSV export`);
+    assert.match(html, /Модель ≠ Реальность|Остаток/, `${rel} includes Residual epistemic notice`);
+    assert.match(html, /href="\.\.\/psychology\/"/, `${rel} links to psychology catalog`);
+  }
+});
+
+test("coping-strategies methodology: 32 items, 8 scales, scoring math and zero network sends", () => {
+  const html = read("psychology/coping-strategies/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /@media print/);
+  const { ITEMS, COP_SCALES, calculateCoping } = loadLogicInVm(html, ["ITEMS", "COP_SCALES", "calculateCoping"]);
+  assert.equal(ITEMS.length, 32);
+  assert.equal(COP_SCALES.length, 8);
+
+  const highConstructive = ITEMS.map(it => {
+    const sc = COP_SCALES.find(s => s.id === it.s);
+    return sc.group === "protect" ? 0 : 3;
+  });
+  const res = calculateCoping(highConstructive);
+  assert.equal(res.activeMean, 100);
+  assert.equal(res.protectMean, 0);
+  assert.equal(res.breadth, COP_SCALES.filter(s => s.group !== "protect").length);
+});
+
+test("cognitive-traps methodology: 24 items, 12 CBT traps, scoring math and reframing journal", () => {
+  const html = read("psychology/cognitive-traps/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /@media print/);
+  assert.match(html, /psy_cog_traps_reframes_v1/, "includes local reframing journal");
+  const { ITEMS, TRAPS, calculateTraps } = loadLogicInVm(html, ["ITEMS", "TRAPS", "calculateTraps"]);
+  assert.equal(ITEMS.length, 24);
+  assert.equal(TRAPS.length, 12);
+
+  const targetTrap = TRAPS[0].id;
+  const ans = ITEMS.map(it => (it.tr === targetTrap ? 4 : 0));
+  const res = calculateTraps(ans);
+  assert.equal(res.list[0].id, targetTrap);
+  assert.equal(res.list[0].pct, 100);
+  assert.equal(res.list[res.list.length - 1].pct, 0);
+});
+
+test("attachment-boundaries methodology: 28 items, 2D attachment quadrants and 4 boundary contours", () => {
+  const html = read("psychology/attachment-boundaries/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /@media print/);
+  const { ITEMS, BOUNDS, calculateAttachBounds } = loadLogicInVm(html, ["ITEMS", "BOUNDS", "calculateAttachBounds"]);
+  assert.equal(ITEMS.length, 28);
+  assert.equal(BOUNDS.length, 4);
+
+  // Low anxiety, low avoidance, strong boundaries
+  const secureAns = ITEMS.map(it => {
+    if (it.dim === "anxiety" || it.dim === "avoidance") return it.rev ? 5 : 1;
+    return it.rev ? 1 : 5;
+  });
+  const sec = calculateAttachBounds(secureAns);
+  assert.equal(sec.anxiety, 0);
+  assert.equal(sec.avoidance, 0);
+  assert.equal(sec.boundsMean, 100);
+  assert.equal(sec.quad.id, "secure");
+
+  // High anxiety, low avoidance -> anxious
+  const anxAns = ITEMS.map(it => {
+    if (it.dim === "anxiety") return it.rev ? 1 : 5;
+    if (it.dim === "avoidance") return it.rev ? 5 : 1;
+    return 3;
+  });
+  const anx = calculateAttachBounds(anxAns);
+  assert.equal(anx.anxiety, 100);
+  assert.equal(anx.avoidance, 0);
+  assert.equal(anx.quad.id, "anxious");
+});
+
+test("procrastination-focus methodology: 24 items, 6 mechanisms, scoring math and 5-minute timer", () => {
+  const html = read("psychology/procrastination-focus/index.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "no network requests");
+  assert.match(html, /@media print/);
+  const { ITEMS, ROOTS, calculateProcrast } = loadLogicInVm(html, ["ITEMS", "ROOTS", "calculateProcrast"]);
+  assert.equal(ITEMS.length, 24);
+  assert.equal(ROOTS.length, 6);
+
+  const focusRoot = ROOTS[2].id;
+  const ans = ITEMS.map(it => (it.r === focusRoot ? 4 : 0));
+  const res = calculateProcrast(ans);
+  assert.equal(res.list[0].id, focusRoot);
+  assert.equal(res.list[0].pct, 100);
+  assert.equal(res.by[focusRoot], 16);
+});
+
+test("all 9 new methodologies, profile-hub and qa page are wired into catalogs and README", () => {
+  const catalog = read("psychology/index.html");
+  const rootIndex = read("index.html");
+  const readme = read("README.md");
+  const newSlugs = [
+    "burnout-energy",
+    "conflict-styles",
+    "big-five-facets",
+    "emotional-compass",
+    "values-compass",
+    "coping-strategies",
+    "cognitive-traps",
+    "attachment-boundaries",
+    "procrastination-focus"
+  ];
+  for (const slug of newSlugs) {
+    assert.ok(catalog.includes(`./${slug}/`), `psychology/index.html links to ${slug}`);
+    assert.ok(rootIndex.includes(`./psychology/${slug}/`), `index.html links to ${slug}`);
+    assert.ok(readme.includes(`./psychology/${slug}/`), `README.md documents ${slug}`);
+  }
+  assert.ok(catalog.includes("./profile-hub.html"), "psychology/index.html links to profile-hub.html");
+  assert.ok(catalog.includes("./qa.html"), "psychology/index.html links to qa.html");
+  assert.ok(rootIndex.includes("./psychology/profile-hub.html"), "index.html links to profile-hub.html");
+});
+
+test("profile-hub.html: zero network calls, Residual tracking, backup export and restore round-trip", () => {
+  const html = read("psychology/profile-hub.html");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(html), "profile-hub has zero network requests");
+  assert.match(html, /@media print/);
+  const { REGISTRY, inspectRegistry, buildBackupPayload, applyBackupPayload } = loadLogicInVm(html, [
+    "REGISTRY",
+    "inspectRegistry",
+    "buildBackupPayload",
+    "applyBackupPayload"
+  ]);
+  assert.ok(REGISTRY.length >= 18, "tracks at least 18 methodologies");
+
+  const empty = inspectRegistry();
+  assert.equal(empty.dataCount, 0);
+  assert.equal(empty.unkCount, REGISTRY.length);
+
+  const samplePayload = {
+    schema: "psy-tools-local-hub-v1",
+    data: {
+      psy_burnout_history_v1: JSON.stringify([{ date: "2026-12-12T00:00:00.000Z", loadIndex: 30, resourceIndex: 80, zone: "Устойчивый ресурс" }]),
+      psy_coping_draft_v1: JSON.stringify({ idx: 5, answers: [1, 2] }),
+      untrusted_unknown_key: "should-be-skipped"
+    }
+  };
+  const applied = applyBackupPayload(samplePayload);
+  assert.equal(applied.restored, 2);
+  assert.equal(applied.skipped, 1);
+
+  const after = inspectRegistry();
+  assert.equal(after.dataCount, 1);
+  assert.equal(after.draftCount, 1);
+  assert.equal(after.unkCount, REGISTRY.length - 2);
+
+  const exported = buildBackupPayload();
+  assert.equal(exported.schema, "psy-tools-local-hub-v1");
+  assert.equal(exported.keyCount, 2);
+});
+
+test("psychology/qa.html: valid JS and all listed PAGE_SPEC paths exist on disk", () => {
+  const html = read("psychology/qa.html");
+  const js = extractInlineScript(html);
+  new vm.Script(js);
+  const match = js.match(/const PAGE_SPEC = (\[[\s\S]*?\]);/);
+  assert.ok(match, "PAGE_SPEC defined in psychology/qa.html");
+  const spec = vm.runInNewContext(match[1]);
+  assert.ok(spec.length >= 34, "covers full psychology catalog and upgraded methodologies");
+  for (const entry of spec) {
+    const resolved = path.resolve(ROOT, "psychology", entry.path);
+    const targetFile = entry.path.endsWith("/") ? path.join(resolved, "index.html") : resolved;
+    assert.ok(fs.existsSync(targetFile), `QA target exists: ${entry.path} -> ${targetFile}`);
+  }
+});
+
+test("assets/psy-export.js generates spec-valid binary PDF 1.4 with exact xref offsets and zero network calls", () => {
+  const src = read("assets/psy-export.js");
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest/.test(src), "psy-export.js has zero network requests");
+  const psyExport = require(path.join(ROOT, "assets/psy-export.js"));
+  assert.equal(typeof psyExport.buildPdfFromJpeg, "function");
+  assert.equal(typeof psyExport.exportPng, "function");
+  assert.equal(typeof psyExport.exportPdf, "function");
+
+  // Minimal synthetic JPEG-like byte payload to verify PDF 1.4 framing and xref byte offsets
+  const fakeJpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0xff, 0xd9]);
+  const pdfBytes = psyExport.buildPdfFromJpeg(fakeJpeg, 1240, 1754);
+  assert.ok(pdfBytes instanceof Uint8Array);
+  const latin1 = Buffer.from(pdfBytes).toString("latin1");
+
+  assert.ok(latin1.startsWith("%PDF-1.4\n"), "starts with %PDF-1.4");
+  assert.ok(latin1.includes("/Filter /DCTDecode"), "embeds JPEG via DCTDecode");
+  assert.ok(latin1.includes("/Width 1240 /Height 1754"), "records image dimensions");
+  assert.ok(latin1.includes("/Length " + fakeJpeg.length), "records exact JPEG byte length");
+  assert.ok(latin1.trimEnd().endsWith("%%EOF"), "ends with %%EOF");
+
+  const startXrefMatch = latin1.match(/startxref\n(\d+)\n%%EOF/);
+  assert.ok(startXrefMatch, "contains startxref offset");
+  const xrefPos = Number(startXrefMatch[1]);
+  assert.equal(latin1.slice(xrefPos, xrefPos + 4), "xref", "startxref points to exact xref byte offset");
+
+  const objMatches = [...latin1.slice(xrefPos).matchAll(/^(\d{10}) 00000 n $/gm)];
+  assert.equal(objMatches.length, 5, "has 5 PDF object entries in xref");
+  objMatches.forEach((m, idx) => {
+    const off = Number(m[1]);
+    assert.equal(latin1.slice(off, off + 8), `${idx + 1} 0 obj\n`, `xref entry ${idx + 1} points exactly to object ${idx + 1}`);
+  });
+});
+
+test("all 9 new methodologies, profile-hub, 8 core methodologies, moreno and iq-lab wire psy-export.js with PNG/PDF export", () => {
+  const targets = [
+    "psychology/burnout-energy/index.html",
+    "psychology/conflict-styles/index.html",
+    "psychology/big-five-facets/index.html",
+    "psychology/emotional-compass/index.html",
+    "psychology/values-compass/index.html",
+    "psychology/coping-strategies/index.html",
+    "psychology/cognitive-traps/index.html",
+    "psychology/attachment-boundaries/index.html",
+    "psychology/procrastination-focus/index.html",
+    "psychology/profile-hub.html",
+    "psychology/moreno-sociometry/index.html",
+    "psychology/iq-lab/index.html",
+    "cattell/index.html",
+    "gerchikov/index.html",
+    "dellinger/index.html",
+    "color-temperament-test/index.html",
+    "candidate-wheel/index.html",
+    "skills/index.html",
+    "activity-health/index.html",
+    "work-relations/index.html"
+  ];
+  for (const rel of targets) {
+    const html = read(rel);
+    new vm.Script(extractInlineScript(html));
+    assert.match(html, /assets\/psy-export\.js/, `${rel} loads psy-export.js`);
+    assert.match(html, /exportPdf/, `${rel} wires PDF export`);
+  }
+});

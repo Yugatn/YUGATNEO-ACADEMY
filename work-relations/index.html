@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Колесо трудовой деятельности и профессиональных отношений</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -272,9 +272,15 @@ textarea:focus,input:focus{border-color:#6ea8fe;}
   .spoiler-toggle{font-size:11.5px;padding:5px 10px 5px 12px;}
   .spoiler.expanded .spoiler-toggle{padding:4px 9px 4px 11px;}
 }
-.wheel-wrapper{position:relative}.wheel-detail-links{position:absolute;inset:0;pointer-events:none}.wheel-detail-link{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #55e6b0;background:#102c2a;color:#8ff5cf;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:900;pointer-events:auto;z-index:3}.wheel-detail-label{position:absolute;transform:translate(-50%,0);margin-top:18px;white-space:nowrap;font-size:9px;color:#8ff5cf;background:rgba(16,44,42,.92);padding:3px 5px;border-radius:5px;pointer-events:none}</style>
+.wheel-wrapper{position:relative}.wheel-detail-links{position:absolute;inset:0;pointer-events:none}.wheel-detail-link{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;border:2px solid #55e6b0;background:#102c2a;color:#8ff5cf;text-decoration:none;display:flex;align-items:center;justify-content:center;font-weight:900;pointer-events:auto;z-index:3}.wheel-detail-label{position:absolute;transform:translate(-50%,0);margin-top:18px;white-space:nowrap;font-size:9px;color:#8ff5cf;background:rgba(16,44,42,.92);padding:3px 5px;border-radius:5px;pointer-events:none}
+.psy-topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;margin:0 auto 12px;font-size:13px}
+.psy-topnav a{color:#73e5c3;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.04)}
+.psy-topnav a:hover{border-color:#73e5c3}
+@media print{.psy-topnav{display:none!important}body{background:#fff!important;color:#111!important}.card{background:#fff!important;color:#111!important;border-color:#ccc!important;box-shadow:none!important}}
+</style>
 </head>
 <body>
+<nav class="psy-topnav" aria-label="Навигация"><a href="../">← PSY-TOOLS</a><a href="../psychology/">Каталог методик →</a></nav>
 
 <!-- MAIN -->
 <div class="container" id="mainContainer">
@@ -395,7 +401,10 @@ textarea:focus,input:focus{border-color:#6ea8fe;}
                 <button class="main-button primary" id="saveBtn">💾 Сохранить результат</button>
                 <button class="main-button success" id="shareFriendBtn">🤝 Зафиксировать с другом</button>
                 <button class="main-button" id="pngBtn">🖼 Сохранить PNG</button>
-                <button class="main-button" id="exportJsonBtn">📤 Экспорт данных</button>
+                <button class="main-button" id="exportJsonBtn">📤 Экспорт JSON</button>
+                <button class="main-button" id="exportCsvBtn">📊 Экспорт CSV</button>
+                <button class="main-button" id="pdfWheelBtn">📄 Скачать PDF</button>
+                <button class="main-button" id="printWheelBtn">🖨 Печать</button>
                 <button class="main-button" id="importJsonBtn">📥 Импорт данных</button>
                 <button class="main-button" id="restartBtn">🔄 Пройти заново</button>
             </div>
@@ -410,6 +419,7 @@ textarea:focus,input:focus{border-color:#6ea8fe;}
             <div class="interpretation">
                 <p><strong>Важно:</strong> результат отражает ваше текущее субъективное восприятие различных сфер жизни.</p>
                 <p>Это не оценка качества вашей жизни и не психологическая диагностика.</p>
+                <p><strong>Модель ≠ Реальность (Остаток):</strong> колесо показывает ваш текущий субъективный срез, но за пределами шкалы всегда остаётся контекст здоровья, обстоятельств и динамики во времени.</p>
             </div>
             <div style="text-align:center;margin-top:14px;">
                 <button class="main-button danger" id="resetBtn" style="max-width:240px;margin:0 auto;width:100%;">🗑 Очистить все данные</button>
@@ -1453,6 +1463,42 @@ $("exportJsonBtn").addEventListener("click", () => {
         showToast("Не удалось экспортировать");
     }
 });
+
+$("exportCsvBtn").addEventListener("click", () => {
+    try {
+        const rows = [["Сфера", "Оценка (0-10)", "Рефлексия / заметка"]];
+        spheres.forEach((sp, i) => {
+            const label = typeof sp === "string" ? sp : (sp.name || sp.title || ("Сфера " + (i + 1)));
+            rows.push([label, values[i] ?? "", (reflections && reflections[i]) ? reflections[i] : ""]);
+        });
+        const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, "\"\"")}"`).join(";")).join("\r\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "work-relations-wheel-" + localDateISO() + ".csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        showToast("CSV экспортирован");
+    } catch (e) { showToast("Не удалось экспортировать CSV"); }
+});
+$("printWheelBtn").addEventListener("click", () => window.print());
+$("pdfWheelBtn").addEventListener("click", () => {
+    if (!window.PsyExport) return;
+    const chartEl = document.getElementById("resultsChart") || document.getElementById("wheel");
+    const metrics = (typeof categories !== "undefined" ? categories : []).map((name, idx) => ({
+        label: name,
+        value: (values[idx] ?? 0) + " / 10",
+        pct: Math.round((values[idx] ?? 0) * 10)
+    }));
+    PsyExport.exportPdf({
+        filename: "work-relations-wheel-" + new Date().toISOString().slice(0, 10),
+        title: "Трудовая деятельность и рабочие отношения",
+        subtitle: "Текущая самооценка сфер · локальный срез",
+        charts: chartEl ? [{ el: chartEl, caption: "Диаграмма колеса" }] : [],
+        metrics: metrics
+    });
+});
+
 $("importJsonBtn").addEventListener("click", () => $("importFileInput").click());
 $("importFileInput").addEventListener("change", function() {
     const file = this.files && this.files[0];
@@ -1822,5 +1868,6 @@ function showResultsIfCompleted() {
 })();
 window.addEventListener("resize", updateBubblePosition);
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

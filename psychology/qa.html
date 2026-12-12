@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="PSY-TOOLS: живая браузерная проверка публикации всех психологических методик, локального JS и базовой доступности.">
+<title>Проверка публикации методик · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--panel2:#151f19;--line:#31583e;--text:#eef6f1;--muted:#9da9bb;--accent:#83e9a5;--bad:#f2a692}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px 14px 48px}
+main{max-width:1050px;margin:auto}
+header.kicker{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-transform:uppercase}
+nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+nav.topnav a{padding:9px 14px;border:1px solid var(--line);border-radius:11px;text-decoration:none;color:var(--text);background:var(--panel2);font-size:14px}
+nav.topnav a:hover{border-color:var(--accent)}
+nav.topnav a[aria-current=page]{background:#204b30;border-color:transparent;font-weight:700}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:12px 0 10px}
+a{color:var(--accent)}
+small,.sub{color:var(--muted)}
+button{color:#fff;background:#204b30;border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:42px}
+button.secondary{background:var(--panel2);border-color:var(--line)}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.card{border:1px solid var(--line);background:var(--panel);padding:14px 16px;border-radius:13px;margin:11px 0}
+.card.ok{border-left:4px solid var(--accent)}
+.card.bad{border-left:4px solid var(--bad)}
+.title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.title b{overflow-wrap:anywhere}
+.status{font-size:12px;font-weight:700}
+.ok .status{color:var(--accent)}
+.bad .status{color:var(--bad)}
+ul{padding-left:22px;margin:8px 0;color:#c9d8d0;font-size:13px}
+li{margin:3px 0;overflow-wrap:anywhere}
+#progress{min-height:24px;font-size:13px;color:var(--accent)}
+#summary strong{font-size:19px}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media print{body{background:#fff;color:#111}.card{background:#fff;color:#111;border-color:#999}.toolbar,nav.topnav{display:none}li,ul,small,.sub{color:#222}}
+</style>
+<link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+  <header class="kicker">PSY-TOOLS / PSYCHOLOGY QA</header>
+  <nav class="topnav" aria-label="Навигация">
+    <a href="../">← Главная PSY-TOOLS</a>
+    <a href="./">Каталог методик</a>
+    <a href="./profile-hub.html">Кабинет самонаблюдения</a>
+    <a href="./qa.html" aria-current="page">Проверка публикации (QA)</a>
+  </nav>
+
+  <h1>Проверка публикации психологических методик</h1>
+  <p class="sub">Проверяет <strong>реальный HTTP-ответ текущего сайта</strong>, наличие HTML-структуры, отсутствие блокировки масштабирования (<code>user-scalable=no</code>), доступность локальных CSS/JS-ресурсов и синтаксис встроенных скриптов по всем методикам каталога. Проверка не читает личные результаты пользователя и не отправляет данные вовне. Открывайте страницу по HTTP/HTTPS (локальный сервер или GitHub Pages), а не через <code>file://</code>.</p>
+
+  <div class="toolbar">
+    <button id="run" type="button">Запустить проверку</button>
+    <button id="export" type="button" class="secondary" disabled>Сохранить JSON-отчёт</button>
+    <button id="print" type="button" class="secondary">Печать отчёта</button>
+  </div>
+
+  <p id="progress" role="status" aria-live="polite">Проверка ещё не запускалась.</p>
+  <div class="card" id="summary" aria-live="polite"><strong>Нет результатов</strong></div>
+  <div id="out"></div>
+
+  <section class="card">
+    <h2 style="margin-top:0">Что не проверяется автоматически (Остаток проверки)</h2>
+    <p class="sub">Эта страница проверяет только доступность публикации, базовую разметку и синтаксическую корректность скриптов. Она <strong>не</strong> заменяет интерактивное тестирование сценариев пользователя, проверку экранными дикторами, визуальную вёрстку на всех мобильных браузерах, валидацию психологических шкал и независимую экспертизу (<code>SELF_TEST != INDEPENDENT_VERIFICATION</code>).</p>
+  </section>
+
+  <footer>
+    PSY-TOOLS · Статическая проверка психологического каталога · Не содержит личных данных пользователя.
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+const PAGE_SPEC = [
+  { path: "./index.html", group: "Каталог", requireTheme: true },
+  { path: "./profile-hub.html", group: "Каталог", requireTheme: true, ids: ["cardsRoot", "exportAllBtn", "importAllBtn"] },
+  { path: "./qa.html", group: "Каталог", requireTheme: true, ids: ["run", "summary", "out"] },
+
+  { path: "./burnout-energy/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./conflict-styles/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./big-five-facets/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./emotional-compass/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./values-compass/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./coping-strategies/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./cognitive-traps/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./attachment-boundaries/", group: "Новые методики", requireTheme: true, requireOffline: true },
+  { path: "./procrastination-focus/", group: "Новые методики", requireTheme: true, requireOffline: true },
+
+  { path: "./moreno-sociometry/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./life-quest/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./psychologist-lab/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./motivation-wheel/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./belov-temperament/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./psychogeometry/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./luscher-color/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./iq-lab/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./coaching/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./therapy-reflection/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./house-tree-person/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./imaginary-animal/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./person-in-rain/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./family-drawing/", group: "Перенесено из YUGATNEO", requireTheme: true },
+  { path: "./sentence-completion/", group: "Перенесено из YUGATNEO", requireTheme: true },
+
+  { path: "../cattell/", group: "Базовые PSY-TOOLS" },
+  { path: "../gerchikov/", group: "Базовые PSY-TOOLS" },
+  { path: "../dellinger/", group: "Базовые PSY-TOOLS" },
+  { path: "../color-temperament-test/", group: "Базовые PSY-TOOLS" },
+  { path: "../candidate-wheel/", group: "Базовые PSY-TOOLS" },
+  { path: "../skills/", group: "Базовые PSY-TOOLS" },
+  { path: "../activity-health/", group: "Базовые PSY-TOOLS" },
+  { path: "../work-relations/", group: "Базовые PSY-TOOLS" }
+];
+
+const assetCache = new Map();
+let lastReport = null;
+let running = false;
+
+async function getText(url) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const res = await fetch(url, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
+    return { text: await res.text(), status: res.status, url: res.url, contentType: res.headers.get("content-type") || "" };
+  } catch (err) {
+    if (err && err.name === "AbortError") throw new Error("Время ожидания ответа превысило 12 секунд");
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function checkPage(page) {
+  const url = new URL(page.path, location.href);
+  const report = { path: page.path, group: page.group, url: url.href, http: null, errors: [], warnings: [], inline: 0, assets: 0 };
+  try {
+    const response = await getText(url.href);
+    report.http = response.status;
+    const doc = new DOMParser().parseFromString(response.text, "text/html");
+    if (!/html/i.test(response.contentType)) report.warnings.push("Неожиданный Content-Type: " + response.contentType);
+    if (!doc.querySelector("html") || !doc.querySelector("body")) report.errors.push("Некорректная HTML-структура");
+    if (/user-scalable\s*=\s*no/i.test(response.text)) report.errors.push("Найдена блокировка масштабирования user-scalable=no");
+
+    if (page.requireTheme && !response.text.includes("yugatneo-theme.css")) {
+      report.warnings.push("Не подключена общая палитра yugatneo-theme.css");
+    }
+    if (page.requireOffline && /\bfetch\s*\(|XMLHttpRequest/.test(response.text)) {
+      report.errors.push("Найдено сетевое обращение в автономной методике");
+    }
+    if (Array.isArray(page.ids)) {
+      for (const id of page.ids) {
+        if (!doc.getElementById(id)) report.errors.push("Отсутствует элемент #" + id);
+      }
+    }
+
+    for (const scriptEl of doc.querySelectorAll("script:not([src])")) {
+      if (scriptEl.type && scriptEl.type !== "text/javascript" && scriptEl.type !== "module") continue;
+      if (scriptEl.type === "module") {
+        report.warnings.push("Модульный скрипт требует отдельной проверки");
+        continue;
+      }
+      const code = scriptEl.textContent || "";
+      if (!code.trim()) continue;
+      report.inline++;
+      try {
+        new Function(code);
+      } catch (err) {
+        report.errors.push("Ошибка синтаксиса встроенного JS: " + err.message);
+      }
+    }
+
+    const localLinks = [
+      ...[...doc.querySelectorAll("script[src]")].map((n) => ({ kind: "js", raw: n.getAttribute("src") })),
+      ...[...doc.querySelectorAll("link[rel='stylesheet'][href]")].map((n) => ({ kind: "css", raw: n.getAttribute("href") }))
+    ]
+      .filter((x) => x.raw)
+      .map((x) => ({ kind: x.kind, url: new URL(x.raw, response.url) }))
+      .filter((x) => x.url.origin === location.origin);
+
+    const unique = [...new Map(localLinks.map((x) => [x.url.href, x])).values()];
+    for (const asset of unique) {
+      if (!assetCache.has(asset.url.href)) {
+        assetCache.set(
+          asset.url.href,
+          getText(asset.url.href)
+            .then((r) => ({ ok: true, status: r.status, text: r.text }))
+            .catch((e) => ({ ok: false, error: e.message }))
+        );
+      }
+      const res = await assetCache.get(asset.url.href);
+      report.assets++;
+      if (!res.ok) {
+        report.errors.push(`Не загружен ресурс ${asset.url.pathname}: ${res.error}`);
+      } else if (asset.kind === "js") {
+        try { new Function(res.text); } catch (e) { report.errors.push(`Ошибка синтаксиса JS ${asset.url.pathname}: ${e.message}`); }
+      }
+    }
+  } catch (err) {
+    report.errors.push("Ошибка HTTP/сети: " + err.message);
+  }
+  return report;
+}
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+
+function render(report) {
+  const out = document.getElementById("out");
+  out.replaceChildren();
+  const totalErr = report.results.reduce((s, r) => s + r.errors.length, 0);
+  const totalWarn = report.results.reduce((s, r) => s + r.warnings.length, 0);
+  const failed = report.results.filter((r) => r.errors.length > 0).length;
+  const summary = document.getElementById("summary");
+  summary.replaceChildren();
+  summary.append(
+    el("strong", failed ? `Ошибки на ${failed} из ${report.results.length} страниц` : `Все ${report.results.length} страниц прошли статическую проверку`),
+    el("p", `Ошибок: ${totalErr} · предупреждений: ${totalWarn} · проверено локальных ресурсов: ${assetCache.size} · дата: ${new Date(report.checkedAt).toLocaleString("ru-RU")}`, "sub")
+  );
+
+  for (const r of report.results) {
+    const card = el("article", undefined, "card " + (r.errors.length ? "bad" : "ok"));
+    const title = el("div", undefined, "title");
+    const link = el("a", `${r.group} · ${r.path}`);
+    link.href = r.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    title.append(link, el("span", r.errors.length ? "ОШИБКА" : "OK", "status"));
+    card.append(title);
+    card.append(el("small", `HTTP ${r.http || "нет ответа"} · локальных ресурсов: ${r.assets} · встроенных скриптов: ${r.inline}`));
+    if (r.errors.length) {
+      const ul = el("ul");
+      for (const m of r.errors) ul.append(el("li", m));
+      card.append(ul);
+    }
+    if (r.warnings.length) {
+      const ul = el("ul");
+      for (const m of r.warnings) ul.append(el("li", "Предупреждение: " + m));
+      card.append(ul);
+    }
+    out.append(card);
+  }
+}
+
+async function run() {
+  if (running) return;
+  running = true;
+  lastReport = null;
+  assetCache.clear();
+  const runBtn = document.getElementById("run");
+  const expBtn = document.getElementById("export");
+  runBtn.disabled = true;
+  expBtn.disabled = true;
+  document.getElementById("out").replaceChildren();
+  document.getElementById("summary").textContent = "Выполняется проверка…";
+  const results = [];
+  try {
+    for (let i = 0; i < PAGE_SPEC.length; i += 5) {
+      const chunk = PAGE_SPEC.slice(i, i + 5);
+      results.push(...(await Promise.all(chunk.map(checkPage))));
+      document.getElementById("progress").textContent = `Проверено ${results.length} из ${PAGE_SPEC.length} страниц`;
+    }
+    lastReport = { schema: 1, checkedAt: new Date().toISOString(), origin: location.origin, results };
+    render(lastReport);
+    expBtn.disabled = false;
+  } finally {
+    runBtn.disabled = false;
+    running = false;
+  }
+}
+
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("print").addEventListener("click", () => window.print());
+document.getElementById("export").addEventListener("click", () => {
+  if (!lastReport) return;
+  const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `psy-tools-psychology-qa-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+run();
+</script>
+</body>
+</html>

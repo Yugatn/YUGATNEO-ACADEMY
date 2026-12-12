@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рефлексия навыков</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -200,9 +200,15 @@ footer{text-align:center;color:#656c78;font-size:12px;margin-top:20px}
 @media (max-width:1040px){.category-layout{grid-template-columns:minmax(0,1fr) 440px}.app{max-width:1040px}}
 @media (max-width:900px){.category-layout{grid-template-columns:1fr;gap:12px}.radar-column{position:static;order:-1;padding:12px}#liveSkillRadar{max-width:100%;width:100%;max-height:500px}}
 @media (max-width:560px){body{padding:14px 10px 35px}h1{font-size:24px}.logo{font-size:38px}.card{padding:14px;border-radius:17px}.category-results{grid-template-columns:1fr 1fr}.circle{width:96px;height:96px}.circle::before{width:70px;height:70px}.circle-value{font-size:19px}.overall-gauge-ring{width:165px;height:165px}.overall-gauge-inner{width:135px;height:135px}.overall-gauge-value{font-size:40px}.stats{grid-template-columns:1fr 1fr 1fr}.stat-value{font-size:20px}.decision-badge-value{font-size:28px}.decision-icon{width:56px;height:56px;font-size:38px}.segmented{max-width:100%}#liveSkillRadar{max-height:440px}.modal-sheet{border-radius:22px 22px 0 0}.modal-body{padding:14px 16px 20px}.modal-header{padding:8px 16px 12px}.radar-nav-btn{width:36px;height:36px;font-size:22px;padding-bottom:3px}.radar-dot{width:7px;height:7px}.radar-dot.active{width:20px}}
+
+.psy-topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1180px;margin:0 auto 12px;font-size:13px}
+.psy-topnav a{color:#73e5c3;text-decoration:none;padding:6px 12px;border:1px solid rgba(255,255,255,.15);border-radius:10px;background:rgba(255,255,255,.04)}
+.psy-topnav a:hover{border-color:#73e5c3}
+@media print{.psy-topnav{display:none!important}body{background:#fff!important;color:#111!important}.card{background:#fff!important;color:#111!important;border-color:#ccc!important;box-shadow:none!important}}
 </style>
 </head>
 <body>
+<nav class="psy-topnav" aria-label="Навигация"><a href="../">← PSY-TOOLS</a><a href="../psychology/">Каталог методик →</a></nav>
 
 <div id="jsErrorBanner"></div>
 
@@ -341,12 +347,18 @@ footer{text-align:center;color:#656c78;font-size:12px;margin-top:20px}
 <div class="buttons">
 <button class="btn-secondary" onclick="backToAssessment()">Изменить оценки</button>
 <button class="btn-primary" onclick="exportResults()">Экспорт JSON</button>
+<button class="btn-secondary" onclick="exportSkillsCSV()">Экспорт CSV</button>
+<button class="btn-primary" onclick="exportSkillsVisual('png')">Скачать PNG</button>
+<button class="btn-primary" onclick="exportSkillsVisual('pdf')">Скачать PDF</button>
+<button class="btn-secondary" onclick="window.print()">Печать</button>
+<label class="btn-secondary" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Импорт JSON<input type="file" accept="application/json,.json" style="display:none" onchange="importSkillsJSON(this)"></label>
 <button class="btn-danger" onclick="resetTest()">Начать заново</button>
 </div>
 </div>
 </div>
 
-<footer>Рефлексия навыков • персональная оценка компетенций</footer>
+<div class="card" style="border-left:3px solid #7c8cff;font-size:13px;line-height:1.55;color:#9299a6"><strong style="color:#f3f5f7">Модель ≠ Реальность (Остаток):</strong> самооценка навыков отражает текущее восприятие и выбранные критерии, но не исчерпывает реальные компетенции и потенциал развития. Сопоставляйте профиль с конкретными задачами и обратной связью.</div>
+<footer>Рефлексия навыков • персональная оценка компетенций • локальная обработка</footer>
 </div>
 
 <div class="modal-overlay" id="programsModal">
@@ -1540,6 +1552,41 @@ function resetTest() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+
+function exportSkillsCSV() {
+    var rows = [["Категория", "Навык", "Самооценка (0-10)", "Проверен критериями"]];
+    Object.keys(categories).forEach(function (cat) {
+        (categories[cat] || []).forEach(function (sk) {
+            var name = typeof sk === "string" ? sk : (sk.name || sk.title || "");
+            var val = R && R[cat] && R[cat][name] !== undefined ? R[cat][name] : "";
+            var vcnt = V && V[cat] && V[cat][name] ? Object.keys(V[cat][name]).filter(function(k){ return V[cat][name][k]; }).length : 0;
+            rows.push([cat, name, val, vcnt]);
+        });
+    });
+    var csv = "\uFEFF" + rows.map(function (r) { return r.map(function (v) { return "\"" + String(v).replace(/"/g, "\"\"") + "\""; }).join(";"); }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "karta-navykov.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+function importSkillsJSON(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+        try {
+            var parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || typeof parsed.results !== "object") { safeAlert("Файл не содержит поле results."); return; }
+            R = parsed.results;
+            if (parsed.verifications && typeof parsed.verifications === "object") V = parsed.verifications;
+            if (parsed.reflections && typeof parsed.reflections === "object") RF = parsed.reflections;
+            if (Array.isArray(parsed.completed)) { C = {}; parsed.completed.forEach(function(k){ C[k] = true; }); }
+            save();
+            if (typeof showResults === "function") showResults();
+        } catch (e) { safeAlert("Не удалось прочитать JSON-файл."); }
+    };
+    reader.readAsText(file, "utf-8");
+    input.value = "";
+}
+
 function exportResults() {
     var data = {
         title: "Рефлексия навыков",
@@ -1710,6 +1757,21 @@ window.addEventListener("resize", function () {
 });
 
 init();
+
+function exportSkillsVisual(fmt) {
+    if (!window.PsyExport) return;
+    var chartEl = document.getElementById("skillsRadar") || document.getElementById("skillRadar") || document.getElementById("liveSkillRadar");
+    var cfg = {
+        filename: "soft-skills-profile-" + new Date().toISOString().slice(0, 10),
+        title: "Рефлексия гибких навыков",
+        subtitle: "Многомерный профиль компетенций · PSY-TOOLS",
+        charts: chartEl ? [{ el: chartEl, caption: "Радар гибких навыков" }] : [],
+        metrics: []
+    };
+    if (fmt === "pdf") PsyExport.exportPdf(cfg);
+    else PsyExport.exportPng(cfg);
+}
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

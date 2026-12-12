@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Психологические методики · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--line:#31583e;--muted:#9da9bb;--accent:#83e9a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#ffffff;font:16px/1.5 system-ui,sans-serif;padding:24px 14px 48px}
+main{max-width:980px;margin:auto}
+header{font-size:11px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;letter-spacing:-1.2px;margin:16px 0 10px}
+h2{font-size:clamp(20px,3.5vw,26px);margin:30px 0 8px}
+p{color:var(--muted);max-width:780px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+nav a{padding:10px 15px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:#fff;background:#151e18}
+nav a:hover{border-color:#46815a}
+nav a[aria-current=page]{background:#204b30;color:#fff;font-weight:700;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:15px;padding:17px;background:var(--panel);text-decoration:none;color:inherit}
+.item:hover{border-color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:#151e18;color:var(--accent);font-size:24px;flex-shrink:0}
+.item strong{display:block;font-size:16.5px;line-height:1.3}
+.item small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+.tag-new{display:inline-block;margin-left:6px;font-size:10.5px;padding:2px 6px;border-radius:999px;background:#204b30;color:#83e9a5;vertical-align:middle;font-weight:700}
+.wheel-nav{border-color:#83e9a5!important;color:#cfe1ff!important}
+.wheel-entry{display:flex;align-items:center;gap:15px;padding:18px;margin:18px 0 20px;border:1px solid #46815a;border-radius:16px;background:#101713;text-decoration:none;color:#fff;transition:border-color .15s}
+.wheel-entry:hover{border-color:#83e9a5}
+.wheel-icon{display:grid;place-items:center;color:#83e9a5;flex:0 0 54px}
+.wheel-copy{flex:1;min-width:0}
+.wheel-copy strong{display:block;font-size:21px}
+.wheel-copy small{display:block;color:#9da9bb;font-size:13px;margin-top:4px}
+.wheel-action{display:inline-block;background:#204b30;color:white;font-weight:700;border-radius:12px;padding:10px 14px;white-space:nowrap}
+footer{margin:32px 0 12px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.6}
+footer a{color:var(--accent)}
+@media(max-width:480px){.wheel-entry{flex-wrap:wrap}.wheel-action{width:100%;text-align:center}nav a{flex:1;text-align:center;white-space:nowrap}}
+</style>
+<link rel="stylesheet" href="../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>PSY-TOOLS / PSYCHOLOGY CATALOG</header>
+<nav aria-label="Разделы">
+  <a href="../">← Главная PSY-TOOLS</a>
+  <a href="./" aria-current="page">Психологические методики</a>
+  <a href="./profile-hub.html">◐ Кабинет самонаблюдения</a>
+  <a class="wheel-nav" href="../wheel/hub.html">◉ Колёса баланса</a>
+  <a href="../research/">◈ Исследования</a>
+  <a href="./qa.html">✓ QA-проверка</a>
+</nav>
+
+<h1>Психологические методики</h1>
+<p>Единый каталог инструментов самопознания, прикладной рефлексии и когнитивных тренажёров PSY-TOOLS. Все расчёты выполняются локально в браузере; результат — контекстная модель, а не диагноз и не исчерпывающее описание личности.</p>
+
+<a class="wheel-entry" href="../wheel/hub.html" aria-label="Открыть каталог колёс баланса">
+  <span class="wheel-icon" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="13"/><circle cx="24" cy="24" r="6"/><path d="M24 4V44M4 24H44M10 10L38 38M10 38L38 10"/><path d="M24 8L34 14L39 24L30 30L24 41L14 34L10 24L16 16Z" fill="#6ea8fe40" stroke-width="2"/></svg></span>
+  <span class="wheel-copy"><strong>Колёса баланса</strong><small>Все сферы жизни, тематические колёса, конструктор и личный кабинет.</small></span>
+  <span class="wheel-action">Открыть →</span>
+</a>
+
+<h2>Новые актуальные методики (9 инструментов)</h2>
+<p>Современные многомерные инструменты самоисследования: баланс выгорания и ресурсов, стратегии в конфликте, Big Five (OCEAN), эмоциональная гранулярность, компас ценностей, копинг-стратегии, когнитивные искажения, привязанность и границы, прокрастинация и фокус.</p>
+<div class="grid">
+  <a class="item" href="./burnout-energy/"><span class="symbol" aria-hidden="true">⚡</span><span><strong>Баланс ресурсов и выгорания <span class="tag-new">NEW</span></strong><small>24 пункта · модель JD-R · 6 шкал · матрица «Нагрузка × Ресурс» · история и CSV</small></span></a>
+  <a class="item" href="./conflict-styles/"><span class="symbol" aria-hidden="true">⇄</span><span><strong>Стили поведения в конфликте <span class="tag-new">NEW</span></strong><small>30 сбалансированных дилемм · 5 стратегий · 3 контекста · двухосевая карта</small></span></a>
+  <a class="item" href="./big-five-facets/"><span class="symbol" aria-hidden="true">❖</span><span><strong>Пятифакторный профиль (OCEAN) <span class="tag-new">NEW</span></strong><small>50 утверждений · 5 факторов и 10 граней · биполярный спектр · динамика</small></span></a>
+  <a class="item" href="./emotional-compass/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Эмоциональный компас <span class="tag-new">NEW</span></strong><small>20 пунктов + 8 практических кейсов · 4 контура · словарь 36 оттенков чувств</small></span></a>
+  <a class="item" href="./values-compass/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Компас ценностей и действий <span class="tag-new">NEW</span></strong><small>10 ценностей круга Шварца · ACT-согласованность · карта разрывов и напряжений</small></span></a>
+  <a class="item" href="./coping-strategies/"><span class="symbol" aria-hidden="true">⛨</span><span><strong>Копинг-стратегии в стрессе <span class="tag-new">NEW</span></strong><small>32 пункта · 8 стратегий совладания · выбор контекста · роза копинга</small></span></a>
+  <a class="item" href="./cognitive-traps/"><span class="symbol" aria-hidden="true">⟐</span><span><strong>Когнитивные искажения и рефрейминг <span class="tag-new">NEW</span></strong><small>24 пункта · 12 искажений КПТ · интерактивный журнал «Мысль → Факты → Остаток»</small></span></a>
+  <a class="item" href="./attachment-boundaries/"><span class="symbol" aria-hidden="true">◐</span><span><strong>Привязанность и личные границы <span class="tag-new">NEW</span></strong><small>28 пунктов · 2D-карта тревоги и избегания · 4 контура границ · формулы диалога</small></span></a>
+  <a class="item" href="./procrastination-focus/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Прокрастинация и архитектура внимания <span class="tag-new">NEW</span></strong><small>24 пункта · 6 механизмов откладывания · конструктор и таймер 5-минутного старта</small></span></a>
+</div>
+
+<h2>Психологические тесты, тренажёры и рефлексия</h2>
+<p>Перенесённый раздел самопознания из YUGATNEO: социометрия, возрастная психология, тренажёр психолога, мотивация, темперамент, психогеометрия, цветовые предпочтения, коучинг и письменная рефлексия.</p>
+<div class="grid">
+  <a class="item" href="./moreno-sociometry/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Социометрия Морено</strong><small>Группы до 40 участников · социоматрица · интерактивная социограмма · показатели · CSV</small></span></a>
+  <a class="item" href="./life-quest/"><span class="symbol" aria-hidden="true">✦</span><span><strong>Тренажер Югатна — возрастная психология</strong><small>30 уровней · 6 мини-игр · личный маршрут · мышление и рефлексия</small></span></a>
+  <a class="item" href="./psychologist-lab/"><span class="symbol" aria-hidden="true">Ψ</span><span><strong>PSY LAB — тренажёр психолога</strong><small>98 заданий · 4 симуляции · когнитивные искажения · бумажный дневник · v5.0</small></span></a>
+  <a class="item" href="./motivation-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Мотивация по Герчикову (версия 30 пунктов)</strong><small>30 утверждений · пять шкал · колесо мотивации</small></span></a>
+  <a class="item" href="./belov-temperament/"><span class="symbol" aria-hidden="true">◔</span><span><strong>Формула темперамента Белова</strong><small>80 утверждений · четыре темперамента · круговая диаграмма</small></span></a>
+  <a class="item" href="./psychogeometry/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (компактная)</strong><small>Пять фигур · порядок предпочтений · диаграмма</small></span></a>
+  <a class="item" href="./luscher-color/?v=2.3&amp;mode=6"><span class="symbol" aria-hidden="true">▦</span><span><strong>Цветовой тест Люшера</strong><small>4, 6 или 8 цветов · версия 2.3 · две серии и сравнение рангов</small></span></a>
+  <a class="item" href="./iq-lab/"><span class="symbol" aria-hidden="true">▧</span><span><strong>IQ Lab — тест мышления</strong><small>48 заданий в банке · четыре режима · три уровня сложности</small></span></a>
+  <a class="item" href="./coaching/"><span class="symbol" aria-hidden="true">✎</span><span><strong>Диалог с собой 2.0 — коучинг</strong><small>16 тем · 48 ситуаций · 242 вопроса · три режима</small></span></a>
+  <a class="item" href="./therapy-reflection/?v=7.1"><span class="symbol" aria-hidden="true">✎</span><span><strong>Письменная рефлексия — психологические вопросы</strong><small>36 тем · 72 ситуации · 441 вопрос и пункт · конструктор · версия 7.1</small></span></a>
+</div>
+
+<h2>Проективные методики</h2>
+<p>Рисуночные и письменные упражнения: наблюдения, первичная интерпретация, вопросы и экспорт. Авторские адаптации, не диагностика.</p>
+<div class="grid">
+  <a class="item" href="./house-tree-person/?v=2.1"><span class="symbol" aria-hidden="true">⌂</span><span><strong>Дом, дерево, человек</strong><small>82 признака · первичная интерпретация · экспорт · версия 2.1</small></span></a>
+  <a class="item" href="./imaginary-animal/?v=1.0"><span class="symbol" aria-hidden="true">✧</span><span><strong>Несуществующее животное</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" href="./person-in-rain/?v=1.0"><span class="symbol" aria-hidden="true">☂</span><span><strong>Человек под дождём</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" href="./family-drawing/?v=1.0"><span class="symbol" aria-hidden="true">♧</span><span><strong>Рисунок семьи</strong><small>30 признаков · первичная интерпретация · экспорт</small></span></a>
+  <a class="item" href="./sentence-completion/?v=1.0"><span class="symbol" aria-hidden="true">…</span><span><strong>Незаконченные предложения</strong><small>24 признака · первичная интерпретация · экспорт</small></span></a>
+</div>
+
+<h2>Базовые усовершенствованные методики PSY-TOOLS</h2>
+<p>Расширенные самостоятельные версии с историей динамики, вторичными показателями, экспортом CSV/JSON/PDF и контролем остатка модели.</p>
+<div class="grid">
+  <a class="item" href="../cattell/"><span class="symbol" aria-hidden="true">▤</span><span><strong>Опросник Кеттелла (16PF · 185 заданий)</strong><small>16 первичных + 5 вторичных факторов · автосохранение · история и сравнение</small></span></a>
+  <a class="item" href="../gerchikov/"><span class="symbol" aria-hidden="true">◬</span><span><strong>Мотивация по Герчикову (25 пунктов)</strong><small>Индекс дифференцированности · рефлексия · история · CSV/TXT/JSON</small></span></a>
+  <a class="item" href="../dellinger/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Психогеометрия Деллингер (расширенная)</strong><small>SVG-диаграмма рангов · отмена шага · история · подробные комбинации</small></span></a>
+  <a class="item" href="../color-temperament-test/"><span class="symbol" aria-hidden="true">▧</span><span><strong>Цветовой тест + Темперамент Белова</strong><small>5 этапов · исследовательская гипотеза связи · история · CSV/TXT/PDF</small></span></a>
+  <a class="item" href="../candidate-wheel/"><span class="symbol" aria-hidden="true">◉</span><span><strong>Колесо оценки кандидата</strong><small>Многомерный профиль · статус «Остаток (не проверялось)» · сравнение</small></span></a>
+  <a class="item" href="../skills/"><span class="symbol" aria-hidden="true">◇</span><span><strong>Рефлексия гибких навыков</strong><small>Самооценка компетенций, сравнение с партнёром и экспорт</small></span></a>
+  <a class="item" href="../time-perception/"><span class="symbol" aria-hidden="true">◷</span><span><strong>Лаборатория субъективного времени</strong><small>Произведение, воспроизведение и оценка длительности · XLSX/CSV</small></span></a>
+  <a class="item" href="../trainer/"><span class="symbol" aria-hidden="true">◎</span><span><strong>Adaptive Skill Trainer</strong><small>16 жизненных ситуаций для 4 возрастных групп · коучинг и практика</small></span></a>
+</div>
+
+<footer>
+  Методики представляют собой цифровые адаптации для саморефлексии и учебных задач, не являются валидированными клиническими диагностическими тестами и не заменяют профессиональную помощь (Модель ≠ Реальность). Ответы обрабатываются локально в браузере.<br>
+  <a href="../">← Вернуться на главную страницу PSY-TOOLS</a> · <a href="./profile-hub.html">Кабинет самонаблюдения</a> · <a href="./qa.html">Проверка публикации (QA)</a>
+</footer>
+</main>
+</body>
+</html>

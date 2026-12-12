@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Баланс ресурсов и выгорания · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--warn:#f0c36d;--danger:#f28482;--blue:#7cc6fe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:920px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.warn-box{border-left:3px solid var(--warn);background:#201b10;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:#e8d9b5;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-meta{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.q-text{font-size:clamp(18px,3vw,22px);font-weight:650;color:var(--ink);margin:0 0 16px;min-height:58px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.opt small{color:var(--muted);font-weight:500}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.chart-box{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.chart-box svg{width:100%;max-width:360px;height:auto;display:block;margin:auto}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:20px;margin-top:4px;color:var(--accent)}
+.scales{display:grid;gap:10px;margin-top:12px}
+.scale-row{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.bar{height:8px;background:#1e3024;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:8px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.chart-box,.metric,.scale-row{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,.warn-box,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / BURNOUT &amp; ENERGY LAB · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Баланс ресурсов и профессионального выгорания</h1>
+<p>24 утверждения · 6 шкал (нагрузка и восстановительные опоры) · матрица «Нагрузка × Ресурс»</p>
+
+<section id="intro" class="panel">
+  <h2>Зачем нужна эта методика</h2>
+  <p>Усталость и снижение мотивации редко сводятся к «слабости характера». В современной психологии труда (модель «Требования — Ресурсы», JD-R) состояние зависит от соотношения <strong>накопленной нагрузки</strong> и <strong>доступных ресурсов восстановления</strong>.</p>
+  <div class="notice">
+    <strong>Методический статус и ограничения:</strong> это авторская цифровая адаптация для саморефлексии, а <strong>не клиническая диагностика</strong>, не официальный бланк MBI и не медицинское заключение. Модель не измеряет соматические факторы (дефицит железа, щитовидная железа, нарушения сна, депрессивные состояния). Если пункт не относится к вашей текущей ситуации, выберите «Не применимо (Остаток)».
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден незавершённый черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Начать заново</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button id="startBtn" class="primary" type="button">Начать самонаблюдение (24 пункта)</button>
+    <button id="openHistBtn" type="button" hidden>Открыть последний результат</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 24</span>
+    <span class="badge" id="qAxisLabel">Нагрузка</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="q-meta" id="qScaleName"></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup" aria-label="Частота за последние 4 недели"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+  <p style="font-size:12px;margin-top:10px">Оценивайте частоту переживаний за <strong>последние 4 недели</strong>. Доступны клавиши 1–5 (частота), 0 (не применимо), ← и →.</p>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <div class="row between">
+      <h2>Карта нагрузки и ресурсов</h2>
+      <span class="badge" id="zoneBadge">—</span>
+    </div>
+    <p id="zoneSummary"></p>
+    <div class="metrics" id="summaryMetrics"></div>
+    <div class="charts">
+      <div class="chart-box">
+        <h3>6-осевой профиль</h3>
+        <svg id="radarSvg" viewBox="0 0 360 360" role="img" aria-label="Радар нагрузки и ресурсов"></svg>
+        <p style="font-size:12px;margin:6px 0 0">Верхние 3 оси — сигналы нагрузки (ниже лучше), нижние 3 — опоры и ресурсы (выше лучше).</p>
+      </div>
+      <div class="chart-box">
+        <h3>Матрица «Нагрузка × Ресурс»</h3>
+        <svg id="matrixSvg" viewBox="0 0 360 320" role="img" aria-label="Матрица соотношения нагрузки и ресурсов"></svg>
+        <p style="font-size:12px;margin:6px 0 0">Показывает текущее соотношение без навешивания диагноза.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Детализация по 6 шкалам</h2>
+    <div class="scales" id="scaleCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Микро-шаги («Закон маленького плюса») и письменная рефлексия</h2>
+    <p>Запишите ответы на бумаге или в личном дневнике — без давления и самокритики:</p>
+    <ol class="reflect" id="reflectList"></ol>
+    <div class="warn-box">
+      <strong>Остаток модели (Модель ≠ Реальность):</strong> если вы ощущаете стойкое истощение более нескольких недель, потерю сна, безнадёжность или телесные симптомы, не ограничивайтесь саморефлексией — обратитесь к врачу или психотерапевту. Самотестирование не заменяет профессиональную помощь.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров и динамика</h2>
+    <p>Данные хранятся только локально в вашем браузере. Сравнение волн позволяет видеть эффект изменений в режиме нагрузки и отдыха.</p>
+    <div id="histList"></div>
+    <div id="cmpWrap" hidden></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Удалить локальные данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Demerouti, E., Bakker, A. B., Nachreiner, F., &amp; Schaufeli, W. B. (2001) — Job Demands–Resources model (<a href="https://pubmed.ncbi.nlm.nih.gov/11419809/" target="_blank" rel="noopener">PubMed</a>); Maslach, C., &amp; Leiter, M. P. (2016) — Understanding the burnout experience (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4911781/" target="_blank" rel="noopener">PMC</a>); ВОЗ МКБ-11 — профессиональное выгорание как феномен, связанный с трудом, а не медицинский диагноз (<a href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener">WHO</a>).<br>
+  Ответы обрабатываются локально в браузере и никуда не отправляются.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const SCALES = [
+  { id:"exhaustion", group:"load", name:"Эмоциональное истощение", short:"Истощение", color:"#f28482", desc:"Степень накопленной усталости, нехватки сил к концу дня и ощущения «выжатости»." },
+  { id:"distancing", group:"load", name:"Дистанцирование и цинизм", short:"Дистанция", color:"#f0a86d", desc:"Желание отстраниться от задач, людей и обязательств как защитная реакция на перегрузку." },
+  { id:"efficacy_drop", group:"load", name:"Сомнение в результативности", short:"Сниж. отдачи", color:"#f0c36d", desc:"Ощущение, что усилия не приносят заметного эффекта или даются слишком высокой ценой." },
+  { id:"autonomy", group:"resource", name:"Автономия и смысл", short:"Автономия", color:"#83e9a5", desc:"Понимание ценности своей работы и возможность влиять на способ решения задач." },
+  { id:"recovery", group:"resource", name:"Телесное восстановление", short:"Восстановление", color:"#64dfdf", desc:"Качество сна, пауз, переключения после работы и бережного отношения к телу." },
+  { id:"support", group:"resource", name:"Социальная и рабочая опора", short:"Опора", color:"#7cc6fe", desc:"Доступность уважительной обратной связи, помощи коллег, близких или безопасного диалога." }
+];
+
+const ITEMS = [
+  { scale:"exhaustion", text:"К концу рабочего или учебного дня я чувствую себя эмоционально опустошённым(ой)." },
+  { scale:"exhaustion", text:"Утром при мысли о предстоящих задачах ощущается тяжесть ещё до начала дел." },
+  { scale:"exhaustion", text:"Даже привычные мелкие задачи требуют заметно больше внутренних усилий, чем раньше." },
+  { scale:"exhaustion", text:"Выходных или обычного отдыха перестало хватать, чтобы восстановить ясность головы." },
+
+  { scale:"distancing", text:"Мне всё чаще хочется механически «отбыть» задачи, не вовлекаясь эмоционально." },
+  { scale:"distancing", text:"Я замечаю раздражение или внутреннюю холодность к запросам людей, с которыми работаю." },
+  { scale:"distancing", text:"Появилось скептическое отношение к смыслу проектов, которые раньше казались важными." },
+  { scale:"distancing", text:"Я избегаю лишних обсуждений и контактов, потому что они ощущаются как дополнительная трата сил." },
+
+  { scale:"efficacy_drop", text:"Мне сложно почувствовать удовлетворение, даже когда задача объективно выполнена." },
+  { scale:"efficacy_drop", text:"Чаще возникают сомнения, справляюсь ли я со своими обязанностями на достойном уровне." },
+  { scale:"efficacy_drop", text:"Концентрация и качество решений заметно проседают под давлением сроков." },
+  { scale:"efficacy_drop", text:"Кажется, что объём усилий перестал соответствовать получаемому результату." },
+
+  { scale:"autonomy", text:"Я понимаю, зачем делаю большую часть своих текущих задач и какую пользу они приносят." },
+  { scale:"autonomy", text:"У меня есть достаточное пространство влиять на порядок, темп или способы выполнения работы." },
+  { scale:"autonomy", text:"Мои ключевые ценности в целом не вступают в постоянный конфликт с тем, чем я занимаюсь." },
+  { scale:"autonomy", text:"Я могу открыто предлагать улучшения или пересматривать нереалистичные ожидания." },
+
+  { scale:"recovery", text:"В большинстве дней мне удаётся высыпаться и просыпаться без хронического недосыпа." },
+  { scale:"recovery", text:"После завершения дел я умею переключаться и не прокручивать рабочие тревоги весь вечер." },
+  { scale:"recovery", text:"В моей неделе есть регулярные паузы, движение или занятия, которые реально возвращают энергию." },
+  { scale:"recovery", text:"Я замечаю ранние телесные сигналы усталости и позволяю себе снизить темп до срыва." },
+
+  { scale:"support", text:"В моём окружении есть люди, с которыми можно честно обсудить трудности без обесценивания." },
+  { scale:"support", text:"При высокой нагрузке я могу попросить о помощи или перераспределении задач." },
+  { scale:"support", text:"Я получаю понятную и уважительную обратную связь о результатах своей работы." },
+  { scale:"support", text:"Взаимодействие в команде или ближайшем круге чаще даёт опору, чем создаёт хроническое напряжение." }
+];
+
+const CHOICES = [
+  { v:0, label:"Почти никогда", hint:"0 — редко или не было" },
+  { v:1, label:"Иногда", hint:"1 — пару раз за месяц" },
+  { v:2, label:"Умеренно часто", hint:"2 — раз в неделю" },
+  { v:3, label:"Часто", hint:"3 — несколько раз в неделю" },
+  { v:4, label:"Почти постоянно", hint:"4 — почти каждый день" },
+  { v:null, label:"Не применимо / Остаток", hint:"исключить из расчёта шкалы" }
+];
+
+const DRAFT_KEY = "psy_burnout_draft_v1";
+const HIST_KEY = "psy_burnout_history_v1";
+let answers = Array(ITEMS.length).fill(undefined);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateProfile(ans){
+  const byScale = {};
+  let unknownCount = 0;
+  SCALES.forEach(sc => {
+    const vals = [];
+    ITEMS.forEach((it, i) => {
+      if (it.scale !== sc.id) return;
+      const v = ans[i];
+      if (v === null) unknownCount++;
+      else if (typeof v === "number") vals.push(v);
+    });
+    const pct = vals.length ? Math.round((vals.reduce((a,b)=>a+b,0) / (vals.length * 4)) * 100) : null;
+    byScale[sc.id] = { pct, answered: vals.length, total: 4 };
+  });
+  const loadVals = SCALES.filter(s=>s.group==="load").map(s=>byScale[s.id].pct).filter(v=>v!==null);
+  const resVals = SCALES.filter(s=>s.group==="resource").map(s=>byScale[s.id].pct).filter(v=>v!==null);
+  const loadIndex = loadVals.length ? Math.round(loadVals.reduce((a,b)=>a+b,0)/loadVals.length) : null;
+  const resourceIndex = resVals.length ? Math.round(resVals.reduce((a,b)=>a+b,0)/resVals.length) : null;
+  let zone = { id:"unknown", title:"Недостаточно данных", text:"Слишком много пунктов отмечено как «Не применимо» — модель не может оценить соотношение." };
+  if (loadIndex !== null && resourceIndex !== null) {
+    if (loadIndex < 50 && resourceIndex >= 55) {
+      zone = { id:"steady", title:"Устойчивый ресурс", text:"Нагрузка выглядит управляемой, а восстановительные опоры поддерживают рабочее состояние. Хороший момент закреплять полезные привычки и границы." };
+    } else if (loadIndex >= 50 && resourceIndex >= 55) {
+      zone = { id:"high_pace", title:"Высокий темп с опорой", text:"Нагрузка ощутима, но смысл, автономия или поддержка пока компенсируют её. Риск — незаметно исчерпать запас восстановления при затяжном спринте." };
+    } else if (loadIndex < 50 && resourceIndex < 55) {
+      zone = { id:"low_fuel", title:"Дефицит опор и энергии", text:"Острой перегрузки может не быть, но не хватает восстановления, смысла или поддержки. Полезно мягко пересмотреть источники энергии и регулярность отдыха." };
+    } else {
+      zone = { id:"overload", title:"Зона перегрузки — приоритет восстановления", text:"Высокие сигналы истощения сочетаются с ослаблением опор. Сейчас важнее снижать второстепенную нагрузку и возвращать базовое восстановление, чем требовать от себя прежней отдачи." };
+    }
+  }
+  return { byScale, loadIndex, resourceIndex, unknownCount, zone };
+}
+
+function renderQuestion(){
+  const it = ITEMS[idx];
+  const sc = SCALES.find(s=>s.id===it.scale);
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("qAxisLabel").textContent = sc.group === "load" ? "Контур нагрузки" : "Контур ресурсов";
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qScaleName").textContent = sc.name;
+  $("qText").textContent = it.text;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === undefined;
+  $("opts").innerHTML = CHOICES.map((c, ci) => {
+    const selected = answers[idx] === c.v;
+    return `<button type="button" class="opt" data-ci="${ci}" aria-pressed="${selected}"><span>${esc(c.label)}</span><small>${esc(c.hint)}</small></button>`;
+  }).join("");
+  $("opts").querySelectorAll(".opt").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const choice = CHOICES[Number(btn.dataset.ci)];
+      answers[idx] = choice.v;
+      safeSet(DRAFT_KEY, { idx, answers });
+      renderQuestion();
+      if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 140);
+    });
+  });
+}
+
+function drawRadar(calc){
+  const cx=180, cy=180, maxR=118;
+  let s = "";
+  [25,50,75,100].forEach(p => {
+    const r = maxR * p / 100;
+    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(131,233,165,0.16)" stroke-width="1"/>`;
+  });
+  const pts = [];
+  SCALES.forEach((sc, i) => {
+    const ang = (i * 2 * Math.PI) / SCALES.length - Math.PI / 2;
+    const x2 = cx + Math.cos(ang) * maxR, y2 = cy + Math.sin(ang) * maxR;
+    const val = calc.byScale[sc.id].pct;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${val===null?"#f0c36d":"rgba(131,233,165,0.22)"}" ${val===null?'stroke-dasharray="4 4"':""}/>`;
+    const lx = cx + Math.cos(ang) * (maxR + 30), ly = cy + Math.sin(ang) * (maxR + 24);
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${sc.color}" font-size="11.5" font-weight="650" text-anchor="middle" dominant-baseline="middle">${esc(sc.short)}</text>`;
+    if (val !== null) {
+      const rr = maxR * val / 100;
+      const px = cx + Math.cos(ang) * rr, py = cy + Math.sin(ang) * rr;
+      pts.push([px, py, sc.color, val]);
+    }
+  });
+  if (pts.length >= 3) {
+    s += `<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.18)" stroke="#83e9a5" stroke-width="2.2"/>`;
+  }
+  pts.forEach(p => {
+    s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${p[2]}"/>`;
+  });
+  $("radarSvg").innerHTML = s;
+}
+
+function drawMatrix(calc){
+  const x0=46, y0=24, w=284, h=236;
+  const mx = x0 + w/2, my = y0 + h/2;
+  let s = `
+    <rect x="${x0}" y="${y0}" width="${w/2}" height="${h/2}" fill="rgba(242,132,130,0.12)"/>
+    <rect x="${mx}" y="${y0}" width="${w/2}" height="${h/2}" fill="rgba(240,195,109,0.10)"/>
+    <rect x="${x0}" y="${my}" width="${w/2}" height="${h/2}" fill="rgba(124,198,254,0.09)"/>
+    <rect x="${mx}" y="${my}" width="${w/2}" height="${h/2}" fill="rgba(131,233,165,0.13)"/>
+    <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#31583e" stroke-width="1.5"/>
+    <line x1="${mx}" y1="${y0}" x2="${mx}" y2="${y0+h}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <line x1="${x0}" y1="${my}" x2="${x0+w}" y2="${my}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <text x="${x0+8}" y="${y0+16}" fill="#f28482" font-size="11">Перегрузка</text>
+    <text x="${mx+8}" y="${y0+16}" fill="#f0c36d" font-size="11">Высокий темп</text>
+    <text x="${x0+8}" y="${y0+h-8}" fill="#7cc6fe" font-size="11">Дефицит опор</text>
+    <text x="${mx+8}" y="${y0+h-8}" fill="#83e9a5" font-size="11">Устойчивый ресурс</text>
+    <text x="${x0+w/2}" y="${y0+h+28}" fill="#a4b8a9" font-size="11.5" text-anchor="middle">Ресурсы и восстановление → (0–100%)</text>
+    <text x="16" y="${y0+h/2}" fill="#a4b8a9" font-size="11.5" text-anchor="middle" transform="rotate(-90 16 ${y0+h/2})">Нагрузка и истощение →</text>
+  `;
+  if (calc.loadIndex !== null && calc.resourceIndex !== null) {
+    const px = x0 + (calc.resourceIndex / 100) * w;
+    const py = y0 + h - (calc.loadIndex / 100) * h;
+    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10" fill="rgba(131,233,165,0.25)"/>`;
+    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#83e9a5" stroke="#080b09" stroke-width="2"/>`;
+  }
+  $("matrixSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateProfile(answers);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+  $("zoneBadge").textContent = lastCalc.zone.title;
+  $("zoneSummary").textContent = lastCalc.zone.text;
+  $("summaryMetrics").innerHTML = [
+    ["Индекс нагрузки", lastCalc.loadIndex === null ? "н/д" : lastCalc.loadIndex + "%"],
+    ["Индекс ресурсов", lastCalc.resourceIndex === null ? "н/д" : lastCalc.resourceIndex + "%"],
+    ["Запас (Ресурс − Нагрузка)", (lastCalc.loadIndex!==null && lastCalc.resourceIndex!==null) ? ((lastCalc.resourceIndex - lastCalc.loadIndex >= 0 ? "+" : "") + (lastCalc.resourceIndex - lastCalc.loadIndex) + " п.п.") : "н/д"],
+    ["Остаток (не применимо)", lastCalc.unknownCount + " из " + ITEMS.length]
+  ].map(m => `<div class="metric"><small>${m[0]}</small><strong>${m[1]}</strong></div>`).join("");
+
+  drawRadar(lastCalc);
+  drawMatrix(lastCalc);
+
+  $("scaleCards").innerHTML = SCALES.map(sc => {
+    const st = lastCalc.byScale[sc.id];
+    const label = st.pct === null ? "Остаток (не оценивалось)" : st.pct + "%";
+    return `<div class="scale-row">
+      <div class="row between"><strong>${esc(sc.name)}</strong><strong style="color:${sc.color}">${label}</strong></div>
+      <div class="bar"><i style="width:${st.pct||0}%;background:${sc.color}"></i></div>
+      <p style="font-size:13px;margin:0">${esc(sc.desc)} (учтено ${st.answered}/${st.total})</p>
+    </div>`;
+  }).join("");
+
+  const topLoad = SCALES.filter(s=>s.group==="load" && lastCalc.byScale[s.id].pct!==null).sort((a,b)=>lastCalc.byScale[b.id].pct - lastCalc.byScale[a.id].pct)[0];
+  const lowRes = SCALES.filter(s=>s.group==="resource" && lastCalc.byScale[s.id].pct!==null).sort((a,b)=>lastCalc.byScale[a.id].pct - lastCalc.byScale[b.id].pct)[0];
+  const qs = [
+    topLoad ? `Наиболее заметный сигнал нагрузки — «${topLoad.name}» (${lastCalc.byScale[topLoad.id].pct}%). Какие 1–2 конкретные задачи или договорённости сильнее всего подпитывают это напряжение сейчас?` : "Какие факторы за последний месяц сильнее всего забирали ваши силы?",
+    lowRes ? `Наиболее уязвимая опора сейчас — «${lowRes.name}» (${lastCalc.byScale[lowRes.id].pct}%). Какое минимальное действие на 10–15 минут в день («маленький плюс») способно поддержать именно эту область?` : "Какая восстановительная привычка даёт вам наибольший эффект?",
+    "Что из вашей текущей нагрузки можно временно упростить, перенести или обсудить с другим человеком, не нарушая важных обязательств?",
+    "Какие телесные или жизненные обстоятельства остались за рамками опросника (сон, здоровье, семейная нагрузка, неопределённость)?"
+  ];
+  $("reflectList").innerHTML = qs.map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    const entry = { date: new Date().toISOString(), loadIndex: lastCalc.loadIndex, resourceIndex: lastCalc.resourceIndex, byScale: lastCalc.byScale, zone: lastCalc.zone.title, answers: answers.slice() };
+    hist.unshift(entry);
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  $("cmpWrap").hidden = true;
+  if (!hist.length) { $("histList").innerHTML = "<p>Пока нет сохранённых замеров.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length - i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · Нагрузка ${h.loadIndex??"н/д"}% · Ресурс ${h.resourceIndex??"н/д"}%</div>
+      ${i > 0 ? `<button type="button" data-cmp="${i}" style="padding:6px 10px;font-size:12px;min-height:34px">Сравнить</button>` : `<span class="badge">текущий</span>`}
+    </div>
+  `).join("");
+  $("histList").querySelectorAll("[data-cmp]").forEach(b => {
+    b.addEventListener("click", () => {
+      const old = hist[Number(b.dataset.cmp)];
+      if (!old || !lastCalc) return;
+      const rows = SCALES.map(sc => {
+        const a = old.byScale?.[sc.id]?.pct, cur = lastCalc.byScale[sc.id].pct;
+        const d = (typeof a==="number" && typeof cur==="number") ? cur - a : null;
+        return `<tr><td>${esc(sc.name)}</td><td>${a??"н/д"}%</td><td>${cur??"н/д"}%</td><td>${d===null?"н/д":((d>0?"+":"")+d+" п.п.")}</td></tr>`;
+      }).join("");
+      $("cmpWrap").innerHTML = `<h3 style="margin-top:12px">Динамика относительно ${esc(new Date(old.date).toLocaleString("ru-RU"))}</h3><table><thead><tr><th>Шкала</th><th>Было</th><th>Сейчас</th><th>Δ</th></tr></thead><tbody>${rows}</tbody></table>`;
+      $("cmpWrap").hidden = false;
+    });
+  });
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if(d&&Array.isArray(d.answers)){ answers=d.answers; idx=Math.min(ITEMS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openHistBtn").onclick = () => { const h = safeGet(HIST_KEY)||[]; if(h[0]&&Array.isArray(h[0].answers)){ answers = h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===undefined) return; if(idx < ITEMS.length-1){ idx++; renderQuestion(); } else { showResult(true); } };
+$("editBtn").onclick = () => { $("result").hidden = true; $("quiz").hidden = false; idx = 0; renderQuestion(); };
+$("againBtn").onclick = () => { answers = Array(ITEMS.length).fill(undefined); idx = 0; $("result").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "burnout-energy-" + new Date().toISOString().slice(0,10),
+    title: "Баланс ресурсов и выгорания (JD-R)",
+    subtitle: lastCalc ? ("Состояние: " + lastCalc.zone.title + " · Нагрузка " + (lastCalc.loadIndex ?? "—") + "% / Ресурсы " + (lastCalc.resourceIndex ?? "—") + "%") : "",
+    charts: [
+      { el: "#radarSvg", caption: "6-осевой профиль нагрузки и ресурсов" },
+      { el: "#matrixSvg", caption: "Матрица «Нагрузка × Ресурс»" }
+    ],
+    metrics: lastCalc ? SCALES.map(sc => ({
+      label: sc.name,
+      value: lastCalc.byScale[sc.id].pct !== null ? (lastCalc.byScale[sc.id].pct + "%") : "Остаток",
+      pct: lastCalc.byScale[sc.id].pct !== null ? lastCalc.byScale[sc.id].pct : 0,
+      color: sc.group === "load" ? "#f2a692" : "#83e9a5"
+    })) : [],
+    notes: lastCalc ? [
+      "Зона профиля: " + lastCalc.zone.title + ". " + (lastCalc.zone.desc || ""),
+      "Неприменимых пунктов (Остаток / UNKNOWN): " + (lastCalc.unknownCount || 0)
+    ] : []
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить все локальные данные этой методики?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("burnout-energy.json", JSON.stringify({ tool:"Баланс ресурсов и выгорания · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, answers, disclaimer:"Саморефлексия, не клинический диагноз." }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Шкала","Контур","Процент","Учтено пунктов"]].concat(SCALES.map(sc=>[sc.name, sc.group==="load"?"Нагрузка":"Ресурс", lastCalc.byScale[sc.id].pct??"Остаток", lastCalc.byScale[sc.id].answered]));
+  dl("burnout-energy.csv", "\uFEFF" + rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["БАЛАНС РЕСУРСОВ И ВЫГОРАНИЯ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"Состояние: "+lastCalc.zone.title,`Нагрузка: ${lastCalc.loadIndex??"н/д"}% | Ресурсы: ${lastCalc.resourceIndex??"н/д"}%`,"",...SCALES.map(sc=>`- ${sc.name}: ${lastCalc.byScale[sc.id].pct??"Остаток"}%`),"","Ограничение: инструмент саморефлексии, не медицинский диагноз."];
+  dl("burnout-energy.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { const v = Number(e.key) - 1; answers[idx] = v; safeSet(DRAFT_KEY, {idx, answers}); renderQuestion(); }
+  else if (e.key === "0") { answers[idx] = null; safeSet(DRAFT_KEY, {idx, answers}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== undefined) { $("nextBtn").click(); }
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(v => v !== undefined)) {
+    const cnt = d.answers.filter(v => v !== undefined).length;
+    $("resumeText").textContent = `Заполнено ${cnt} из ${ITEMS.length} пунктов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY) || [];
+  $("openHistBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

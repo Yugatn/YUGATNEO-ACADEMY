@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Цветовой тест + формула темперамента А. Белова: исследование связи цветовых предпочтений и темперамента.">
 <meta name="theme-color" content="#0b1020">
-<title>Цветовой тест + Формула темперамента — психологическая диагностика</title>
+<title>Цветовой тест + Формула темперамента — самоисследование · PSY-TOOLS</title>
 <style>
 :root {
     --bg: #0b1020;
@@ -920,11 +920,29 @@ canvas { max-width: 100%; height: auto; display: block; }
         transition-duration: .01ms !important;
     }
 }
+
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+.topnav a{color:var(--accent);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.topnav a:hover{border-color:var(--accent)}
+.residual-box{border-left:3px solid var(--accent);background:rgba(125,211,252,.07);padding:12px 14px;border-radius:0 12px 12px 0;font-size:13px;line-height:1.55;color:var(--muted);margin:12px 0}
+.ct-hist-item{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:var(--card2);font-size:12.5px}
+.ct-extra-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  .topnav,.ct-extra-actions,#intro,#game,#contexts,#ratings,#temperament,#sendSheetsBox,.btn{display:none!important}
+  .screen,.result-card,.info-box{background:#fff!important;color:#111!important;border-color:#ccc!important;box-shadow:none!important;break-inside:avoid}
+  .residual-box,.muted,.subtitle{color:#333!important}
+}
+
 </style>
 </head>
 <body>
 
 <div class="app" id="appRoot">
+    <nav class="topnav" aria-label="Навигация">
+        <a href="../">← PSY-TOOLS</a>
+        <a href="../psychology/">Каталог методик →</a>
+    </nav>
 
     <div id="storageWarning" class="storage-warning hidden" role="alert">
         ⚠️ <strong>Локальное хранилище недоступно.</strong> Прогресс не сохраняется между сессиями — но тест работает полностью.
@@ -935,7 +953,7 @@ canvas { max-width: 100%; height: auto; display: block; }
         <div class="logo" aria-hidden="true">🎨</div>
         <h1>Цветовой тест + Формула темперамента</h1>
         <p class="subtitle">
-            Комплексная диагностика: цветовые предпочтения
+            Исследовательское упражнение: цветовые предпочтения
             и темперамент по методике А. Белова.
         </p>
         <div class="info-box">
@@ -1172,7 +1190,30 @@ canvas { max-width: 100%; height: auto; display: block; }
             <button class="btn btn-secondary" onclick="downloadJSON()" type="button">Сохранить (JSON)</button>
             <button class="btn btn-primary" onclick="restartTest()" type="button">Пройти заново</button>
         </div>
-    </section>
+    
+        <div class="result-card" style="margin-top:14px">
+            <h3>Саморефлексия и остаток модели</h3>
+            <div class="residual-box">
+                <strong>Модель ≠ Реальность:</strong> формула темперамента А. Белова основана на самооценке 80 утверждений, а связь цветовых предпочтений с темпераментом рассматривается как <em>исследовательская гипотеза</em>. Освещение, калибровка экрана, усталость и контекст дня влияют на выбор цвета. Результат не является клиническим диагнозом.
+            </div>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6">
+                <li>В каких ситуациях вы замечаете у себя проявления не только ведущего, но и второго по доле темперамента?</li>
+                <li>Совпадает ли ваше ощущение от выбранных сегодня цветов с вашим реальным эмоциональным фоном за последнюю неделю?</li>
+            </ul>
+        </div>
+        <div class="result-card" style="margin-top:14px">
+            <h3>История замеров в этом браузере</h3>
+            <div id="ctHistoryList" style="font-size:13px;color:var(--muted)"></div>
+            <div class="ct-extra-actions">
+                <button type="button" class="btn btn-secondary" id="ctExportCsvBtn">Экспорт CSV</button>
+                <button type="button" class="btn btn-secondary" id="ctExportTxtBtn">Экспорт TXT</button>
+                <button type="button" class="btn btn-primary" id="ctExportPngBtn">Скачать PNG</button>
+                <button type="button" class="btn btn-primary" id="ctExportPdfBtn">Скачать PDF</button>
+                <button type="button" class="btn btn-secondary" id="ctPrintBtn">Печать</button>
+                <button type="button" class="btn btn-secondary" id="ctClearHistBtn">Очистить историю</button>
+            </div>
+        </div>
+</section>
 
 </div>
 
@@ -2122,6 +2163,8 @@ function finishTest() {
     renderInterpretation();
     renderColorTemperamentProfile();
     setupSendToSheets();
+            saveCtHistory();
+            renderCtHistory();
     haptic("success");
 }
 
@@ -2952,6 +2995,8 @@ function tryRestoreSession() {
             renderInterpretation();
             renderColorTemperamentProfile();
             setupSendToSheets();
+            saveCtHistory();
+            renderCtHistory();
             return true;
         }
 
@@ -2985,6 +3030,71 @@ function tryRestoreSession() {
 /* ============================================================
    ПРИВЯЗКА СОБЫТИЙ
 ============================================================ */
+
+const CT_HIST_KEY = "color_temp_history_v1";
+function saveCtHistory() {
+    if (!state.temperamentResult) return;
+    try {
+        const arr = JSON.parse(localStorage.getItem(CT_HIST_KEY) || "[]");
+        const list = Array.isArray(arr) ? arr : [];
+        const formula = state.temperamentResult.formula || "";
+        const topColor = state.stage1Choice || "";
+        const sig = formula + "|" + topColor;
+        if (!list.length || list[0].sig !== sig) {
+            list.unshift({ date: new Date().toISOString(), formula, topColor, percents: state.temperamentResult.percents || {}, sig });
+            localStorage.setItem(CT_HIST_KEY, JSON.stringify(list.slice(0, 15)));
+        }
+    } catch (e) {}
+}
+function renderCtHistory() {
+    const el = document.getElementById("ctHistoryList");
+    if (!el) return;
+    let list = [];
+    try { list = JSON.parse(localStorage.getItem(CT_HIST_KEY) || "[]"); } catch (e) {}
+    if (!Array.isArray(list) || !list.length) {
+        el.textContent = "Пока сохранён только текущий результат.";
+        return;
+    }
+    el.innerHTML = list.map((item, i) => {
+        const c = getColor(item.topColor);
+        return `<div class="ct-hist-item"><div><strong>#${list.length - i}</strong> · ${new Date(item.date).toLocaleString("ru-RU")}</div><div>${item.formula || "—"} · Цвет №1: ${c ? c.name : (item.topColor || "—")}</div></div>`;
+    }).join("");
+}
+function exportCtCSV() {
+    if (!state.temperamentResult) return;
+    const p = state.temperamentResult.percents || {};
+    const rows = [
+        ["Показатель", "Значение"],
+        ["Дата", new Date().toISOString()],
+        ["Формула темперамента", state.temperamentResult.formula || ""],
+        ["Холерик (%)", p.choleric ?? ""],
+        ["Сангвиник (%)", p.sanguine ?? ""],
+        ["Флегматик (%)", p.phlegmatic ?? ""],
+        ["Меланхолик (%)", p.melancholic ?? ""],
+        ["Порядок 6 цветов", (state.stage1Order || []).join(" > ")],
+        ["Порядок 4 основных", (state.stage2Order || []).join(" > ")]
+    ];
+    const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, "\"\"")}"`).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "color-temperament.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportCtTXT() {
+    if (!state.temperamentResult) return;
+    const p = state.temperamentResult.percents || {};
+    const lines = [
+        "ЦВЕТОВОЙ ТЕСТ + ФОРМУЛА ТЕМПЕРАМЕНТА (PSY-TOOLS)",
+        "Дата: " + new Date().toLocaleString("ru-RU"),
+        "Формула: " + (state.temperamentResult.formula || "—"),
+        `Холерик: ${p.choleric ?? 0}% | Сангвиник: ${p.sanguine ?? 0}% | Флегматик: ${p.phlegmatic ?? 0}% | Меланхолик: ${p.melancholic ?? 0}%`,
+        "Порядок 6 цветов: " + (state.stage1Order || []).map(id => (getColor(id) || { name: id }).name).join(" → "),
+        "Порядок 4 основных: " + (state.stage2Order || []).map(id => (getColor(id) || { name: id }).name).join(" → "),
+        "",
+        "Ограничение: исследовательское самонаблюдение, не клиническая диагностика."
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "color-temperament.txt"; a.click(); URL.revokeObjectURL(a.href);
+}
+
 function bindEvents() {
     const bind = (id, fn) => {
         const el = document.getElementById(id);
@@ -3002,6 +3112,24 @@ function bindEvents() {
 
     bind("traitYesBtn", () => answerTrait(true));
     bind("traitNoBtn", () => answerTrait(false));
+    bind("ctExportCsvBtn", exportCtCSV);
+    bind("ctExportTxtBtn", exportCtTXT);
+    bind("ctPrintBtn", () => window.print());
+    function buildCtExportCfg() {
+        return {
+            filename: "color-temperament-" + new Date().toISOString().slice(0, 10),
+            title: "Цветовые предпочтения и темперамент Белова",
+            subtitle: "Исследовательский срез · неклиническая саморефлексия",
+            charts: [
+                { el: "#temperamentChart", caption: "Распределение типов темперамента" },
+                { el: "#pieChart", caption: "Распределение цветовых оценок" }
+            ],
+            metrics: []
+        };
+    }
+    bind("ctExportPngBtn", () => window.PsyExport && PsyExport.exportPng(buildCtExportCfg()));
+    bind("ctExportPdfBtn", () => window.PsyExport && PsyExport.exportPdf(buildCtExportCfg()));
+    bind("ctClearHistBtn", () => { if (confirm("Очистить историю замеров?")) { safeRemove(CT_HIST_KEY); renderCtHistory(); } });
 }
 
 /* ============================================================
@@ -3035,5 +3163,6 @@ if (typeof module !== "undefined" && module.exports) {
     module.exports = { computeTemperament, computeResearchIndicators };
 }
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

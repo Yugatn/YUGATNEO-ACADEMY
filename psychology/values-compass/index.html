@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Компас ценностей и действий · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--rose:#f28482;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:960px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:16.5px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+.val-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin-top:12px}
+.val-card{background:#0c130f;border:1px solid var(--line);border-radius:14px;padding:14px;transition:opacity .15s}
+.val-card.unk{opacity:.68;border-style:dashed}
+.slider-row{margin-top:10px}
+.slider-row label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink);margin-bottom:4px}
+.slider-row input[type=range]{width:100%}
+.val-note{width:100%;margin-top:8px;background:var(--control);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:7px 9px;font:13px/1.4 inherit}
+.unk-lbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;margin-top:8px}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.svg-wrap svg{width:100%;max-width:460px;height:auto;display:block;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:19px;margin-top:4px;color:var(--accent)}
+.gap-card{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print{display:none!important}
+  .panel,.val-card,.svg-wrap,.metric,.gap-card{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / VALUES COMPASS · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Компас ценностей и согласованности действий</h1>
+<p>10 базовых ценностей по круговой модели Ш. Шварца × ACT-оценка «Значимость и реальные действия»</p>
+
+<section class="panel">
+  <h2>Как работать с компасом</h2>
+  <p>Ценности — это не «идеальные цели», а направления жизни. Для каждой из 10 областей оцените отдельно <strong>Значимость (0–10)</strong> — насколько это важно для вас сейчас — и <strong>Воплощение в действиях (0–10)</strong> — насколько ваши реальные поступки за последний месяц совпадали с этим ориентиром.</p>
+  <div class="notice">
+    <strong>Методический статус и «Остаток»:</strong> авторская цифровая адаптация круговой теории базовых ценностей Ш. Шварца и практики ACT для саморефлексии, <strong>не стандартизированный опросник PVQ/SVS</strong> и не оценка моральных качеств. Если какую-то область сейчас трудно оценить — отметьте «Остаток (не оцениваю)».
+  </div>
+  <div class="val-grid" id="valInputs"></div>
+  <div class="row no-print" style="margin-top:16px">
+    <button id="saveWaveBtn" class="primary" type="button">Сохранить замер в историю</button>
+    <button id="expJsonBtn" type="button">Экспорт JSON</button>
+    <button id="expCsvBtn" type="button">Экспорт CSV</button>
+    <button id="expTxtBtn" type="button">Экспорт TXT</button>
+    <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+    <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+    <button id="printBtn" type="button">Печать</button>
+    <button id="resetBtn" class="danger" type="button">Сбросить форму</button>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Круг Шварца: значимость vs реальные действия</h2>
+  <div class="metrics" id="metaMetrics"></div>
+  <div class="svg-wrap">
+    <svg id="circleSvg" viewBox="0 0 460 440" role="img" aria-label="Круговая диаграмма десяти ценностей: значимость и воплощение"></svg>
+    <div class="legend">
+      <span><i class="dot" style="background:#83e9a5"></i>Значимость (ориентир)</span>
+      <span><i class="dot" style="background:#7cc6fe"></i>Реальные действия (за месяц)</span>
+      <span><i class="dot" style="background:#f0c36d"></i>Остаток (не оценивалось)</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Зоны рассогласования и естественные ценностные напряжения</h2>
+  <p>Наибольший разрыв между высокой значимостью и действиями показывает, где маленький регулярный шаг принесёт максимум внутреннего облегчения. Противоположные по кругу ценности не «ошибка» — это живой баланс, требующий осознанного выбора контекста.</p>
+  <div id="gapsBox"></div>
+  <div id="tensionsBox" style="margin-top:12px"></div>
+</section>
+
+<section class="panel">
+  <h2>Вопросы для письменной рефлексии и остаток модели</h2>
+  <div class="notice">
+    <strong>Модель ≠ Реальность (Остаток):</strong> низкое воплощение ценности за последний месяц не означает безволия — причиной могут быть внешние ограничения, забота о здоровье, финансовый этап или сознательный временный приоритет другой сферы.
+  </div>
+  <ol class="reflect" id="reflectList"></ol>
+</section>
+
+<section class="panel">
+  <h2>История замеров</h2>
+  <div id="histList"></div>
+  <div class="row no-print" style="margin-top:10px">
+    <button id="clearHistBtn" class="danger" type="button">Очистить историю</button>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Schwartz, S. H. (2012) — An Overview of the Schwartz Theory of Basic Values (<a href="https://scholarworks.gvsu.edu/orpc/vol2/iss1/11/" target="_blank" rel="noopener">ORPC</a>); Hayes, S. C., Strosahl, K. D., &amp; Wilson, K. G. (2012) — Acceptance and Commitment Therapy (ACT) valued-living framework (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=acceptance+and+commitment+therapy+values+congruence" target="_blank" rel="noopener">PubMed</a>).<br>
+  Все данные остаются в вашем браузере.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const VALUES = [
+  { id:"self_dir",   quad:"open",     opp:"security",    name:"Самостоятельность",     short:"Самост.",     desc:"Свобода мысли, выбора, творчества и независимых решений." },
+  { id:"stimulation",quad:"open",     opp:"tradition",   name:"Новизна и исследование",short:"Новизна",     desc:"Любознательность, разнообразие опыта, смелые задачи и перемены." },
+  { id:"hedonism",   quad:"open",     opp:"conformity",  name:"Радость и вкус жизни",  short:"Радость",     desc:"Удовольствие от живого момента, отдыха, телесного и эстетического комфорта." },
+  { id:"achievement",quad:"enhance",  opp:"benevolence", name:"Мастерство и достижение",short:"Достижение", desc:"Компетентность, осязаемые результаты и признание вклада." },
+  { id:"power",      quad:"enhance",  opp:"universalism",name:"Влияние и ресурсы",     short:"Влияние",     desc:"Управление ресурсами, ответственность, авторитет и способность менять среду." },
+  { id:"security",   quad:"conserve", opp:"self_dir",    name:"Безопасность и опора",  short:"Безопасн.",   desc:"Предсказуемость, здоровье, финансовая и бытовая защищённость." },
+  { id:"conformity", quad:"conserve", opp:"hedonism",    name:"Уважение договорённостей",short:"Нормы",     desc:"Надёжность, сдержанность, соблюдение правил, не вредящих другим." },
+  { id:"tradition",  quad:"conserve", opp:"stimulation", name:"Корни и преемственность",short:"Традиция",   desc:"Связь с культурой, семейной памятью, устойчивыми смыслами." },
+  { id:"benevolence",quad:"transcend",opp:"achievement", name:"Забота о близких",      short:"Близкие",     desc:"Верность, честность, тепло и поддержка тех, кто рядом." },
+  { id:"universalism",quad:"transcend",opp:"power",      name:"Забота о мире и развитии",short:"Мир и разв.",desc:"Справедливость, принятие непохожих, вклад в здоровье и развитие других." }
+];
+
+const QUADS = {
+  open:      "Открытость изменениям",
+  enhance:   "Самоутверждение",
+  conserve:  "Сохранение и опора",
+  transcend: "Самопреодоление (забота)"
+};
+
+const STATE_KEY = "psy_values_compass_state_v1";
+const HIST_KEY = "psy_values_compass_hist_v1";
+
+let itemsState = VALUES.map(() => ({ imp:7, act:5, unk:false, note:"" }));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function computeValues(arr){
+  const active = [];
+  let unkCount = 0;
+  const quadImp = { open:[], enhance:[], conserve:[], transcend:[] };
+  VALUES.forEach((v, i) => {
+    const st = arr[i];
+    if (st.unk) { unkCount++; return; }
+    const gap = st.imp - st.act;
+    active.push({ ...v, imp:st.imp, act:st.act, gap, note:st.note });
+    quadImp[v.quad].push(st.imp);
+  });
+  const avgImp = active.length ? Number((active.reduce((s,a)=>s+a.imp,0)/active.length).toFixed(1)) : null;
+  const avgAct = active.length ? Number((active.reduce((s,a)=>s+a.act,0)/active.length).toFixed(1)) : null;
+  const congruence = active.length ? Math.max(0, Math.round(100 - (active.reduce((s,a)=>s+Math.abs(a.gap),0) / (active.length * 10)) * 100)) : null;
+  const quadMeans = {};
+  Object.keys(quadImp).forEach(q => {
+    const a = quadImp[q];
+    quadMeans[q] = a.length ? Number((a.reduce((s,x)=>s+x,0)/a.length).toFixed(1)) : null;
+  });
+  const topGaps = active.filter(a => a.imp >= 6 && a.gap >= 2).sort((a,b)=>b.gap-a.gap).slice(0,3);
+  // Detect live motivational tensions (opposite pairs both >= 8 importance)
+  const seenPairs = new Set();
+  const tensions = [];
+  active.forEach(a => {
+    const opp = active.find(b => b.id === a.opp);
+    if (!opp) return;
+    const key = [a.id, opp.id].sort().join("|");
+    if (seenPairs.has(key)) return;
+    seenPairs.add(key);
+    if (a.imp >= 8 && opp.imp >= 8) {
+      tensions.push({ a, b:opp });
+    }
+  });
+  return { active, unkCount, avgImp, avgAct, congruence, quadMeans, topGaps, tensions };
+}
+
+function buildInputs(){
+  $("valInputs").innerHTML = VALUES.map((v, i) => {
+    const st = itemsState[i];
+    return `<div class="val-card ${st.unk?"unk":""}" id="vc${i}">
+      <div class="row between">
+        <strong>${esc(v.name)}</strong>
+        <span class="badge">${esc(QUADS[v.quad])}</span>
+      </div>
+      <p style="font-size:12.5px;margin:4px 0 0">${esc(v.desc)}</p>
+      <div class="slider-row">
+        <label><span>Значимость сейчас</span><strong style="color:#83e9a5" id="impLbl${i}">${st.unk?"Остаток":st.imp+"/10"}</strong></label>
+        <input type="range" min="0" max="10" step="1" value="${st.imp}" data-imp="${i}" ${st.unk?"disabled":""}>
+      </div>
+      <div class="slider-row">
+        <label><span>Воплощение в действиях</span><strong style="color:#7cc6fe" id="actLbl${i}">${st.unk?"Остаток":st.act+"/10"}</strong></label>
+        <input type="range" min="0" max="10" step="1" value="${st.act}" data-act="${i}" ${st.unk?"disabled":""}>
+      </div>
+      <label class="unk-lbl"><input type="checkbox" data-unk="${i}" ${st.unk?"checked":""}> Остаток (сейчас не оцениваю)</label>
+      <input type="text" class="val-note" data-note="${i}" value="${esc(st.note)}" placeholder="Реальный пример или что мешает воплощать (необязательно)">
+    </div>`;
+  }).join("");
+
+  $("valInputs").querySelectorAll("[data-imp]").forEach(el => el.addEventListener("input", e => {
+    const i = Number(e.target.dataset.imp);
+    itemsState[i].imp = Number(e.target.value);
+    $("impLbl"+i).textContent = itemsState[i].imp + "/10";
+    persistAndRender();
+  }));
+  $("valInputs").querySelectorAll("[data-act]").forEach(el => el.addEventListener("input", e => {
+    const i = Number(e.target.dataset.act);
+    itemsState[i].act = Number(e.target.value);
+    $("actLbl"+i).textContent = itemsState[i].act + "/10";
+    persistAndRender();
+  }));
+  $("valInputs").querySelectorAll("[data-unk]").forEach(el => el.addEventListener("change", e => {
+    const i = Number(e.target.dataset.unk);
+    itemsState[i].unk = e.target.checked;
+    buildInputs();
+    persistAndRender();
+  }));
+  $("valInputs").querySelectorAll("[data-note]").forEach(el => el.addEventListener("input", e => {
+    const i = Number(e.target.dataset.note);
+    itemsState[i].note = e.target.value;
+    safeSet(STATE_KEY, itemsState);
+  }));
+}
+
+function drawCircle(calc){
+  const cx=230, cy=220, maxR=146;
+  let s = "";
+  [2,4,6,8,10].forEach(r => {
+    s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*r/10).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`;
+  });
+  const impPts = [], actPts = [];
+  VALUES.forEach((v, i) => {
+    const st = itemsState[i];
+    const ang = (i * 2 * Math.PI) / VALUES.length - Math.PI / 2;
+    const x2 = cx + Math.cos(ang)*maxR, y2 = cy + Math.sin(ang)*maxR;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${st.unk?"#f0c36d":"rgba(131,233,165,0.22)"}" ${st.unk?'stroke-dasharray="4 4"':""}/>`;
+    const lx = cx + Math.cos(ang)*(maxR + 34), ly = cy + Math.sin(ang)*(maxR + 24);
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${st.unk?"#f0c36d":"#eff8f0"}" font-size="11" font-weight="650" text-anchor="middle" dominant-baseline="middle">${esc(v.short)}${st.unk?" (?)":""}</text>`;
+    if (!st.unk) {
+      const ri = maxR * st.imp / 10, ra = maxR * st.act / 10;
+      impPts.push([cx + Math.cos(ang)*ri, cy + Math.sin(ang)*ri]);
+      actPts.push([cx + Math.cos(ang)*ra, cy + Math.sin(ang)*ra]);
+    }
+  });
+  if (impPts.length >= 3) {
+    s += `<polygon points="${impPts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.18)" stroke="#83e9a5" stroke-width="2.4"/>`;
+    s += `<polygon points="${actPts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(124,198,254,0.18)" stroke="#7cc6fe" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+  }
+  impPts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#83e9a5"/>`; });
+  actPts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#7cc6fe"/>`; });
+  $("circleSvg").innerHTML = s;
+}
+
+function renderAnalysis(){
+  const calc = computeValues(itemsState);
+  $("metaMetrics").innerHTML = [
+    ["Индекс согласованности", calc.congruence === null ? "н/д" : calc.congruence + "%"],
+    ["Открытость / Сохранение", `${calc.quadMeans.open??"н/д"} / ${calc.quadMeans.conserve??"н/д"}`],
+    ["Забота / Самоутверждение", `${calc.quadMeans.transcend??"н/д"} / ${calc.quadMeans.enhance??"н/д"}`],
+    ["Остаток (не оценивалось)", calc.unkCount + " из " + VALUES.length]
+  ].map(m => `<div class="metric"><small>${m[0]}</small><strong>${m[1]}</strong></div>`).join("");
+
+  drawCircle(calc);
+
+  if (calc.topGaps.length) {
+    $("gapsBox").innerHTML = calc.topGaps.map(g => `
+      <div class="gap-card">
+        <div class="row between"><strong>${esc(g.name)}</strong><span class="badge" style="color:#f0c36d">Значимость ${g.imp} → Действия ${g.act} (разрыв ${g.gap})</span></div>
+        <p style="font-size:13px;margin:6px 0 0">Микро-вопрос: какое одно конкретное 15-минутное действие на этой неделе сдвинет воплощение этой ценности хотя бы на +1 балл?${g.note ? " · Ваша заметка: «" + esc(g.note) + "»" : ""}</p>
+      </div>
+    `).join("");
+  } else {
+    $("gapsBox").innerHTML = `<div class="gap-card">Крупных разрывов между высокой значимостью и действиями сейчас не отмечено. Проверьте, действительно ли оценки опираются на конкретные поступки последнего месяца.</div>`;
+  }
+
+  if (calc.tensions.length) {
+    $("tensionsBox").innerHTML = `<h3>Обнаруженные ценностные напряжения (оба полюса ≥ 8)</h3>` + calc.tensions.map(t => `
+      <div class="gap-card" style="border-color:#5a4d2b">
+        <strong>${esc(t.a.name)} (${t.a.imp}) ↔ ${esc(t.b.name)} (${t.b.imp})</strong>
+        <p style="font-size:13px;margin:5px 0 0">Эти два ориентира стоят напротив друг друга в круге Шварца. Это не противоречие личности, а живая задача распределения контекстов: где важнее первый полюс, а где — второй?</p>
+      </div>
+    `).join("");
+  } else {
+    $("tensionsBox").innerHTML = "";
+  }
+
+  const topVal = calc.active.slice().sort((a,b)=>b.imp-a.imp)[0];
+  $("reflectList").innerHTML = [
+    topVal ? `Одна из главных ваших опор сейчас — «${topVal.name}» (${topVal.imp}/10). Какие конкретные действия последнего месяца лучше всего подтвердили эту ценность?` : "Какие две ценности вы ощущаете как самые живые на текущем этапе?",
+    "Есть ли среди высоко оценённых ценностей те, которые вы переняли «по инерции» из ожиданий окружения, а не выбрали сами?",
+    "Какое одно небольшое действие («Закон маленького плюса») согласует ваши реальные поступки с выбранными ценностями уже на этой неделе?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+}
+
+function persistAndRender(){
+  safeSet(STATE_KEY, itemsState);
+  renderAnalysis();
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>Сохранённых волн пока нет. Нажмите «Сохранить замер в историю», чтобы зафиксировать текущую точку.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · Согласованность: ${h.congruence??"н/д"}%</div>
+      <button type="button" data-load="${i}" style="padding:6px 10px;font-size:12px;min-height:34px">Загрузить</button>
+    </div>
+  `).join("");
+  $("histList").querySelectorAll("[data-load]").forEach(b => b.addEventListener("click", () => {
+    const rec = hist[Number(b.dataset.load)];
+    if (rec && Array.isArray(rec.itemsState)) {
+      itemsState = rec.itemsState.map(x => ({ imp:x.imp, act:x.act, unk:Boolean(x.unk), note:x.note||"" }));
+      buildInputs(); persistAndRender();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+  }));
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("saveWaveBtn").onclick = () => {
+  const calc = computeValues(itemsState);
+  const hist = safeGet(HIST_KEY) || [];
+  hist.unshift({ date:new Date().toISOString(), congruence:calc.congruence, itemsState:itemsState.map(x=>({...x})) });
+  safeSet(HIST_KEY, hist.slice(0, 20));
+  renderHistory();
+};
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  const calc = computeValues(itemsState);
+  return {
+    filename: "values-compass-" + new Date().toISOString().slice(0,10),
+    title: "Компас ценностей и согласованности действий",
+    subtitle: "Круг Ш. Шварца × ACT-оценка · Согласованность: " + (calc.congruence ?? "—") + "%",
+    charts: [{ el: "#circleSvg", caption: "10 ценностей: значимость (зелёный) и воплощение (голубой)" }],
+    metrics: VALUES.map((v, i) => {
+      const s = itemsState[i];
+      return {
+        label: v.name,
+        value: s.unk ? "Остаток" : ("Знач. " + s.imp + "/10 · Действ. " + s.act + "/10"),
+        pct: s.unk ? 0 : Math.round(s.act * 10),
+        color: s.unk ? "#55685e" : "#7cc8f8"
+      };
+    }),
+    notes: [
+      "Не оценивалось (Остаток / UNKNOWN): " + calc.unkCount + " из 10.",
+      calc.topGaps.length ? ("Наибольший разрыв: " + calc.topGaps[0].name + " (разрыв " + calc.topGaps[0].gap + ").") : "Явных разрывов не зафиксировано."
+    ]
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("resetBtn").onclick = () => { if(!confirm("Сбросить текущую форму компаса ценностей?")) return; itemsState = VALUES.map(()=>({imp:7,act:5,unk:false,note:""})); buildInputs(); persistAndRender(); };
+$("clearHistBtn").onclick = () => { if(!confirm("Очистить сохранённую историю замеров?")) return; safeDel(HIST_KEY); renderHistory(); };
+$("expJsonBtn").onclick = () => dl("values-compass.json", JSON.stringify({ tool:"Компас ценностей · PSY-TOOLS", date:new Date().toISOString(), summary:computeValues(itemsState), values:VALUES.map((v,i)=>({ id:v.id, name:v.name, ...itemsState[i] })) }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Ценность","Квадрант","Статус","Значимость (0-10)","Действия (0-10)","Разрыв","Заметка"]].concat(VALUES.map((v,i)=>{
+    const s = itemsState[i];
+    return [v.name, QUADS[v.quad], s.unk?"Остаток":"Оценено", s.unk?"":s.imp, s.unk?"":s.act, s.unk?"":(s.imp-s.act), s.note||""];
+  }));
+  dl("values-compass.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const calc = computeValues(itemsState);
+  const lines = ["КОМПАС ЦЕННОСТЕЙ И ДЕЙСТВИЙ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"Согласованность: "+(calc.congruence??"н/д")+"%","",...VALUES.map((v,i)=>{
+    const s = itemsState[i];
+    return `- ${v.name}: ${s.unk ? "Остаток (не оценивалось)" : `значимость ${s.imp}/10, действия ${s.act}/10 (разрыв ${s.imp-s.act})`}${s.note ? " — "+s.note : ""}`;
+  }),"","Ограничение: саморефлексия, не стандартизированный опросник и не оценка личности."];
+  dl("values-compass.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+const saved = safeGet(STATE_KEY);
+if (Array.isArray(saved) && saved.length === VALUES.length) {
+  itemsState = saved.map(x => ({ imp:Number(x.imp)||0, act:Number(x.act)||0, unk:Boolean(x.unk), note:String(x.note||"") }));
+}
+buildInputs();
+renderAnalysis();
+renderHistory();
+</script>
+</body>
+</html>

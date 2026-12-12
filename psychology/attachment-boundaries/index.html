@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Близость и личные границы · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--rose:#f28482;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,3vw,21px);font-weight:650;color:var(--ink);margin:8px 0 16px;min-height:60px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;padding:11px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:14px;margin:12px 0}
+.chart-box{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.chart-box svg{width:100%;max-width:360px;height:auto;display:block;margin:auto}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:19px;margin-top:4px;color:var(--accent)}
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.phrase{background:#0c130f;border:1px solid #294935;border-radius:12px;padding:12px;font-size:13.5px}
+.phrase strong{display:block;color:var(--accent);margin-bottom:4px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.chart-box,.metric,.phrase{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / ATTACHMENT &amp; BOUNDARIES · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Близость и личные границы в отношениях</h1>
+<p>28 утверждений · двухосевая карта потребностей в близости и автономии · 4 контура личных границ</p>
+
+<section id="intro" class="panel">
+  <h2>Зачем смотреть на близость и границы вместе</h2>
+  <p>Современные исследования взрослых отношений показывают, что паттерны близости лучше описывать не жёсткими «типами навсегда», а двумя непрерывными координатами: <strong>чувствительностью к потере контакта</strong> (тревога в близости) и <strong>потребностью в защитной дистанции</strong> (избегание близости). В паре с 4 контурами личных границ это помогает видеть, как вы сохраняете и связь с Другим, и собственную субъектность.</p>
+  <div class="notice">
+    <strong>Методический статус и принцип «Другой — реален»:</strong> авторская цифровая адаптация для саморефлексии (не официальный опросник ECR-R и не клиническая диагностика). Отношенческие паттерны меняются в зависимости от конкретного партнёра, степени доверия и жизненного этапа.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="startBtn" class="primary" type="button">Начать самонаблюдение (28 пунктов)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 28</span>
+    <span class="badge" id="qSectionBadge">Близость</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <div class="row between">
+      <h2>Карта близости и контуров границ</h2>
+      <span class="badge" id="quadBadge">—</span>
+    </div>
+    <p id="quadDesc"></p>
+    <div class="metrics" id="summaryMetrics"></div>
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Двухосевая карта близости</h3>
+        <svg id="mapSvg" viewBox="0 0 360 320" role="img" aria-label="Карта осей тревоги и избегания в близости"></svg>
+      </div>
+      <div class="chart-box">
+        <h3>4 контура личных границ</h3>
+        <svg id="boundsSvg" viewBox="0 0 360 320" role="img" aria-label="Радар четырёх контуров личных границ"></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Ориентиры экологичных границ (уважение к себе и Другому)</h2>
+    <p>Здоровая граница — это не стена и не ультиматум, а ясное описание собственных возможностей без нарушения достоинства собеседника:</p>
+    <div class="phrase-grid">
+      <div class="phrase"><strong>Граница времени и ресурса</strong>«Мне важна эта задача, но сегодня мой ресурс уже на исходе. Я смогу спокойно вернуться к этому завтра в 11:00».</div>
+      <div class="phrase"><strong>Эмоциональная граница</strong>«Я вижу, что ты сейчас сильно расстроен(а), и хочу поддержать. Но при повышенном тоне я теряю ясность — давай сделаем 15 минут паузы и продолжим спокойно».</div>
+      <div class="phrase"><strong>Информационная граница</strong>«Я ценю твоё участие, но эту личную тему сейчас хочу обдумать самостоятельно и расскажу, когда буду готов(а)».</div>
+      <div class="phrase"><strong>Ясный отказ без вины</strong>«Спасибо за приглашение / предложение. Сейчас я не готов(а) брать это на себя, чтобы не подвести ни тебя, ни себя».</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Рефлексия и остаток модели</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> один и тот же человек может чувствовать устойчивость с одним близким и тревогу или желание дистанцироваться — в непредсказуемой среде. Рассматривайте карту как снимок привычных реакций, а не как «судьбу».
+    </div>
+    <ol class="reflect" id="reflectList"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров</h2>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Brennan, K. A., Clark, C. L., &amp; Shaver, P. R. (1998) — Two-dimensional adult attachment space; Fraley, R. C., Waller, N. G., &amp; Brennan, K. A. (2000) — Dimensional attachment research (<a href="https://pubmed.ncbi.nlm.nih.gov/10707340/" target="_blank" rel="noopener">PubMed</a>); Mikulincer, M., &amp; Shaver, P. R. (2016) — Attachment in Adulthood.<br>
+  Ответы обрабатываются локально в браузере.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const ITEMS = [
+  // Attachment Anxiety (8: 6 direct, 2 reverse)
+  { dim:"anxiety",   rev:false, t:"Когда значимый человек отвечает реже обычного, я быстро начинаю тревожиться, что наши отношения под угрозой." },
+  { dim:"anxiety",   rev:false, t:"Мне часто нужно внешнее подтверждение, что я действительно дорог(а) и важен(на) близкому человеку." },
+  { dim:"anxiety",   rev:true,  t:"Даже при временных разногласиях я обычно сохраняю базовую уверенность, что наша связь выдержит." },
+  { dim:"anxiety",   rev:false, t:"Мысль о том, что близкий может отдалиться, иногда заставляет меня идти на неудобные для себя уступки." },
+  { dim:"anxiety",   rev:false, t:"Я склонен(на) остро переживать малейшие изменения интонации или настроения партнёра/друга." },
+  { dim:"anxiety",   rev:true,  t:"Если близкий человек просит времени побыть одному, я воспринимаю это спокойно, не принимая на свой счёт." },
+  { dim:"anxiety",   rev:false, t:"После ссоры мне трудно успокоиться, пока контакт не будет восстановлен немедленно." },
+  { dim:"anxiety",   rev:false, t:"Иногда я боюсь, что, узнав меня по-настоящему, люди разочаруются." },
+
+  // Attachment Avoidance (8: 6 direct, 2 reverse)
+  { dim:"avoidance", rev:false, t:"Когда кто-то становится эмоционально слишком близко, у меня возникает желание немного отступить." },
+  { dim:"avoidance", rev:false, t:"Мне некомфортно просить близких о помощи или показывать свою уязвимость." },
+  { dim:"avoidance", rev:true,  t:"Я спокойно делюсь с доверенным человеком своими сомнениями и непростыми переживаниями." },
+  { dim:"avoidance", rev:false, t:"Я предпочитаю рассчитывать только на себя, чтобы ни от кого не зависеть эмоционально." },
+  { dim:"avoidance", rev:false, t:"Разговоры о глубоких чувствах и ожиданиях в отношениях часто кажутся мне утомительными или навязчивыми." },
+  { dim:"avoidance", rev:true,  t:"В трудный момент мне естественно искать живой поддержки у близких людей." },
+  { dim:"avoidance", rev:false, t:"При нарастании напряжения в паре или дружбе моя первая привычка — закрыться и отстраниться." },
+  { dim:"avoidance", rev:false, t:"Мне важно сохранять высокую автономию, даже если близкий ждёт большей включённости." },
+
+  // Boundaries: 4 contours x 3 items = 12 items (higher = healthier clear boundaries)
+  { dim:"b_time", rev:false, t:"Я умею беречь своё время и отдых, не соглашаясь автоматически на каждую срочную просьбу." },
+  { dim:"b_time", rev:true,  t:"Я часто перегружаю себя чужими задачами из чувства неловкости или страха подвести." },
+  { dim:"b_time", rev:false, t:"Я заранее обозначаю, сколько времени и сил реально могу уделить совместному делу." },
+
+  { dim:"b_emo",  rev:false, t:"Я различаю свои чувства и чужие, не беря на себя обязанность «спасать» настроение каждого рядом." },
+  { dim:"b_emo",  rev:true,  t:"Если собеседник раздражён или обижен, я почти мгновенно чувствую вину, даже если не нарушал(а) договорённостей." },
+  { dim:"b_emo",  rev:false, t:"Я способен(на) спокойно остановить разговор, если он переходит в оскорбления или давление." },
+
+  { dim:"b_info", rev:false, t:"Я сам(а) выбираю, какими личными подробностями и в каком темпе делиться с окружающими." },
+  { dim:"b_info", rev:true,  t:"Мне трудно не отвечать на рабочие или личные сообщения в нерабочее время, даже когда я истощён(а)." },
+  { dim:"b_info", rev:false, t:"Я уважаю право Другого на личное пространство, тишину и собственные тайны." },
+
+  { dim:"b_no",   rev:false, t:"Я могу сказать ясное и вежливое «нет» без долгих оправданий." },
+  { dim:"b_no",   rev:true,  t:"Вместо прямого отказа я чаще тяну время, соглашаюсь через силу или исчезаю." },
+  { dim:"b_no",   rev:false, t:"Я умею прямо озвучивать свои ожидания и проверять договорённости, не надеясь, что «догадаются сами»." }
+];
+
+const BOUNDS = [
+  { id:"b_time", name:"Время и ресурс", color:"#83e9a5" },
+  { id:"b_emo",  name:"Эмоциональные границы", color:"#7cc6fe" },
+  { id:"b_info", name:"Информационное пространство", color:"#c49bff" },
+  { id:"b_no",   name:"Ясное «нет» и просьбы", color:"#f0c36d" }
+];
+
+const CHOICES = [
+  { v:1, t:"Совсем не про меня (1)" },
+  { v:2, t:"Скорее нет (2)" },
+  { v:3, t:"Зависит от ситуации (3)" },
+  { v:4, t:"Скорее да (4)" },
+  { v:5, t:"Очень точно про меня (5)" }
+];
+
+const DRAFT_KEY = "psy_attach_bounds_draft_v1";
+const HIST_KEY = "psy_attach_bounds_hist_v1";
+let answers = Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateAttachBounds(ans){
+  const sums = {}, cnts = {};
+  ITEMS.forEach((it, i) => {
+    const raw = ans[i] ?? 3;
+    const val = it.rev ? (6 - raw) : raw;
+    sums[it.dim] = (sums[it.dim] || 0) + val;
+    cnts[it.dim] = (cnts[it.dim] || 0) + 1;
+  });
+  const toPct = d => Math.round(((sums[d] - cnts[d]) / (cnts[d] * 4)) * 100);
+  const anxiety = toPct("anxiety");
+  const avoidance = toPct("avoidance");
+  const bounds = {};
+  BOUNDS.forEach(b => { bounds[b.id] = toPct(b.id); });
+  const boundsMean = Math.round(BOUNDS.reduce((s,b)=>s+bounds[b.id],0) / BOUNDS.length);
+
+  let quad = { id:"secure", title:"Устойчивая опора в близости", desc:"Низкая тревога утраты и готовность к открытому контакту создают хорошую основу для взаимного доверия и уважения автономии." };
+  if (anxiety >= 50 && avoidance < 50) {
+    quad = { id:"anxious", title:"Высокая чувствительность к дистанции", desc:"Близость очень значима, а паузы и неопределённость могут быстро включать тревогу. Помогает проверка фактов, опора на себя и прямые спокойные просьбы." };
+  } else if (anxiety < 50 && avoidance >= 50) {
+    quad = { id:"avoidant", title:"Опора на автономию и дистанцию", desc:"Самостоятельность и контроль пространства дают безопасность, а быстрое сближение может ощущаться как давление. Помогает дозированная открытость в своём темпе." };
+  } else if (anxiety >= 50 && avoidance >= 50) {
+    quad = { id:"mixed", title:"Двойное напряжение: тяга к близости и защита", desc:"Одновременно присутствует потребность в тёплой связи и настороженность перед уязвимостью. Особенно важны предсказуемые, бережные и постепенные договорённости." };
+  }
+  return { anxiety, avoidance, bounds, boundsMean, quad };
+}
+
+function renderQuestion(){
+  const it = ITEMS[idx];
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("qSectionBadge").textContent = (it.dim==="anxiety"||it.dim==="avoidance") ? "Оси близости" : "Контуры границ";
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qText").textContent = it.t;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}">${esc(c.t)}</button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[idx] = Number(b.dataset.v);
+    safeSet(DRAFT_KEY, { idx, answers });
+    renderQuestion();
+    if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 110);
+  }));
+}
+
+function drawMap(calc){
+  const x0=46, y0=24, w=284, h=236, mx=x0+w/2, my=y0+h/2;
+  let s = `
+    <rect x="${x0}" y="${y0}" width="${w/2}" height="${h/2}" fill="rgba(240,195,109,0.10)"/>
+    <rect x="${mx}" y="${y0}" width="${w/2}" height="${h/2}" fill="rgba(242,132,130,0.11)"/>
+    <rect x="${x0}" y="${my}" width="${w/2}" height="${h/2}" fill="rgba(131,233,165,0.13)"/>
+    <rect x="${mx}" y="${my}" width="${w/2}" height="${h/2}" fill="rgba(124,198,254,0.10)"/>
+    <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#31583e" stroke-width="1.5"/>
+    <line x1="${mx}" y1="${y0}" x2="${mx}" y2="${y0+h}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <line x1="${x0}" y1="${my}" x2="${x0+w}" y2="${my}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <text x="${x0+8}" y="${y0+16}" fill="#f0c36d" font-size="10.5">Чувствит. к дистанции</text>
+    <text x="${mx+8}" y="${y0+16}" fill="#f28482" font-size="10.5">Двойное напряжение</text>
+    <text x="${x0+8}" y="${y0+h-8}" fill="#83e9a5" font-size="10.5">Устойчивая опора</text>
+    <text x="${mx+8}" y="${y0+h-8}" fill="#7cc6fe" font-size="10.5">Опора на автономию</text>
+    <text x="${x0+w/2}" y="${y0+h+28}" fill="#a4b8a9" font-size="11.5" text-anchor="middle">Потребность в дистанции (Избегание) →</text>
+    <text x="16" y="${y0+h/2}" fill="#a4b8a9" font-size="11.5" text-anchor="middle" transform="rotate(-90 16 ${y0+h/2})">Тревога в близости →</text>
+  `;
+  const px = x0 + (calc.avoidance / 100) * w;
+  const py = y0 + h - (calc.anxiety / 100) * h;
+  s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10" fill="rgba(131,233,165,0.25)"/>`;
+  s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="#83e9a5" stroke="#080b09" stroke-width="2"/>`;
+  $("mapSvg").innerHTML = s;
+}
+
+function drawBounds(calc){
+  const cx=180, cy=160, maxR=102;
+  let s = "";
+  [25,50,75,100].forEach(p => { s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*p/100).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`; });
+  const pts = BOUNDS.map((b, i) => {
+    const ang = (i * Math.PI) / 2 - Math.PI / 2;
+    s += `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ang)*maxR).toFixed(1)}" y2="${(cy+Math.sin(ang)*maxR).toFixed(1)}" stroke="rgba(131,233,165,0.22)"/>`;
+    const lx = cx + Math.cos(ang)*(maxR + (i%2===0?22:52)), ly = cy + Math.sin(ang)*(maxR + (i%2===0?20:10));
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${b.color}" font-size="11" font-weight="650" text-anchor="middle">${esc(b.name.split(" ")[0])} (${calc.bounds[b.id]}%)</text>`;
+    const r = maxR * calc.bounds[b.id] / 100;
+    return [cx + Math.cos(ang)*r, cy + Math.sin(ang)*r, b.color];
+  });
+  s += `<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(124,198,254,0.20)" stroke="#7cc6fe" stroke-width="2.2"/>`;
+  pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${p[2]}"/>`; });
+  $("boundsSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateAttachBounds(answers);
+  $("intro").hidden = true; $("quiz").hidden = true; $("result").hidden = false;
+  $("quadBadge").textContent = lastCalc.quad.title;
+  $("quadDesc").textContent = lastCalc.quad.desc;
+  $("summaryMetrics").innerHTML = [
+    ["Тревога в близости", lastCalc.anxiety + "%"],
+    ["Дистанция / избегание", lastCalc.avoidance + "%"],
+    ["Ясность личных границ", lastCalc.boundsMean + "%"],
+    ["Наиболее уязвимая граница", BOUNDS.slice().sort((a,b)=>lastCalc.bounds[a.id]-lastCalc.bounds[b.id])[0].name]
+  ].map(m => `<div class="metric"><small>${m[0]}</small><strong>${esc(m[1])}</strong></div>`).join("");
+
+  drawMap(lastCalc);
+  drawBounds(lastCalc);
+
+  const weakB = BOUNDS.slice().sort((a,b)=>lastCalc.bounds[a.id]-lastCalc.bounds[b.id])[0];
+  $("reflectList").innerHTML = [
+    `Наименьший показатель среди границ сейчас — «${weakB.name}» (${lastCalc.bounds[weakB.id]}%). Вспомните одну недавнюю ситуацию, где хотелось бы обозначить эту границу яснее.`,
+    "С какими людьми в вашей жизни вы ощущаете больше спокойной опоры, а какие форматы общения усиливают тревогу или желание закрыться?",
+    "Какую одну маленькую честную договорённость о времени, связи или поддержке вы можете спокойно обсудить на этой неделе?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), anxiety:lastCalc.anxiety, avoidance:lastCalc.avoidance, boundsMean:lastCalc.boundsMean, quad:lastCalc.quad.title, answers:answers.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · ${esc(h.quad)}</div>
+      <div style="font-size:12px;color:var(--muted)">Тревога ${h.anxiety}% · Избег ${h.avoidance}% · Границы ${h.boundsMean}%</div>
+    </div>
+  `).join("");
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d){ answers=d.answers||answers; idx=Math.min(ITEMS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]){ answers=h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===null) return; if(idx<ITEMS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("result").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "attachment-boundaries-" + new Date().toISOString().slice(0,10),
+    title: "Привязанность и личные границы",
+    subtitle: lastCalc ? (lastCalc.quad.title + " · Тревога " + lastCalc.anxiety + "% / Избегание " + lastCalc.avoidance + "%") : "",
+    charts: [
+      { el: "#mapSvg", caption: "Карта близости: Тревога × Избегание" },
+      { el: "#boundsSvg", caption: "Четыре контура личных границ" }
+    ],
+    metrics: lastCalc ? [
+      { label: "Тревога утраты контакта", value: lastCalc.anxiety + "%", pct: lastCalc.anxiety, color: "#f5c57a" },
+      { label: "Избегание уязвимости", value: lastCalc.avoidance + "%", pct: lastCalc.avoidance, color: "#f2a692" },
+      ...BOUNDS.map(b => ({ label: "Границы: " + b.name, value: lastCalc.bounds[b.id] + "%", pct: lastCalc.bounds[b.id], color: "#83e9a5" }))
+    ] : [],
+    notes: lastCalc ? [lastCalc.quad.desc] : []
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить локальные данные этой методики?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("attachment-boundaries.json", JSON.stringify({ tool:"Близость и границы · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Показатель","Значение (%)"],["Тревога в близости",lastCalc.anxiety],["Избегание / дистанция",lastCalc.avoidance],...BOUNDS.map(b=>["Граница: "+b.name, lastCalc.bounds[b.id]])];
+  dl("attachment-boundaries.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["БЛИЗОСТЬ И ЛИЧНЫЕ ГРАНИЦЫ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"Зона: "+lastCalc.quad.title,`Тревога: ${lastCalc.anxiety}% | Избегание: ${lastCalc.avoidance}%`,"",...BOUNDS.map(b=>`- ${b.name}: ${lastCalc.bounds[b.id]}%`),"","Ограничение: инструмент саморефлексии, не клиническая диагностика."];
+  dl("attachment-boundaries.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx]=Number(e.key); safeSet(DRAFT_KEY,{idx,answers}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.answers.filter(x=>x!==null).length} из ${ITEMS.length} пунктов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

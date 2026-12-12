@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Архитектура внимания и прокрастинации · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--rose:#f28482;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,3vw,21px);font-weight:650;color:var(--ink);margin:8px 0 16px;min-height:60px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;padding:11px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.svg-wrap svg{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+.root-card{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+.bar{height:8px;background:#1d3024;border-radius:8px;overflow:hidden;margin:7px 0}
+.bar i{display:block;height:100%;border-radius:8px}
+.field{margin-top:10px}
+.field label{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.field input{width:100%;background:#0c130f;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font:14px inherit}
+.timer-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:#0c130f;border:1px solid var(--line)}
+.timer-num{font:700 28px/1 ui-monospace,Consolas,monospace;color:var(--accent);min-width:92px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.svg-wrap,.root-card,.timer-box{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / PROCRASTINATION &amp; FOCUS · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Архитектура внимания и прокрастинации</h1>
+<p>24 пункта · 6 психологических механизмов откладывания · конструктор 5-минутного микро-старта</p>
+
+<section id="intro" class="panel">
+  <h2>Почему прокрастинация — не «лень»</h2>
+  <p>Современные исследования (P. Steel, T. Pychyl, F. Sirois) показывают: прокрастинация — это не проблема тайм-менеджмента и не черта «слабой воли», а <strong>способ краткосрочной регуляции дискомфорта</strong>. Чтобы снизить откладывание, нужно знать его конкретный механизм: страх оценки, неясность шага, цифровые переключения, потерю смысла или банальный дефицит сна.</p>
+  <div class="notice">
+    <strong>Методический статус:</strong> инструмент самонаблюдения для настройки рабочего процесса, <strong>не клинический скрининг СДВГ или депрессии</strong>. Стойкие трудности внимания, мешающие повседневной жизни, стоит обсуждать со специалистом.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="startBtn" class="primary" type="button">Разобрать механизмы (24 пункта)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последнюю карту</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 24</span>
+    <span class="badge">Клавиши 1–5 · ← / →</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <h2>Карта 6 механизмов откладывания</h2>
+    <p id="summaryText"></p>
+    <div class="svg-wrap">
+      <svg id="radarSvg" viewBox="0 0 420 350" role="img" aria-label="Шестилучевой профиль механизмов прокрастинации"></svg>
+    </div>
+    <div id="rootCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Конструктор 5-минутного микро-старта («Закон маленького плюса»)</h2>
+    <p>Превратите одну отложенную задачу в физически минимальный шаг на 5 минут — без обязательства «сделать всё идеально сегодня».</p>
+    <div class="field">
+      <label for="msTask">Отложенная задача</label>
+      <input id="msTask" placeholder="Например: подготовить черновик отчёта">
+    </div>
+    <div class="field">
+      <label for="msStep">Минимальный первый шаг на 5 минут (конкретное действие)</label>
+      <input id="msStep" placeholder="Например: открыть файл и написать только 3 заголовка разделов">
+    </div>
+    <div class="timer-box">
+      <div class="timer-num" id="timerDisplay">05:00</div>
+      <div class="row">
+        <button id="timerStartBtn" class="primary" type="button">Старт 5 мин</button>
+        <button id="timerPauseBtn" type="button">Пауза</button>
+        <button id="timerResetBtn" type="button">Сброс</button>
+      </div>
+      <span id="timerStatus" style="font-size:13px;color:var(--muted)">Остановка после 5 минут разрешена — цель снять барьер старта.</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров и экспорт</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> иногда откладывание — сигнал того, что задача действительно чужая, нереалистичная по срокам или требует отдыха, а не «дожатия себя».
+    </div>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Steel, P. (2007) — The nature of procrastination: A meta-analytic and theoretical review (<a href="https://pubmed.ncbi.nlm.nih.gov/17201571/" target="_blank" rel="noopener">PubMed</a>); Sirois, F., &amp; Pychyl, T. (2013) — Procrastination and the priority of short-term mood regulation (<a href="https://compass.onlinelibrary.wiley.com/doi/10.1111/spc3.12011" target="_blank" rel="noopener">Social &amp; Personality Psychology Compass</a>).<br>
+  Локальная обработка в браузере, без отправки данных.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const ROOTS = [
+  { id:"perfectionism", name:"Перфекционизм и страх оценки", short:"Перфекц.",   color:"#f28482", tip:"Разрешите себе «уродливый первый черновик v0.1»: отделите фазу создания от фазы критики." },
+  { id:"ambiguity",     name:"Размытость первого шага",      short:"Неясность",  color:"#f0c36d", tip:"Переформулируйте цель в 1 наблюдаемое физическое действие длительностью до 5–10 минут." },
+  { id:"emo_avoid",     name:"Избегание дискомфорта",        short:"Дискомфорт", color:"#c49bff", tip:"Назовите эмоцию перед стартом («скука / тревога») и начните таймер на 5 минут, не дожидаясь «вдохновения»." },
+  { id:"distraction",   name:"Цифровые переключения",        short:"Отвлечения", color:"#7cc6fe", tip:"Уберите трение для дела и добавьте трение для ленты: телефон в другую комнату, уведомления выкл на 25 минут." },
+  { id:"meaning",       name:"Низкая связь со смыслом",      short:"Смысл",      color:"#64dfdf", tip:"Проверьте, зачем задача нужна лично вам (или можно ли её упростить / делегировать / честно отказаться)." },
+  { id:"energy",        name:"Дефицит сна и энергии",        short:"Энергия",    color:"#83e9a5", tip:"Не лечите усталость самокритикой: перенесите сложную когнитивную задачу в часы пика бодрости и восстановите сон." }
+];
+
+const ITEMS = [
+  { r:"perfectionism", t:"Я откладываю старт, потому что боюсь сделать недостаточно хорошо и разочаровать себя или других." },
+  { r:"ambiguity",     t:"Задача кажется огромным «облаком», и я не понимаю, с какого конкретного действия к ней подступиться." },
+  { r:"emo_avoid",     t:"При мысли о неприятной или скучной задаче возникает внутреннее сжатие, и я срочно ищу облегчение." },
+  { r:"distraction",   t:"Я регулярно «на минутку» проверяю мессенджеры, новости или видео, и незаметно теряю полчаса." },
+  { r:"meaning",       t:"Мне трудно заставить себя делать задачи, в которых я не вижу реальной пользы или личного смысла." },
+  { r:"energy",        t:"Откладывание чаще всего случается на фоне недосыпа, голода или сильной усталости к концу дня." },
+
+  { r:"perfectionism", t:"Мне проще вообще не начинать проект, чем сдать промежуточный сырой результат." },
+  { r:"ambiguity",     t:"Если нет чётких критериев готовности, я долго кружу вокруг задачи, не переходя к сути." },
+  { r:"emo_avoid",     t:"Я жду «правильного настроения» или вдохновения, прежде чем браться за сложные дела." },
+  { r:"distraction",   t:"Открытые вкладки и уведомления легко сбивают фокус уже через 5–10 минут работы." },
+  { r:"meaning",       t:"Когда цель навязана извне без моего участия, я невольно саботирую её промедлением." },
+  { r:"energy",        t:"Голова ощущается «ватной», и даже при желании действовать не хватает базовой ясности." },
+
+  { r:"perfectionism", t:"Даже начав дело, я застреваю в бесконечном улучшении деталей вместо завершения." },
+  { r:"ambiguity",     t:"Я часто записываю в план слишком крупные пункты («разобраться с финансами», «написать текст») вместо шагов." },
+  { r:"emo_avoid",     t:"Я заменяю важную тревожную задачу срочными мелкими хлопотами («продуктивная прокрастинация»)." },
+  { r:"distraction",   t:"При первой же паузе или заминке рука автоматически тянется к телефону." },
+  { r:"meaning",       t:"Отдалённая награда («через полгода») слабо мотивирует меня по сравнению с быстрым результатом сегодня." },
+  { r:"energy",        t:"После длительной серии задач без пауз я «зависаю» перед экраном, не делая дело и не отдыхая." },
+
+  { r:"perfectionism", t:"Страх критики или ошибки часто заставляет меня тянуть с отправкой уже почти готовой работы." },
+  { r:"ambiguity",     t:"Нехватка одного небольшого уточнения или ответа способна парализовать всю работу над задачей." },
+  { r:"emo_avoid",     t:"После срыва плана я ругаю себя, от чего дискомфорт только растёт и откладывание усиливается." },
+  { r:"distraction",   t:"Мне сложно удерживать однозадачность, не переключаясь параллельно на несколько окон." },
+  { r:"meaning",       t:"Если я не понимаю, как задача связана с моими ценностями, энергия на неё исчезает." },
+  { r:"energy",        t:"В дни, когда я хорошо выспался(лась) и делал(а) паузы, прокрастинация заметно уменьшается." }
+];
+
+const CHOICES = [
+  { v:0, t:"Почти никогда (0)" },
+  { v:1, t:"Редко (1)" },
+  { v:2, t:"Иногда (2)" },
+  { v:3, t:"Часто (3)" },
+  { v:4, t:"Почти всегда (4)" }
+];
+
+const DRAFT_KEY = "psy_procrast_draft_v1";
+const HIST_KEY = "psy_procrast_hist_v1";
+let answers = Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastCalc = null;
+let timerSec = 300, timerHandle = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateProcrast(ans){
+  const by = {};
+  ROOTS.forEach(r => { by[r.id] = 0; });
+  ITEMS.forEach((it, i) => { by[it.r] += (ans[i] ?? 0); });
+  const list = ROOTS.map(r => ({ ...r, raw: by[r.id], pct: Math.round(by[r.id] / 16 * 100) })).sort((a,b)=>b.pct-a.pct);
+  return { list, by };
+}
+
+function renderQuestion(){
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qText").textContent = ITEMS[idx].t;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}">${esc(c.t)}</button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[idx] = Number(b.dataset.v);
+    safeSet(DRAFT_KEY, { idx, answers });
+    renderQuestion();
+    if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 110);
+  }));
+}
+
+function drawRadar(calc){
+  const cx=210, cy=175, maxR=118;
+  let s = "";
+  [25,50,75,100].forEach(p => { s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*p/100).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`; });
+  const pts = ROOTS.map((r, i) => {
+    const pct = Math.round(calc.by[r.id] / 16 * 100);
+    const ang = (i * 2 * Math.PI) / ROOTS.length - Math.PI / 2;
+    s += `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ang)*maxR).toFixed(1)}" y2="${(cy+Math.sin(ang)*maxR).toFixed(1)}" stroke="rgba(131,233,165,0.2)"/>`;
+    const lx = cx + Math.cos(ang)*(maxR+34), ly = cy + Math.sin(ang)*(maxR+22);
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${r.color}" font-size="11" font-weight="650" text-anchor="middle">${esc(r.short)} (${pct}%)</text>`;
+    const rad = maxR * pct / 100;
+    return [cx + Math.cos(ang)*rad, cy + Math.sin(ang)*rad, r.color];
+  });
+  s += `<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.18)" stroke="#83e9a5" stroke-width="2.2"/>`;
+  pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${p[2]}"/>`; });
+  $("radarSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateProcrast(answers);
+  $("intro").hidden = true; $("quiz").hidden = true; $("result").hidden = false;
+  $("summaryText").textContent = `Ведущие механизмы промедления сейчас: ${lastCalc.list[0].name} (${lastCalc.list[0].pct}%) и ${lastCalc.list[1].name} (${lastCalc.list[1].pct}%).`;
+  drawRadar(lastCalc);
+  $("rootCards").innerHTML = lastCalc.list.map(r => `
+    <div class="root-card">
+      <div class="row between"><strong style="color:${r.color}">${esc(r.name)}</strong><strong>${r.pct}% (${r.raw}/16)</strong></div>
+      <div class="bar"><i style="width:${r.pct}%;background:${r.color}"></i></div>
+      <p style="font-size:13px;margin:0"><strong>Точка настройки:</strong> ${esc(r.tip)}</p>
+    </div>
+  `).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), top:lastCalc.list[0].name, topPct:lastCalc.list[0].pct, answers:answers.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · Ведущий механизм: ${esc(h.top)} (${h.topPct}%)</div>
+    </div>
+  `).join("");
+}
+
+function updateTimerUI(){
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  $("timerDisplay").textContent = m + ":" + s;
+}
+$("timerStartBtn").onclick = () => {
+  if (timerHandle) return;
+  if (timerSec <= 0) timerSec = 300;
+  $("timerStatus").textContent = "Идёт 5-минутный микро-старт. Только первый шаг, без перфекционизма.";
+  timerHandle = setInterval(() => {
+    timerSec--;
+    updateTimerUI();
+    if (timerSec <= 0) {
+      clearInterval(timerHandle); timerHandle = null;
+      $("timerStatus").textContent = "5 минут завершены! Вы можете спокойно остановиться или продолжить по желанию.";
+    }
+  }, 1000);
+};
+$("timerPauseBtn").onclick = () => { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; $("timerStatus").textContent = "Пауза."; } };
+$("timerResetBtn").onclick = () => { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } timerSec = 300; updateTimerUI(); $("timerStatus").textContent = "Таймер сброшен на 05:00."; };
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d){ answers=d.answers||answers; idx=Math.min(ITEMS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]){ answers=h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===null) return; if(idx<ITEMS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("result").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  const task = ($("msTask") && $("msTask").value) ? $("msTask").value.trim() : "";
+  const step = ($("msStep") && $("msStep").value) ? $("msStep").value.trim() : "";
+  return {
+    filename: "procrastination-focus-" + new Date().toISOString().slice(0,10),
+    title: "Прокрастинация и архитектура внимания",
+    subtitle: lastCalc ? ("Ведущий механизм: " + lastCalc.list[0].name + " (" + lastCalc.list[0].pct + "%)") : "",
+    charts: [{ el: "#radarSvg", caption: "Шестилучевой профиль механизмов откладывания" }],
+    metrics: lastCalc ? lastCalc.list.map(r => ({
+      label: r.name,
+      value: r.pct + "% (" + r.raw + "/16)",
+      pct: r.pct,
+      color: r.pct >= 65 ? "#f5c57a" : "#83e9a5"
+    })) : [],
+    notes: [
+      task ? ("Отложенная задача: " + task) : "Прокрастинация — чаще регуляция дискомфорта, а не дефицит силы воли.",
+      step ? ("Первый 5-минутный шаг: " + step) : ""
+    ].filter(Boolean)
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить локальные данные этой методики?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("procrastination-focus.json", JSON.stringify({ tool:"Архитектура внимания и прокрастинации · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, microStart:{ task:$("msTask").value, step:$("msStep").value }, answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Механизм","Балл (0-16)","Выраженность (%)","Точка настройки"]].concat(lastCalc.list.map(r=>[r.name, r.raw, r.pct, r.tip]));
+  dl("procrastination-focus.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["АРХИТЕКТУРА ВНИМАНИЯ И ПРОКРАСТИНАЦИИ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"",...lastCalc.list.map(r=>`- ${r.name}: ${r.pct}% (${r.raw}/16)`),"","Ограничение: инструмент самонаблюдения, не клинический диагноз."];
+  dl("procrastination-focus.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx]=Number(e.key)-1; safeSet(DRAFT_KEY,{idx,answers}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.answers.filter(x=>x!==null).length} из ${ITEMS.length} пунктов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

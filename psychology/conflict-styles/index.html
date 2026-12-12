@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Стили поведения в конфликте · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--warn:#f0c36d;--danger:#f28482;--blue:#7cc6fe;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:920px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.dilemma-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:14px 0}
+.choice-card{text-align:left;padding:16px;border-radius:14px;background:#0d1410;border:1.5px solid var(--line);color:var(--ink);display:flex;flex-direction:column;gap:8px;min-height:112px;font-weight:500;line-height:1.5}
+.choice-card[aria-pressed=true]{background:#204b30;border-color:var(--accent)}
+.choice-tag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;margin:12px 0}
+.svg-wrap svg{width:100%;max-width:520px;height:auto;display:block;margin:auto}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:19px;margin-top:4px;color:var(--accent)}
+.style-card{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+.bar{height:8px;background:#1e3024;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.svg-wrap,.metric,.style-card{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / CONFLICT STYLES LAB · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Стили поведения в конфликте</h1>
+<p>30 сбалансированных парных дилемм · 5 стратегий двухосевой модели · срез по 3 жизненным контекстам</p>
+
+<section id="intro" class="panel">
+  <h2>Как устроена методика</h2>
+  <p>В основе лежит двухосевая модель взаимодействия в разногласиях: <strong>отстаивание собственных интересов</strong> (настойчивость) и <strong>учёт интересов Другого</strong> (кооперативность). В отличие от упрощённых опросников, здесь каждая из 10 возможных пар стратегий повторяется в трёх контекстах: <em>работа и задачи</em>, <em>близкие отношения</em> и <em>спонтанное напряжение</em>.</p>
+  <div class="notice">
+    <strong>Методический статус и принцип «Другой — реален»:</strong> авторская цифровая адаптация для саморефлексии, <strong>не лицензированный тест TKI®</strong> и не диагностика характера. Ни одна из 5 стратегий не является «правильной» или «плохой» сама по себе — важна гибкость и уместность в конкретной ситуации.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден незавершённый черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить черновик</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button id="startBtn" class="primary" type="button">Начать (30 дилемм)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 30</span>
+    <span class="badge" id="qCtxBadge">Контекст</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <p style="margin-bottom:4px">Выберите вариант, который <strong>чаще соответствует вашему реальному поведению</strong> (а не идеальному образу):</p>
+  <div class="dilemma-grid">
+    <button id="optA" class="choice-card" type="button" aria-pressed="false">
+      <span class="choice-tag">ВАРИАНТ А · клавиша 1</span>
+      <span id="textA"></span>
+    </button>
+    <button id="optB" class="choice-card" type="button" aria-pressed="false">
+      <span class="choice-tag">ВАРИАНТ Б · клавиша 2</span>
+      <span id="textB"></span>
+    </button>
+  </div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <h2>Двухосевая карта стратегий</h2>
+    <p id="summaryLead"></p>
+    <div class="metrics" id="summaryMetrics"></div>
+    <div class="svg-wrap">
+      <svg id="mapSvg" viewBox="0 0 520 360" role="img" aria-label="Карта стратегий поведения в конфликте"></svg>
+      <p style="font-size:12px;margin:6px 0 0">Размер круга пропорционален частоте выбора стратегии (из 12 возможных). Крестик показывает ориентировочный центр тяжести предпочтений.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Контекстная гибкость (Социальная суперпозиция)</h2>
+    <p>Показывает, как меняется ваш выбор в зависимости от контекста (максимум 4 выбора на стратегию в каждом контексте).</p>
+    <div style="overflow-x:auto"><table id="ctxTable"></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Пять стратегий: уместность и риски</h2>
+    <div id="styleCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Вопросы для рефлексии и остаток модели</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> принудительный выбор пары показывает относительное предпочтение одних реакций перед другими, но не измеряет силу эмоций, неравенство власти в реальной ситуации и поведение конкретного собеседника.
+    </div>
+    <ol class="reflect" id="reflectList"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>История прохождений</h2>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Пройти заново</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Blake, R. R., &amp; Mouton, J. S. (1964) — Dual-Concern framework; Thomas, K. W., &amp; Kilmann, R. H. (1974) — Conflict Mode conceptual dimensions; Rahim, M. A. (2002) — Toward a theory of managing organizational conflict (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=dual+concern+model+conflict+management" target="_blank" rel="noopener">PubMed</a>).<br>
+  Локальная обработка в браузере, без отправки данных на сервер.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const STYLES = {
+  competing:     { name:"Соперничество",    color:"#f28482", x:0.12, y:0.88, fit:"Быстрые кризисные решения, защита базовых границ и безопасности, принципиальные стандарты.", risk:"Ухудшение доверия, сопротивление и скрытый саботаж при применении там, где нужно партнёрство." },
+  collaborating: { name:"Сотрудничество",   color:"#83e9a5", x:0.88, y:0.88, fit:"Сложные стратегические вопросы, долгосрочные отношения, поиск решения, расширяющего возможности обеих сторон.", risk:"Высокие затраты времени и энергии; нерационально для мелких бытовых вопросов." },
+  compromising:  { name:"Компромисс",       color:"#f0c36d", x:0.50, y:0.50, fit:"Ограниченное время, равные позиции, временное рабочее соглашение, когда обе стороны готовы уступить часть.", risk:"Половинчатые решения, если важнее было докопаться до корневой причины разногласий." },
+  avoiding:      { name:"Избегание",        color:"#7cc6fe", x:0.12, y:0.12, fit:"Взять паузу, чтобы остыли эмоции; второстепенный повод; сбор недостающих фактов перед разговором.", risk:"Накопление нерешённых проблем и тихое разрушение связей при систематическом уходе от диалога." },
+  accommodating: { name:"Приспособление",   color:"#c49bff", x:0.88, y:0.12, fit:"Вопрос намного важнее для Другого, чем для вас; признание своей ошибки; инвестиция в доверие.", risk:"Потеря собственных границ, накопление скрытой обиды и истощение при односторонних уступках." }
+};
+const STYLE_KEYS = ["competing","collaborating","compromising","avoiding","accommodating"];
+const CONTEXTS = { work:"Работа и задачи", close:"Близкие отношения", stress:"Спонтанное напряжение" };
+
+// 30 perfectly balanced pairs: all 10 unique pairs x 3 contexts (each style appears 12 times total, 4 per context)
+const PAIRS = [
+  // Context 1: work (10 pairs)
+  { ctx:"work", a:"competing", b:"collaborating", ta:"В спорном рабочем вопросе я твёрдо отстаиваю решение, которое считаю верным.", tb:"В спорном рабочем вопросе я предлагаю разобрать интересы обеих сторон и найти новый общий вариант." },
+  { ctx:"work", a:"competing", b:"compromising",  ta:"Если сроки поджимают, я продавливаю понятное мне решение, чтобы не терять темп.", tb:"Если сроки поджимают, я предлагаю быстро поделить уступки пополам и двигаться дальше." },
+  { ctx:"work", a:"competing", b:"avoiding",      ta:"Когда коллега нарушает договорённость, я сразу и жёстко обозначаю свою позицию.", tb:"Когда коллега нарушает договорённость, я часто сначала откладываю разговор, чтобы не раздувать конфликт." },
+  { ctx:"work", a:"competing", b:"accommodating", ta:"В споре о приоритетах проекта я настаиваю на своём плане.", tb:"В споре о приоритетах проекта я склонен(на) уступить, если коллега сильно переживает за свой вариант." },
+  { ctx:"work", a:"collaborating", b:"compromising", ta:"При расхождении по задачам я стараюсь переформулировать цель так, чтобы выиграли обе стороны.", tb:"При расхождении по задачам я предлагаю обменяться уступками и зафиксировать средний вариант." },
+  { ctx:"work", a:"collaborating", b:"avoiding",  ta:"Если в команде назревает недовольство, я инициирую открытое обсуждение причин.", tb:"Если в команде назревает недовольство, я предпочитаю не вмешиваться, пока ситуация сама не прояснится." },
+  { ctx:"work", a:"collaborating", b:"accommodating", ta:"Я готов(а) потратить время на совместный поиск решения, учитывающего и мои ограничения, и запрос коллеги.", tb:"Мне проще согласиться с предложением коллеги, чтобы сохранить спокойную атмосферу в работе." },
+  { ctx:"work", a:"compromising", b:"avoiding",   ta:"В споре о распределении нагрузки я предлагаю частичный обмен задачами.", tb:"В споре о распределении нагрузки я стараюсь не поднимать острых углов и переждать сложный период." },
+  { ctx:"work", a:"compromising", b:"accommodating", ta:"Если рабочие интересы столкнулись, я ищу взаимный шаг навстречу.", tb:"Если рабочие интересы столкнулись, я нередко беру неудобную часть на себя ради общего спокойствия." },
+  { ctx:"work", a:"avoiding", b:"accommodating",  ta:"В затяжном рабочем разногласии я скорее дистанцируюсь от обсуждения.", tb:"В затяжном рабочем разногласии я скорее пойду навстречу другой стороне, лишь бы закрыть напряжение." },
+
+  // Context 2: close (10 pairs)
+  { ctx:"close", a:"collaborating", b:"competing", ta:"В споре с близким человеком я стараюсь понять, какая потребность стоит за его словами, и озвучить свою.", tb:"В споре с близким человеком я последовательно доказываю свою правоту." },
+  { ctx:"close", a:"compromising", b:"competing",  ta:"Когда планы с близкими не совпадают, я предлагаю вариант «половина по-твоему, половина по-моему».", tb:"Когда планы с близкими не совпадают, я стремлюсь убедить их принять мой вариант." },
+  { ctx:"close", a:"avoiding", b:"competing",      ta:"Если дома начинается спор, мне хочется уйти в другую комнату и не продолжать разговор.", tb:"Если дома начинается спор, я прямо и настойчиво говорю, как должно быть." },
+  { ctx:"close", a:"accommodating", b:"competing", ta:"В личных разногласиях мне проще поддержать желание близкого, даже если моё отличается.", tb:"В личных разногласиях я отстаиваю свой взгляд, даже если это вызывает недовольство." },
+  { ctx:"close", a:"compromising", b:"collaborating", ta:"В семейном выборе я быстро предлагаю взаимную уступку, чтобы не затягивать спор.", tb:"В семейном выборе я готов(а) долго обсуждать детали, пока решение не устроит обоих по-настоящему." },
+  { ctx:"close", a:"avoiding", b:"collaborating",  ta:"Неприятные темы в отношениях я часто откладываю «на потом».", tb:"Неприятные темы в отношениях я стараюсь мягко вынести в честный диалог." },
+  { ctx:"close", a:"accommodating", b:"collaborating", ta:"Чтобы не ранить близкого человека, я нередко отказываюсь от собственного пожелания.", tb:"Я стараюсь бережно высказать свою позицию и вместе придумать, как учесть чувства обоих." },
+  { ctx:"close", a:"avoiding", b:"compromising",   ta:"Если в разговоре с другом чувствуется обида, я скорее переведу тему.", tb:"Если в разговоре с другом чувствуется обида, я предложу обоим немного уступить и помириться." },
+  { ctx:"close", a:"accommodating", b:"compromising", ta:"В бытовых спорах я чаще соглашаюсь с тем, как привык(ла) делать партнёр/родной.", tb:"В бытовых спорах я предлагаю чередовать правила или разделить зоны поровну." },
+  { ctx:"close", a:"accommodating", b:"avoiding",  ta:"Когда близкий расстроен моим решением, я стараюсь уступить, чтобы вернуть тепло.", tb:"Когда близкий расстроен моим решением, я замыкаюсь и жду, пока напряжение спадёт само." },
+
+  // Context 3: stress (10 pairs)
+  { ctx:"stress", a:"competing", b:"collaborating", ta:"Если кто-то резко перебивает или давит, я отвечаю твёрдым отпором.", tb:"Если кто-то резко перебивает или давит, я предлагаю снизить тон и разобраться по сути." },
+  { ctx:"stress", a:"competing", b:"compromising",  ta:"В острой конфликтной ситуации важно не показать слабость и удержать свою позицию.", tb:"В острой конфликтной ситуации лучше быстро договориться о взаимных рамках и остановиться." },
+  { ctx:"stress", a:"competing", b:"avoiding",      ta:"При внезапной несправедливой критике я сразу перехожу к жёсткой защите.", tb:"При внезапной несправедливой критике я предпочитаю отойти от контакта и не вступать в перепалку." },
+  { ctx:"stress", a:"competing", b:"accommodating", ta:"Когда другой человек повышает голос, я стремлюсь перехватить инициативу.", tb:"Когда другой человек повышает голос, я склонен(на) сгладить углы и согласиться." },
+  { ctx:"stress", a:"collaborating", b:"compromising", ta:"Даже на эмоциях я стараюсь выяснить, в чём именно расхождение, чтобы не оставлять скрытой обиды.", tb:"На эмоциях мне проще предложить быстрый компромисс, чем глубоко разбирать причины." },
+  { ctx:"stress", a:"collaborating", b:"avoiding",  ta:"После резкого столкновения я возвращаюсь к собеседнику, чтобы спокойно обсудить произошедшее.", tb:"После резкого столкновения я предпочитаю больше не возвращаться к этой теме." },
+  { ctx:"stress", a:"collaborating", b:"accommodating", ta:"В напряжённом диалоге я обозначаю свои границы и одновременно показываю готовность услышать Другого.", tb:"В напряжённом диалоге я скорее извинюсь и уступлю, чтобы поскорее прекратить давление." },
+  { ctx:"stress", a:"compromising", b:"avoiding",   ta:"В спонтанном споре в очереди или сервисе я ищу быстрый приемлемый выход для обеих сторон.", tb:"В спонтанном споре в очереди или сервисе я обычно молча ухожу, чтобы сберечь нервы." },
+  { ctx:"stress", a:"compromising", b:"accommodating", ta:"Если нужно срочно разрядить обстановку, я предлагаю обеим сторонам сделать шаг назад.", tb:"Если нужно срочно разрядить обстановку, я первым(ой) уступаю, не требуя ответного шага." },
+  { ctx:"stress", a:"avoiding", b:"accommodating",  ta:"При сильном стрессе в конфликте моя первая реакция — отстраниться и замолчать.", tb:"При сильном стрессе в конфликте моя первая реакция — согласиться, лишь бы ситуация закончилась." }
+];
+
+const DRAFT_KEY = "psy_conflict_draft_v1";
+const HIST_KEY = "psy_conflict_history_v1";
+let picks = Array(PAIRS.length).fill(null); // "a" | "b"
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateConflict(pArr){
+  const total = {};
+  const byCtx = { work:{}, close:{}, stress:{} };
+  STYLE_KEYS.forEach(k => { total[k]=0; byCtx.work[k]=0; byCtx.close[k]=0; byCtx.stress[k]=0; });
+  PAIRS.forEach((pair, i) => {
+    const pick = pArr[i];
+    if (pick === "a") { total[pair.a]++; byCtx[pair.ctx][pair.a]++; }
+    else if (pick === "b") { total[pair.b]++; byCtx[pair.ctx][pair.b]++; }
+  });
+  const ordered = STYLE_KEYS.map(k => ({ key:k, score:total[k], pct:Math.round(total[k]/12*100), ...STYLES[k] })).sort((a,b)=>b.score-a.score);
+  const sum = STYLE_KEYS.reduce((s,k)=>s+total[k],0) || 1;
+  const cx = STYLE_KEYS.reduce((s,k)=>s + total[k]*STYLES[k].x, 0) / sum;
+  const cy = STYLE_KEYS.reduce((s,k)=>s + total[k]*STYLES[k].y, 0) / sum;
+  // Context shift indicator: do top styles differ across contexts?
+  const ctxTops = Object.keys(CONTEXTS).map(c => STYLE_KEYS.slice().sort((a,b)=>byCtx[c][b]-byCtx[c][a])[0]);
+  const uniqueTops = new Set(ctxTops).size;
+  return { total, byCtx, ordered, assertiveness: Math.round(cy*100), cooperativeness: Math.round(cx*100), uniqueTops, ctxTops };
+}
+
+function renderQuestion(){
+  const p = PAIRS[idx];
+  $("qCounter").textContent = (idx+1) + " / " + PAIRS.length;
+  $("qCtxBadge").textContent = "Контекст: " + CONTEXTS[p.ctx];
+  $("progBar").style.width = Math.round(((idx+1)/PAIRS.length)*100) + "%";
+  $("textA").textContent = p.ta;
+  $("textB").textContent = p.tb;
+  $("optA").setAttribute("aria-pressed", String(picks[idx] === "a"));
+  $("optB").setAttribute("aria-pressed", String(picks[idx] === "b"));
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === PAIRS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = picks[idx] === null;
+}
+
+function choose(side){
+  picks[idx] = side;
+  safeSet(DRAFT_KEY, { idx, picks });
+  renderQuestion();
+  if (idx < PAIRS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 130);
+}
+
+function drawMap(calc){
+  const x0=62, y0=26, w=410, h=276;
+  const mx=x0+w/2, my=y0+h/2;
+  let s = `
+    <rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="10" fill="#101713" stroke="#31583e" stroke-width="1.5"/>
+    <line x1="${mx}" y1="${y0}" x2="${mx}" y2="${y0+h}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <line x1="${x0}" y1="${my}" x2="${x0+w}" y2="${my}" stroke="#31583e" stroke-dasharray="4 4"/>
+    <text x="${x0+w/2}" y="${y0+h+32}" fill="#a4b8a9" font-size="12" text-anchor="middle">Учёт интересов Другого (Кооперативность) →</text>
+    <text x="18" y="${y0+h/2}" fill="#a4b8a9" font-size="12" text-anchor="middle" transform="rotate(-90 18 ${y0+h/2})">Отстаивание своих интересов (Настойчивость) →</text>
+  `;
+  STYLE_KEYS.forEach(k => {
+    const st = STYLES[k];
+    const score = calc.total[k];
+    const px = x0 + st.x * w;
+    const py = y0 + (1 - st.y) * h;
+    const r = 16 + score * 2.6;
+    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${st.color}" fill-opacity="0.22" stroke="${st.color}" stroke-width="2"/>`;
+    s += `<text x="${px.toFixed(1)}" y="${(py-4).toFixed(1)}" fill="#eff8f0" font-size="12" font-weight="700" text-anchor="middle">${esc(st.name)}</text>`;
+    s += `<text x="${px.toFixed(1)}" y="${(py+13).toFixed(1)}" fill="${st.color}" font-size="12" font-weight="700" text-anchor="middle">${score}/12</text>`;
+  });
+  const gx = x0 + (calc.cooperativeness/100)*w;
+  const gy = y0 + (1 - calc.assertiveness/100)*h;
+  s += `<line x1="${(gx-9).toFixed(1)}" y1="${gy.toFixed(1)}" x2="${(gx+9).toFixed(1)}" y2="${gy.toFixed(1)}" stroke="#fff" stroke-width="2.2"/>`;
+  s += `<line x1="${gx.toFixed(1)}" y1="${(gy-9).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${(gy+9).toFixed(1)}" stroke="#fff" stroke-width="2.2"/>`;
+  $("mapSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateConflict(picks);
+  $("intro").hidden = true;
+  $("quiz").hidden = true;
+  $("result").hidden = false;
+  const top1 = lastCalc.ordered[0], top2 = lastCalc.ordered[1];
+  $("summaryLead").textContent = `Чаще всего в предложенных дилеммах вы опирались на «${top1.name}» (${top1.score}/12) и «${top2.name}» (${top2.score}/12).`;
+  $("summaryMetrics").innerHTML = [
+    ["Ведущая стратегия", `${top1.name} (${top1.score}/12)`],
+    ["Вектор настойчивости", lastCalc.assertiveness + "%"],
+    ["Вектор кооперативности", lastCalc.cooperativeness + "%"],
+    ["Контекстная вариативность", lastCalc.uniqueTops === 1 ? "Единый стиль" : (lastCalc.uniqueTops === 2 ? "Гибкость (2 стиля)" : "Высокая гибкость (3 стиля)")]
+  ].map(m => `<div class="metric"><small>${m[0]}</small><strong>${esc(m[1])}</strong></div>`).join("");
+
+  drawMap(lastCalc);
+
+  const ctxRows = STYLE_KEYS.map(k => `<tr>
+    <td><strong style="color:${STYLES[k].color}">${esc(STYLES[k].name)}</strong></td>
+    <td>${lastCalc.byCtx.work[k]} / 4</td>
+    <td>${lastCalc.byCtx.close[k]} / 4</td>
+    <td>${lastCalc.byCtx.stress[k]} / 4</td>
+    <td><strong>${lastCalc.total[k]} / 12</strong></td>
+  </tr>`).join("");
+  $("ctxTable").innerHTML = `<thead><tr><th>Стратегия</th><th>Работа</th><th>Близкие</th><th>Стресс</th><th>Всего</th></tr></thead><tbody>${ctxRows}</tbody>`;
+
+  $("styleCards").innerHTML = lastCalc.ordered.map(st => `
+    <div class="style-card">
+      <div class="row between"><strong style="color:${st.color}">${esc(st.name)}</strong><strong>${st.score} / 12 (${st.pct}%)</strong></div>
+      <div class="bar"><i style="width:${st.pct}%;background:${st.color}"></i></div>
+      <p style="font-size:13.5px;margin:4px 0"><strong>Когда уместно:</strong> ${esc(st.fit)}</p>
+      <p style="font-size:13.5px;margin:0"><strong>Риск избытка:</strong> ${esc(st.risk)}</p>
+    </div>
+  `).join("");
+
+  const low = lastCalc.ordered[lastCalc.ordered.length - 1];
+  $("reflectList").innerHTML = [
+    `Ваша наиболее частая стратегия — «${top1.name}». В каких ситуациях последнего месяца она помогла защитить важное, а где привела к нежелательной цене?`,
+    `Наименее используемая стратегия — «${low.name}» (${low.score}/12). Вспомните ситуацию, где именно этот подход мог бы сохранить больше сил или доверия.`,
+    `Сравните столбцы «Работа», «Близкие» и «Стресс» в таблице выше: почему ваш стиль меняется (или остаётся прежним) в разных ролях?`,
+    "Как вы обычно проверяете, правильно ли поняли интересы Другого, прежде чем переходить к спору или уступке?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date: new Date().toISOString(), total: lastCalc.total, byCtx: lastCalc.byCtx, top: top1.name, picks: picks.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length - i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · Ведущая: ${esc(h.top)}</div>
+      <div style="font-size:12px;color:var(--muted)">Соп:${h.total.competing} · Сот:${h.total.collaborating} · Ком:${h.total.compromising} · Изб:${h.total.avoiding} · Прис:${h.total.accommodating}</div>
+    </div>
+  `).join("");
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("optA").onclick = () => choose("a");
+$("optB").onclick = () => choose("b");
+$("startBtn").onclick = () => { picks = Array(PAIRS.length).fill(null); idx = 0; $("intro").hidden = true; $("quiz").hidden = false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d = safeGet(DRAFT_KEY); if(d&&Array.isArray(d.picks)){ picks=d.picks; idx=Math.min(PAIRS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden = true; };
+$("openLastBtn").onclick = () => { const h = safeGet(HIST_KEY)||[]; if(h[0]&&Array.isArray(h[0].picks)){ picks=h[0].picks.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(picks[idx]===null) return; if(idx<PAIRS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { picks=Array(PAIRS.length).fill(null); idx=0; $("result").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "conflict-styles-" + new Date().toISOString().slice(0,10),
+    title: "Стили поведения в конфликте",
+    subtitle: lastCalc ? ("Ведущая стратегия: " + lastCalc.ordered[0].name + " (" + lastCalc.ordered[0].score + "/12)") : "",
+    charts: [{ el: "#mapSvg", caption: "Двухосевая карта «Настойчивость × Кооперативность»" }],
+    metrics: lastCalc ? lastCalc.ordered.map(s => ({
+      label: s.name + " (Работа " + lastCalc.byCtx.work[s.key] + " · Близкие " + lastCalc.byCtx.close[s.key] + " · Стресс " + lastCalc.byCtx.stress[s.key] + ")",
+      value: s.score + "/12 (" + s.pct + "%)",
+      pct: s.pct
+    })) : [],
+    notes: lastCalc ? ["Контекстное сравнение показывает гибкость переключения стратегий между работой, близкими отношениями и стрессом."] : []
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить все локальные данные этой методики?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("conflict-styles.json", JSON.stringify({ tool:"Стили поведения в конфликте · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, picks }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Стратегия","Работа (0-4)","Близкие (0-4)","Стресс (0-4)","Всего (0-12)","Процент"]].concat(lastCalc.ordered.map(s=>[s.name, lastCalc.byCtx.work[s.key], lastCalc.byCtx.close[s.key], lastCalc.byCtx.stress[s.key], s.score, s.pct]));
+  dl("conflict-styles.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["СТИЛИ ПОВЕДЕНИЯ В КОНФЛИКТЕ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"",...lastCalc.ordered.map(s=>`- ${s.name}: ${s.score}/12 (${s.pct}%) | Работа:${lastCalc.byCtx.work[s.key]} Близкие:${lastCalc.byCtx.close[s.key]} Стресс:${lastCalc.byCtx.stress[s.key]}`),"","Ограничение: инструмент саморефлексии, не TKI® и не клиническая диагностика."];
+  dl("conflict-styles.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key === "1") choose("a");
+  else if (e.key === "2") choose("b");
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && picks[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.picks) && d.picks.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.picks.filter(x=>x!==null).length} из ${PAIRS.length} дилемм.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

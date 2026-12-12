@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Карта когнитивных искажений · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--rose:#f28482}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,3vw,21px);font-weight:650;color:var(--ink);margin:8px 0 16px;min-height:60px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;padding:11px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;overflow-x:auto}
+.svg-wrap svg{width:100%;max-width:740px;height:auto;display:block;margin:auto}
+.trap-card{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+.field{margin-top:10px}
+.field label{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.field textarea,.field select{width:100%;background:#0c130f;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px;font:14px/1.45 inherit;resize:vertical}
+.field textarea{min-height:68px}
+.journal-item{background:#0c130f;border:1px solid #294935;border-radius:12px;padding:12px;margin-top:8px;font-size:13.5px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.svg-wrap,.trap-card,.journal-item{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / COGNITIVE TRAPS &amp; REFRAMING · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Карта когнитивных искажений и рефрейминг</h1>
+<p>24 утверждения · 12 автоматических мыслительных привычек КПТ · практикум проверки фактов и «Остатка неизвестного»</p>
+
+<section id="intro" class="panel">
+  <h2>Зачем замечать когнитивные ловушки</h2>
+  <p>Когнитивные искажения — это не «глупость», а быстрые эвристики мозга в условиях стресса, усталости и нехватки данных. С точки зрения принципа <strong>Реальность = Модель + Остаток</strong>, почти каждая ловушка возникает в тот момент, когда мы принимаем свою быструю модель за полную реальность.</p>
+  <div class="notice">
+    <strong>Методический статус:</strong> образовательный инструмент саморефлексии в традиции когнитивно-поведенческого подхода (А. Бек, Д. Бернс); <strong>не клиническая диагностика</strong> и не замена психотерапии.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="startBtn" class="primary" type="button">Составить карту (24 пункта)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последнюю карту</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 24</span>
+    <span class="badge">Клавиши 1–5 · ← / →</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <h2>Профиль 12 когнитивных привычек</h2>
+    <p id="summaryText"></p>
+    <div class="svg-wrap">
+      <svg id="barsSvg" viewBox="0 0 720 390" role="img" aria-label="Частота 12 когнитивных искажений"></svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Топ-4 наиболее частых ловушки и проверяющие вопросы</h2>
+    <div id="topTraps"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Тренажёр рефрейминга: «Мысль → Факты → Остаток → Гипотеза»</h2>
+    <p>Разберите одну реальную тревожную или резкую автоматическую мысль прямо сейчас (сохраняется только в вашем браузере).</p>
+    <div class="field">
+      <label for="rfTrap">Возможная ловушка</label>
+      <select id="rfTrap"></select>
+    </div>
+    <div class="field">
+      <label for="rfThought">1. Автоматическая мысль (как она звучит в голове)</label>
+      <textarea id="rfThought" placeholder="Например: «Он не ответил за два часа — значит, злится на меня»"></textarea>
+    </div>
+    <div class="field">
+      <label for="rfFacts">2. Только наблюдаемые факты (что увидела бы камера)</label>
+      <textarea id="rfFacts" placeholder="Например: «Сообщение прочитано 2 часа назад, ответа пока нет»"></textarea>
+    </div>
+    <div class="field">
+      <label for="rfResidual">3. Остаток неизвестного (чего я на самом деле не знаю)</label>
+      <textarea id="rfResidual" placeholder="Например: «Не знаю, занят ли он на встрече, в дороге или обдумывает ответ»"></textarea>
+    </div>
+    <div class="field">
+      <label for="rfAlt">4. Сбалансированная рабочая гипотеза и бережный шаг</label>
+      <textarea id="rfAlt" placeholder="Например: «Задержка ответа сама по себе не означает обиду. Подожду до вечера или спокойно уточню завтра»"></textarea>
+    </div>
+    <div class="row no-print" style="margin-top:10px">
+      <button id="saveReframeBtn" class="primary" type="button">Сохранить разбор в локальный журнал</button>
+    </div>
+    <div id="reframeJournal" style="margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров и экспорт</h2>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить все данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Beck, A. T. (1976) — Cognitive Therapy and the Emotional Disorders; Burns, D. D. (1980) — Cognitive Distortions Taxonomy; Yurica, C. L., &amp; DiTomasso, R. A. (2005) — Cognitive Distortions (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=cognitive+distortions+reappraisal+CBT" target="_blank" rel="noopener">PubMed</a>).<br>
+  Все данные остаются в вашем браузере.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const TRAPS = [
+  { id:"black_white", name:"Чёрно-белое мышление", check:"Какие промежуточные оттенки между «идеально» и «провал» существуют в этой ситуации?" },
+  { id:"catastroph",  name:"Катастрофизация",      check:"Каков наиболее вероятный (а не самый страшный) сценарий, и как я справлюсь даже с трудным вариантом?" },
+  { id:"mind_read",   name:"Чтение мыслей",        check:"Откуда я знаю, что думает Другой? Какие ещё 2–3 нейтральных объяснения возможны (принцип Остатка)?" },
+  { id:"fortune",     name:"Негативный прогноз",   check:"Какие реальные факты подтверждают прогноз, а какие ему противоречат?" },
+  { id:"overgen",     name:"Сверхобобщение",       check:"Правда ли «всегда» и «никогда», или речь идёт об одном конкретном эпизоде?" },
+  { id:"filter",      name:"Ментальный фильтр",    check:"Что в этой же ситуации прошло нормально или хорошо, но выпало из фокуса внимания?" },
+  { id:"discount_pos",name:"Обесценивание позитива",check:"Если бы такой же результат получил мой друг, назвал(а) бы я это «случайностью»?" },
+  { id:"emo_reason",  name:"Эмоциональное обоснование",check:"Эмоция реальна, но доказывает ли сам факт тревоги или стыда, что угроза объективна?" },
+  { id:"shoulds",     name:"Жёсткое долженствование",check:"Что изменится, если заменить «должен / обязаны» на «мне бы хотелось / для меня важно»?" },
+  { id:"labeling",    name:"Навешивание ярлыков",  check:"Как описать конкретный поступок вместо глобального ярлыка на человека или себя (Субъект ≠ ошибка)?" },
+  { id:"personaliz",  name:"Персонализация",       check:"Какие внешние факторы, не зависящие от меня, тоже повлияли на происходящее?" },
+  { id:"spotlight",   name:"Эффект прожектора",    check:"Насколько пристально окружающие действительно следят за моей мелкой оплошностью, когда заняты своими делами?" }
+];
+
+const ITEMS = [
+  { tr:"black_white", t:"Если работа выполнена не на отлично, она ощущается почти как полный провал." },
+  { tr:"catastroph",  t:"Небольшая ошибка или задержка быстро запускает в голове цепочку мыслей до худшего исхода." },
+  { tr:"mind_read",   t:"По короткому ответу или выражению лица собеседника я часто уверен(а), что он ко мне плохо относится." },
+  { tr:"fortune",     t:"Ещё до начала трудного дела мне кажется, что я «точно знаю», почему оно не получится." },
+  { tr:"overgen",     t:"После одной неудачи легко возникает мысль «у меня всегда так» или «никому нельзя доверять»." },
+  { tr:"filter",      t:"Из десяти отзывов или событий я почти полностью застреваю на одном критическом замечании." },
+  { tr:"discount_pos",t:"Когда меня хвалят, я склонен(на) объяснять это вежливостью, везением или «ничего особенного»." },
+  { tr:"emo_reason",  t:"Если мне тревожно или неловко, я воспринимаю это как доказательство, что происходит нечто плохое." },
+  { tr:"shoulds",     t:"Внутренние правила «я обязан(а) справляться без ошибок» часто вызывают вину и напряжение." },
+  { tr:"labeling",    t:"После промаха я скорее назову себя (или другого) «неудачником / эгоистом», чем опишу конкретный шаг." },
+  { tr:"personaliz",  t:"Если у близкого или коллеги плохое настроение, я в первую очередь думаю, что причина во мне." },
+  { tr:"spotlight",   t:"После мелкой неловкости кажется, что окружающие долго помнят и обсуждают именно её." },
+
+  { tr:"black_white", t:"Мне трудно одновременно признавать в человеке или проекте и сильные стороны, и заметные минусы." },
+  { tr:"catastroph",  t:"Неопределённые новости или пауза в ответе часто рисуют в воображении самый тревожный сценарий." },
+  { tr:"mind_read",   t:"Я нередко воздерживаюсь от уточняющего вопроса, потому что «и так понятно, что человек подумает»." },
+  { tr:"fortune",     t:"Даже когда факты ещё не собраны, негативный исход кажется почти предрешённым." },
+  { tr:"overgen",     t:"Один неудачный разговор способен заставить меня сделать вывод о целом человеке или целой сфере." },
+  { tr:"filter",      t:"В конце продуктивного дня одна недоделка может полностью испортить ощущение от дня." },
+  { tr:"discount_pos",t:"Достигнутые цели быстро обесцениваются («это было легко»), и внимание сразу уходит к недочётам." },
+  { tr:"emo_reason",  t:"Когда я чувствую обиду или злость, мне трудно допустить, что реальный контекст мог быть иным." },
+  { tr:"shoulds",     t:"Меня сильно выбивает из колеи, когда другие люди не поступают так, «как положено»." },
+  { tr:"labeling",    t:"В стрессе я ловлю себя на резких обобщённых ярлыках вместо разбора конкретных фактов." },
+  { tr:"personaliz",  t:"Я склонен(на) брать на себя ответственность за исход событий, на которые влиял(а) лишь частично." },
+  { tr:"spotlight",   t:"В новой компании я часто переоцениваю, насколько заметны окружающим мои волнение или неточности." }
+];
+
+const CHOICES = [
+  { v:0, t:"Почти никогда (0)" },
+  { v:1, t:"Редко (1)" },
+  { v:2, t:"Иногда (2)" },
+  { v:3, t:"Часто (3)" },
+  { v:4, t:"Почти постоянно (4)" }
+];
+
+const DRAFT_KEY = "psy_cog_traps_draft_v1";
+const HIST_KEY = "psy_cog_traps_hist_v1";
+const REFRAME_KEY = "psy_cog_traps_reframes_v1";
+
+let answers = Array(ITEMS.length).fill(null);
+let idx = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateTraps(ans){
+  const by = {};
+  TRAPS.forEach(t => { by[t.id] = 0; });
+  ITEMS.forEach((it, i) => { by[it.tr] += (ans[i] ?? 0); });
+  const list = TRAPS.map(t => ({ ...t, raw: by[t.id], pct: Math.round(by[t.id] / 8 * 100) })).sort((a,b)=>b.pct-a.pct);
+  return { list, by };
+}
+
+function renderQuestion(){
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qText").textContent = ITEMS[idx].t;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}">${esc(c.t)}</button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[idx] = Number(b.dataset.v);
+    safeSet(DRAFT_KEY, { idx, answers });
+    renderQuestion();
+    if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 110);
+  }));
+}
+
+function drawBars(calc){
+  const labelW = 225, barMax = 420;
+  let s = "";
+  calc.list.forEach((t, i) => {
+    const y = 16 + i * 31;
+    const w = Math.max(4, Math.round(barMax * t.pct / 100));
+    const col = t.pct >= 70 ? "#f28482" : (t.pct >= 45 ? "#f0c36d" : "#83e9a5");
+    s += `<text x="${labelW-10}" y="${y+13}" fill="#eff8f0" font-size="12" text-anchor="end">${esc(t.name)}</text>`;
+    s += `<rect x="${labelW}" y="${y}" width="${barMax}" height="18" rx="6" fill="#18271e"/>`;
+    s += `<rect x="${labelW}" y="${y}" width="${w}" height="18" rx="6" fill="${col}"/>`;
+    s += `<text x="${labelW + barMax + 10}" y="${y+13}" fill="${col}" font-size="12" font-weight="700">${t.pct}%</text>`;
+  });
+  $("barsSvg").innerHTML = s;
+}
+
+function renderReframeJournal(){
+  const arr = safeGet(REFRAME_KEY) || [];
+  if (!arr.length) { $("reframeJournal").innerHTML = "<p style='font-size:13px'>Сохранённых разборов пока нет.</p>"; return; }
+  $("reframeJournal").innerHTML = arr.map(r => `
+    <div class="journal-item">
+      <div class="row between"><strong style="color:var(--accent)">${esc(r.trap)}</strong><span style="font-size:12px;color:var(--muted)">${esc(new Date(r.date).toLocaleString("ru-RU"))}</span></div>
+      <div style="margin-top:6px"><strong>Мысль:</strong> ${esc(r.thought)}</div>
+      <div><strong>Факты:</strong> ${esc(r.facts||"—")}</div>
+      <div><strong>Остаток неизвестного:</strong> ${esc(r.residual||"—")}</div>
+      <div style="color:#83e9a5"><strong>Рабочая гипотеза:</strong> ${esc(r.alt||"—")}</div>
+    </div>
+  `).join("");
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateTraps(answers);
+  $("intro").hidden = true; $("quiz").hidden = true; $("result").hidden = false;
+  const top = lastCalc.list.slice(0, 4);
+  $("summaryText").textContent = `Наиболее частые автоматические паттерны сейчас: ${top[0].name} (${top[0].pct}%) и ${top[1].name} (${top[1].pct}%). Это ориентиры для наблюдения, а не дефект мышления.`;
+  drawBars(lastCalc);
+  $("topTraps").innerHTML = top.map(t => `
+    <div class="trap-card">
+      <div class="row between"><strong>${esc(t.name)}</strong><span class="badge">${t.pct}% (${t.raw}/8)</span></div>
+      <p style="font-size:13.5px;margin:6px 0 0"><strong>Проверяющий вопрос:</strong> ${esc(t.check)}</p>
+    </div>
+  `).join("");
+  $("rfTrap").innerHTML = lastCalc.list.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${t.pct}%)</option>`).join("");
+  renderReframeJournal();
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), top:top[0].name, topPct:top[0].pct, answers:answers.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · Топ: ${esc(h.top)} (${h.topPct}%)</div>
+    </div>
+  `).join("");
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("saveReframeBtn").onclick = () => {
+  const thought = $("rfThought").value.trim();
+  if (!thought) return;
+  const arr = safeGet(REFRAME_KEY) || [];
+  arr.unshift({ date:new Date().toISOString(), trap:$("rfTrap").value, thought, facts:$("rfFacts").value.trim(), residual:$("rfResidual").value.trim(), alt:$("rfAlt").value.trim() });
+  safeSet(REFRAME_KEY, arr.slice(0, 30));
+  $("rfThought").value = ""; $("rfFacts").value = ""; $("rfResidual").value = ""; $("rfAlt").value = "";
+  renderReframeJournal();
+};
+$("startBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d){ answers=d.answers||answers; idx=Math.min(ITEMS.length-1,d.idx||0); } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]){ answers=h[0].answers.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===null) return; if(idx<ITEMS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { answers=Array(ITEMS.length).fill(null); idx=0; $("result").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  const refs = safeGet(REFRAME_KEY) || [];
+  return {
+    filename: "cognitive-traps-" + new Date().toISOString().slice(0,10),
+    title: "Карта когнитивных искажений и рефрейминг",
+    subtitle: lastCalc ? ("Наиболее частый паттерн: " + lastCalc.list[0].name + " (" + lastCalc.list[0].pct + "%)") : "",
+    charts: [{ el: "#barsSvg", caption: "Частота 12 автоматических когнитивных ловушек" }],
+    metrics: lastCalc ? lastCalc.list.slice(0, 8).map(t => ({
+      label: t.name,
+      value: t.pct + "%",
+      pct: t.pct,
+      color: t.pct >= 65 ? "#f2a692" : "#83e9a5"
+    })) : [],
+    notes: ["Записей в локальном журнале рефрейминга («Мысль → Факты → Остаток → Гипотеза»): " + refs.length]
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить карту искажений и журнал рефрейминга?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); safeDel(REFRAME_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("cognitive-traps.json", JSON.stringify({ tool:"Карта когнитивных искажений · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, reframes:safeGet(REFRAME_KEY)||[], answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Когнитивная привычка","Балл (0-8)","Частота (%)","Проверяющий вопрос"]].concat(lastCalc.list.map(t=>[t.name, t.raw, t.pct, t.check]));
+  dl("cognitive-traps.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["КАРТА КОГНИТИВНЫХ ИСКАЖЕНИЙ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"",...lastCalc.list.map(t=>`- ${t.name}: ${t.pct}%`),"","Ограничение: образовательный инструмент саморефлексии, не диагноз."];
+  dl("cognitive-traps.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "5") { answers[idx]=Number(e.key)-1; safeSet(DRAFT_KEY,{idx,answers}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.answers.filter(x=>x!==null).length} из ${ITEMS.length} пунктов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

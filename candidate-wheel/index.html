@@ -2,37 +2,134 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Колесо оценки кандидата · PSY-TOOLS</title>
 <link rel="canonical" href="https://yugatn.github.io/psy-tools/candidate-wheel/">
 <style>
-:root{--bg:#02050a;--card:#091219;--line:#29404b;--text:#eef7f5;--muted:#91a7a7;--accent:#45f0c3;--blue:#6ea8fe}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}body{min-height:100vh}
-main{width:min(1080px,100%);margin:auto;padding:28px 16px 70px}.back{color:var(--muted);text-decoration:none;font-size:13px}.head{text-align:center;margin:28px 0}.head h1{font-size:clamp(23px,4vw,38px);margin:0 0 10px}.head p{color:var(--muted);max-width:720px;margin:auto;line-height:1.55}
-.card{background:linear-gradient(145deg,#0a171d,#050b10);border:1px solid #19313a;border-radius:18px;padding:18px;margin-top:16px}.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field textarea{width:100%;background:#061016;border:1px solid #203842;border-radius:10px;color:var(--text);padding:11px;font:inherit}.field textarea{min-height:92px;resize:vertical}.full{grid-column:1/-1}
-.criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.criterion{padding:13px;border:1px solid #1c333c;border-radius:12px;background:#071117}.criterion-top{display:flex;justify-content:space-between;gap:10px}.criterion strong{font-size:14px}.criterion small{color:var(--muted);line-height:1.35;display:block;margin-top:4px}.score{font-weight:800;color:var(--accent);min-width:25px;text-align:right}.criterion input{width:100%;margin-top:10px;accent-color:var(--accent)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{border:0;border-radius:10px;padding:11px 15px;background:#1b3340;color:#fff;font-weight:700;cursor:pointer}.primary{background:#176a59}.danger{background:#54252a}.summary{display:grid;grid-template-columns:minmax(260px,1fr) minmax(220px,1fr);gap:20px;align-items:center}.wheelbox{display:flex;justify-content:center}.wheelbox canvas{width:min(100%,520px);height:auto;display:block}.overall{text-align:center}.overall .number{font-size:54px;font-weight:800;color:var(--accent)}.overall p{color:var(--muted);line-height:1.5}.saved{display:grid;gap:8px}.saved-item{border:1px solid #1c333c;border-radius:10px;padding:11px;display:flex;justify-content:space-between;gap:10px}.saved-item span{color:var(--muted);font-size:12px}
-.note{font-size:12px;color:#91a7a7;line-height:1.55}.warning{padding:11px 13px;border-left:3px solid #d7a74d;background:#17130b;color:#cfc3a7;border-radius:8px;font-size:12px;line-height:1.5}
-@media(max-width:700px){.meta,.criteria,.summary{grid-template-columns:1fr}.full{grid-column:auto}.criterion strong{font-size:13px}}
+:root{--bg:#02050a;--card:#091219;--line:#29404b;--text:#eef7f5;--muted:#91a7a7;--accent:#45f0c3;--blue:#6ea8fe;--warn:#e5b55c;--danger:#ef6c7c}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Manrope,Arial,sans-serif}body{min-height:100vh}
+main{width:min(1100px,100%);margin:auto;padding:22px 16px 70px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back{color:var(--accent);text-decoration:none;font-size:13px;padding:6px 12px;border:1px solid #1c333c;border-radius:10px;background:#071117}
+.back:hover{border-color:var(--accent)}
+.head{text-align:center;margin:22px 0}.head h1{font-size:clamp(24px,4vw,38px);margin:0 0 10px}.head p{color:var(--muted);max-width:740px;margin:auto;line-height:1.55}
+.card{background:linear-gradient(145deg,#0a171d,#050b10);border:1px solid #19313a;border-radius:18px;padding:18px;margin-top:16px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#061016;border:1px solid #203842;border-radius:10px;color:var(--text);padding:11px;font:inherit}
+.field textarea{min-height:88px;resize:vertical}.full{grid-column:1/-1}
+.criteria{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.criterion{padding:13px;border:1px solid #1c333c;border-radius:12px;background:#071117;transition:opacity .15s}
+.criterion.unknown{opacity:.72;border-style:dashed;border-color:#3b525c}
+.criterion-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.criterion strong{font-size:14px}.criterion small{color:var(--muted);line-height:1.35;display:block;margin-top:4px}
+.score{font-weight:800;color:var(--accent);min-width:44px;text-align:right;font-size:15px}
+.score.unk{color:var(--warn);font-size:12px}
+.criterion input[type=range]{width:100%;margin-top:10px;accent-color:var(--accent)}
+.crit-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.unk-toggle{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+.unk-toggle input{accent-color:var(--warn)}
+.crit-evidence{width:100%;margin-top:8px;background:#050d12;border:1px solid #1b313a;border-radius:8px;color:var(--text);padding:7px 9px;font:12.5px/1.4 inherit}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid #24404d;border-radius:10px;padding:10px 14px;background:#132631;color:#fff;font-weight:650;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}.primary{background:#176a59;border-color:#26a58a}.danger{background:#54252a;border-color:#8a3b45}
+.summary{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(240px,1fr);gap:20px;align-items:start}
+.wheelbox{display:flex;flex-direction:column;align-items:center}
+.wheelbox canvas{width:min(100%,520px);height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:12px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.profile-panel{display:grid;gap:10px}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-card{background:#071117;border:1px solid #1c333c;border-radius:12px;padding:11px}
+.stat-card small{display:block;color:var(--muted);font-size:11.5px}
+.stat-card strong{display:block;font-size:17px;margin-top:4px;color:var(--accent)}
+.profile-list{background:#071117;border:1px solid #1c333c;border-radius:12px;padding:12px;font-size:13px;line-height:1.55}
+.profile-list div+div{margin-top:6px;padding-top:6px;border-top:1px solid #152830}
+.saved{display:grid;gap:8px}
+.saved-item{border:1px solid #1c333c;border-radius:10px;padding:11px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-item span{color:var(--muted);font-size:12px}
+.saved-btns{display:flex;gap:6px;flex-wrap:wrap}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55}
+.warning{padding:13px 15px;border-left:3px solid var(--warn);background:#17130b;color:#cfc3a7;border-radius:10px;font-size:12.5px;line-height:1.55}
+@media(max-width:740px){.meta,.criteria,.summary,.stat-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+@media print{
+  body{background:#fff!important;color:#111!important}
+  .topbar,.actions,.saved-btns,#savedCard{display:none!important}
+  .card,.criterion,.stat-card,.profile-list{background:#fff!important;color:#111!important;border-color:#ccc!important;box-shadow:none!important;break-inside:avoid}
+  .note,.warning,.criterion small,.stat-card small{color:#333!important}
+}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="/psy-tools/">← PSY-TOOLS</a>
-<header class="head"><h1>Колесо оценки кандидата</h1><p>Быстрая фиксация впечатления сразу после телефонного интервью или собеседования. Это рабочая заметка рекрутера, а не автоматическое решение о найме.</p></header>
+<nav class="topbar" aria-label="Навигация">
+    <a class="back" href="../">← PSY-TOOLS</a>
+    <a class="back" href="../psychology/">Каталог методик →</a>
+</nav>
+<header class="head">
+    <h1>Колесо оценки кандидата</h1>
+    <p>Структурированная фиксация наблюдений после интервью. Профиль не сводит человека к одному числу: отдельно выделяются подтверждённые сильные стороны, зоны развития и <strong>непроверенные критерии (Остаток)</strong>.</p>
+</header>
+
 <section class="card">
 <div class="meta">
-<div class="field"><label>Кандидат</label><input id="candidate" placeholder="Имя или внутренний ID"></div>
-<div class="field"><label>Вакансия / роль</label><input id="role" placeholder="Например: Python-разработчик"></div>
-<div class="field"><label>Этап</label><input id="stage" placeholder="Телефонное интервью / собеседование"></div>
-<div class="field"><label>Дата</label><input id="date" type="date"></div>
-<div class="field full"><label>Краткое впечатление</label><textarea id="note" placeholder="Что важно запомнить после разговора: факты, примеры, наблюдения, вопросы для следующего этапа"></textarea></div>
+<div class="field"><label for="candidate">Кандидат</label><input id="candidate" placeholder="Имя или внутренний ID"></div>
+<div class="field"><label for="role">Вакансия / роль</label><input id="role" placeholder="Например: Python-разработчик"></div>
+<div class="field"><label for="stage">Этап</label><input id="stage" placeholder="Телефонное интервью / техническое собеседование"></div>
+<div class="field"><label for="date">Дата</label><input id="date" type="date"></div>
+<div class="field full"><label for="note">Общие наблюдения и вопросы к следующему этапу</label><textarea id="note" placeholder="Факты из разговора, примеры задач, открытые вопросы и условия, которые стоит проверить далее"></textarea></div>
 </div>
 </section>
-<section class="card"><h2>Оценка по критериям</h2><p class="note">0 — критерий практически не проявился в интервью · 10 — проявился очень убедительно. Оценивайте только то, что связано с ролью и подтверждено разговором или материалами кандидата.</p><div class="criteria" id="criteria"></div></section>
-<section class="card summary"><div class="wheelbox"><canvas id="wheel" width="760" height="760"></canvas></div><div class="overall"><div>Средняя оценка</div><div class="number" id="overall">5.0</div><p id="summary">Заполните критерии, чтобы получить визуальный профиль кандидата.</p><div class="actions"><button class="btn primary" id="save">Сохранить оценку</button><button class="btn" id="export">Экспорт JSON</button><button class="btn" id="print">Печать / PDF</button><button class="btn danger" id="clear">Очистить форму</button></div></div></section>
-<section class="card"><h2>Сохранённые оценки</h2><div class="saved" id="saved"></div></section>
-<section class="card warning"><strong>Правило использования:</strong> колесо фиксирует впечатление после интервью и помогает не полагаться только на память. Оно не должно использоваться для оценки возраста, пола, расы, национальности, религии, здоровья, семейного положения или других личных характеристик. Для кадрового решения сопоставляйте оценку с требованиями роли, доказательствами из интервью и другими этапами отбора.</section>
+
+<section class="card">
+    <h2>Оценка по критериям роли</h2>
+    <p class="note">0 — критерий не проявился при обсуждении · 10 — подтверждён убедительными примерами. Если тема не обсуждалась на интервью, отметьте <strong>«Не проверялось (Остаток)»</strong> — отсутствие данных не равно нулю (UNKNOWN ≠ ABSENT).</p>
+    <div class="criteria" id="criteria"></div>
+</section>
+
+<section class="card summary">
+    <div class="wheelbox">
+        <canvas id="wheel" width="760" height="760" role="img" aria-label="Радиальный профиль наблюдений по критериям роли"></canvas>
+        <div class="legend" id="wheelLegend">
+            <span><i class="dot" style="background:#45f0c3"></i>Текущий профиль (проверенные оси)</span>
+            <span><i class="dot" style="background:#e5b55c"></i>Не проверялось (Остаток)</span>
+            <span id="compareLegend" style="display:none"><i class="dot" style="background:#6ea8fe"></i><em id="compareLegendLabel" style="font-style:normal">Сравнение</em></span>
+        </div>
+    </div>
+    <div class="profile-panel">
+        <h2 style="margin:0">Многомерная сводка профиля</h2>
+        <div class="stat-grid">
+            <div class="stat-card"><small>Проверено критериев</small><strong id="coverageStat">8 / 8</strong></div>
+            <div class="stat-card"><small>Размах оценок (min–max)</small><strong id="spreadStat">5–5</strong></div>
+            <div class="stat-card"><small>Медиана проверенных</small><strong id="medianStat">5.0</strong></div>
+            <div class="stat-card"><small>Справочное среднее</small><strong id="overall">5.0</strong></div>
+        </div>
+        <div class="profile-list" id="profileHighlights"></div>
+        <p class="note" id="summary">Справочное среднее не является вердиктом о найме: сопоставляйте форму профиля, доказательства и непроверенный остаток с требованиями конкретной роли.</p>
+        <div class="actions">
+            <button class="btn primary" id="save" type="button">Сохранить заметку</button>
+            <button class="btn" id="export" type="button">Экспорт JSON</button>
+            <button class="btn" id="exportCsv" type="button">Экспорт CSV</button>
+            <button class="btn" id="exportPng" type="button">Скачать PNG</button>
+            <button class="btn" id="exportPdf" type="button">Скачать PDF</button>
+            <button class="btn" id="print" type="button">Печать</button>
+            <label class="btn" style="display:inline-flex;align-items:center">Импорт JSON<input type="file" id="importJson" accept="application/json,.json" style="display:none"></label>
+            <button class="btn" id="clearCompare" type="button" style="display:none">Убрать сравнение</button>
+            <button class="btn danger" id="clear" type="button">Очистить форму</button>
+        </div>
+    </div>
+</section>
+
+<section class="card" id="savedCard">
+    <h2>Сохранённые наблюдения</h2>
+    <p class="note">Хранятся локально в вашем браузере. Можно открыть запись или наложить на график для визуального сравнения двух кандидатов / этапов.</p>
+    <div class="saved" id="saved"></div>
+</section>
+
+<section class="card warning">
+    <strong>Методические границы и этика:</strong> инструмент фиксирует субъективные наблюдения интервьюера и помогает отделить проверенные факты от догадок (Модель ≠ Человек; Остаток = то, что ещё не проверено). Недопустимо использовать оценку для дискриминации по возрасту, полу, происхождению, здоровью, убеждениям или семейному положению. Итоговое кадровое решение всегда принимает человек на основе совокупности этапов и требований роли.
+</section>
 </main>
 <script>
 const criteria=[
@@ -45,19 +142,260 @@ const criteria=[
 ["Обучаемость и адаптивность","Работа с новым, обратной связью и изменениями"],
 ["Соответствие роли","Насколько профиль соответствует заявленным задачам и условиям"]
 ];
-const scores=Array(criteria.length).fill(5), KEY="candidate_wheel_records_v1";
+const KEY="candidate_wheel_records_v1";
+const scores=Array(criteria.length).fill(5);
+const unknownFlags=Array(criteria.length).fill(false);
+const evidences=Array(criteria.length).fill("");
+let compareRecord=null;
 const $=id=>document.getElementById(id);
 $("date").value=new Date().toISOString().slice(0,10);
-function build(){ $("criteria").innerHTML=""; criteria.forEach((c,i)=>{const d=document.createElement("div");d.className="criterion";d.innerHTML='<div class="criterion-top"><div><strong>'+c[0]+'</strong><small>'+c[1]+'</small></div><div class="score" id="s'+i+'">5</div></div><input type="range" min="0" max="10" step="1" value="5" data-i="'+i+'">';d.querySelector("input").addEventListener("input",e=>{const v=Math.max(0,Math.min(10,Math.round(Number(e.target.value)||0)));scores[i]=v;$("s"+i).textContent=String(v);draw();});$("criteria").appendChild(d);});draw();}
-function draw(){const c=$("wheel"),x=c.getContext("2d"),S=760,cx=380,cy=380,r=260,n=criteria.length;x.clearRect(0,0,S,S);x.strokeStyle="#29404b";x.lineWidth=1;for(let k=1;k<=10;k++){x.beginPath();for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2,rr=r*k/10,px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.stroke()}for(let i=0;i<n;i++){const a=i*2*Math.PI/n-Math.PI/2,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);x.strokeStyle="#203842";x.stroke();x.fillStyle="#dce8e6";x.font="600 14px Arial";x.textAlign=Math.cos(a)>0.2?"left":Math.cos(a)<-0.2?"right":"center";x.textBaseline=Math.sin(a)>0.2?"top":Math.sin(a)<-0.2?"bottom":"middle";x.fillText(criteria[i][0],cx+Math.cos(a)*(r+18),cy+Math.sin(a)*(r+18));}
-x.beginPath();scores.forEach((v,i)=>{const a=i*2*Math.PI/n-Math.PI/2,rr=r*v/10,px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;i?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.fillStyle="rgba(69,240,195,.16)";x.fill();x.strokeStyle="#45f0c3";x.lineWidth=3;x.stroke();scores.forEach((v,i)=>{const a=i*2*Math.PI/n-Math.PI/2,rr=r*v/10;x.beginPath();x.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,6,0,Math.PI*2);x.fillStyle="#45f0c3";x.fill()});$("overall").textContent=(scores.reduce((a,b)=>a+b,0)/scores.length).toFixed(1);$("summary").textContent="Профиль отражает ваши текущие наблюдения по выбранным критериям. Сохраните его сразу после интервью, пока контекст разговора свежий."; }
-function getRecords(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
-function save(){const rec={id:Date.now(),candidate:$("candidate").value.trim()||"Без имени",role:$("role").value.trim(),stage:$("stage").value.trim(),date:$("date").value,note:$("note").value,scores:[...scores],criteria:criteria.map(x=>x[0])};const all=getRecords();all.unshift(rec);localStorage.setItem(KEY,JSON.stringify(all.slice(0,100)));renderSaved();alert("Оценка кандидата сохранена.");}
-function renderSaved(){const all=getRecords();$("saved").innerHTML=all.length?all.map(r=>'<div class="saved-item"><div><strong>'+esc(r.candidate)+'</strong><br><span>'+esc(r.role||"Роль не указана")+' · '+esc(r.date||"")+'</span></div><button class="btn" onclick="loadRecord('+r.id+')">Открыть</button></div>').join(""):'<div class="note">Пока нет сохранённых оценок.</div>';}
+
 function esc(s){return String(s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
-window.loadRecord=id=>{const r=getRecords().find(x=>x.id===id);if(!r)return;$("candidate").value=r.candidate;$("role").value=r.role;$("stage").value=r.stage;$("date").value=r.date;$("note").value=r.note;(r.scores||[]).forEach((v,i)=>{scores[i]=Math.max(0,Math.min(10,+v||0));});document.querySelectorAll(".criterion input").forEach((el,i)=>{el.value=scores[i];$("s"+i).textContent=scores[i]});draw();window.scrollTo({top:0,behavior:"smooth"})};
-$("save").onclick=save;$("print").onclick=()=>window.print();$("export").onclick=()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),records:getRecords()},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="candidate-wheel.json";a.click();URL.revokeObjectURL(a.href)};$("clear").onclick=()=>{if(confirm("Очистить текущую форму?")){scores.fill(5);$("candidate").value="";$("role").value="";$("stage").value="";$("note").value="";$("date").value=new Date().toISOString().slice(0,10);build();}};
+
+function build(){
+    const box=$("criteria");
+    box.innerHTML="";
+    criteria.forEach((c,i)=>{
+        const isUnk=Boolean(unknownFlags[i]);
+        const d=document.createElement("div");
+        d.className="criterion"+(isUnk?" unknown":"");
+        d.id="critCard"+i;
+        d.innerHTML=
+            '<div class="criterion-top"><div><strong>'+esc(c[0])+'</strong><small>'+esc(c[1])+'</small></div>'+
+            '<div class="score'+(isUnk?' unk':'')+'" id="s'+i+'">'+(isUnk?'Остаток':scores[i])+'</div></div>'+
+            '<input type="range" min="0" max="10" step="1" value="'+scores[i]+'" data-i="'+i+'" '+(isUnk?'disabled':'')+'>'+
+            '<div class="crit-controls"><label class="unk-toggle"><input type="checkbox" data-unk="'+i+'" '+(isUnk?'checked':'')+'> Не проверялось (Остаток)</label></div>'+
+            '<input type="text" class="crit-evidence" data-ev="'+i+'" value="'+esc(evidences[i])+'" placeholder="Факт / пример из интервью (необязательно)">';
+        d.querySelector('input[type="range"]').addEventListener("input",e=>{
+            const v=Math.max(0,Math.min(10,Math.round(Number(e.target.value)||0)));
+            scores[i]=v;$("s"+i).textContent=String(v);draw();
+        });
+        d.querySelector('input[data-unk]').addEventListener("change",e=>{
+            unknownFlags[i]=e.target.checked;
+            const slider=d.querySelector('input[type="range"]');
+            slider.disabled=unknownFlags[i];
+            d.classList.toggle("unknown",unknownFlags[i]);
+            $("s"+i).className="score"+(unknownFlags[i]?" unk":"");
+            $("s"+i).textContent=unknownFlags[i]?"Остаток":String(scores[i]);
+            draw();
+        });
+        d.querySelector('input[data-ev]').addEventListener("input",e=>{
+            evidences[i]=e.target.value;
+        });
+        box.appendChild(d);
+    });
+    draw();
+}
+
+function computeSummary(){
+    const measured=[];
+    const unmeasured=[];
+    criteria.forEach((c,i)=>{
+        if(unknownFlags[i]) unmeasured.push({i,name:c[0]});
+        else measured.push({i,name:c[0],score:scores[i]});
+    });
+    const vals=measured.map(m=>m.score).sort((a,b)=>a-b);
+    const mean=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length):null;
+    const median=vals.length?(vals.length%2?vals[(vals.length-1)/2]:(vals[vals.length/2-1]+vals[vals.length/2])/2):null;
+    const min=vals.length?vals[0]:null;
+    const max=vals.length?vals[vals.length-1]:null;
+    const sorted=[...measured].sort((a,b)=>b.score-a.score);
+    return {measured,unmeasured,mean,median,min,max,top:sorted.slice(0,2),low:sorted.slice(-2).reverse()};
+}
+
+function draw(){
+    const c=$("wheel"),x=c.getContext("2d"),S=760,cx=380,cy=380,r=245,n=criteria.length;
+    x.clearRect(0,0,S,S);
+    for(let k=1;k<=10;k++){
+        x.beginPath();
+        for(let i=0;i<n;i++){
+            const a=i*2*Math.PI/n-Math.PI/2,rr=r*k/10,px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;
+            i?x.lineTo(px,py):x.moveTo(px,py);
+        }
+        x.closePath();
+        x.strokeStyle=k===5?"#315260":"#203842";
+        x.lineWidth=k===5?1.5:1;
+        x.stroke();
+    }
+    for(let i=0;i<n;i++){
+        const a=i*2*Math.PI/n-Math.PI/2,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;
+        x.beginPath();x.moveTo(cx,cy);x.lineTo(px,py);
+        if(unknownFlags[i]){x.setLineDash([6,6]);x.strokeStyle="#e5b55c";}
+        else{x.setLineDash([]);x.strokeStyle="#26424d";}
+        x.stroke();x.setLineDash([]);
+        x.fillStyle=unknownFlags[i]?"#e5b55c":"#dce8e6";
+        x.font="600 13.5px system-ui,Arial";
+        x.textAlign=Math.cos(a)>0.2?"left":Math.cos(a)<-0.2?"right":"center";
+        x.textBaseline=Math.sin(a)>0.2?"top":Math.sin(a)<-0.2?"bottom":"middle";
+        const label=criteria[i][0]+(unknownFlags[i]?" (?)":"");
+        x.fillText(label,cx+Math.cos(a)*(r+18),cy+Math.sin(a)*(r+18));
+    }
+
+    if(compareRecord&&Array.isArray(compareRecord.scores)){
+        const cUnk=Array.isArray(compareRecord.unknownFlags)?compareRecord.unknownFlags:Array(n).fill(false);
+        x.beginPath();
+        let started=false;
+        compareRecord.scores.forEach((v,i)=>{
+            if(cUnk[i])return;
+            const a=i*2*Math.PI/n-Math.PI/2,rr=r*Math.max(0,Math.min(10,Number(v)||0))/10;
+            const px=cx+Math.cos(a)*rr,py=cy+Math.sin(a)*rr;
+            if(!started){x.moveTo(px,py);started=true;}else x.lineTo(px,py);
+        });
+        if(started){
+            x.closePath();
+            x.fillStyle="rgba(110,168,254,.14)";x.fill();
+            x.strokeStyle="#6ea8fe";x.lineWidth=2.5;x.stroke();
+        }
+    }
+
+    const activePts=[];
+    scores.forEach((v,i)=>{
+        if(unknownFlags[i])return;
+        const a=i*2*Math.PI/n-Math.PI/2,rr=r*v/10;
+        activePts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr]);
+    });
+    if(activePts.length>=2){
+        x.beginPath();
+        activePts.forEach((pt,idx)=>idx?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1]));
+        if(activePts.length>=3)x.closePath();
+        x.fillStyle="rgba(69,240,195,.18)";if(activePts.length>=3)x.fill();
+        x.strokeStyle="#45f0c3";x.lineWidth=3;x.stroke();
+    }
+    activePts.forEach(pt=>{
+        x.beginPath();x.arc(pt[0],pt[1],6,0,Math.PI*2);x.fillStyle="#45f0c3";x.fill();
+    });
+
+    const st=computeSummary();
+    $("coverageStat").textContent=st.measured.length+" / "+criteria.length;
+    $("spreadStat").textContent=st.min===null?"н/д":(st.min+"–"+st.max);
+    $("medianStat").textContent=st.median===null?"н/д":st.median.toFixed(1);
+    $("overall").textContent=st.mean===null?"н/д":st.mean.toFixed(1);
+
+    const parts=[];
+    if(st.top.length) parts.push("<div><strong>Наиболее выражено:</strong> "+st.top.map(t=>esc(t.name)+" ("+t.score+")").join(", ")+"</div>");
+    if(st.low.length&&st.measured.length>2) parts.push("<div><strong>Ниже остальных проверенных:</strong> "+st.low.map(t=>esc(t.name)+" ("+t.score+")").join(", ")+"</div>");
+    if(st.unmeasured.length) parts.push('<div style="color:#e5b55c"><strong>Не проверялось (Остаток — уточнить далее):</strong> '+st.unmeasured.map(u=>esc(u.name)).join(", ")+"</div>");
+    else parts.push('<div style="color:#91a7a7">Все критерии оценены. Убедитесь, что каждая оценка опирается на конкретные наблюдения, а не на общее впечатление.</div>');
+    $("profileHighlights").innerHTML=parts.join("");
+
+    $("compareLegend").style.display=compareRecord?"inline-flex":"none";
+    $("clearCompare").style.display=compareRecord?"inline-block":"none";
+    if(compareRecord) $("compareLegendLabel").textContent="Сравнение: "+compareRecord.candidate;
+}
+
+function getRecords(){try{const a=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function setRecords(all){try{localStorage.setItem(KEY,JSON.stringify(all.slice(0,100)))}catch(e){}}
+
+function save(){
+    const rec={
+        id:Date.now(),
+        candidate:$("candidate").value.trim()||"Без имени",
+        role:$("role").value.trim(),
+        stage:$("stage").value.trim(),
+        date:$("date").value,
+        note:$("note").value,
+        scores:[...scores],
+        unknownFlags:[...unknownFlags],
+        evidences:[...evidences],
+        criteria:criteria.map(x=>x[0])
+    };
+    const all=getRecords();
+    all.unshift(rec);
+    setRecords(all);
+    renderSaved();
+}
+
+function renderSaved(){
+    const all=getRecords();
+    $("saved").innerHTML=all.length?all.map(r=>{
+        const unkCnt=Array.isArray(r.unknownFlags)?r.unknownFlags.filter(Boolean).length:0;
+        const cov=(criteria.length-unkCnt)+"/"+criteria.length;
+        return '<div class="saved-item"><div><strong>'+esc(r.candidate)+'</strong><br><span>'+esc(r.role||"Роль не указана")+' · '+esc(r.stage||"Этап не указан")+' · '+esc(r.date||"")+' · проверено '+cov+'</span></div>'+
+            '<div class="saved-btns"><button class="btn" type="button" onclick="loadRecord('+r.id+')">Открыть</button>'+
+            '<button class="btn" type="button" onclick="compareWith('+r.id+')">Сравнить</button>'+
+            '<button class="btn danger" type="button" onclick="deleteRecord('+r.id+')">Удалить</button></div></div>';
+    }).join(""):'<div class="note">Пока нет сохранённых наблюдений.</div>';
+}
+
+window.loadRecord=id=>{
+    const r=getRecords().find(x=>x.id===id);if(!r)return;
+    $("candidate").value=r.candidate||"";$("role").value=r.role||"";$("stage").value=r.stage||"";$("date").value=r.date||"";$("note").value=r.note||"";
+    criteria.forEach((_,i)=>{
+        scores[i]=Math.max(0,Math.min(10,Number((r.scores||[])[i])||0));
+        unknownFlags[i]=Boolean((r.unknownFlags||[])[i]);
+        evidences[i]=String((r.evidences||[])[i]||"");
+    });
+    build();window.scrollTo({top:0,behavior:"smooth"});
+};
+window.compareWith=id=>{
+    const r=getRecords().find(x=>x.id===id);if(!r)return;
+    compareRecord=r;draw();window.scrollTo({top:220,behavior:"smooth"});
+};
+window.deleteRecord=id=>{
+    if(!confirm("Удалить эту запись из локального хранилища?"))return;
+    const next=getRecords().filter(x=>x.id!==id);
+    if(compareRecord&&compareRecord.id===id)compareRecord=null;
+    setRecords(next);renderSaved();draw();
+};
+
+$("save").onclick=save;
+$("print").onclick=()=>window.print();
+function buildCandExportCfg(){
+  const candName = ($("name") && $("name").value.trim()) || "Без имени";
+  const roleName = ($("role") && $("role").value.trim()) || "Роль не указана";
+  const metrics = (typeof CRITERIA !== "undefined" ? CRITERIA : []).map((c, i) => {
+    const isUnk = typeof unknownFlags !== "undefined" && unknownFlags[i];
+    const val = typeof values !== "undefined" ? values[i] : 0;
+    return { label: c.name || c, value: isUnk ? "Остаток (не проверялось)" : (val + " / 10"), pct: isUnk ? 0 : Math.round(val * 10) };
+  });
+  return {
+    filename: "candidate-wheel-" + new Date().toISOString().slice(0,10),
+    title: "Колесо оценки кандидата: " + candName,
+    subtitle: "Роль: " + roleName + " · Многомерный профиль (без единого вердикта)",
+    charts: [{ el: "#wheel", caption: "Радиальный профиль наблюдений по критериям" }],
+    metrics: metrics
+  };
+}
+$("exportPng").onclick=()=>window.PsyExport&&PsyExport.exportPng(buildCandExportCfg());
+$("exportPdf").onclick=()=>window.PsyExport&&PsyExport.exportPdf(buildCandExportCfg());
+$("clearCompare").onclick=()=>{compareRecord=null;draw();};
+$("export").onclick=()=>{
+    const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),schema:"candidate-wheel.v2",records:getRecords()},null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="candidate-wheel.json";a.click();URL.revokeObjectURL(a.href);
+};
+$("exportCsv").onclick=()=>{
+    const header=["Критерий","Статус","Оценка (0-10)","Факт / пример"];
+    const rows=criteria.map((c,i)=>[c[0],unknownFlags[i]?"Не проверялось (Остаток)":"Проверено",unknownFlags[i]?"":scores[i],evidences[i]||""]);
+    const csv="\uFEFF"+[header,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="candidate-profile.csv";a.click();URL.revokeObjectURL(a.href);
+};
+$("importJson").onchange=e=>{
+    const file=e.target.files&&e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+        try{
+            const parsed=JSON.parse(String(reader.result||""));
+            const incoming=Array.isArray(parsed.records)?parsed.records:(Array.isArray(parsed)?parsed:null);
+            if(!incoming){alert("Ожидался файл с массивом records.");return;}
+            const merged=[...incoming,...getRecords()];
+            const seen=new Set();
+            const unique=merged.filter(r=>{const k=String(r.id||Math.random());if(seen.has(k))return false;seen.add(k);return true;});
+            setRecords(unique);renderSaved();
+        }catch(err){alert("Не удалось прочитать JSON-файл.");}
+    };
+    reader.readAsText(file,"utf-8");e.target.value="";
+};
+$("clear").onclick=()=>{
+    if(confirm("Очистить текущую форму?")){
+        scores.fill(5);unknownFlags.fill(false);evidences.fill("");compareRecord=null;
+        $("candidate").value="";$("role").value="";$("stage").value="";$("note").value="";
+        $("date").value=new Date().toISOString().slice(0,10);
+        build();
+    }
+};
 build();renderSaved();
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

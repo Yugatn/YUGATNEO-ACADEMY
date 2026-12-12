@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Копинг-стратегии и стресс · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--rose:#f28482;--violet:#c49bff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{width:100%;max-width:420px;background:var(--control);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;margin:8px 0 12px}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,3vw,22px);font-weight:650;color:var(--ink);margin:8px 0 16px;min-height:58px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.svg-wrap svg{width:100%;max-width:440px;height:auto;display:block;margin:auto}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0}
+.metric{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric small{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:19px;margin-top:4px;color:var(--accent)}
+.cop-card{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+.bar{height:8px;background:#1d3024;border-radius:8px;overflow:hidden;margin:7px 0}
+.bar i{display:block;height:100%;border-radius:8px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.svg-wrap,.metric,.cop-card{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / COPING STRATEGIES LAB · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Копинг-стратегии и устойчивость к стрессу</h1>
+<p>32 утверждения · 8 стратегий совладания по модели Лазаруса–Фолкман · оценка репертуара в выбранном контексте стресса</p>
+
+<section id="intro" class="panel">
+  <h2>Как устроена методика</h2>
+  <p>Способы совладания со стрессом (копинг) зависят от ситуации: то, что полезно при острой перегрузке (короткая пауза или отвлечение), может мешать при затяжной рабочей проблеме. Сначала выберите <strong>конкретный контекст стресса</strong>, который хотите исследовать, затем оцените 32 способа реагирования.</p>
+  <label for="ctxSelect" style="display:block;font-size:13px;color:var(--ink);font-weight:600">Контекст стресса для этого замера:</label>
+  <select id="ctxSelect">
+    <option value="Рабочий / учебный стресс">Рабочий / учебный стресс и сроки</option>
+    <option value="Межличностный конфликт">Межличностное напряжение и конфликты</option>
+    <option value="Неопределённость и перемены">Неопределённость, кризис, жизненные перемены</option>
+    <option value="Бытовая перегрузка">Бытовая и повседневная усталость</option>
+  </select>
+  <div class="notice">
+    <strong>Методический статус:</strong> авторская цифровая адаптация на основе транзакционной модели стресса (Lazarus &amp; Folkman) и структуры Brief COPE (Carver) для саморефлексии; <strong>не стандартизированный клинический тест</strong>. В психологии устойчивости важна не «идеальная» одна стратегия, а <em>копинг-гибкость</em> — наличие широкого репертуара.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="startBtn" class="primary" type="button">Начать исследование (32 пункта)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="qCounter">1 / 32</span>
+    <span class="badge" id="qCtxBadge">Контекст</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <p style="font-size:13px;margin-bottom:4px">Когда я сталкиваюсь со стрессом в выбранной сфере…</p>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <div class="row between">
+      <h2>Роза копинг-стратегий</h2>
+      <span class="badge" id="resCtxBadge">—</span>
+    </div>
+    <p id="summaryText"></p>
+    <div class="metrics" id="summaryMetrics"></div>
+    <div class="svg-wrap">
+      <svg id="roseSvg" viewBox="0 0 440 380" role="img" aria-label="Восьмилучевая роза копинг-стратегий"></svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>8 стратегий совладания: опора и ограничения</h2>
+    <div id="copCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Рефлексия и остаток модели</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> выбор стратегии сильно зависит от того, поддаётся ли ситуация вашему контролю. В неконтролируемом кризисе принятие и опора часто эффективнее попытки всё «проконтролировать планом».
+    </div>
+    <ol class="reflect" id="reflectList"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>История замеров</h2>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Lazarus, R. S., &amp; Folkman, S. (1984) — Stress, Appraisal, and Coping; Carver, C. S. (1997) — Brief COPE (<a href="https://pubmed.ncbi.nlm.nih.gov/16250744/" target="_blank" rel="noopener">PubMed</a>); Bonanno, G. A., &amp; Burton, C. L. (2013) — Regulatory Flexibility (<a href="https://pubmed.ncbi.nlm.nih.gov/26173226/" target="_blank" rel="noopener">PubMed</a>).<br>
+  Локальная обработка в браузере, без отправки данных.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const COP_SCALES = [
+  { id:"planning",    group:"active",  name:"Планирование и действие",      short:"План",         color:"#83e9a5", note:"Разбиение трудности на шаги, расстановка приоритетов, переход к конкретным действиям." },
+  { id:"support",     group:"active",  name:"Поиск опоры и диалога",        short:"Опора",        color:"#64dfdf", note:"Обращение за советом, практической помощью или тёплой поддержкой к людям, которым доверяете." },
+  { id:"reappraisal", group:"meaning", name:"Когнитивное переосмысление",   short:"Переосмысл.",  color:"#7cc6fe", note:"Поиск альтернативного взгляда, проверка масштаба угрозы и выделение полезного опыта." },
+  { id:"acceptance",  group:"meaning", name:"Принятие и осознанная пауза",  short:"Принятие",     color:"#a5d8ff", note:"Признание реальности факта без борьбы с прошлым; пауза перед принятием решений." },
+  { id:"expression",  group:"meaning", name:"Бережная разрядка чувств",     short:"Разрядка",     color:"#c49bff", note:"Проговаривание, письмо на бумаге, телесная разгрузка (прогулка, дыхание) без агрессии." },
+  { id:"distraction", group:"protect", name:"Временное переключение",       short:"Отвлечение",   color:"#f0c36d", note:"Краткий отдых внимания (книга, спорт, смена дел). Полезно как пауза, но не вместо решения." },
+  { id:"avoidance",   group:"protect", name:"Избегание и откладывание",     short:"Избегание",    color:"#f0a86d", note:"Уход от мыслей, писем и шагов. Снимает тревогу на час, но часто усиливает её через неделю." },
+  { id:"self_blame",  group:"protect", name:"Самообвинение и самокритика",  short:"Самокритика",  color:"#f28482", note:"Жёсткое обвинение себя вместо разбора причин. Съедает энергию, нужную для исправления." }
+];
+
+const ITEMS = [
+  { s:"planning",    t:"Я выписываю конкретные шаги и выбираю один посильный шаг на ближайшее время." },
+  { s:"support",     t:"Я советуюсь с человеком, которому доверяю, чтобы взглянуть на задачу со стороны." },
+  { s:"reappraisal", t:"Я проверяю, не преувеличиваю ли угрозу, и ищу более сбалансированный взгляд." },
+  { s:"acceptance",  t:"Я сначала признаю, что ситуация уже произошла, чтобы не тратить силы на отрицание." },
+  { s:"expression",  t:"Я выгружаю переживания на бумагу или проговариваю их, чтобы снизить внутренний шум." },
+  { s:"distraction", t:"Я намеренно переключаюсь на спокойное дело, фильм или прогулку, чтобы дать голове отдохнуть." },
+  { s:"avoidance",   t:"Я стараюсь вообще не думать о проблеме и откладываю неприятный шаг как можно дольше." },
+  { s:"self_blame",  t:"Я начинаю жёстко ругать себя и прокручивать мысль «я сам(а) во всём виноват(а)»." },
+
+  { s:"planning",    t:"Я разделяю то, на что могу повлиять прямо сейчас, и то, что вне моего контроля." },
+  { s:"support",     t:"Я открыто говорю близкому или коллеге, какая именно помощь или поддержка мне нужна." },
+  { s:"reappraisal", t:"Я спрашиваю себя, чему эта сложная ситуация может меня научить или что прояснить." },
+  { s:"acceptance",  t:"Я беру короткую паузу и выравниваю дыхание, прежде чем что-то предпринимать." },
+  { s:"expression",  t:"Я использую физическое движение (ходьбу, растяжку, тренировку), чтобы снять телесный зажим." },
+  { s:"distraction", t:"Я погружаюсь в сторонние задачи или ленту, чтобы временно не чувствовать напряжение." },
+  { s:"avoidance",   t:"Я откладываю важные сообщения, звонки или разговоры, связанные с источником стресса." },
+  { s:"self_blame",  t:"Я приписываю неудачу собственным «неисправимым недостаткам», а не обстоятельствам и усталости." },
+
+  { s:"planning",    t:"Я собираю недостающие факты и проверяю варианты действий, прежде чем паниковать." },
+  { s:"support",     t:"Я позволяю себе не нести тяжёлую нагрузку полностью в одиночку." },
+  { s:"reappraisal", t:"Я мысленно проверяю, насколько значимым это событие покажется через год." },
+  { s:"acceptance",  t:"Я разрешаю себе временно испытывать дискомфорт, не требуя мгновенного «позитива»." },
+  { s:"expression",  t:"Я честно называю себе свои чувства (страх, досаду, усталость), вместо того чтобы их глушить." },
+  { s:"distraction", t:"Я переключаю внимание на хобби или рутинные дела, чтобы переждать пик волнения." },
+  { s:"avoidance",   t:"Я надеюсь, что ситуация как-нибудь разрешится сама, если её не трогать." },
+  { s:"self_blame",  t:"Я долго пережёвываю прошлые ошибки, даже когда уже понятно, как действовать дальше." },
+
+  { s:"planning",    t:"Если первый план не сработал, я корректирую стратегию и пробую запасной вариант." },
+  { s:"support",     t:"Я ищу людей или сообщества с похожим опытом, чтобы увидеть живые примеры решений." },
+  { s:"reappraisal", t:"Я отделяю реальные факты ситуации от собственных тревожных предположений." },
+  { s:"acceptance",  t:"Я снижаю второстепенные требования к себе на время кризиса, чтобы сберечь базовые силы." },
+  { s:"expression",  t:"Я нахожу безопасный способ выразить накопленное напряжение, не срываясь на окружающих." },
+  { s:"distraction", t:"Я ухожу в развлечения или мелкие хлопоты, чтобы отложить столкновение с тревогой." },
+  { s:"avoidance",   t:"При напоминании о трудной теме мне хочется сразу сменить разговор или закрыть вкладку." },
+  { s:"self_blame",  t:"В момент стресса мой внутренний голос становится заметно строже, чем я говорю с друзьями." }
+];
+
+const CHOICES = [
+  { v:0, t:"Почти не использую (0)" },
+  { v:1, t:"Иногда (1)" },
+  { v:2, t:"Часто (2)" },
+  { v:3, t:"Почти всегда (3)" }
+];
+
+const DRAFT_KEY = "psy_coping_draft_v1";
+const HIST_KEY = "psy_coping_hist_v1";
+let answers = Array(ITEMS.length).fill(null);
+let idx = 0;
+let contextLabel = "Рабочий / учебный стресс";
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateCoping(ans){
+  const by = {};
+  COP_SCALES.forEach(sc => { by[sc.id] = 0; });
+  ITEMS.forEach((it, i) => { by[it.s] += (ans[i] ?? 0); });
+  const scales = COP_SCALES.map(sc => ({ ...sc, raw: by[sc.id], pct: Math.round(by[sc.id] / 12 * 100) }));
+  const constructive = scales.filter(s => s.group !== "protect");
+  const protective = scales.filter(s => s.group === "protect");
+  const activeMean = Math.round(constructive.reduce((s,x)=>s+x.pct,0) / constructive.length);
+  const protectMean = Math.round(protective.reduce((s,x)=>s+x.pct,0) / protective.length);
+  const breadth = constructive.filter(s => s.pct >= 50).length;
+  return { scales, activeMean, protectMean, breadth };
+}
+
+function renderQuestion(){
+  $("qCounter").textContent = (idx+1) + " / " + ITEMS.length;
+  $("qCtxBadge").textContent = contextLabel;
+  $("progBar").style.width = Math.round(((idx+1)/ITEMS.length)*100) + "%";
+  $("qText").textContent = ITEMS[idx].t;
+  $("prevBtn").disabled = idx === 0;
+  $("nextBtn").textContent = idx === ITEMS.length - 1 ? "Показать карту →" : "Далее →";
+  $("nextBtn").disabled = answers[idx] === null;
+  $("opts").innerHTML = CHOICES.map(c => `<button type="button" class="opt" data-v="${c.v}" aria-pressed="${answers[idx]===c.v}"><span>${esc(c.t)}</span></button>`).join("");
+  $("opts").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    answers[idx] = Number(b.dataset.v);
+    safeSet(DRAFT_KEY, { idx, answers, contextLabel });
+    renderQuestion();
+    if (idx < ITEMS.length - 1) setTimeout(() => { idx++; renderQuestion(); }, 110);
+  }));
+}
+
+function drawRose(calc){
+  const cx=220, cy=190, maxR=126;
+  let s = "";
+  [25,50,75,100].forEach(p => {
+    s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*p/100).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`;
+  });
+  const pts = calc.scales.map((sc, i) => {
+    const ang = (i * 2 * Math.PI) / calc.scales.length - Math.PI / 2;
+    s += `<line x1="${cx}" y1="${cy}" x2="${(cx+Math.cos(ang)*maxR).toFixed(1)}" y2="${(cy+Math.sin(ang)*maxR).toFixed(1)}" stroke="rgba(131,233,165,0.2)"/>`;
+    const lx = cx + Math.cos(ang)*(maxR+34), ly = cy + Math.sin(ang)*(maxR+22);
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${sc.color}" font-size="11" font-weight="650" text-anchor="middle" dominant-baseline="middle">${esc(sc.short)} (${sc.pct}%)</text>`;
+    const r = maxR * sc.pct / 100;
+    return [cx + Math.cos(ang)*r, cy + Math.sin(ang)*r, sc.color];
+  });
+  s += `<polygon points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.18)" stroke="#83e9a5" stroke-width="2.2"/>`;
+  pts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="${p[2]}"/>`; });
+  $("roseSvg").innerHTML = s;
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateCoping(answers);
+  $("intro").hidden = true; $("quiz").hidden = true; $("result").hidden = false;
+  $("resCtxBadge").textContent = contextLabel;
+  const sorted = lastCalc.scales.slice().sort((a,b)=>b.pct-a.pct);
+  $("summaryText").textContent = `В контексте «${contextLabel}» наиболее активны: ${sorted[0].name} (${sorted[0].pct}%) и ${sorted[1].name} (${sorted[1].pct}%).`;
+  $("summaryMetrics").innerHTML = [
+    ["Опорные стратегии (среднее)", lastCalc.activeMean + "%"],
+    ["Защитные реакции (среднее)", lastCalc.protectMean + "%"],
+    ["Ширина репертуара (≥50%)", lastCalc.breadth + " из 5 опорных"],
+    ["Ведущая стратегия", sorted[0].short + " (" + sorted[0].pct + "%)"]
+  ].map(m => `<div class="metric"><small>${m[0]}</small><strong>${esc(m[1])}</strong></div>`).join("");
+
+  drawRose(lastCalc);
+
+  $("copCards").innerHTML = sorted.map(sc => `
+    <div class="cop-card">
+      <div class="row between"><strong style="color:${sc.color}">${esc(sc.name)}</strong><strong>${sc.pct}% (${sc.raw}/12)</strong></div>
+      <div class="bar"><i style="width:${sc.pct}%;background:${sc.color}"></i></div>
+      <p style="font-size:13px;margin:0">${esc(sc.note)}</p>
+    </div>
+  `).join("");
+
+  const lowConstruct = lastCalc.scales.filter(s=>s.group!=="protect").sort((a,b)=>a.pct-b.pct)[0];
+  const highProtect = lastCalc.scales.filter(s=>s.group==="protect").sort((a,b)=>b.pct-a.pct)[0];
+  $("reflectList").innerHTML = [
+    `Наиболее редко используемая опорная стратегия сейчас — «${lowConstruct.name}» (${lowConstruct.pct}%). В какой небольшой стрессовой ситуации этой недели вы могли бы протестировать её хотя бы на 5 минут?`,
+    `Среди защитных реакций наиболее заметна «${highProtect.name}» (${highProtect.pct}%). Что именно она помогает временно приглушить, и какая цена возникает позже?`,
+    "Как изменился бы ваш профиль, если бы вы отвечали для другого жизненного контекста (например, для конфликта с близкими вместо работы)?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), contextLabel, activeMean:lastCalc.activeMean, protectMean:lastCalc.protectMean, top:sorted[0].name, answers:answers.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))} · ${esc(h.contextLabel)}</div>
+      <div style="font-size:12px;color:var(--muted)">Опорные ${h.activeMean}% · Защитные ${h.protectMean}% · Топ: ${esc(h.top)}</div>
+    </div>
+  `).join("");
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { contextLabel = $("ctxSelect").value; answers=Array(ITEMS.length).fill(null); idx=0; $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d){ answers=d.answers||answers; idx=Math.min(ITEMS.length-1,d.idx||0); contextLabel=d.contextLabel||contextLabel; } $("intro").hidden=true; $("quiz").hidden=false; renderQuestion(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]){ answers=h[0].answers.slice(); contextLabel=h[0].contextLabel||contextLabel; showResult(false); } };
+$("prevBtn").onclick = () => { if(idx>0){ idx--; renderQuestion(); } };
+$("nextBtn").onclick = () => { if(answers[idx]===null) return; if(idx<ITEMS.length-1){ idx++; renderQuestion(); } else showResult(true); };
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; idx=0; renderQuestion(); };
+$("againBtn").onclick = () => { $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "coping-strategies-" + new Date().toISOString().slice(0,10),
+    title: "Копинг-стратегии в стрессе",
+    subtitle: "Контекст: " + contextLabel + (lastCalc ? (" · Конструктивные " + lastCalc.activeMean + "% / Защитные " + lastCalc.protectMean + "%") : ""),
+    charts: [{ el: "#roseSvg", caption: "Восьмилучевая роза стратегий совладания" }],
+    metrics: lastCalc ? lastCalc.scales.map(s => ({
+      label: s.name,
+      value: s.pct + "% (" + s.raw + "/12)",
+      pct: s.pct,
+      color: s.group === "protect" ? "#f5c57a" : "#83e9a5"
+    })) : [],
+    notes: lastCalc ? ["Широта репертуара конструктивных опор (≥50%): " + lastCalc.breadth + " из 6."] : []
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить локальные данные копинг-стратегий?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("coping-strategies.json", JSON.stringify({ tool:"Копинг-стратегии · PSY-TOOLS", date:new Date().toISOString(), contextLabel, profile:lastCalc, answers }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Контекст","Стратегия","Контур","Балл (0-12)","Процент"]].concat(lastCalc.scales.map(s=>[contextLabel, s.name, s.group, s.raw, s.pct]));
+  dl("coping-strategies.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["КОПИНГ-СТРАТЕГИИ (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"Контекст: "+contextLabel,"",...lastCalc.scales.map(s=>`- ${s.name}: ${s.pct}% (${s.raw}/12)`),"","Ограничение: саморефлексия, не клинический диагноз."];
+  dl("coping-strategies.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (e.key >= "1" && e.key <= "4") { answers[idx]=Number(e.key)-1; safeSet(DRAFT_KEY,{idx,answers,contextLabel}); renderQuestion(); }
+  else if (e.key === "ArrowLeft" && idx > 0) { idx--; renderQuestion(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && answers[idx] !== null) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && Array.isArray(d.answers) && d.answers.some(x=>x!==null)) {
+    $("resumeText").textContent = `Заполнено ${d.answers.filter(x=>x!==null).length} из ${ITEMS.length} пунктов (${d.contextLabel||""}).`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

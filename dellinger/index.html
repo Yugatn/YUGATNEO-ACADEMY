@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width,
-    initial-scale=1.0,
-    maximum-scale=1.0,
-    user-scalable=no"
->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Психогеометрический тест — PSY-TOOLS</title>
 
@@ -733,6 +725,22 @@ h1 {
     }
 }
 
+
+.undo-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.rank-svg-wrap{display:flex;flex-direction:column;align-items:center;margin:12px 0}
+.rank-svg-wrap svg{width:min(100%,340px);height:auto}
+.residual-box{border-left:3px solid #45f0c3;background:rgba(69,240,195,.06);padding:14px 16px;border-radius:0 12px 12px 0;font-size:13.5px;line-height:1.6;color:#b8d4cf;margin-bottom:12px}
+.reflect-list{margin:8px 0 0;padding-left:20px;line-height:1.65;color:#dbece9}
+.reflect-list li{margin-bottom:6px}
+.hist-list{display:grid;gap:8px;margin-top:10px}
+.hist-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid rgba(69,240,195,.2);border-radius:10px;background:rgba(8,18,25,.7);font-size:13px}
+@media print{
+  #neuralCanvas,#matrix,.topbar,.buttons,.undo-row,#testStage,.progress-area{display:none!important}
+  body{background:#fff!important;color:#111!important}
+  .result,.section-block,.pair-box,.rank{background:#fff!important;color:#111!important;border-color:#ccc!important;box-shadow:none!important}
+  .residual-box,.reflect-list,.subtitle,.footer{color:#333!important}
+}
+
 </style>
 </head>
 
@@ -749,9 +757,7 @@ h1 {
             ← PSY-TOOLS
         </a>
 
-        <div class="brand">
-            PSY / 02
-        </div>
+        <div style="display:flex;gap:12px;align-items:center"><a class="back" href="../psychology/">Каталог методик →</a><div class="brand">PSY / 02</div></div>
 
     </div>
 
@@ -843,10 +849,10 @@ h1 {
                     ВАШ ПОРЯДОК ВЫБОРА
                 </div>
 
-                <div
-                    class="selected-list"
-                    id="selectedList"
-                ></div>
+                <div class="selected-list" id="selectedList"></div>
+                <div class="undo-row">
+                    <button type="button" class="btn secondary" id="undoShapeBtn" onclick="undoLastShape()" style="display:none">← Отменить последний выбор</button>
+                </div>
 
             </div>
 
@@ -928,6 +934,15 @@ h1 {
 
                 </div>
 
+
+                <!-- SVG RANK DIAGRAM -->
+                <div class="section-block">
+                    <h3>Визуализация порядка предпочтений</h3>
+                    <div class="rank-svg-wrap">
+                        <svg id="rankSvg" viewBox="0 0 360 360" role="img" aria-label="Радиальная диаграмма порядка фигур"></svg>
+                        <p style="font-size:12px;color:#8faea9;text-align:center;max-width:520px;margin:8px 0 0">Радиус отражает только порядковый ранг выбора (5 — 1-е место, 1 — 5-е место), а не проценты выраженности черт личности.</p>
+                    </div>
+                </div>
 
                 <!-- GENERAL -->
 
@@ -1096,6 +1111,22 @@ h1 {
                 </div>
 
 
+                <!-- REFLECTION & RESIDUAL -->
+                <div class="section-block">
+                    <h3>Саморефлексия и остаток модели</h3>
+                    <div class="residual-box">
+                        <strong>Модель ≠ Реальность (Остаток):</strong> психогеометрия не является психометрическим тестом личности и не заменяет диагностику. Восприятие фигур зависит от настроения, усталости и текущих задач. Используйте описание как повод для вопросов к себе, а не как ярлык.
+                    </div>
+                    <ol class="reflect-list" id="dellingerReflection"></ol>
+                </div>
+
+                <!-- LOCAL HISTORY -->
+                <div class="section-block">
+                    <h3>История выборов в этом браузере</h3>
+                    <p style="font-size:13px;color:#8faea9;margin-bottom:8px">Позволяет сравнить, меняется ли порядок фигур в разных состояниях и периодах.</p>
+                    <div id="dellingerHistory" class="hist-list"></div>
+                </div>
+
                 <div class="buttons">
 
                     <button
@@ -1112,12 +1143,12 @@ h1 {
                         СОХРАНИТЬ / ПЕЧАТЬ
                     </button>
 
-                    <button
-                        class="btn secondary"
-                        onclick="goHome()"
-                    >
-                        В МЕНЮ
-                    </button>
+                    <button class="btn secondary" onclick="exportDellingerJSON()">ЭКСПОРТ JSON</button>
+                    <button class="btn secondary" onclick="exportDellingerTXT()">ЭКСПОРТ TXT</button>
+                    <button class="btn" onclick="exportDellingerVisual('png')">СКАЧАТЬ PNG</button>
+                    <button class="btn" onclick="exportDellingerVisual('pdf')">СКАЧАТЬ PDF</button>
+                    <button class="btn secondary" onclick="exportDellingerCSV()">ЭКСПОРТ CSV</button>
+                    <button class="btn secondary" onclick="goHome()">В МЕНЮ</button>
 
                 </div>
 
@@ -1687,6 +1718,8 @@ function selectShape(key) {
 ============================================================ */
 
 function updateSelected() {
+    const undoBtn = document.getElementById("undoShapeBtn");
+    if (undoBtn) undoBtn.style.display = order.length > 0 && order.length < 5 ? "inline-flex" : "none";
 
     const container =
         document.getElementById("selectedList");
@@ -1792,6 +1825,10 @@ function showResult() {
         primary.lead;
 
     renderRankStrip();
+    renderRankSvg();
+    renderDellingerReflection(primary, last);
+    saveDellingerHistory();
+    renderDellingerHistory();
 
     renderGeneral(primary);
 
@@ -2274,6 +2311,118 @@ function renderRisks(shape) {
    TABLE
 ============================================================ */
 
+
+const DELL_HIST_KEY = "dellinger_history_v1";
+function undoLastShape() {
+    if (!order.length) return;
+    order.pop();
+    renderShapes();
+    updateSelected();
+    updateProgress();
+}
+function renderRankSvg() {
+    const svg = document.getElementById("rankSvg");
+    if (!svg || order.length !== 5) return;
+    const keys = ["square", "triangle", "rectangle", "circle", "zigzag"];
+    const cx = 180, cy = 180, maxR = 125;
+    let out = "";
+    for (let ring = 1; ring <= 5; ring++) {
+        const rr = (maxR * ring) / 5;
+        out += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="rgba(69,240,195,0.18)" stroke-width="1"/>`;
+    }
+    const pts = keys.map((k, idx) => {
+        const ang = (idx * 2 * Math.PI) / 5 - Math.PI / 2;
+        const pos = order.indexOf(k);
+        const rankWeight = pos >= 0 ? (5 - pos) : 1;
+        const rr = (maxR * rankWeight) / 5;
+        const x = cx + Math.cos(ang) * rr;
+        const y = cy + Math.sin(ang) * rr;
+        const lx = cx + Math.cos(ang) * (maxR + 28);
+        const ly = cy + Math.sin(ang) * (maxR + 28);
+        out += `<line x1="${cx}" y1="${cy}" x2="${cx + Math.cos(ang) * maxR}" y2="${cy + Math.sin(ang) * maxR}" stroke="rgba(69,240,195,0.2)" stroke-width="1"/>`;
+        out += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="#eef7f5" font-size="12" font-weight="600" text-anchor="middle" dominant-baseline="middle">${SHAPES[k].name} (#${pos + 1})</text>`;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    out += `<polygon points="${pts.join(" ")}" fill="rgba(69,240,195,0.2)" stroke="#45f0c3" stroke-width="2.5"/>`;
+    keys.forEach((k, idx) => {
+        const ang = (idx * 2 * Math.PI) / 5 - Math.PI / 2;
+        const rankWeight = 5 - order.indexOf(k);
+        const rr = (maxR * rankWeight) / 5;
+        out += `<circle cx="${(cx + Math.cos(ang) * rr).toFixed(1)}" cy="${(cy + Math.sin(ang) * rr).toFixed(1)}" r="4.5" fill="#45f0c3"/>`;
+    });
+    svg.innerHTML = out;
+}
+function renderDellingerReflection(primary, last) {
+    const el = document.getElementById("dellingerReflection");
+    if (!el) return;
+    const qs = [
+        `Фигура №1 сейчас — «${primary.name}». В каких недавних ситуациях опора на этот стиль вам помогла, а где могла быть избыточной?`,
+        `Фигура №5 — «${last.name}». Что именно в этом способе действия вызывает напряжение, и есть ли задачи, где он всё же полезен?`,
+        "Если бы вы проходили это упражнение в другом контексте (отпуск, сложный проект, общение с близкими), какая фигура могла бы выйти на первое место?"
+    ];
+    el.innerHTML = qs.map(q => `<li>${q}</li>`).join("");
+}
+function saveDellingerHistory() {
+    try {
+        const raw = localStorage.getItem(DELL_HIST_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        const arr = Array.isArray(list) ? list : [];
+        arr.unshift({ date: new Date().toISOString(), order: order.slice(), names: order.map(k => SHAPES[k].name) });
+        localStorage.setItem(DELL_HIST_KEY, JSON.stringify(arr.slice(0, 15)));
+    } catch (e) {}
+}
+function renderDellingerHistory() {
+    const el = document.getElementById("dellingerHistory");
+    if (!el) return;
+    let arr = [];
+    try { arr = JSON.parse(localStorage.getItem(DELL_HIST_KEY) || "[]"); } catch (e) {}
+    if (!Array.isArray(arr) || !arr.length) {
+        el.innerHTML = "<div style=\"font-size:13px;color:#8faea9\">История пока пуста.</div>";
+        return;
+    }
+    el.innerHTML = arr.map((item, i) => `<div class="hist-item"><div><strong>#${arr.length - i}</strong> · ${new Date(item.date).toLocaleString("ru-RU")}</div><div>${(item.names || []).join(" → ")}</div></div>`).join("") +
+        `<div><button type="button" class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="clearDellingerHistory()">Очистить историю</button></div>`;
+}
+function clearDellingerHistory() {
+    if (!confirm("Очистить локальную историю психогеометрии?")) return;
+    try { localStorage.removeItem(DELL_HIST_KEY); } catch (e) {}
+    renderDellingerHistory();
+}
+function exportDellingerJSON() {
+    const payload = {
+        tool: "Психогеометрический тест (PSY-TOOLS)",
+        date: new Date().toISOString(),
+        order: order.map((k, i) => ({ position: i + 1, key: k, name: SHAPES[k].name, role: getPositionInterpretation(i) })),
+        note: "Ориентировочный инструмент саморефлексии, не клиническая диагностика."
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dellinger-profile.json"; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportDellingerTXT() {
+    const lines = [
+        "ПСИХОГЕОМЕТРИЧЕСКИЙ ПРОФИЛЬ (PSY-TOOLS)",
+        "Дата: " + new Date().toLocaleString("ru-RU"),
+        "",
+        ...order.map((k, i) => `${i + 1}. ${SHAPES[k].name} — ${getPositionInterpretation(i)}`),
+        "",
+        "Ограничение: упражнение саморефлексии, не психометрический диагноз."
+    ];
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dellinger-profile.txt"; a.click(); URL.revokeObjectURL(a.href);
+}
+function exportDellingerCSV() {
+    const header = ["Позиция", "Код", "Фигура", "Интерпретация позиции"];
+    const rows = order.map((k, i) => [i + 1, k, SHAPES[k].name, getPositionInterpretation(i)]);
+    const csv = "\uFEFF" + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, "\"\"")}"`).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dellinger-profile.csv"; a.click(); URL.revokeObjectURL(a.href);
+}
+document.addEventListener("keydown", (e) => {
+    const stage = document.getElementById("testStage");
+    if (!stage || stage.classList.contains("hidden")) return;
+    if (e.key === "Backspace") { undoLastShape(); }
+});
+
 function renderOrderTable() {
 
     const tbody =
@@ -2708,7 +2857,26 @@ resizeCanvas();
 animateNetwork();
 initTest();
 
+
+function exportDellingerVisual(fmt) {
+    if (!window.PsyExport) return;
+    var order = (typeof selectedOrder !== "undefined" && Array.isArray(selectedOrder)) ? selectedOrder : [];
+    var metrics = order.map(function (key, idx) {
+        var name = (typeof SHAPES !== "undefined" && SHAPES[key] && SHAPES[key].name) ? SHAPES[key].name : key;
+        return { label: (idx + 1) + "-е место: " + name, value: (5 - idx) + "/5", pct: (5 - idx) * 20 };
+    });
+    var cfg = {
+        filename: "dellinger-psychogeometry-" + new Date().toISOString().slice(0, 10),
+        title: "Психогеометрия С. Деллингер",
+        subtitle: "Порядок предпочтения пяти фигур · саморефлексия",
+        charts: [{ el: "#rankSvg", caption: "Радиальная диаграмма рангов фигур" }],
+        metrics: metrics
+    };
+    if (fmt === "pdf") PsyExport.exportPdf(cfg);
+    else PsyExport.exportPng(cfg);
+}
 </script>
 
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>

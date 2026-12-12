@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<title>Эмоциональный компас · PSY-TOOLS</title>
+<style>
+:root{color-scheme:dark;--bg:#080b09;--panel:#101713;--control:#151e18;--line:#31583e;--ink:#eff8f0;--muted:#a4b8a9;--accent:#83e9a5;--blue:#7cc6fe;--warn:#f0c36d;--violet:#c49bff;--rose:#f28482}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:20px 14px 48px}
+main{max-width:940px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:14px}
+header a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--control);letter-spacing:0}
+header a:hover{border-color:var(--accent)}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.15;margin:8px 0 8px}
+h2{font-size:clamp(19px,3.2vw,24px);margin:0 0 10px}
+h3{font-size:16.5px;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+[hidden]{display:none!important}
+.badge{display:inline-block;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--control);color:var(--accent)}
+.notice{border-left:3px solid var(--accent);background:#122118;padding:12px 14px;border-radius:0 12px 12px 0;font-size:13.5px;color:var(--muted);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:var(--control);color:var(--ink);cursor:pointer;font-weight:600;min-height:42px}
+button:hover{border-color:var(--accent)}
+button.primary{background:#204b30;border-color:var(--accent)}
+button.danger{border-color:#7d3b3b;color:#f6b4b3}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#1a2b20;border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.q-text{font-size:clamp(18px,2.8vw,21px);font-weight:650;color:var(--ink);margin:8px 0 14px;line-height:1.45}
+.case-box{background:#0c130f;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:14px;color:var(--ink);font-size:15.5px}
+.opts{display:grid;gap:8px;margin-bottom:16px}
+.opt{text-align:left;padding:12px 14px;border-radius:12px;background:#0d1410;border:1px solid var(--line);color:var(--ink);font-weight:500;line-height:1.45}
+.opt[aria-pressed=true]{background:#204b30;border-color:var(--accent);font-weight:700}
+.svg-wrap{background:#0c120e;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.svg-wrap svg{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:10px}
+.card-mini{background:var(--control);border:1px solid var(--line);border-radius:12px;padding:13px}
+.bar{height:7px;background:#1d3024;border-radius:8px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;border-radius:8px}
+.case-fb{background:#0d1510;border:1px solid #264331;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+.emo-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.emo-tabs button[aria-pressed=true]{background:#204b30;border-color:var(--accent)}
+.emo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.emo-chip{background:#0c130f;border:1px solid #294935;border-radius:10px;padding:10px;font-size:13px}
+.emo-chip strong{display:block;color:var(--accent);margin-bottom:3px}
+.reflect{margin:8px 0 0;padding-left:20px;color:var(--ink)}
+.reflect li{margin-bottom:8px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--control);margin-top:8px;font-size:13px}
+footer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.6}
+footer a{color:var(--accent)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  header,.no-print,#intro,#quiz{display:none!important}
+  .panel,.svg-wrap,.card-mini,.emo-chip,.case-fb{background:#fff!important;color:#111!important;border-color:#ccc!important;break-inside:avoid}
+  p,.notice,footer{color:#333!important;background:#fff!important}
+}
+</style>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+</head>
+<body>
+<main>
+<header>
+  <span>PSY-TOOLS / EMOTIONAL COMPASS · 1.0</span>
+  <div class="row">
+    <a href="../">← Каталог методик</a>
+    <a href="../../">PSY-TOOLS</a>
+  </div>
+</header>
+
+<h1>Эмоциональный компас</h1>
+<p>20 пунктов самонаблюдения + 8 практических кейсов · 4 контура эмоциональной регуляции · словарь 36 оттенков чувств</p>
+
+<section id="intro" class="panel">
+  <h2>Зачем совмещать самооценку и кейсы</h2>
+  <p>Классическая проблема опросников эмоционального интеллекта — разрыв между тем, <em>как мы оцениваем себя в целом</em>, и тем, <em>как рассуждаем в конкретной ситуации</em>. Поэтому методика состоит из двух этапов: 20 утверждений самонаблюдения и 8 коротких жизненных ситуаций по четырём контурам.</p>
+  <div class="notice">
+    <strong>Методический статус и принцип «Другой — реален»:</strong> авторская учебно-рефлексивная адаптация, <strong>не стандартизированный тест MSCEIT</strong> и не клинический скрининг. Эмоциональная компетентность — не «чтение чужих мыслей», а уважительное различение фактов, своих интерпретаций и реального состояния Другого.
+  </div>
+  <div id="resumeBox" class="notice" hidden>
+    <strong>Найден сохранённый черновик</strong>
+    <p id="resumeText" style="margin:6px 0 10px"></p>
+    <div class="row">
+      <button id="resumeBtn" class="primary" type="button">Продолжить</button>
+      <button id="discardBtn" type="button">Сбросить</button>
+    </div>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button id="startBtn" class="primary" type="button">Начать исследование (28 шагов)</button>
+    <button id="openLastBtn" type="button" hidden>Открыть последний профиль</button>
+  </div>
+</section>
+
+<section id="quiz" class="panel" hidden>
+  <div class="row between">
+    <span class="badge" id="stepCounter">1 / 28</span>
+    <span class="badge" id="stageBadge">Часть 1 · Самонаблюдение</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div id="caseWrap" class="case-box" hidden></div>
+  <div class="q-text" id="qText" tabindex="-1"></div>
+  <div class="opts" id="opts" role="radiogroup"></div>
+  <div class="row between">
+    <button id="prevBtn" type="button">← Назад</button>
+    <button id="nextBtn" class="primary" type="button">Далее →</button>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="panel">
+    <h2>Компас 4 контуров: самооценка vs практические кейсы</h2>
+    <p id="summaryText"></p>
+    <div class="svg-wrap">
+      <svg id="compassSvg" viewBox="0 0 420 350" role="img" aria-label="Компас четырёх контуров эмоциональной регуляции"></svg>
+      <div class="legend">
+        <span><i class="dot" style="background:#83e9a5"></i>Самонаблюдение (20 пунктов)</span>
+        <span><i class="dot" style="background:#7cc6fe"></i>Практические кейсы (8 ситуаций)</span>
+      </div>
+    </div>
+    <div class="grid2" id="contourCards"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Разбор ваших ответов в 8 практических кейсах</h2>
+    <p>В реальной жизни нет одного «магического» сценария, но есть стратегии, которые лучше сохраняют контакт, границы и проверку гипотез.</p>
+    <div id="casesReview"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Словарь эмоциональной гранулярности (36 оттенков)</h2>
+    <p>Исследования показывают: чем точнее человек называет оттенок переживания (не просто «плохо», а «усталость», «разочарование» или «нарушенная граница»), тем легче выбрать бережное действие. Выберите базовый кластер:</p>
+    <div class="emo-tabs" id="emoTabs" role="group" aria-label="Кластеры эмоций"></div>
+    <div class="emo-grid" id="emoGrid"></div>
+  </div>
+
+  <div class="panel">
+    <h2>Рефлексия и остаток модели</h2>
+    <div class="notice">
+      <strong>Модель ≠ Реальность (Остаток):</strong> выбор ответа в спокойной обстановке за экраном отличается от реакции при дефиците сна, боли или остром конфликте. Используйте профиль как карту точек тренировки, а не как итоговый вердикт.
+    </div>
+    <ol class="reflect" id="reflectList"></ol>
+  </div>
+
+  <div class="panel">
+    <h2>История прохождений</h2>
+    <div id="histList"></div>
+    <div class="row no-print" style="margin-top:14px">
+      <button id="editBtn" type="button">Изменить ответы</button>
+      <button id="expJsonBtn" class="primary" type="button">Экспорт JSON</button>
+      <button id="expCsvBtn" type="button">Экспорт CSV</button>
+      <button id="expTxtBtn" type="button">Экспорт TXT</button>
+      <button id="expPngBtn" class="primary" type="button">Скачать PNG</button>
+      <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
+      <button id="printBtn" type="button">Печать</button>
+      <button id="againBtn" type="button">Новый замер</button>
+      <button id="clearBtn" class="danger" type="button">Очистить данные</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Научно-методические ориентиры:</strong> Mayer, J. D., &amp; Salovey, P. (1997) — Four-branch model of emotional intelligence; Barrett, L. F., Gross, J., Christensen, T. C., &amp; Benvenuto, M. (2001) — Knowing what you're feeling and knowing what to do about it: emotion differentiation (<a href="https://pubmed.ncbi.nlm.nih.gov/?term=emotion+differentiation+granularity+regulation" target="_blank" rel="noopener">PubMed</a>); Gross, J. J. (2015) — Emotion regulation framework.<br>
+  Локальная обработка в браузере, без передачи данных.
+</footer>
+</main>
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+const CONTOURS = [
+  { id:"granularity", name:"Гранулярность своих чувств", short:"Гранулярность", color:"#83e9a5", desc:"Способность точно различать оттенки эмоций и телесные сигналы вместо общего «всё плохо / нормально»." },
+  { id:"attunement",  name:"Внимание к Другому без домыслов", short:"Внимание к Другому", color:"#7cc6fe", desc:"Умение замечать сигналы собеседника и проверять свои гипотезы вопросом, не приписывая мотивов." },
+  { id:"regulation",  name:"Гибкость саморегуляции", short:"Регуляция", color:"#f0c36d", desc:"Способность выдерживать сильные чувства, брать паузу перед импульсивной реакцией и выбирать способ восстановления." },
+  { id:"integration", name:"Опора на эмоции в решениях", short:"Интеграция", color:"#c49bff", desc:"Умение слышать эмоцию как информацию о ценностях и границах, сопоставляя её с фактами." }
+];
+
+const SELF_ITEMS = [
+  { c:"granularity", rev:false, t:"Когда мне дискомфортно, я обычно могу довольно точно назвать оттенок чувства (например, досада, усталость, тревога или растерянность)." },
+  { c:"granularity", rev:false, t:"Я замечаю, как разные эмоции проявляются в теле (дыхание, напряжение плеч, темп речи) ещё до того, как они захлестнут." },
+  { c:"granularity", rev:true,  t:"Часто я понимаю, что именно меня задело, только спустя много часов или дней после ситуации." },
+  { c:"granularity", rev:false, t:"Я различаю усталость и голод от эмоционального раздражения." },
+  { c:"granularity", rev:false, t:"Я допускаю, что могу одновременно испытывать два противоположных чувства (например, радость и грусть)." },
+
+  { c:"attunement",  rev:false, t:"Если собеседник отвечает резко или сухо, я стараюсь проверить гипотезу вопросом, а не сразу решать, что он обижен именно на меня." },
+  { c:"attunement",  rev:false, t:"Я замечаю изменения интонации, паузы или позы человека, даже когда он говорит «всё нормально»." },
+  { c:"attunement",  rev:true,  t:"Когда человек делится переживанием, я быстро перехожу к готовым советам, не уточнив, какая поддержка ему нужна." },
+  { c:"attunement",  rev:false, t:"Я способен(на) уважать чувства Другого, даже если на его месте отреагировал(а) бы иначе." },
+  { c:"attunement",  rev:false, t:"Я отдаю себе отчёт, что моя картина чужого состояния — лишь предположение, в котором всегда есть неизвестный остаток." },
+
+  { c:"regulation",  rev:false, t:"В момент сильного раздражения я обычно успеваю сделать паузу, прежде чем отправить резкое сообщение или принять решение." },
+  { c:"regulation",  rev:false, t:"У меня есть несколько проверенных и безопасных способов вернуть устойчивость после тяжёлого разговора." },
+  { c:"regulation",  rev:true,  t:"Чтобы справиться с неприятным чувством, я чаще всего стараюсь полностью его подавить или срочно заглушить отвлечением." },
+  { c:"regulation",  rev:false, t:"Я умею замечать момент, когда эмоция переводит меня в туннельное мышление, и намеренно расширяю взгляд." },
+  { c:"regulation",  rev:false, t:"После эмоционального всплеска я могу спокойно вернуться к разговору и скорректировать то, что сказал(а) сгоряча." },
+
+  { c:"integration", rev:false, t:"Повторяющееся недовольство или напряжение я использую как повод проверить, какая моя граница или потребность не учтена." },
+  { c:"integration", rev:false, t:"Принимая важное решение, я учитываю и логические аргументы, и свой живой эмоциональный отклик." },
+  { c:"integration", rev:true,  t:"Свои эмоции я чаще воспринимаю как помеху, от которой нужно избавиться ради «чистой логики»." },
+  { c:"integration", rev:false, t:"Я умею спокойно говорить о своих чувствах в формате наблюдения («я тревожусь из-за сроков»), без обвинений собеседника." },
+  { c:"integration", rev:false, t:"Положительные эмоции (интерес, благодарность, облегчение) я осознанно замечаю, чтобы понимать, что мне действительно подходит." }
+];
+
+const CASES = [
+  { c:"granularity",
+    scene:"После долгого рабочего дня друг отменяет встречу за час до начала. Вы чувствуете резкий прилив тяжести и хочется написать колкое «ну как всегда».",
+    q:"Какой первый внутренний шаг точнее всего отражает эмоциональную гранулярность?",
+    opts:[
+      { score:2, text:"Остановиться и различить слои: здесь одновременно усталость от дня, разочарование от сорванных планов и потребность в опоре.", fb:"Разделение «большой злости» на конкретные слои снижает импульсивность и помогает сказать о реальной потребности." },
+      { score:1, text:"Сказать себе, что «злиться глупо, у друга наверняка уважительная причина», и быстро забыть о чувстве.", fb:"Рационализация помогает не нагрубить, но если полностью пропустить разочарование, оно часто накапливается скрыто." },
+      { score:0, text:"Сразу выплеснуть раздражение, чтобы не копить в себе и быть максимально честным(ой).", fb:"Импульсивная реакция смешивает чувство с обвинением и обычно разрушает контакт." }
+    ]
+  },
+  { c:"granularity",
+    scene:"Вы получили повышение или крупную похвалу, но вместо чистой радости ощущаете странное сжатие в груди и желание отложить празднование.",
+    q:"Как полезнее всего осмыслить это состояние?",
+    opts:[
+      { score:2, text:"Признать смешанное состояние: рядом с радостью может жить тревога новых ожиданий или страх не оправдать доверие.", fb:"Способность выдерживать амбивалентные чувства — ключевой маркер зрелой эмоциональной дифференциации." },
+      { score:1, text:"Решить, что раз нет чистой радости, значит эта цель на самом деле «не моя».", fb:"Наличие тревоги при переменах — нормальный сигнал адаптации, а не доказательство ошибки выбора." },
+      { score:0, text:"Проигнорировать телесное напряжение и сразу нагрузить себя удвоенной работой.", fb:"Игнорирование сигнала перегрузки на старте нового этапа повышает риск быстрого истощения." }
+    ]
+  },
+  { c:"attunement",
+    scene:"Коллега на созвоне внезапно замолкает, смотрит в сторону и отвечает односложно на ваш вопрос по проекту.",
+    q:"Какая реакция лучше всего учитывает принцип «Другой — реален» (гипотеза ≠ факт)?",
+    opts:[
+      { score:2, text:"Не приписывать причину себе; после встречи спокойно уточнить: «Заметил(а), ты стал(а) тише — всё ли в порядке, нужна ли пауза или помощь по задаче?»", fb:"Отделение наблюдения от домысла и открытый вопрос уважают субъектность собеседника." },
+      { score:1, text:"Сделать вывод, что вы чем-то его обидели, и несколько раз извиниться прямо на общем созвоне.", fb:"Чтение мыслей часто ошибочно (у человека могла болеть голова или прийти личное сообщение) и создаёт неловкость." },
+      { score:0, text:"Раздражённо заметить при всех, что такое поведение мешает командной работе.", fb:"Публичное давление при неясной причине почти всегда усиливает защиту и закрытость." }
+    ]
+  },
+  { c:"attunement",
+    scene:"Близкий человек рассказывает о тяжёлом дне и говорит: «Ощущение, что у меня вообще ничего не получается».",
+    q:"Какой первый отклик наиболее бережен и точен?",
+    opts:[
+      { score:2, text:"Отразить тяжесть переживания и уточнить формат поддержки: «Слышу, как ты вымотан(а) сегодня. Тебе сейчас важнее просто выговориться или вместе подумать над шагами?»", fb:"Признание чувства и запрос на формат помощи сохраняют автономию Другого." },
+      { score:1, text:"Сразу перечислить пять прошлых успехов, чтобы доказать, что он ошибается.", fb:"Даже из добрых побуждений быстрый спор с чувством часто ощущается как обесценивание." },
+      { score:0, text:"Сказать: «У всех бывают тяжёлые дни, соберись, завтра будет легче».", fb:"Шаблонное подбадривание закрывает пространство для живого диалога." }
+    ]
+  },
+  { c:"regulation",
+    scene:"Вы читаете резкое, частично несправедливое письмо с критикой вашей работы. Пульс учащается, хочется немедленно написать жёсткий ответ по пунктам.",
+    q:"Какой алгоритм саморегуляции наиболее эффективен?",
+    opts:[
+      { score:2, text:"Отложить отправку минимум на 20–30 минут, выдохнуть / переключиться, затем отделить факты от тона и написать спокойный структурированный ответ.", fb:"Пауза возвращает доступ к префронтальной регуляции и позволяет защитить позицию без лишней эскалации." },
+      { score:1, text:"Написать ответ сразу, пока аргументы свежие, но добавить в конце формальное «С уважением».", fb:"На пике возбуждения формулировки почти всегда выходят более защитными и резкими, чем кажется в моменте." },
+      { score:0, text:"Закрыть письмо и несколько дней избегать ответа, надеясь, что тема утихнет.", fb:"Длительное избегание усиливает фоновую тревогу и оставляет фактическое недоразумение нерешённым." }
+    ]
+  },
+  { c:"regulation",
+    scene:"Вторую неделю вы живёте в высоком темпе, и внезапно начинаете резко реагировать на бытовые мелочи, которые раньше не замечали.",
+    q:"Как конструктивнее всего отнестись к этому сигналу?",
+    opts:[
+      { score:2, text:"Увидеть в раздражительности индикатор перегрузки нервной системы и целенаправленно выделить окно восстановления и снижения стимулов.", fb:"Регуляция начинается с распознавания контекста (усталость снижает порог реакции) и изменения нагрузки." },
+      { score:1, text:"Поругать себя за «несдержанность» и заставить улыбаться через силу.", fb:"Самокритика и жёсткое подавление тратят дополнительный ресурс вместо восстановления." },
+      { score:0, text:"Решить, что окружающие стали особенно невыносимыми именно в эти две недели.", fb:"Перенос всей причины вовне мешает заметить собственное истощение." }
+    ]
+  },
+  { c:"integration",
+    scene:"Вам предлагают формально выгодный проект, но при каждом разговоре о нём вы чувствуете глухое внутреннее сопротивление и упадок энергии.",
+    q:"Как разумнее всего интегрировать эту эмоцию в решение?",
+    opts:[
+      { score:2, text:"Не принимать решение ни «только из страха», ни «вопреки себе»: выписать конкретные причины сопротивления и проверить, какие из них — риск границ, а какие — страх новизны.", fb:"Эмоция используется как гипотеза для проверки фактами, а не как слепой запрет или помеха." },
+      { score:1, text:"Отбросить чувства как иррациональные и ориентироваться только на цифры выгоды.", fb:"Игнорирование устойчивого внутреннего конфликта часто приводит к выгоранию уже в середине проекта." },
+      { score:0, text:"Сразу отказаться без анализа, доверившись первому неприятному ощущению.", fb:"Без проверки можно перепутать реальное несоответствие ценностям с обычным страхом сложной задачи." }
+    ]
+  },
+  { c:"integration",
+    scene:"В регулярном взаимодействии с партнёром или коллегой вас раз за разом задевает, что сроки сдвигаются без предупреждения.",
+    q:"Как перевести повторяющееся чувство в конструктивное действие?",
+    opts:[
+      { score:2, text:"Сформулировать ясную просьбу через наблюдение и влияние: «Когда сроки меняются без предупреждения, мне трудно планировать свою часть. Давай договоримся писать заранее, если план сдвигается».", fb:"Конкретный запрос без ярлыков переводит эмоцию в защиту границы и совместную договорённость." },
+      { score:1, text:"Терпеть молча, чтобы не прослыть конфликтным человеком.", fb:"Систематическое замалчивание накапливает «маленькие минусы» и подрывает доверие." },
+      { score:0, text:"Заявить: «Ты вообще безответственный человек, на тебя нельзя положиться».", fb:"Обобщённая оценка личности вызывает защиту вместо изменения конкретной привычки." }
+    ]
+  }
+];
+
+const EMO_DICT = {
+  "Злость и границы": [
+    ["Досада","Мягкое недовольство от мелкой помехи; сигнал скорректировать план."],
+    ["Раздражение","Порог терпения снижен (часто из-за усталости или повторяющегося шума)."],
+    ["Возмущение","Ощущение нарушения справедливости или важных правил."],
+    ["Ревность","Страх потерять значимую связь или внимание."],
+    ["Бессильная злость","Желание изменить ситуацию при нехватке рычагов влияния."],
+    ["Защитная твёрдость","Энергия для обозначения личной границы без агрессии."]
+  ],
+  "Тревога и неопределённость": [
+    ["Настороженность","Внимание к возможным рискам; полезна при проверке фактов."],
+    ["Растерянность","Не хватает ориентиров или информации для следующего шага."],
+    ["Перегруженность","Слишком много одновременных задач и стимулов."],
+    ["Предвкушающее волнение","Смесь важности события и неопределённости исхода."],
+    ["Уязвимость","Ощущение открытости риску критики или отказа."],
+    ["Опасение ошибки","Забота о качестве, переходящая в страх оценки."]
+  ],
+  "Грусть и утрата": [
+    ["Разочарование","Реальность не совпала с важным ожиданием."],
+    ["Светлая печаль","Признание ценности того, что завершилось или изменилось."],
+    ["Одиночество","Нехватка живого, понимающего контакта (даже среди людей)."],
+    ["Усталое опустошение","Сигнал о длительном расходе сил без восполнения."],
+    ["Тоска","Стремление к чему-то или кому-то значимому на дистанции."],
+    ["Сочувствие","Тёплый отклик на боль Другого без слияния."]
+  ],
+  "Стыд и ответственность": [
+    ["Неловкость","Краткое социальное смущение — обычно проходит быстро."],
+    ["Сожаление","Осознание, что конкретный поступок хотелось бы сделать иначе."],
+    ["Конструктивная вина","Фокус на действии («я ошибся и могу исправить»), а не на «плохости» себя."],
+    ["Токсичный стыд","Глобальное обесценивание себя («со мной что-то не так») — требует бережной проверки."],
+    ["Стеснение","Осторожность в новом или оценивающем пространстве."],
+    ["Смирение","Трезвое принятие границ своего знания без самоуничижения."]
+  ],
+  "Радость и ресурс": [
+    ["Облегчение","Спад длительного напряжения — важно заметить и закрепить."],
+    ["Удовлетворение","Согласие между вложенными усилиями и результатом."],
+    ["Благодарность","Признание вклада Другого или благоприятных обстоятельств."],
+    ["Тихое спокойствие","Устойчивость, безопасность и отсутствие спешки."],
+    ["Воодушевление","Прилив энергии от созвучия задачи и ценностей."],
+    ["Нежность","Бережное тепло и принятие близости."]
+  ],
+  "Интерес и развитие": [
+    ["Любопытство","Открытый вопрос к миру без страха не знать ответ."],
+    ["Увлечённость","Погружение в процесс, где задача соразмерна навыкам."],
+    ["Удивление","Встреча с тем, что не умещается в старую модель (сигнал Остатка!)."],
+    ["Азарт исследования","Желание проверить гипотезу на практике."],
+    ["Благоговение","Ощущение масштаба мира, расширяющее перспективу."],
+    ["Решимость","Спокойная собранность для следующего конкретного шага."]
+  ]
+};
+
+const SELF_SCALE = [
+  { v:0, t:"Почти никогда (0)" },
+  { v:1, t:"Редко (1)" },
+  { v:2, t:"Иногда / зависит от ситуации (2)" },
+  { v:3, t:"Часто (3)" },
+  { v:4, t:"Почти всегда (4)" }
+];
+
+const TOTAL_STEPS = SELF_ITEMS.length + CASES.length;
+const DRAFT_KEY = "psy_emo_compass_draft_v1";
+const HIST_KEY = "psy_emo_compass_hist_v1";
+
+let selfAns = Array(SELF_ITEMS.length).fill(null);
+let caseAns = Array(CASES.length).fill(null);
+let step = 0;
+let lastCalc = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function safeGet(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function safeDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+function calculateCompass(sArr, cArr){
+  const res = {};
+  CONTOURS.forEach(ct => {
+    let sSum=0, sMax=0;
+    SELF_ITEMS.forEach((it, i) => {
+      if (it.c !== ct.id) return;
+      const raw = sArr[i] ?? 2;
+      sSum += it.rev ? (4 - raw) : raw;
+      sMax += 4;
+    });
+    let cSum=0, cMax=0;
+    CASES.forEach((cs, i) => {
+      if (cs.c !== ct.id) return;
+      const pick = cArr[i];
+      const sc = (pick !== null && cs.opts[pick]) ? cs.opts[pick].score : 0;
+      cSum += sc; cMax += 2;
+    });
+    res[ct.id] = {
+      selfPct: Math.round(sSum / sMax * 100),
+      casePct: Math.round(cSum / cMax * 100)
+    };
+  });
+  return res;
+}
+
+function renderStep(){
+  $("stepCounter").textContent = (step+1) + " / " + TOTAL_STEPS;
+  $("progBar").style.width = Math.round(((step+1)/TOTAL_STEPS)*100) + "%";
+  $("prevBtn").disabled = step === 0;
+  $("nextBtn").textContent = step === TOTAL_STEPS - 1 ? "Показать компас →" : "Далее →";
+
+  if (step < SELF_ITEMS.length) {
+    const it = SELF_ITEMS[step];
+    $("stageBadge").textContent = "Часть 1 · Самонаблюдение";
+    $("caseWrap").hidden = true;
+    $("qText").textContent = it.t;
+    $("nextBtn").disabled = selfAns[step] === null;
+    $("opts").innerHTML = SELF_SCALE.map(o => `<button type="button" class="opt" data-v="${o.v}" aria-pressed="${selfAns[step]===o.v}">${esc(o.t)}</button>`).join("");
+    $("opts").querySelectorAll(".opt").forEach(b => {
+      b.addEventListener("click", () => {
+        selfAns[step] = Number(b.dataset.v);
+        safeSet(DRAFT_KEY, { step, selfAns, caseAns });
+        renderStep();
+        if (step < TOTAL_STEPS - 1) setTimeout(() => { step++; renderStep(); }, 110);
+      });
+    });
+  } else {
+    const ci = step - SELF_ITEMS.length;
+    const cs = CASES[ci];
+    $("stageBadge").textContent = `Часть 2 · Практический кейс ${ci+1} из ${CASES.length}`;
+    $("caseWrap").hidden = false;
+    $("caseWrap").textContent = cs.scene;
+    $("qText").textContent = cs.q;
+    $("nextBtn").disabled = caseAns[ci] === null;
+    $("opts").innerHTML = cs.opts.map((o, oi) => `<button type="button" class="opt" data-oi="${oi}" aria-pressed="${caseAns[ci]===oi}">${esc(o.text)}</button>`).join("");
+    $("opts").querySelectorAll(".opt").forEach(b => {
+      b.addEventListener("click", () => {
+        caseAns[ci] = Number(b.dataset.oi);
+        safeSet(DRAFT_KEY, { step, selfAns, caseAns });
+        renderStep();
+        if (step < TOTAL_STEPS - 1) setTimeout(() => { step++; renderStep(); }, 130);
+      });
+    });
+  }
+}
+
+function drawCompass(calc){
+  const cx=210, cy=175, maxR=112;
+  let s = "";
+  [25,50,75,100].forEach(p => {
+    s += `<circle cx="${cx}" cy="${cy}" r="${(maxR*p/100).toFixed(1)}" fill="none" stroke="rgba(131,233,165,0.16)"/>`;
+  });
+  const sPts = [], cPts = [];
+  CONTOURS.forEach((ct, i) => {
+    const ang = (i * Math.PI) / 2 - Math.PI / 2;
+    const x2 = cx + Math.cos(ang)*maxR, y2 = cy + Math.sin(ang)*maxR;
+    s += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(131,233,165,0.25)"/>`;
+    const lx = cx + Math.cos(ang)*(maxR + (i%2===0 ? 24 : 58));
+    const ly = cy + Math.sin(ang)*(maxR + (i%2===0 ? 22 : 12));
+    s += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" fill="${ct.color}" font-size="11.5" font-weight="700" text-anchor="middle" dominant-baseline="middle">${esc(ct.short)}</text>`;
+    const sr = maxR * calc[ct.id].selfPct / 100;
+    const cr = maxR * calc[ct.id].casePct / 100;
+    sPts.push([cx + Math.cos(ang)*sr, cy + Math.sin(ang)*sr]);
+    cPts.push([cx + Math.cos(ang)*cr, cy + Math.sin(ang)*cr]);
+  });
+  s += `<polygon points="${sPts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(131,233,165,0.20)" stroke="#83e9a5" stroke-width="2.4"/>`;
+  s += `<polygon points="${cPts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="rgba(124,198,254,0.14)" stroke="#7cc6fe" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  sPts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#83e9a5"/>`; });
+  cPts.forEach(p => { s += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#7cc6fe"/>`; });
+  $("compassSvg").innerHTML = s;
+}
+
+function initDict(){
+  const keys = Object.keys(EMO_DICT);
+  let active = keys[0];
+  function render(){
+    $("emoTabs").innerHTML = keys.map(k => `<button type="button" aria-pressed="${k===active}" data-k="${esc(k)}" style="min-height:36px;padding:7px 11px;font-size:13px">${esc(k)}</button>`).join("");
+    $("emoTabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { active = b.dataset.k; render(); }));
+    $("emoGrid").innerHTML = EMO_DICT[active].map(e => `<div class="emo-chip"><strong>${esc(e[0])}</strong><span>${esc(e[1])}</span></div>`).join("");
+  }
+  render();
+}
+
+function showResult(saveToHist){
+  lastCalc = calculateCompass(selfAns, caseAns);
+  $("intro").hidden = true; $("quiz").hidden = true; $("result").hidden = false;
+
+  const gaps = CONTOURS.map(ct => ({ ct, diff: lastCalc[ct.id].selfPct - lastCalc[ct.id].casePct })).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+  $("summaryText").textContent = `Зелёный контур отражает вашу самооценку, синий пунктир — выборы в 8 практических кейсах. Наибольшее расхождение между самооценкой и кейсами отмечено в контуре «${gaps[0].ct.name}» (${gaps[0].diff>0?"+":""}${gaps[0].diff} п.п.).`;
+
+  drawCompass(lastCalc);
+
+  $("contourCards").innerHTML = CONTOURS.map(ct => {
+    const d = lastCalc[ct.id];
+    return `<div class="card-mini">
+      <strong style="color:${ct.color}">${esc(ct.name)}</strong>
+      <div style="font-size:12.5px;margin-top:6px">Самонаблюдение: <strong>${d.selfPct}%</strong></div>
+      <div class="bar"><i style="width:${d.selfPct}%;background:#83e9a5"></i></div>
+      <div style="font-size:12.5px">Практические кейсы: <strong>${d.casePct}%</strong></div>
+      <div class="bar"><i style="width:${d.casePct}%;background:#7cc6fe"></i></div>
+      <p style="font-size:12.5px;margin:6px 0 0">${esc(ct.desc)}</p>
+    </div>`;
+  }).join("");
+
+  $("casesReview").innerHTML = CASES.map((cs, i) => {
+    const pick = caseAns[i];
+    const chosen = cs.opts[pick] || cs.opts[0];
+    const ct = CONTOURS.find(c=>c.id===cs.c);
+    return `<div class="case-fb">
+      <div style="color:${ct.color};font-size:12px;font-weight:700">Кейс ${i+1} · ${esc(ct.name)}</div>
+      <div style="margin:4px 0"><strong>Ваш выбор:</strong> ${esc(chosen.text)}</div>
+      <div style="color:var(--muted)"><strong>Комментарий:</strong> ${esc(chosen.fb)}</div>
+    </div>`;
+  }).join("");
+
+  initDict();
+
+  const lowest = CONTOURS.slice().sort((a,b)=>(lastCalc[a.id].selfPct+lastCalc[a.id].casePct)-(lastCalc[b.id].selfPct+lastCalc[b.id].casePct))[0];
+  $("reflectList").innerHTML = [
+    `Наиболее перспективная зона практики сейчас — «${lowest.name}». Вспомните одну недавнюю ситуацию, где хотелось бы действовать чуть спокойнее и точнее.`,
+    "Посмотрите на словарь оттенков выше: какие 3–4 точных слова для своих чувств вы редко используете в повседневной речи, хотя они точно описывают ваш опыт?",
+    "Когда вы замечаете сильную эмоцию у Другого, как вы отделяете то, что реально увидели/услышали, от собственной интерпретации?",
+    "Какой один безопасный ритуал паузы (дыхание, вода, 10 минут без сообщений) реально работает для вас в момент напряжения?"
+  ].map(q => `<li>${esc(q)}</li>`).join("");
+
+  if (saveToHist) {
+    safeDel(DRAFT_KEY);
+    const hist = safeGet(HIST_KEY) || [];
+    hist.unshift({ date:new Date().toISOString(), profile:lastCalc, selfAns:selfAns.slice(), caseAns:caseAns.slice() });
+    safeSet(HIST_KEY, hist.slice(0, 20));
+  }
+  renderHistory();
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+function renderHistory(){
+  const hist = safeGet(HIST_KEY) || [];
+  if (!hist.length) { $("histList").innerHTML = "<p>История пока пуста.</p>"; return; }
+  $("histList").innerHTML = hist.map((h, i) => `
+    <div class="hist-row">
+      <div><strong>#${hist.length-i}</strong> · ${esc(new Date(h.date).toLocaleString("ru-RU"))}</div>
+      <div style="font-size:12px;color:var(--muted)">Гран:${h.profile.granularity.selfPct}% · Друг:${h.profile.attunement.selfPct}% · Рег:${h.profile.regulation.selfPct}% · Инт:${h.profile.integration.selfPct}%</div>
+    </div>
+  `).join("");
+}
+
+function dl(name, content, type){
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+$("startBtn").onclick = () => { selfAns=Array(SELF_ITEMS.length).fill(null); caseAns=Array(CASES.length).fill(null); step=0; $("intro").hidden=true; $("quiz").hidden=false; renderStep(); };
+$("resumeBtn").onclick = () => { const d=safeGet(DRAFT_KEY); if(d){ selfAns=d.selfAns||selfAns; caseAns=d.caseAns||caseAns; step=Math.min(TOTAL_STEPS-1,d.step||0); } $("intro").hidden=true; $("quiz").hidden=false; renderStep(); };
+$("discardBtn").onclick = () => { safeDel(DRAFT_KEY); $("resumeBox").hidden=true; };
+$("openLastBtn").onclick = () => { const h=safeGet(HIST_KEY)||[]; if(h[0]){ selfAns=h[0].selfAns.slice(); caseAns=h[0].caseAns.slice(); showResult(false); } };
+$("prevBtn").onclick = () => { if(step>0){ step--; renderStep(); } };
+$("nextBtn").onclick = () => {
+  const ready = step < SELF_ITEMS.length ? selfAns[step] !== null : caseAns[step - SELF_ITEMS.length] !== null;
+  if (!ready) return;
+  if (step < TOTAL_STEPS - 1) { step++; renderStep(); } else showResult(true);
+};
+$("editBtn").onclick = () => { $("result").hidden=true; $("quiz").hidden=false; step=0; renderStep(); };
+$("againBtn").onclick = () => { selfAns=Array(SELF_ITEMS.length).fill(null); caseAns=Array(CASES.length).fill(null); step=0; $("result").hidden=true; $("quiz").hidden=false; renderStep(); };
+$("printBtn").onclick = () => window.print();
+function buildExportCfg(){
+  return {
+    filename: "emotional-compass-" + new Date().toISOString().slice(0,10),
+    title: "Эмоциональный компас",
+    subtitle: "Гибридный профиль: 20 пунктов самонаблюдения + 8 практических кейсов",
+    charts: [{ el: "#compassSvg", caption: "Сопоставление самонаблюдения и ситуативного выбора" }],
+    metrics: lastCalc ? CONTOURS.map(ct => ({
+      label: ct.name,
+      value: "Само: " + lastCalc[ct.id].selfPct + "% · Кейсы: " + lastCalc[ct.id].casePct + "%",
+      pct: Math.round((lastCalc[ct.id].selfPct + lastCalc[ct.id].casePct) / 2)
+    })) : [],
+    notes: ["Различие между самооценкой и выбором в кейсах отражает зону ближайшего развития и влияние конкретной ситуации."]
+  };
+}
+$("expPngBtn").onclick = () => window.PsyExport && PsyExport.exportPng(buildExportCfg());
+$("expPdfBtn").onclick = () => window.PsyExport && PsyExport.exportPdf(buildExportCfg());
+$("clearBtn").onclick = () => { if(!confirm("Удалить локальные данные Эмоционального компаса?")) return; safeDel(DRAFT_KEY); safeDel(HIST_KEY); $("result").hidden=true; $("intro").hidden=false; boot(); };
+$("expJsonBtn").onclick = () => dl("emotional-compass.json", JSON.stringify({ tool:"Эмоциональный компас · PSY-TOOLS", date:new Date().toISOString(), profile:lastCalc, selfAns, caseAns }, null, 2), "application/json");
+$("expCsvBtn").onclick = () => {
+  const rows = [["Контур","Самонаблюдение (%)","Практические кейсы (%)","Разрыв (п.п.)"]].concat(CONTOURS.map(ct=>[ct.name, lastCalc[ct.id].selfPct, lastCalc[ct.id].casePct, lastCalc[ct.id].selfPct - lastCalc[ct.id].casePct]));
+  dl("emotional-compass.csv", "\uFEFF"+rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+};
+$("expTxtBtn").onclick = () => {
+  const lines = ["ЭМОЦИОНАЛЬНЫЙ КОМПАС (PSY-TOOLS)","Дата: "+new Date().toLocaleString("ru-RU"),"",...CONTOURS.map(ct=>`- ${ct.name}: самонаблюдение ${lastCalc[ct.id].selfPct}% | кейсы ${lastCalc[ct.id].casePct}%`),"","Ограничение: учебно-рефлексивный инструмент, не клинический тест."];
+  dl("emotional-compass.txt", lines.join("\n"), "text/plain;charset=utf-8");
+};
+
+document.addEventListener("keydown", e => {
+  if ($("quiz").hidden) return;
+  if (step < SELF_ITEMS.length && e.key >= "1" && e.key <= "5") { selfAns[step]=Number(e.key)-1; safeSet(DRAFT_KEY,{step,selfAns,caseAns}); renderStep(); }
+  else if (step >= SELF_ITEMS.length && e.key >= "1" && e.key <= "3") { caseAns[step-SELF_ITEMS.length]=Number(e.key)-1; safeSet(DRAFT_KEY,{step,selfAns,caseAns}); renderStep(); }
+  else if (e.key === "ArrowLeft" && step > 0) { step--; renderStep(); }
+  else if ((e.key === "ArrowRight" || e.key === "Enter") && !$("nextBtn").disabled) $("nextBtn").click();
+});
+
+function boot(){
+  const d = safeGet(DRAFT_KEY);
+  if (d && (d.selfAns?.some(x=>x!==null) || d.caseAns?.some(x=>x!==null))) {
+    const cnt = (d.selfAns||[]).filter(x=>x!==null).length + (d.caseAns||[]).filter(x=>x!==null).length;
+    $("resumeText").textContent = `Пройдено ${cnt} из ${TOTAL_STEPS} шагов.`;
+    $("resumeBox").hidden = false;
+  } else $("resumeBox").hidden = true;
+  const h = safeGet(HIST_KEY)||[];
+  $("openLastBtn").hidden = !h.length;
+}
+boot();
+</script>
+</body>
+</html>

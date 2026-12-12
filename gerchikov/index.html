@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Мотивация по Герчикову</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -111,11 +111,37 @@ h1{margin:0;font-size:28px;font-weight:750}
 .thanks-box h3{margin:0 0 10px;font-size:20px;font-weight:800;color:var(--text)}
 .thanks-box p{margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.55}
 @media (max-width:560px){body{padding:14px 10px 35px}h1{font-size:23px}.logo{font-size:38px}.card{padding:14px;border-radius:17px}.q-text{font-size:15px}.scale-option{padding:10px 11px;font-size:13px}.scale-num{width:28px;height:28px;font-size:14px}.reco-grid{grid-template-columns:1fr}}
+
+.topnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+.topnav a{color:#7c8cff;text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.topnav a:hover{border-color:var(--accent)}
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.metric-box{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px}
+.metric-box small{display:block;color:var(--muted);font-size:11.5px}
+.metric-box strong{display:block;font-size:18px;margin-top:4px;color:var(--accent)}
+.residual-box{border-left:3px solid var(--accent);background:rgba(124,140,255,.07);padding:12px 14px;border-radius:0 12px 12px 0;font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:12px}
+.reflect-list{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.reflect-list li{margin-bottom:6px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:var(--card2);font-size:12.5px}
+.cmp-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.cmp-table th,.cmp-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
+.d-pos{color:var(--good);font-weight:700}.d-neg{color:var(--danger);font-weight:700}.d-zero{color:var(--muted)}
+@media print{
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  .card{background:#fff!important;color:#111!important;border:1px solid #ccc!important;box-shadow:none!important;break-inside:avoid}
+  .topnav,.nav,#testScreen,#validationCard,#validationScreen,#thanksScreen,.radar-hint,.actions-bar{display:none!important}
+  .subtitle,.section-description,.residual-box{color:#333!important}
+}
+
 </style>
 </head>
 <body>
 
 <div class="app">
+<nav class="topnav" aria-label="Навигация">
+    <a href="../">← PSY-TOOLS</a>
+    <a href="../psychology/">Каталог методик →</a>
+</nav>
 <div class="card" style="background:linear-gradient(135deg,rgba(110,168,254,.08),rgba(156,124,255,.08));border:1px solid rgba(124,140,255,.28);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:13px;line-height:1.55">
 <strong>Исследовательский статус.</strong> Эта веб-версия предназначена для изучения трудовой мотивации и саморефлексии. В ней используется адаптированный 25-пунктовый формат из старой реализации PSY-TOOLS. Это <strong>не официальная версия теста «Мотайп»</strong> и не воспроизводит автоматически авторскую версию 4.1. Официальная версия «Мотайп» разработана В. И. Герчиковым, О. В. Лазутиной и Н. Д. Гришко; опубликованные источники указывают на авторское право и распространение по разрешению правообладателя.
 <br><span style="color:#9299a6">Результат показывает структуру ответов внутри данной версии и не является диагнозом или исчерпывающим описанием человека.</span>
@@ -159,6 +185,12 @@ h1{margin:0;font-size:28px;font-weight:750}
     </div>
 
     <div class="card">
+        <div class="section-title">Структура и дифференцированность профиля</div>
+        <div class="section-description">Показывает, насколько выражен один ведущий тип или перед вами смешанная мотивация</div>
+        <div class="metrics-row" id="profileMetrics"></div>
+    </div>
+
+    <div class="card">
         <div class="section-title">Интерпретация</div>
         <div class="interp" id="interpretation"></div>
     </div>
@@ -170,6 +202,21 @@ h1{margin:0;font-size:28px;font-weight:750}
     </div>
 
     <!-- Новый блок: предложение валидации -->
+    <div class="card">
+        <div class="section-title">Саморефлексия и остаток модели</div>
+        <div class="residual-box">
+            <strong>Модель ≠ Реальность:</strong> профиль отражает текущие ответы по 25 пунктам, но не охватывает финансовую ситуацию, этап карьеры, усталость и качество конкретной команды. Трудовая мотивация меняется со временем и контекстом.
+        </div>
+        <ol class="reflect-list" id="reflectionList"></ol>
+    </div>
+
+    <div class="card">
+        <div class="section-title">История замеров и динамика</div>
+        <div class="section-description">Локальное сравнение повторных прохождений в этом браузере</div>
+        <div id="gerHistoryList"></div>
+        <div id="gerCompareBox" class="hidden" style="margin-top:10px"></div>
+    </div>
+
     <div class="card" id="validationCard">
         <div class="section-title">🧪 Помогите сделать тест точнее</div>
         <div class="section-description">Мы проводим исследовательский пилот для проверки соответствия мотивационных стимулов ответам в этой версии опросника.</div>
@@ -192,6 +239,12 @@ h1{margin:0;font-size:28px;font-weight:750}
         <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-secondary" onclick="backToTest()">Изменить ответы</button>
             <button class="btn btn-primary" onclick="exportResults()">Экспорт JSON</button>
+            <button class="btn btn-secondary" onclick="exportCSV()">Экспорт CSV</button>
+            <button class="btn btn-secondary" onclick="exportTXT()">Экспорт TXT</button>
+            <button class="btn btn-primary" onclick="exportGerchikovVisual('png')">Скачать PNG</button>
+            <button class="btn btn-primary" onclick="exportGerchikovVisual('pdf')">Скачать PDF</button>
+            <button class="btn btn-secondary" onclick="window.print()">Печать</button>
+            <label class="btn btn-secondary" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center">Импорт JSON<input type="file" accept="application/json,.json" style="display:none" onchange="importResults(this)"></label>
             <button class="btn btn-danger" onclick="resetAll()">Начать заново</button>
         </div>
     </div>
@@ -1141,6 +1194,133 @@ function resetAll() {
     renderQuestion();
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+var GER_HISTORY_KEY = "gerchikov_history_v1";
+function loadGerHistory() {
+    try { var a = JSON.parse(localStorage.getItem(GER_HISTORY_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function saveGerHistory(scores, data) {
+    try {
+        var hist = loadGerHistory();
+        var sig = JSON.stringify(scores);
+        if (hist.length && JSON.stringify(hist[0].scores) === sig) return;
+        hist.unshift({ date: new Date().toISOString(), scores: scores, percent: data });
+        localStorage.setItem(GER_HISTORY_KEY, JSON.stringify(hist.slice(0, 20)));
+    } catch (e) {}
+}
+function renderProfileMetrics(ordered, data) {
+    var el = $("profileMetrics");
+    if (!el || !ordered.length) return;
+    var top1 = ordered[0], top2 = ordered[1] || ordered[0];
+    var gap = Math.max(0, top1.percent - top2.percent);
+    var spread = Math.max(0, top1.percent - ordered[ordered.length - 1].percent);
+    var clarity = gap >= 12 ? "Чёткое доминирование" : (gap >= 5 ? "Смешанная пара" : "Сбалансированный / гибридный");
+    el.innerHTML =
+        "<div class=\"metric-box\"><small>Ведущий тип</small><strong>" + esc(top1.name) + " (" + top1.percent + "%)</strong></div>" +
+        "<div class=\"metric-box\"><small>Разрыв 1-го и 2-го типа</small><strong>" + gap + " п.п.</strong></div>" +
+        "<div class=\"metric-box\"><small>Размах профиля</small><strong>" + spread + " п.п.</strong></div>" +
+        "<div class=\"metric-box\"><small>Характер структуры</small><strong style=\"font-size:14px\">" + clarity + "</strong></div>";
+}
+function renderReflection(ordered) {
+    var el = $("reflectionList");
+    if (!el || !ordered.length) return;
+    var top = ordered[0], low = ordered[ordered.length - 1];
+    var qs = [
+        "Ведущий контур сейчас — «" + esc(top.name) + "» (" + top.percent + "%). Какие конкретные условия в вашей текущей работе уже поддерживают эту мотивацию, а чего не хватает?",
+        "Наименьшая доля — «" + esc(low.name) + "» (" + low.percent + "%). Бывают ли задачи, где этот мотив всё же включается у вас?",
+        "Насколько этот профиль отражает именно ваши желания, а насколько — реакцию на текущую рабочую нагрузку или финансовый этап?",
+        "Какое одно небольшое изменение в режиме задач, обратной связи или договорённостях стоит обсудить или протестировать на этой неделе?"
+    ];
+    el.innerHTML = qs.map(function (q) { return "<li>" + q + "</li>"; }).join("");
+}
+function renderGerHistory(currentData) {
+    var list = $("gerHistoryList"), cmp = $("gerCompareBox");
+    if (!list) return;
+    var hist = loadGerHistory();
+    if (!hist.length) {
+        list.innerHTML = "<div class=\"section-description\">Сохранённых прошлых замеров пока нет.</div>";
+        if (cmp) cmp.classList.add("hidden");
+        return;
+    }
+    list.innerHTML = hist.map(function (h, idx) {
+        var dt = h.date ? new Date(h.date).toLocaleString("ru-RU") : "Без даты";
+        return "<div class=\"hist-row\"><div><strong>#" + (hist.length - idx) + "</strong> · " + esc(dt) + (idx === 0 ? " <span style=\"color:var(--accent)\">(последний)</span>" : "") + "</div>" +
+            (idx > 0 ? "<button type=\"button\" class=\"btn btn-secondary\" style=\"padding:6px 10px;font-size:12px\" onclick=\"compareGerRun(" + idx + ")\">Сравнить</button>" : "") + "</div>";
+    }).join("") + (hist.length > 1 ? "<div style=\"margin-top:8px\"><button type=\"button\" class=\"btn btn-secondary\" style=\"padding:6px 10px;font-size:12px\" onclick=\"clearGerHistory()\">Очистить историю</button></div>" : "");
+}
+window.compareGerRun = function (idx) {
+    var hist = loadGerHistory(), target = hist[idx], cmp = $("gerCompareBox");
+    if (!target || !lastData || !cmp) return;
+    var rows = TYPES.map(function (t) {
+        var oldP = (target.percent && target.percent[t.code]) || 0;
+        var curP = lastData[t.code] || 0;
+        var diff = curP - oldP;
+        var cls = diff > 0 ? "d-pos" : (diff < 0 ? "d-neg" : "d-zero");
+        return "<tr><td>" + esc(t.name) + "</td><td>" + oldP + "%</td><td>" + curP + "%</td><td class=\"" + cls + "\">" + (diff > 0 ? "+" : "") + diff + " п.п.</td></tr>";
+    }).join("");
+    cmp.innerHTML = "<div style=\"font-size:13px;font-weight:700;margin-bottom:6px\">Сравнение с замером от " + esc(new Date(target.date).toLocaleString("ru-RU")) + "</div>" +
+        "<table class=\"cmp-table\"><thead><tr><th>Тип мотивации</th><th>Было</th><th>Сейчас</th><th>Δ</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    cmp.classList.remove("hidden");
+};
+window.clearGerHistory = function () {
+    if (!window.confirm("Очистить сохранённую историю замеров?")) return;
+    try { localStorage.removeItem(GER_HISTORY_KEY); } catch (e) {}
+    renderGerHistory(lastData);
+};
+function exportCSV() {
+    var scores = calculateScores(), res = scoresToData(scores);
+    var header = ["Код", "Тип мотивации", "Сырой балл", "Доля (%)"];
+    var rows = res.ordered.map(function (t) { return [t.code, t.name, scores[t.code], t.percent]; });
+    var csv = "\uFEFF" + [header].concat(rows).map(function (r) {
+        return r.map(function (v) { return "\"" + String(v).replace(/"/g, "\"\"") + "\""; }).join(";");
+    }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "gerchikov-motivation.csv"; a.click();
+    URL.revokeObjectURL(url);
+}
+function exportTXT() {
+    var scores = calculateScores(), res = scoresToData(scores);
+    var lines = [
+        "МОТИВАЦИЯ ПО ГЕРЧИКОВУ (саморефлексия · PSY-TOOLS)",
+        "Дата: " + new Date().toLocaleString("ru-RU"),
+        "",
+        "Профиль по типам:"
+    ].concat(res.ordered.map(function (t, i) {
+        return (i + 1) + ". " + t.name + ": " + t.percent + "% (сырой балл: " + scores[t.code] + ")";
+    })).concat([
+        "",
+        "Ограничения: цифровая адаптация для саморефлексии, не официальный тест Мотайп и не диагноз."
+    ]);
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "gerchikov-motivation.txt"; a.click();
+    URL.revokeObjectURL(url);
+}
+function importResults(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+        try {
+            var parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || !Array.isArray(parsed.answers) || parsed.answers.length !== STATEMENTS.length) {
+                alert("Файл должен содержать массив answers из " + STATEMENTS.length + " элементов.");
+                return;
+            }
+            answers = parsed.answers.map(function (v) { var n = Number(v); return (n >= 1 && n <= 5) ? Math.round(n) : 3; });
+            save();
+            showResults();
+        } catch (e) {
+            alert("Не удалось прочитать JSON-файл.");
+        }
+    };
+    reader.readAsText(file, "utf-8");
+    input.value = "";
+}
+
 function exportResults() {
     var scores = calculateScores();
     var res = scoresToData(scores);
@@ -1168,7 +1348,17 @@ document.getElementById("motivationPopup").addEventListener("click", function (e
     if (e.target === this) { closeMotivationPopup(); }
 });
 document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closeMotivationPopup(); }
+    if (e.key === "Escape") { closeMotivationPopup(); return; }
+    if ($("testScreen").classList.contains("hidden")) return;
+    if (e.key >= "1" && e.key <= "5") {
+        answers[currentQ] = parseInt(e.key, 10);
+        save();
+        renderQuestion();
+    } else if (e.key === "ArrowLeft") {
+        prevQuestion();
+    } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        if (answers[currentQ] !== null) nextQuestion();
+    }
 });
 
 var resizeTimer = null;
@@ -1180,6 +1370,27 @@ window.addEventListener("resize", function () {
         }
     }, 200);
 });
+
+function exportGerchikovVisual(fmt) {
+    if (!window.PsyExport) return;
+    var metrics = [];
+    if (typeof lastScores !== "undefined" && lastScores) {
+        Object.keys(lastScores).forEach(function (k) {
+            var v = Number(lastScores[k] || 0);
+            metrics.push({ label: k, value: v + "%", pct: v });
+        });
+    }
+    var cfg = {
+        filename: "gerchikov-motivation-" + new Date().toISOString().slice(0, 10),
+        title: "Мотивация по В. И. Герчикову (25 пунктов)",
+        subtitle: "Профиль трудовой мотивации · локальный срез",
+        charts: [{ el: "#radar", caption: "Радар пяти типов трудовой мотивации" }],
+        metrics: metrics
+    };
+    if (fmt === "pdf") PsyExport.exportPdf(cfg);
+    else PsyExport.exportPng(cfg);
+}
 </script>
+<script src="../assets/psy-export.js?v=1"></script>
 </body>
 </html>
