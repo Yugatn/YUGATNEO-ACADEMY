@@ -139,6 +139,7 @@
         { label: "Эмоциональный интеллект (EQ · 5 компетенций)", path: "psychology/eq-intelligence/", cat: "psy", tags: "eq эмоциональный интеллект гоулман эмпатия", keys: ["psy_eq_intel_hist_v1"] },
         { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", cat: "psy", tags: "янг схемы схематерапия домены", keys: ["psy_young_schemas_hist_v1"] },
         { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", cat: "psy", tags: "лири октант межличностный отношения", keys: ["psy_leary_octant_hist_v1"] },
+        { label: "Карта зависимостей и привычек (24 фактора)", path: "psychology/addictions-habits/", cat: "psy", tags: "зависимость зависимости аддикции привычки алкоголь никотин кофе чай сахар мясо соцсети игры секс порно шопинг", keys: ["psy_addictions_hist_v1"] },
         { label: "QA-проверка публикации", path: "psychology/qa.html", cat: "psy", tags: "qa проверка тесты статус" },
         { label: "Все 100+ методик в каталоге →", path: "psychology/", cat: "psy", tags: "каталог все методики проективные тренажёры" }
       ]

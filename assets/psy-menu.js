@@ -134,6 +134,7 @@
         { label: "Эмоциональный интеллект (EQ · 5 компетенций)", path: "psychology/eq-intelligence/", tags: "eq эмоциональный интеллект гоулман эмпатия саморегуляция", cat: "relations", keys: ["psy_eq_intel_hist_v1"], draftKeys: ["psy_eq_intel_draft_v1"] },
         { label: "Профиль ранних схем (Дж. Янг · 5 доменов)", path: "psychology/young-schemas/", tags: "янг схемы схематерапия домены убеждения", cat: "identity", keys: ["psy_young_schemas_hist_v1"], draftKeys: ["psy_young_schemas_draft_v1"] },
         { label: "Межличностный октант (Т. Лири · 8 стилей)", path: "psychology/leary-interpersonal/", tags: "лири октант межличностный доминирование дружелюбие отношения", cat: "relations", keys: ["psy_leary_octant_hist_v1"], draftKeys: ["psy_leary_octant_draft_v1"] },
+        { label: "Карта зависимостей и привычек (24 фактора)", path: "psychology/addictions-habits/", tags: "зависимость зависимости аддикции привычки алкоголь никотин курение кофе чай сахар мясо соцсети игры секс порно шопинг трудоголизм", cat: "energy", keys: ["psy_addictions_hist_v1"], draftKeys: ["psy_addictions_draft_v1"] },
         { label: "Мировые часы (часовые пояса)", path: "mini-apps/world-clock/", tags: "мировые часы время часовые пояса встречи", cat: "practice" },
         { label: "Песочные часы (таймер)", path: "mini-apps/sand-clock/", tags: "песочные часы интервальный таймер фокус", cat: "practice" },
         { label: "Таймер упражнений", path: "mini-apps/exercise-timer/", tags: "таймер упражнений интервалы спорт цели", cat: "practice" },

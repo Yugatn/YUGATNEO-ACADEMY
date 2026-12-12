@@ -1448,3 +1448,74 @@ test("Wave 8: PWA offline + theme/multi-profile vault (psy-shell), 3 cognitive t
   assert.ok(qaHtml.includes("./batteries.html"), "psychology/qa.html lists batteries.html");
   assert.match(readme, /Wave 8|батаре|Шульте/i, "README documents Wave 8");
 });
+
+test("addictions-habits methodology: 24 factors, 9 frequency choices, remission/absent/Residual separation, 100% pie math, craving layer & full wiring", () => {
+  const rel = "psychology/addictions-habits/index.html";
+  const html = read(rel);
+  const js = extractInlineScript(html);
+  new vm.Script(js);
+  assert.ok(!/\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|https?:\/\/(?!www\.w3\.org\/)/.test(js), "addictions-habits has zero network/external calls");
+  assert.match(html, /assets\/psy-export\.js/, "links psy-export.js");
+  assert.match(html, /assets\/psy-menu\.js/, "links psy-menu.js");
+
+  const mod = { exports: {} };
+  vm.runInNewContext(js, {
+    module: mod, exports: mod.exports,
+    Math, Date, JSON, Object, Array, Number, String, Boolean, RegExp, Set, Map, parseInt, parseFloat, isNaN, isFinite, console
+  });
+  const { ITEMS, CLUSTERS, CHOICES, computeAddictionsResult } = mod.exports;
+
+  assert.equal(ITEMS.length, 24, "has 24 habit/addiction factors");
+  assert.equal(CLUSTERS.length, 4, "has 4 clusters");
+  assert.equal(CHOICES.length, 9, "has exact 9 frequency choices");
+  for (const requiredId of ["alcohol", "nicotine", "coffee", "tea", "social_media", "meat", "sugar", "video_games", "sex"]) {
+    assert.ok(ITEMS.some(i => i.id === requiredId), `includes requested factor ${requiredId}`);
+  }
+
+  // All-skip -> UNKNOWN != ABSENT
+  const allSkip = {};
+  ITEMS.forEach(i => { allSkip[i.id] = "skip"; });
+  const resSkip = computeAddictionsResult(ITEMS, allSkip, {}, 60000, "full24");
+  assert.equal(resSkip.overallPct, null, "all-skip yields null overallPct");
+  assert.equal(resSkip.unkCount, 24, "all-skip tracks 24 Residual items");
+
+  // Mixed realistic profile: separates remission (>3y), never (absent), skip (Residual) and craving layer
+  const ans = {
+    alcohol: "over_3_years",
+    nicotine: "never",
+    coffee: "daily",
+    tea: "multi_day",
+    sugar: "multi_week",
+    meat: "daily",
+    social_media: "multi_day",
+    video_games: "multi_month",
+    sex: "multi_week",
+    porn: "skip"
+  };
+  ITEMS.forEach(i => { if (!ans[i.id]) ans[i.id] = "never"; });
+  const crv = { social_media: true, sugar: true, nicotine: true };
+  const res = computeAddictionsResult(ITEMS, ans, crv, 145000, "full24");
+  assert.equal(res.unkCount, 1, "tracks 1 skipped item as Residual");
+  assert.equal(res.remissionCount, 1, "tracks 1 remission (>3y) item separately");
+  assert.equal(res.neverCount, 15, "tracks never-experienced items separately");
+  assert.equal(res.cravingCount, 2, "craving layer counts only frequent items (ignores never)");
+  assert.equal(res.durationClock, "02:25", "formats stopwatch duration");
+  const shareSum = Math.round(res.clusters.reduce((a, c) => a + c.share, 0) * 10) / 10;
+  assert.equal(shareSum, 100, "cluster pie shares sum to 100.0%");
+
+  // Search & full navigation wiring
+  const PsySearch = require(path.join(ROOT, "assets/psy-search.js"));
+  const menu = require(path.join(ROOT, "assets/psy-menu.js"));
+  const wnav = require(path.join(ROOT, "wheel/wheel-nav.js"));
+  for (const q of ["зависимости", "алкоголь", "никотин", "кофе", "чай", "мясо", "сахар", "секс"]) {
+    assert.ok(
+      menu.filterSections(q, "all").some(s => s.items.some(i => i.path === "psychology/addictions-habits/")),
+      `psy-menu search finds addictions-habits by query "${q}"`
+    );
+  }
+  assert.ok(wnav.SECTIONS.some(s => s.items.some(i => i.path === "psychology/addictions-habits/")), "wheel-nav includes addictions-habits");
+  assert.ok(read("index.html").includes("./psychology/addictions-habits/"), "index.html includes addictions-habits");
+  assert.ok(read("psychology/index.html").includes("./addictions-habits/"), "psychology/index.html includes addictions-habits");
+  assert.ok(read("psychology/profile-hub.html").includes("psy_addictions_hist_v1"), "profile-hub tracks psy_addictions_hist_v1");
+  assert.ok(read("psychology/qa.html").includes("./addictions-habits/"), "qa.html lists addictions-habits");
+});

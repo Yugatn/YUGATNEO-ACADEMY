@@ -1006,6 +1006,20 @@ const REGISTRY = [
     }
   },
   {
+    id: "addictions-habits",
+    group: "Скрининги и личность",
+    title: "Карта зависимостей и привычек (24 фактора)",
+    href: "./addictions-habits/",
+    historyKeys: ["psy_addictions_hist_v1"],
+    draftKeys: ["psy_addictions_draft_v1"],
+    summarize: (hist) => {
+      const latest = hist[0];
+      if (!latest) return "";
+      const idx = latest.overallPct === null || latest.overallPct === undefined ? "Остаток" : latest.overallPct + "%";
+      return `Индекс частоты: ${idx} · Высоких: ${latest.highFreqCount || 0} · Тяга: ${latest.cravingCount || 0} · >3 лет: ${latest.remissionCount || 0}`;
+    }
+  },
+  {
     id: "cattell",
     group: "Базовые PSY-TOOLS",
     title: "Опросник Кеттелла (16PF)",
@@ -1460,7 +1474,7 @@ function buildCrossAnalysis(report) {
     },
     {
       title: "3. Ресурс, стресс и эмоциональный фон",
-      ids: ["anxiety-mood-screening", "burnout-energy", "sleep-recovery", "stress-triggers", "self-compassion"],
+      ids: ["anxiety-mood-screening", "addictions-habits", "burnout-energy", "sleep-recovery", "stress-triggers", "self-compassion"],
       fallback: "Пройдите Скрининг тревоги/стресса или Выгорание (JD-R), чтобы оценить баланс нагрузки и восстановления."
     },
     {

@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="ru" data-psy-native-timer="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081312">
+<meta name="description" content="Тест на выявление зависимостей и регулярных привычек: 24 фактора (алкоголь, никотин, кофе, чай, соцсети, сахар, мясо, игры, секс и др.), 9-уровневая шкала частоты, ремиссия >3 лет, Остаток, 100% круговая диаграмма и экспорт PNG/PDF.">
+<title>Карта зависимостей и регулярных привычек (24 фактора) · YUGATNEO / PSY-TOOLS</title>
+<link rel="stylesheet" href="../../assets/yugatneo-theme.css?v=1">
+<style>
+:root{color-scheme:dark;--bg:#07100f;--panel:#101e1d;--panel2:#152825;--line:#28453f;--text:#edf6f3;--muted:#a4bbb5;--accent:#73e5c3;--warn:#f59e0b;--danger:#f87171;--info:#60a5fa;--purple:#c084fc}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#14302b 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif;padding:18px 14px 76px}
+main{max-width:960px;margin:auto}
+.top-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.top-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);text-decoration:none;font-size:13.5px}
+.top-nav a:hover{border-color:var(--accent)}
+h1{font-size:clamp(24px,4.5vw,36px);line-height:1.15;margin:6px 0 8px}
+.lead{color:var(--muted);max-width:78ch;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{padding:10px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.hud{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:11px 14px;border-radius:12px;background:#0a1615;border:1px solid var(--line);margin-bottom:12px;font-family:ui-monospace,monospace;font-size:13.5px}
+.hud strong{color:var(--accent)}
+.progress-bar{height:6px;background:#0a1615;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%;transition:width .2s ease}
+.q-cluster{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;margin-bottom:8px;border:1px solid var(--line);background:#0c1918}
+.q-title{font-size:clamp(20px,3.2vw,26px);line-height:1.25;margin:4px 0 6px}
+.q-hint{color:var(--muted);font-size:14px;margin:0 0 14px}
+.opts{display:grid;gap:7px;margin:10px 0 14px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:#0c1918;color:var(--text);font:inherit;font-size:14.5px;cursor:pointer;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent);background:#132b26}
+.opt.sel{border-color:var(--accent);background:#184236;color:#fff;font-weight:650}
+.opt.opt-rem{border-style:dashed;border-color:#3a6b5f}
+.opt.opt-skip{border-style:dashed;color:var(--muted)}
+.opt-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:#152825;border:1px solid var(--line);font-family:ui-monospace,monospace;font-size:12px;color:var(--accent);flex-shrink:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.kpi{background:#0b1716;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{display:block;color:var(--muted);font-size:12px}
+.kpi strong{display:block;font-size:21px;color:var(--accent);margin-top:3px;font-family:ui-monospace,monospace}
+.notice{padding:12px 15px;border-left:3px solid var(--accent);background:#0b1716;border-radius:0 10px 10px 0;color:var(--muted);font-size:13.5px;margin:12px 0}
+.chart-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.svg-wrap{background:#0a1514;border:1px solid var(--line);border-radius:12px;padding:12px}
+.cluster-list{display:grid;gap:8px}
+.cl-row{padding:10px 12px;border-radius:11px;background:#0b1716;border:1px solid var(--line)}
+.cl-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px}
+.cl-bar{height:7px;background:#081211;border-radius:999px;overflow:hidden;margin-top:6px}
+.cl-bar > span{display:block;height:100%;border-radius:999px}
+.craving-list{display:grid;gap:8px;margin-top:10px}
+.cr-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:11px;background:#0b1716;border:1px solid var(--line)}
+.cr-badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-family:ui-monospace,monospace}
+.pill-toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.pill-toggle button{border:0;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.pill-toggle button.active-ok{background:#184236;color:#fff;font-weight:650}
+.pill-toggle button.active-crave{background:#5c2323;color:#fecaca;font-weight:650}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag-chip{font-size:12.5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#0c1918;color:var(--text)}
+.hist-list{display:grid;gap:6px;margin-top:8px;font-size:13.5px}
+.hist-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:#0b1716;border:1px solid var(--line)}
+html[data-psy-theme="light"] .hud,
+html[data-psy-theme="light"] .kpi,
+html[data-psy-theme="light"] .svg-wrap,
+html[data-psy-theme="light"] .cl-row,
+html[data-psy-theme="light"] .cr-item,
+html[data-psy-theme="light"] .hist-row,
+html[data-psy-theme="light"] .opt,
+html[data-psy-theme="light"] .q-cluster,
+html[data-psy-theme="light"] .tag-chip{background:#f3f9f6!important;color:#0f241d!important;border-color:#bfd6ca!important}
+html[data-psy-theme="light"] .opt:hover{background:#e1f2ea!important;border-color:#0e7a57!important}
+html[data-psy-theme="light"] .opt.sel{background:#0e7a57!important;color:#ffffff!important;border-color:#0e7a57!important}
+html[data-psy-theme="light"] .opt-num{background:#ffffff!important;color:#0e7a57!important}
+html[data-psy-theme="light"] .progress-bar,
+html[data-psy-theme="light"] .cl-bar{background:#dcece4!important}
+@media print{.top-nav,.controls,.hud,.no-print,.progress-bar{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="../../">← Главная</a>
+    <a href="../">Каталог методик</a>
+    <a href="../batteries.html">Батареи методик</a>
+    <a href="../profile-hub.html">Кабинет профиля</a>
+  </nav>
+
+  <h1>Карта зависимостей и регулярных привычек (24 фактора)</h1>
+  <p class="lead">Честное локальное самонаблюдение частоты контакта и субъективной тяги по 4 сферам: вещества и стимуляторы (алкоголь, никотин, кофе, чай), пищевые привычки (сахар, мясо, фастфуд), цифровые привычки (соцсети, игры, шопинг) и поведенческие импульсы (секс, порно, азарт, трудоголизм).</p>
+
+  <section class="card" id="introBox">
+    <h2 style="margin-top:0;font-size:19px">Инструкция и режимы</h2>
+    <p>Для каждого фактора выберите наиболее точную частоту из <strong>9 вариантов</strong> — от «Несколько раз в день» до «Не делаю более трёх лет», «Никогда не было такого опыта» или «Хочу пропустить этот вопрос». Можно нажимать клавиши <code>1</code>–<code>9</code> на клавиатуре.</p>
+    <div class="controls" style="margin:14px 0 10px">
+      <button type="button" class="btn primary" id="startFullBtn">Полный профиль · 24 фактора (~4 мин)</button>
+      <button type="button" class="btn" id="startQuickBtn">Быстрый срез · 12 ключевых (~2 мин)</button>
+      <button type="button" class="btn" id="resumeDraftBtn" hidden>Продолжить черновик</button>
+    </div>
+    <div class="notice">
+      <strong>Reality = Model + Residual</strong> · <code>UNKNOWN != ABSENT</code> · <strong>Не диагноз</strong>.
+      Вариант «Хочу пропустить» сохраняется как <em>Остаток</em> и не приравнивается к нулю; «Никогда не было опыта» и «Более трёх лет без привычки» учитываются раздельно. Высокая частота сама по себе (например, чай или спорт/секс) не означает зависимость — после теста вы сможете отметить, где именно ощущаете потерю контроля или тягу. Все данные хранятся 100% локально в вашем браузере.
+    </div>
+  </section>
+
+  <section class="card" id="playBox" hidden>
+    <div class="hud">
+      <div>Вопрос: <strong id="hudIdx">1 / 24</strong></div>
+      <div>Сфера: <strong id="hudCluster">Вещества</strong></div>
+      <div>Остаток: <strong id="hudSkip">0</strong></div>
+      <div>Время: <strong id="hudTime">00:00</strong></div>
+    </div>
+    <div class="progress-bar" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+
+    <span class="q-cluster" id="qClusterBadge">Вещества и стимуляторы</span>
+    <h2 class="q-title" id="qTitle">Как часто Вы пьёте алкоголь?</h2>
+    <p class="q-hint" id="qHint">Пиво, вино, крепкие напитки, коктейли</p>
+
+    <div class="opts" id="optsBox" role="radiogroup" aria-label="Варианты частоты"></div>
+
+    <div class="controls no-print">
+      <button type="button" class="btn" id="prevBtn">← Назад</button>
+      <button type="button" class="btn" id="nextBtn">Далее →</button>
+      <button type="button" class="btn primary" id="finishBtn" hidden>Показать результат</button>
+    </div>
+  </section>
+
+  <section class="card" id="resultBox" hidden>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:21px">Результат: карта привычек и потенциальных зависимостей</h2>
+      <span id="resModeBadge" class="tag-chip">24 фактора</span>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="chart-row" style="margin-top:14px">
+      <div class="svg-wrap">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px;text-align:center">Доля регулярной нагрузки по 4 кластерам (сумма = 100%)</div>
+        <div id="pieWrap"></div>
+      </div>
+      <div class="cluster-list" id="clusterList"></div>
+    </div>
+
+    <div class="svg-wrap" style="margin-top:14px">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:8px">Интенсивность частоты по каждому оценённому фактору (0–100%)</div>
+      <div id="barWrap"></div>
+    </div>
+
+    <div class="card" style="background:#0b1716;margin:14px 0 10px" id="cravingCard">
+      <h3 style="margin:0 0 6px;font-size:17px">Слой 2 · Осознанный выбор vs Субъективная тяга</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted)">Частота контакта ≠ зависимость. Отметьте для регулярных привычек (от «несколько раз в месяц» и чаще), где вы свободно управляете выбором, а где чувствуете тягу или трудность остановиться:</p>
+      <div class="craving-list" id="cravingList"></div>
+    </div>
+
+    <div class="card" style="background:#0b1716;margin:12px 0" id="statusGroupsCard"></div>
+
+    <div class="notice" id="interpretBox"></div>
+
+    <div class="controls no-print" style="margin-top:14px">
+      <button type="button" class="btn primary" id="pngBtn">Экспорт PNG</button>
+      <button type="button" class="btn primary" id="pdfBtn">Экспорт PDF</button>
+      <button type="button" class="btn" id="csvBtn">Скачать CSV</button>
+      <button type="button" class="btn" id="jsonBtn">Экспорт JSON</button>
+      <label class="btn" style="display:inline-flex;align-items:center;gap:6px">
+        Импорт JSON
+        <input type="file" id="importJsonInput" accept="application/json" style="display:none">
+      </label>
+      <button type="button" class="btn" id="printBtn">Печать</button>
+      <button type="button" class="btn" id="retryBtn">Пройти заново</button>
+    </div>
+
+    <div style="margin-top:16px" id="histBox"></div>
+  </section>
+</main>
+
+<script src="../../assets/psy-export.js?v=1"></script>
+<script>
+"use strict";
+(function (root) {
+  const HIST_KEY = "psy_addictions_hist_v1";
+  const DRAFT_KEY = "psy_addictions_draft_v1";
+
+  const CLUSTERS = [
+    { id: "substances", name: "Вещества и стимуляторы", short: "Вещества", color: "#f87171" },
+    { id: "food", name: "Пищевые привычки", short: "Еда и сахар", color: "#f59e0b" },
+    { id: "digital", name: "Цифровые и медийные привычки", short: "Цифровые", color: "#60a5fa" },
+    { id: "behavioral", name: "Поведенческие импульсы", short: "Поведение", color: "#c084fc" }
+  ];
+
+  const CHOICES = [
+    { id: "multi_day", label: "Несколько раз в день", score: 100, zone: "high" },
+    { id: "daily", label: "Каждый день", score: 85, zone: "high" },
+    { id: "multi_week", label: "Несколько раз в неделю", score: 65, zone: "medium" },
+    { id: "multi_month", label: "Несколько раз в месяц", score: 40, zone: "low" },
+    { id: "multi_year", label: "Несколько раз в год", score: 18, zone: "minimal" },
+    { id: "few_years", label: "Раз в несколько лет", score: 6, zone: "minimal" },
+    { id: "over_3_years", label: "Не делаю более трёх лет", score: 0, zone: "remission" },
+    { id: "never", label: "Никогда не было такого опыта", score: 0, zone: "absent" },
+    { id: "skip", label: "Хочу пропустить этот вопрос", score: null, zone: "unknown" }
+  ];
+
+  const CHOICE_BY_ID = Object.create(null);
+  CHOICES.forEach(function (c) { CHOICE_BY_ID[c.id] = c; });
+
+  const ITEMS = [
+    { id: "alcohol", cluster: "substances", core: true, short: "Алкоголь", q: "Как часто Вы пьёте алкоголь?", hint: "Пиво, вино, крепкие напитки, коктейли, сидр", label3y: "Не пью более трёх лет" },
+    { id: "nicotine", cluster: "substances", core: true, short: "Никотин", q: "Как часто Вы употребляете никотин?", hint: "Сигареты, вейпы, IQOS, снюс, кальян с никотином", label3y: "Не употребляю более трёх лет" },
+    { id: "coffee", cluster: "substances", core: true, short: "Кофе", q: "Как часто Вы пьёте кофе?", hint: "Эспрессо, американо, капучино, растворимый, холодный кофе", label3y: "Не пью более трёх лет" },
+    { id: "tea", cluster: "substances", core: true, short: "Чай (с кофеином)", q: "Как часто Вы пьёте чай с кофеином?", hint: "Чёрный, зелёный, пуэр, улун, матча", label3y: "Не пью более трёх лет" },
+    { id: "energy_drinks", cluster: "substances", core: false, short: "Энергетики", q: "Как часто Вы пьёте энергетические напитки?", hint: "Энергетики, предтреники, кофеиновые шоты", label3y: "Не пью более трёх лет" },
+    { id: "self_meds", cluster: "substances", core: false, short: "Самолечение (седативы)", q: "Как часто Вы принимаете успокоительные, снотворные или обезболивающие без назначения врача?", hint: "Снятие тревоги, напряжения или проблем со сном препаратами по привычке", label3y: "Не принимаю более трёх лет" },
+
+    { id: "sugar", cluster: "food", core: true, short: "Сахар и сладости", q: "Как часто Вы едите сахар и сладости?", hint: "Конфеты, шоколад, выпечка, десерты, сладкие соусы и йогурты", label3y: "Не ем более трёх лет" },
+    { id: "meat", cluster: "food", core: true, short: "Мясо и мясное", q: "Как часто Вы едите мясо и мясные продукты?", hint: "Красное мясо, птица, колбасы, бекон, мясные полуфабрикаты", label3y: "Не ем более трёх лет" },
+    { id: "fastfood", cluster: "food", core: false, short: "Фастфуд и снеки", q: "Как часто Вы едите фастфуд, чипсы или ультрапереработанную еду?", hint: "Бургеры, пицца, картофель фри, сухарики, солёные снеки", label3y: "Не ем более трёх лет" },
+    { id: "sugary_drinks", cluster: "food", core: false, short: "Сладкие напитки", q: "Как часто Вы пьёте сладкую газировку, пакетированные соки или напитки с сиропами?", hint: "Кола, лимонады, холодный чай с сахаром, сладкий раф", label3y: "Не пью более трёх лет" },
+    { id: "emotional_eating", cluster: "food", core: false, short: "Эмоциональное переедание", q: "Как часто Вы «заедаете» стресс, скуку, усталость или переедаете вечером?", hint: "Еда не из физического голода, а для быстрого эмоционального облегчения", label3y: "Не сталкиваюсь более трёх лет" },
+
+    { id: "social_media", cluster: "digital", core: true, short: "Социальные сети", q: "Как часто Вы листаете социальные сети и короткие видео?", hint: "Telegram-каналы, Instagram, VK, TikTok, Reels, YouTube Shorts", label3y: "Не пользуюсь более трёх лет" },
+    { id: "video_games", cluster: "digital", core: true, short: "Видеоигры", q: "Как часто Вы играете в компьютерные, консольные или мобильные игры?", hint: "Онлайн-игры, шутеры, стратегии, мобильные «таймкиллеры»", label3y: "Не играю более трёх лет" },
+    { id: "doomscrolling", cluster: "digital", core: false, short: "Думскроллинг новостей", q: "Как часто Вы тревожно мониторите новости и ленты происшествий?", hint: "Повторяющееся обновление новостных каналов в поиске контроля", label3y: "Не делаю этого более трёх лет" },
+    { id: "binge_video", cluster: "digital", core: false, short: "Сериалы / фоновое видео", q: "Как часто Вы смотрите сериалы, YouTube или видео фоном (включая «запойный» просмотр)?", hint: "Несколько серий подряд, видео при еде или перед сном вместо отдыха", label3y: "Не смотрю более трёх лет" },
+    { id: "phone_check", cluster: "digital", core: false, short: "Автоматическая проверка смартфона", q: "Как часто Вы бесцельно берёте телефон и проверяете экран без конкретной цели?", hint: "Рефлекторная разблокировка смартфона в паузах и очередях", label3y: "Не делаю этого более трёх лет" },
+    { id: "online_shopping", cluster: "digital", core: true, short: "Онлайн-шопинг", q: "Как часто Вы делаете импульсивные покупки или листаете маркетплейсы ради эмоций?", hint: "Wildberries, Ozon, AliExpress, распродажи для поднятия настроения", label3y: "Не делаю этого более трёх лет" },
+
+    { id: "sex", cluster: "behavioral", core: true, short: "Секс / разрядка", q: "Как часто у Вас бывает секс или сексуальная разрядка?", hint: "Включая ситуации, когда это используется как быстрый способ снять стресс или скуку", label3y: "Не было более трёх лет" },
+    { id: "porn", cluster: "behavioral", core: true, short: "Порнография", q: "Как часто Вы смотрите порнографию или эротический контент?", hint: "Видео, каналы, сайты или эротические ленты", label3y: "Не смотрю более трёх лет" },
+    { id: "gambling", cluster: "behavioral", core: false, short: "Азарт / ставки / трейдинг", q: "Как часто Вы участвуете в азартных играх, ставках, лутбоксах или трейдинге на эмоциях?", hint: "Казино, букмекеры, лотереи, импульсивные крипто-сделки", label3y: "Не участвую более трёх лет" },
+    { id: "workaholism", cluster: "behavioral", core: true, short: "Трудоголизм", q: "Как часто Вы перерабатываете и не можете остановиться без чувства вины?", hint: "Работа в выходные, проверка рабочих чатов ночью, «бегство» в задачи", label3y: "Не сталкиваюсь более трёх лет" },
+    { id: "adrenaline", cluster: "behavioral", core: false, short: "Поиск адреналина", q: "Как часто Вы ищете острые ощущения, риск или эмоциональные «качели»?", hint: "Рискованное вождение, конфликты ради всплеска эмоций, экстрим", label3y: "Не делаю этого более трёх лет" },
+    { id: "codependency", cluster: "behavioral", core: false, short: "Эмоциональная созависимость", q: "Как часто Вы навязчиво ждёте одобрения, сообщений или контролируете значимого человека?", hint: "Тревожная фиксация на настроении и отклике партнёра/близких", label3y: "Не сталкиваюсь более трёх лет" },
+    { id: "perfection_check", cluster: "behavioral", core: false, short: "Навязчивый контроль", q: "Как часто Вы застреваете в бесконечных проверках, самокритике или «доведении до идеала»?", hint: "Повторяющиеся ритуалы перепроверки для временного снижения тревоги", label3y: "Не сталкиваюсь более трёх лет" }
+  ];
+
+  function roundShares100(values) {
+    const clean = values.map(function (v) { return Math.max(0, Number(v) || 0); });
+    const sum = clean.reduce(function (a, b) { return a + b; }, 0);
+    if (sum <= 0) return clean.map(function () { return 0; });
+    const exact = clean.map(function (v) { return (v / sum) * 100; });
+    const floored = exact.map(function (v) { return Math.floor(v * 10) / 10; });
+    let rem = Math.round((100 - floored.reduce(function (a, b) { return a + b; }, 0)) * 10);
+    const order = exact
+      .map(function (v, idx) { return { idx: idx, frac: v * 10 - Math.floor(v * 10) }; })
+      .sort(function (a, b) { return b.frac - a.frac; });
+    for (let i = 0; i < rem; i++) {
+      const k = order[i % order.length].idx;
+      floored[k] = Math.round((floored[k] + 0.1) * 10) / 10;
+    }
+    return floored;
+  }
+
+  function formatClock(ms) {
+    const sec = Math.max(0, Math.round((Number(ms) || 0) / 1000));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function computeAddictionsResult(activeItems, answersMap, cravingsMap, durationMs, mode) {
+    const list = activeItems && activeItems.length ? activeItems : ITEMS;
+    const ans = answersMap || {};
+    const crv = cravingsMap || {};
+
+    const perItem = [];
+    const clusterSums = Object.create(null);
+    const clusterCounts = Object.create(null);
+    CLUSTERS.forEach(function (cl) {
+      clusterSums[cl.id] = 0;
+      clusterCounts[cl.id] = 0;
+    });
+
+    let answeredCount = 0;
+    let skipCount = 0;
+    let remissionCount = 0;
+    let neverCount = 0;
+    let highFreqCount = 0;
+    let cravingCount = 0;
+    let totalScore = 0;
+
+    list.forEach(function (item) {
+      const choiceId = ans[item.id] || "skip";
+      const ch = CHOICE_BY_ID[choiceId] || CHOICE_BY_ID.skip;
+      const isCraving = Boolean(crv[item.id]) && ch.score !== null && ch.score >= 40;
+      if (isCraving) cravingCount++;
+
+      if (ch.zone === "unknown") {
+        skipCount++;
+        perItem.push({
+          id: item.id,
+          short: item.short,
+          cluster: item.cluster,
+          choiceId: ch.id,
+          choiceLabel: ch.label,
+          score: null,
+          zone: ch.zone,
+          craving: false
+        });
+        return;
+      }
+
+      answeredCount++;
+      totalScore += ch.score;
+      clusterSums[item.cluster] += ch.score;
+      clusterCounts[item.cluster] += 1;
+
+      if (ch.zone === "remission") remissionCount++;
+      if (ch.zone === "absent") neverCount++;
+      if (ch.score >= 65) highFreqCount++;
+
+      perItem.push({
+        id: item.id,
+        short: item.short,
+        cluster: item.cluster,
+        choiceId: ch.id,
+        choiceLabel: ch.id === "over_3_years" ? item.label3y : ch.label,
+        score: ch.score,
+        zone: ch.zone,
+        craving: isCraving
+      });
+    });
+
+    const overallPct = answeredCount > 0 ? Math.round(totalScore / answeredCount) : null;
+
+    const clusterRawMeans = CLUSTERS.map(function (cl) {
+      return clusterCounts[cl.id] > 0 ? clusterSums[cl.id] / clusterCounts[cl.id] : 0;
+    });
+    const clusterShares = roundShares100(clusterRawMeans);
+
+    const clusters = CLUSTERS.map(function (cl, idx) {
+      const count = clusterCounts[cl.id];
+      const intensity = count > 0 ? Math.round(clusterSums[cl.id] / count) : null;
+      return {
+        id: cl.id,
+        name: cl.name,
+        short: cl.short,
+        color: cl.color,
+        answered: count,
+        intensity: intensity,
+        share: clusterShares[idx]
+      };
+    });
+
+    const sortedRated = perItem
+      .filter(function (x) { return x.score !== null; })
+      .sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        return (b.craving ? 1 : 0) - (a.craving ? 1 : 0);
+      });
+
+    const topHabits = sortedRated.filter(function (x) { return x.score >= 40; });
+    const remissionItems = perItem.filter(function (x) { return x.zone === "remission"; });
+    const neverItems = perItem.filter(function (x) { return x.zone === "absent"; });
+    const skippedItems = perItem.filter(function (x) { return x.zone === "unknown"; });
+
+    const leadCluster = clusters
+      .slice()
+      .sort(function (a, b) { return b.share - a.share; })[0];
+
+    let profile = "Остаток — недостаточно ответов для расчёта профиля";
+    if (overallPct !== null) {
+      if (overallPct >= 55 || cravingCount >= 4) {
+        profile = "Высокая плотность регулярных привычек — полезен фокусный аудит 1–2 главных триггеров";
+      } else if (overallPct >= 30 || highFreqCount >= 3) {
+        profile = "Умеренная регулярная нагрузка — часть привычек держится на автопилоте";
+      } else {
+        profile = "Низкая плотность потенциальных зависимостей — высокий уровень автономии";
+      }
+    }
+
+    return {
+      date: new Date().toISOString(),
+      mode: mode || (list.length <= 12 ? "quick12" : "full24"),
+      totalItems: list.length,
+      answeredCount: answeredCount,
+      unkCount: skipCount,
+      remissionCount: remissionCount,
+      neverCount: neverCount,
+      highFreqCount: highFreqCount,
+      cravingCount: cravingCount,
+      overallPct: overallPct,
+      durationMs: Math.round(durationMs || 0),
+      durationClock: formatClock(durationMs || 0),
+      leadCluster: leadCluster,
+      profile: profile,
+      clusters: clusters,
+      items: perItem,
+      sortedRated: sortedRated,
+      topHabits: topHabits,
+      remissionItems: remissionItems,
+      neverItems: neverItems,
+      skippedItems: skippedItems
+    };
+  }
+
+  function polar(cx, cy, r, deg) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+
+  function donutArc(cx, cy, rOut, rIn, startDeg, endDeg) {
+    const large = (endDeg - startDeg) > 180 ? 1 : 0;
+    const p1 = polar(cx, cy, rOut, startDeg);
+    const p2 = polar(cx, cy, rOut, endDeg);
+    const p3 = polar(cx, cy, rIn, endDeg);
+    const p4 = polar(cx, cy, rIn, startDeg);
+    return [
+      "M", p1[0].toFixed(1), p1[1].toFixed(1),
+      "A", rOut, rOut, 0, large, 1, p2[0].toFixed(1), p2[1].toFixed(1),
+      "L", p3[0].toFixed(1), p3[1].toFixed(1),
+      "A", rIn, rIn, 0, large, 0, p4[0].toFixed(1), p4[1].toFixed(1),
+      "Z"
+    ].join(" ");
+  }
+
+  function renderPieSvg(res) {
+    const cx = 135, cy = 135, rOut = 112, rIn = 62;
+    const totalShare = res.clusters.reduce(function (a, c) { return a + c.share; }, 0);
+    const parts = [
+      '<svg id="addictPieSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270" width="250" height="250" style="display:block;margin:auto">'
+    ];
+    if (totalShare <= 0) {
+      parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + rOut + '" fill="#1b2e28"/><circle cx="' + cx + '" cy="' + cy + '" r="' + rIn + '" fill="#0a1514"/>');
+    } else {
+      let cursor = 0;
+      res.clusters.forEach(function (cl) {
+        if (cl.share <= 0) return;
+        const sweep = cl.share >= 99.9 ? 359.9 : (cl.share / 100) * 360;
+        parts.push('<path d="' + donutArc(cx, cy, rOut, rIn, cursor, cursor + sweep) + '" fill="' + cl.color + '" stroke="#0a1514" stroke-width="2"/>');
+        if (cl.share >= 8) {
+          const lp = polar(cx, cy, (rOut + rIn) / 2, cursor + sweep / 2);
+          parts.push('<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1) + '" text-anchor="middle" dominant-baseline="central" fill="#081211" font-weight="800" font-size="12" font-family="system-ui,sans-serif">' + cl.share.toFixed(1) + '%</text>');
+        }
+        cursor += sweep;
+      });
+    }
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (rIn - 2) + '" fill="#0a1514"/>');
+    parts.push('<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" fill="#eef6f3" font-size="23" font-weight="800" font-family="system-ui,sans-serif">' + (res.overallPct === null ? "Ост." : res.overallPct + "%") + '</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" fill="#9eb5af" font-size="10.5" font-family="system-ui,sans-serif">ИНДЕКС ЧАСТОТЫ</text>');
+    parts.push('</svg>');
+    return parts.join("");
+  }
+
+  function renderBarsSvg(res) {
+    const items = res.sortedRated.length ? res.sortedRated : res.items;
+    const rowH = 26;
+    const padTop = 14;
+    const w = 720;
+    const h = padTop + items.length * rowH + 14;
+    const labelW = 195;
+    const barMaxW = 345;
+    const clColor = Object.create(null);
+    CLUSTERS.forEach(function (c) { clColor[c.id] = c.color; });
+
+    const rows = items.map(function (it, i) {
+      const y = padTop + i * rowH;
+      const score = it.score === null ? 0 : it.score;
+      const bw = Math.max(score > 0 ? 4 : 0, Math.round((score / 100) * barMaxW));
+      const fill = it.craving ? "#ef4444" : (clColor[it.cluster] || "#73e5c3");
+      const statusText = it.score === null
+        ? "Остаток"
+        : (it.zone === "remission" ? ">3 лет (0%)" : (it.zone === "absent" ? "Нет опыта (0%)" : score + "%" + (it.craving ? " · тяга" : "")));
+      return [
+        '<text x="10" y="' + (y + 15) + '" fill="#dcebe6" font-size="12" font-family="system-ui,sans-serif">' + esc(it.short) + '</text>',
+        '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + barMaxW + '" height="12" rx="6" fill="#132521"/>',
+        bw > 0 ? '<rect x="' + labelW + '" y="' + (y + 5) + '" width="' + bw + '" height="12" rx="6" fill="' + fill + '"/>' : '',
+        '<text x="' + (labelW + barMaxW + 10) + '" y="' + (y + 15) + '" fill="' + (it.craving ? "#fca5a5" : "#a4bbb5") + '" font-size="11.5" font-family="ui-monospace,monospace">' + esc(statusText) + '</text>'
+      ].join("");
+    }).join("");
+
+    return '<svg id="addictBarsSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="display:block;max-width:760px;margin:auto"><rect width="' + w + '" height="' + h + '" rx="12" fill="#0a1514"/>' + rows + '</svg>';
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+      ITEMS: ITEMS,
+      CLUSTERS: CLUSTERS,
+      CHOICES: CHOICES,
+      computeAddictionsResult: computeAddictionsResult,
+      roundShares100: roundShares100
+    };
+  }
+
+  if (typeof document === "undefined") return;
+
+  const $ = function (id) { return document.getElementById(id); };
+  let activeItems = ITEMS.slice();
+  let mode = "full24";
+  let idx = 0;
+  let answers = {};
+  let cravings = {};
+  let startedAt = 0;
+  let elapsedBeforeMs = 0;
+  let timerId = null;
+  let lastResult = null;
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function getElapsedMs() {
+    return elapsedBeforeMs + (startedAt ? (Date.now() - startedAt) : 0);
+  }
+
+  function startClock() {
+    startedAt = Date.now();
+    clearInterval(timerId);
+    timerId = setInterval(function () {
+      const el = $("hudTime");
+      if (el) el.textContent = formatClock(getElapsedMs());
+    }, 500);
+  }
+
+  function stopClock() {
+    if (startedAt) {
+      elapsedBeforeMs += Date.now() - startedAt;
+      startedAt = 0;
+    }
+    clearInterval(timerId);
+    timerId = null;
+  }
+
+  function saveDraft() {
+    writeJson(DRAFT_KEY, {
+      mode: mode,
+      idx: idx,
+      answers: answers,
+      cravings: cravings,
+      elapsedMs: getElapsedMs(),
+      savedAt: new Date().toISOString()
+    });
+  }
+
+  function clusterMeta(cid) {
+    return CLUSTERS.find(function (c) { return c.id === cid; }) || CLUSTERS[0];
+  }
+
+  function renderQuestion() {
+    const item = activeItems[idx];
+    const cl = clusterMeta(item.cluster);
+    const skipped = Object.keys(answers).filter(function (k) { return answers[k] === "skip"; }).length;
+
+    $("hudIdx").textContent = (idx + 1) + " / " + activeItems.length;
+    $("hudCluster").textContent = cl.short;
+    $("hudSkip").textContent = String(skipped);
+    $("hudTime").textContent = formatClock(getElapsedMs());
+    $("progressFill").style.width = Math.round(((idx + 1) / activeItems.length) * 100) + "%";
+
+    const badge = $("qClusterBadge");
+    badge.textContent = cl.name;
+    badge.style.borderColor = cl.color;
+    badge.style.color = cl.color;
+
+    $("qTitle").textContent = item.q;
+    $("qHint").textContent = item.hint;
+
+    const currentAns = answers[item.id] || null;
+    const optsBox = $("optsBox");
+    optsBox.innerHTML = CHOICES.map(function (ch, ci) {
+      const label = ch.id === "over_3_years" ? item.label3y : ch.label;
+      const cls = ["opt"];
+      if (currentAns === ch.id) cls.push("sel");
+      if (ch.id === "over_3_years") cls.push("opt-rem");
+      if (ch.id === "skip") cls.push("opt-skip");
+      return '<button type="button" class="' + cls.join(" ") + '" data-choice="' + ch.id + '" role="radio" aria-checked="' + (currentAns === ch.id ? "true" : "false") + '"><span class="opt-num">' + (ci + 1) + '</span><span>' + esc(label) + '</span></button>';
+    }).join("");
+
+    optsBox.querySelectorAll("[data-choice]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectChoice(btn.getAttribute("data-choice"));
+      });
+    });
+
+    $("prevBtn").disabled = idx === 0;
+    const isLast = idx === activeItems.length - 1;
+    $("nextBtn").hidden = isLast;
+    $("finishBtn").hidden = !isLast;
+  }
+
+  function selectChoice(choiceId) {
+    const item = activeItems[idx];
+    answers[item.id] = choiceId;
+    saveDraft();
+    if (idx < activeItems.length - 1) {
+      idx++;
+      renderQuestion();
+    } else {
+      finishTest();
+    }
+  }
+
+  function startSession(selectedMode, draft) {
+    mode = selectedMode;
+    activeItems = mode === "quick12" ? ITEMS.filter(function (i) { return i.core; }) : ITEMS.slice();
+    if (draft) {
+      idx = Math.min(activeItems.length - 1, Math.max(0, Number(draft.idx) || 0));
+      answers = draft.answers || {};
+      cravings = draft.cravings || {};
+      elapsedBeforeMs = Number(draft.elapsedMs) || 0;
+    } else {
+      idx = 0;
+      answers = {};
+      cravings = {};
+      elapsedBeforeMs = 0;
+    }
+    $("introBox").hidden = true;
+    $("resultBox").hidden = true;
+    $("playBox").hidden = false;
+    startClock();
+    renderQuestion();
+  }
+
+  function persistHistory(res, replaceLatest) {
+    const hist = readJson(HIST_KEY, []);
+    const compact = {
+      date: res.date,
+      mode: res.mode,
+      overallPct: res.overallPct,
+      answeredCount: res.answeredCount,
+      unkCount: res.unkCount,
+      remissionCount: res.remissionCount,
+      neverCount: res.neverCount,
+      highFreqCount: res.highFreqCount,
+      cravingCount: res.cravingCount,
+      durationMs: res.durationMs,
+      durationClock: res.durationClock,
+      leadCluster: res.leadCluster ? res.leadCluster.name : "—",
+      leadShare: res.leadCluster ? res.leadCluster.share : 0,
+      answers: answers,
+      cravings: cravings
+    };
+    if (replaceLatest && hist.length && hist[0].date === res.date) {
+      hist[0] = compact;
+    } else {
+      hist.unshift(compact);
+    }
+    writeJson(HIST_KEY, hist.slice(0, 30));
+  }
+
+  function renderHistory() {
+    const hist = readJson(HIST_KEY, []);
+    const box = $("histBox");
+    if (!hist.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = '<h3 style="margin:0 0 8px;font-size:16px">Локальная история замеров (' + hist.length + ')</h3><div class="hist-list">' +
+      hist.slice(0, 8).map(function (h) {
+        const dt = h.date ? new Date(h.date).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+        const idxStr = h.overallPct === null ? "Остаток" : (h.overallPct + "%");
+        return '<div class="hist-row"><span><strong>' + esc(dt) + '</strong> · ' + (h.mode === "quick12" ? "12 ф." : "24 ф.") + ' · ⏱ ' + esc(h.durationClock || "—") + '</span><span>Индекс: <strong>' + idxStr + '</strong> · Высоких: ' + (h.highFreqCount || 0) + ' · Тяга: ' + (h.cravingCount || 0) + ' · Ост: ' + (h.unkCount || 0) + '</span></div>';
+      }).join("") + '</div>';
+  }
+
+  function renderResult(res, isUpdate) {
+    lastResult = res;
+    $("introBox").hidden = true;
+    $("playBox").hidden = true;
+    $("resultBox").hidden = false;
+
+    $("resModeBadge").textContent = (res.mode === "quick12" ? "Быстрый срез · 12 факторов" : "Полный профиль · 24 фактора") + " · ⏱ " + res.durationClock;
+
+    $("kpiGrid").innerHTML = [
+      { label: "Индекс частоты привычек", val: res.overallPct === null ? "Остаток" : res.overallPct + "%" },
+      { label: "Высокая частота (≥ неск. раз/нед)", val: String(res.highFreqCount) },
+      { label: "Отмечена тяга (слой 2)", val: String(res.cravingCount) },
+      { label: "Вне привычки >3 лет", val: String(res.remissionCount) },
+      { label: "Время прохождения", val: res.durationClock },
+      { label: "Пропущено (Остаток)", val: String(res.unkCount) }
+    ].map(function (k) {
+      return '<div class="kpi"><small>' + esc(k.label) + '</small><strong>' + esc(k.val) + '</strong></div>';
+    }).join("");
+
+    $("pieWrap").innerHTML = renderPieSvg(res);
+    $("barWrap").innerHTML = renderBarsSvg(res);
+
+    $("clusterList").innerHTML = res.clusters.map(function (cl) {
+      const intStr = cl.intensity === null ? "Остаток" : cl.intensity + "%";
+      return '<div class="cl-row"><div class="cl-head"><strong style="color:' + cl.color + '">' + esc(cl.name) + '</strong><span style="font-family:ui-monospace,monospace">' + cl.share.toFixed(1) + '% доли · ср. ' + intStr + '</span></div><div class="cl-bar"><span style="width:' + (cl.intensity || 0) + '%;background:' + cl.color + '"></span></div></div>';
+    }).join("");
+
+    // Layer 2: Craving vs Conscious choice toggles
+    const crList = $("cravingList");
+    if (!res.topHabits.length) {
+      crList.innerHTML = '<p style="margin:0;font-size:13.5px;color:var(--muted)">Нет факторов с частотой «несколько раз в месяц» и выше — отмечать тягу не требуется.</p>';
+    } else {
+      crList.innerHTML = res.topHabits.map(function (it) {
+        return '<div class="cr-item">' +
+          '<div><strong>' + esc(it.short) + '</strong> <span class="cr-badge">' + esc(it.choiceLabel) + ' · ' + it.score + '%</span></div>' +
+          '<div class="pill-toggle">' +
+            '<button type="button" data-cr-id="' + it.id + '" data-cr-val="0" class="' + (!it.craving ? "active-ok" : "") + '">Контролирую</button>' +
+            '<button type="button" data-cr-id="' + it.id + '" data-cr-val="1" class="' + (it.craving ? "active-crave" : "") + '">Тяга / трудно остановиться</button>' +
+          '</div>' +
+        '</div>';
+      }).join("");
+      crList.querySelectorAll("[data-cr-id]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const id = btn.getAttribute("data-cr-id");
+          const val = btn.getAttribute("data-cr-val") === "1";
+          cravings[id] = val;
+          const updated = computeAddictionsResult(activeItems, answers, cravings, res.durationMs, res.mode);
+          updated.date = res.date;
+          persistHistory(updated, true);
+          renderResult(updated, true);
+        });
+      });
+    }
+
+    // Status groups: Remission >3y, Never, Residual
+    const chipify = function (arr, emptyMsg) {
+      if (!arr.length) return '<span style="color:var(--muted);font-size:13px">' + emptyMsg + '</span>';
+      return '<div class="tag-list">' + arr.map(function (x) { return '<span class="tag-chip">' + esc(x.short) + '</span>'; }).join("") + '</div>';
+    };
+    $("statusGroupsCard").innerHTML =
+      '<div style="display:grid;gap:12px">' +
+        '<div><strong style="color:var(--accent)">✓ Ремиссия / вне привычки более 3 лет (' + res.remissionItems.length + ')</strong>' + chipify(res.remissionItems, "Нет отмеченных пунктов") + '</div>' +
+        '<div><strong style="color:var(--info)">○ Никогда не было такого опыта (' + res.neverItems.length + ')</strong>' + chipify(res.neverItems, "Нет отмеченных пунктов") + '</div>' +
+        '<div><strong style="color:var(--muted)">◇ Пропущено · Остаток / UNKNOWN (' + res.skippedItems.length + ')</strong>' + chipify(res.skippedItems, "Все пункты оценены (Остаток = 0)") + '</div>' +
+      '</div>';
+
+    const cravingNames = res.topHabits.filter(function (x) { return x.craving; }).map(function (x) { return x.short; });
+    const topNames = res.topHabits.slice(0, 4).map(function (x) { return x.short + " (" + x.choiceLabel.toLowerCase() + ")"; });
+    $("interpretBox").innerHTML =
+      '<strong>Сводка профиля:</strong> ' + esc(res.profile) + '.' +
+      (res.leadCluster && res.leadCluster.share > 0 ? '<br><strong>Ведущий кластер регулярной нагрузки:</strong> ' + esc(res.leadCluster.name) + ' (' + res.leadCluster.share.toFixed(1) + '% доли).' : '') +
+      (topNames.length ? '<br><strong>Самые регулярные контакты:</strong> ' + esc(topNames.join(", ")) + '.' : '') +
+      (cravingNames.length ? '<br><strong>Точки субъективной тяги (приоритет внимания):</strong> ' + esc(cravingNames.join(", ")) + ' — попробуйте 7-дневный эксперимент осознанной паузы по одному пункту за раз.' : '') +
+      '<br><small><strong>Важно:</strong> методика не ставит диагноз аддикции или расстройства. При химических зависимостях (алкоголь, никотин, препараты) или потере контроля над поведением безопаснее и эффективнее опираться на врача-нарколога, психотерапевта или группы поддержки.</small>';
+
+    if (!isUpdate) renderHistory();
+    else renderHistory();
+  }
+
+  function finishTest() {
+    stopClock();
+    const res = computeAddictionsResult(activeItems, answers, cravings, getElapsedMs(), mode);
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    persistHistory(res, false);
+    renderResult(res, false);
+  }
+
+  function exportReport(format) {
+    if (!lastResult || !root.PsyExport) return;
+    const svgEl = document.getElementById("addictPieSvg");
+    const lines = [
+      "Индекс частоты привычек: " + (lastResult.overallPct === null ? "Остаток" : lastResult.overallPct + "%"),
+      "Режим: " + (lastResult.mode === "quick12" ? "12 ключевых" : "24 фактора") + " · Время: " + lastResult.durationClock,
+      "Высокая частота: " + lastResult.highFreqCount + " · Отмечена тяга: " + lastResult.cravingCount + " · Вне привычки >3 лет: " + lastResult.remissionCount + " · Остаток: " + lastResult.unkCount,
+      "Кластеры (доля 100%): " + lastResult.clusters.map(function (c) { return c.short + " " + c.share.toFixed(1) + "%"; }).join(" | "),
+      "Топ-факторы: " + (lastResult.topHabits.slice(0, 6).map(function (x) { return x.short + " (" + x.choiceLabel + (x.craving ? ", тяга" : "") + ")"; }).join(", ") || "нет регулярных"),
+      "Reality = Model + Residual · Не диагноз · 100% локально"
+    ];
+    const opts = {
+      svg: svgEl,
+      title: "Карта зависимостей и регулярных привычек",
+      subtitle: lastResult.profile,
+      lines: lines,
+      filename: "addictions-habits-" + new Date().toISOString().slice(0, 10)
+    };
+    if (format === "pdf") root.PsyExport.downloadPdf(opts);
+    else root.PsyExport.downloadPng(opts);
+  }
+
+  function downloadFile(name, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 200);
+  }
+
+  // Wire controls
+  const draft = readJson(DRAFT_KEY, null);
+  if (draft && draft.answers && Object.keys(draft.answers).length) {
+    $("resumeDraftBtn").hidden = false;
+    $("resumeDraftBtn").addEventListener("click", function () {
+      startSession(draft.mode || "full24", draft);
+    });
+  }
+
+  $("startFullBtn").addEventListener("click", function () { startSession("full24", null); });
+  $("startQuickBtn").addEventListener("click", function () { startSession("quick12", null); });
+  $("prevBtn").addEventListener("click", function () { if (idx > 0) { idx--; renderQuestion(); } });
+  $("nextBtn").addEventListener("click", function () { if (idx < activeItems.length - 1) { idx++; renderQuestion(); } });
+  $("finishBtn").addEventListener("click", finishTest);
+  $("pngBtn").addEventListener("click", function () { exportReport("png"); });
+  $("pdfBtn").addEventListener("click", function () { exportReport("pdf"); });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+  $("retryBtn").addEventListener("click", function () {
+    $("resultBox").hidden = true;
+    $("introBox").hidden = false;
+  });
+
+  $("csvBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const rows = [["Фактор", "Кластер", "Ответ", "Индекс частоты %", "Субъективная тяга"]];
+    lastResult.items.forEach(function (it) {
+      rows.push([it.short, clusterMeta(it.cluster).name, it.choiceLabel, it.score === null ? "UNKNOWN" : it.score, it.craving ? "Да" : "Нет"]);
+    });
+    rows.push(["Время прохождения", lastResult.durationClock, "", lastResult.overallPct === null ? "UNKNOWN" : lastResult.overallPct, ""]);
+    const csv = "\uFEFF" + rows.map(function (r) {
+      return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(";");
+    }).join("\n");
+    downloadFile("addictions-habits-" + new Date().toISOString().slice(0, 10) + ".csv", csv, "text/csv;charset=utf-8");
+  });
+
+  $("jsonBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const payload = {
+      schema: "psy-addictions-habits-v1",
+      exportedAt: new Date().toISOString(),
+      result: lastResult,
+      answers: answers,
+      cravings: cravings
+    };
+    downloadFile("addictions-habits-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(payload, null, 2), "application/json");
+  });
+
+  $("importJsonInput").addEventListener("change", function (e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
+      try {
+        const parsed = JSON.parse(String(reader.result || ""));
+        if (!parsed || parsed.schema !== "psy-addictions-habits-v1" || !parsed.answers) return;
+        mode = (parsed.result && parsed.result.mode) || "full24";
+        activeItems = mode === "quick12" ? ITEMS.filter(function (i) { return i.core; }) : ITEMS.slice();
+        answers = parsed.answers || {};
+        cravings = parsed.cravings || {};
+        const dur = parsed.result ? parsed.result.durationMs : 0;
+        const res = computeAddictionsResult(activeItems, answers, cravings, dur, mode);
+        persistHistory(res, false);
+        renderResult(res, false);
+      } catch (err) {}
+    };
+    reader.readAsText(file);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if ($("playBox").hidden) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key >= "1" && e.key <= "9") {
+      const ch = CHOICES[Number(e.key) - 1];
+      if (ch) selectChoice(ch.id);
+    }
+  });
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script defer src="../../assets/psy-menu.js?v=1"></script>
+</body>
+</html>
