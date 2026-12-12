@@ -51,7 +51,8 @@
         "control.design.l5.1",
         "control.design.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-design"
     },
     {
       "type": "skill",

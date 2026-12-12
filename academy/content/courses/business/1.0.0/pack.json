@@ -51,7 +51,8 @@
         "control.business.l5.1",
         "control.business.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-business"
     },
     {
       "type": "skill",

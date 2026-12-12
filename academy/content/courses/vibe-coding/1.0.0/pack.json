@@ -48,7 +48,8 @@
         "control.vibe-coding.l5.1",
         "control.vibe-coding.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-vibe-coding"
     },
     {
       "type": "skill",

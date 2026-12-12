@@ -52,7 +52,8 @@
         "control.engineering.l5.1",
         "control.engineering.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-engineering"
     },
     {
       "type": "skill",

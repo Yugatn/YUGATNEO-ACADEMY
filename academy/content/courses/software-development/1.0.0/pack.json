@@ -51,7 +51,8 @@
         "control.software-development.l5.1",
         "control.software-development.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-software-development"
     },
     {
       "type": "skill",

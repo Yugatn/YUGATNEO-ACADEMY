@@ -51,7 +51,8 @@
         "control.ai.l5.2",
         "control.ai.l5.3"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-ai"
     },
     {
       "type": "skill",

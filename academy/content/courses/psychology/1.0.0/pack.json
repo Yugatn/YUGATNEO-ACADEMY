@@ -51,7 +51,8 @@
         "control.psychology.l5.2",
         "control.psychology.l5.3"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-psychology"
     },
     {
       "type": "skill",

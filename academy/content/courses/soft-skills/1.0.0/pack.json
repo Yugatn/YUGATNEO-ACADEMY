@@ -51,7 +51,8 @@
         "control.soft-skills.l5.1",
         "control.soft-skills.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-soft-skills"
     },
     {
       "type": "skill",

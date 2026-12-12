@@ -51,7 +51,8 @@
         "control.spreadsheets.l5.1",
         "control.spreadsheets.l5.2"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-spreadsheets"
     },
     {
       "type": "skill",

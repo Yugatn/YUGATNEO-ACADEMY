@@ -51,7 +51,8 @@
         "control.languages.l5.2",
         "control.languages.l5.3"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-languages"
     },
     {
       "type": "skill",

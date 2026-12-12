@@ -51,7 +51,8 @@
         "control.cybersecurity.l5.2",
         "control.cybersecurity.l5.3"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-cybersecurity"
     },
     {
       "type": "skill",

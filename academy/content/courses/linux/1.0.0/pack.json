@@ -51,7 +51,8 @@
         "control.linux.l5.2",
         "control.linux.l5.3"
       ],
-      "prerequisites": []
+      "prerequisites": [],
+      "cover": "course-linux"
     },
     {
       "type": "skill",
