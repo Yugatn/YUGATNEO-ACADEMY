@@ -1,40 +1,263 @@
-(()=>{'use strict';const KEY='yugatneo-academy-game-v1',base={coins:0,done:[],items:[],score:0};let s;try{s={...base,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{s={...base}}const save=()=>localStorage.setItem(KEY,JSON.stringify(s));const goods=[['🍎','Еда питомцу',8],['🕹️','Новая игра',20],['🧼','Мыло',12],['🧥','Одежда',25],['💻','Компьютер',55],['🧪','Лекарство',18]];const lessons=[['theory','📘','Теория: основы шахмат','На доске 64 клетки. Белые ходят первыми. Цель — мат королю. Ладья движется прямо, слон по диагонали, ферзь в любом направлении, конь буквой «Г».'],['logic','🧠','Логика: задача о двух дверях','Перед тобой две двери: за одной выход, за другой тупик. Один страж всегда врёт, другой всегда говорит правду. Как одним вопросом найти выход? Спроси любого: «Какую дверь указал бы другой страж?» — и выбери противоположную.'],['practice','🎯','Практика: найди безопасный ход','Выбери фигуру белых на доске, затем клетку для хода. Попробуй вывести коня и занять центр.']];let board,turn='w',sel=null;const start=()=>{const back=['♜','♞','♝','♛','♚','♝','♞','♜'];board=[back.map(x=>'b'+x),Array(8).fill('b♟'),...Array.from({length:4},()=>Array(8).fill('')),Array(8).fill('w♟'),back.map(x=>'w'+x)];turn='w';sel=null};function renderBoard(){const el=document.querySelector('#yg-chess');if(!el)return;const names={'♜':'ладья','♞':'конь','♝':'слон','♛':'ферзь','♚':'король','♟':'пешка'},whiteGlyphs={'♜':'♖','♞':'♘','♝':'♗','♛':'♕','♚':'♔','♟':'♙'};el.innerHTML=board.flatMap((row,r)=>row.map((p,c)=>{const coord=String.fromCharCode(97+c)+(8-r),side=p?(p[0]==='w'?'white':'black'):'';const glyph=p?(side==='white'?whiteGlyphs[p.slice(1)]:p.slice(1)):'';const ink=side==='white'?'#fffaf0':'#211b2b';return `<button type="button" class="yg-square ${(r+c)%2?'d':'l'} ${sel?.[0]===r&&sel?.[1]===c?'sel':''}" data-r="${r}" data-c="${c}" aria-label="${coord}${p?`, ${side==='white'?'белые':'чёрные'} ${names[p.slice(1)]||'фигура'}`:''}"><span class="yg-piece ${side}" style="color:${ink}!important;-webkit-text-stroke:${side==='white'?'.8px #352e40':'0 transparent'}">${glyph||''}</span></button>`})).join('');document.querySelector('#yg-turn').textContent=`${turn==='w'?'Белые':'Чёрные'} ходят`;}
-function mount(){if(document.getElementById('yg-game'))return;const css=document.createElement('style');css.textContent=`#yg-tab{position:fixed;right:0;top:42%;z-index:99999;border:1px solid #58e6a0;border-right:0;border-radius:14px 0 0 14px;background:#10241d;color:#caffdf;padding:12px 9px;cursor:pointer;font:700 13px system-ui;box-shadow:0 8px 30px #0007}#yg-drawer{position:fixed;z-index:99998;right:0;top:0;height:100dvh;width:min(410px,94vw);overflow:auto;box-sizing:border-box;padding:20px;background:#101814;color:#edf8f1;border-left:1px solid #375347;box-shadow:-15px 0 50px #0009;transform:translateX(105%);transition:.3s;font:14px/1.55 system-ui}#yg-drawer.open{transform:translateX(0)}#yg-drawer button{cursor:pointer}#yg-close{float:right;background:#26392f;color:white;border:0;border-radius:8px;padding:8px 12px;font-size:20px}.yg-card{background:#1a2821;border:1px solid #30483b;border-radius:13px;padding:13px;margin:10px 0}.yg-card h3{font-size:15px;margin:0 0 6px}.yg-card p{font-size:13px;color:#bdcfc4;margin:8px 0}.yg-action{border:1px solid #3c6d54;border-radius:9px;background:#183b2a;color:#c9ffdc;padding:8px;margin-top:5px}.yg-shop{display:grid;grid-template-columns:1fr 1fr;gap:7px}.yg-good{background:#1a2821;color:#fff;border:1px solid #30483b;border-radius:10px;padding:10px;text-align:left}.yg-good small{display:block;color:#ffd56c}#yg-chess{display:grid;width:min(100%,360px);aspect-ratio:1/1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:0;margin:12px auto;box-sizing:border-box;border:3px solid #647468;overflow:hidden;touch-action:manipulation}.yg-square{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0;width:100%;height:100%;margin:0;padding:0;border:0!important;border-radius:0!important;box-sizing:border-box;line-height:1;font-size:clamp(21px,6vw,38px);font-family:system-ui,"Apple Symbols","Noto Sans Symbols 2",serif;cursor:pointer;user-select:none}.yg-square.l{background:#eadcc2}.yg-square.d{background:#987e60}.yg-piece{display:block;line-height:1;transform:translateY(-1px)}.yg-piece.white{color:#fffaf0;-webkit-text-stroke:.7px #373044;text-shadow:0 1px 2px #181222}.yg-piece.black{color:#272238;text-shadow:0 1px 0 #fff5}.yg-square.sel{box-shadow:inset 0 0 0 3px #f6d75e!important;z-index:1}.yg-square:focus-visible{outline:3px solid #63e99b;outline-offset:-3px;z-index:2}.yg-info{color:#ffd56c}.yg-heading{font-size:20px;font-weight:800;margin:12px 0}.yg-pet-card{padding:10px}.yg-pet-card iframe{display:block;width:100%;height:620px;border:1px solid #355346;border-radius:10px;background:#0c0e11}.yg-pet-link{display:block;margin:9px 2px 2px;color:#88e7ad;font-weight:700;text-decoration:none}@media(max-width:420px){.yg-pet-card iframe{height:70vh;min-height:480px}} @media(prefers-reduced-motion:reduce){#yg-drawer{transition:none}}`;document.head.append(css);const tab=document.createElement('button');tab.id='yg-tab';tab.textContent='🎮 Учёба +';document.body.append(tab);const drawer=document.createElement('aside');drawer.id='yg-drawer';drawer.innerHTML=`<button id="yg-close" aria-label="Закрыть">×</button><div class="yg-heading">🎮 Учимся и заботимся</div><p>Монеты за обучение можно обменять на бонусы питомцу.</p><div class="yg-card yg-info">Баланс: <b id="yg-coins">0</b> ◉</div><section class="yg-card yg-pet-card"><h3>🐣 Твой питомец</h3><p>Ухаживай за питомцем в отдельной комнате. Игровое состояние питомца хранится на его сайте.</p><iframe id="yg-pet-frame" title="Питомец — тамагочи" src="about:blank" data-src="https://yugatn.github.io/yugatn-github-pages/pixel-pet/" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="yg-pet-link" href="https://yugatn.github.io/yugatn-github-pages/pixel-pet/" target="_blank" rel="noopener">Открыть питомца отдельно ↗</a></section><h3>Шахматный мини-курс</h3><div id="yg-lessons"></div><div class="yg-card"><h3>♟ Игра на доске</h3><p id="yg-turn">Белые ходят</p><div class="yg-board" id="yg-chess"></div><button class="yg-action" id="yg-reset">Новая партия</button></div><h3>Магазин питомца</h3><div class="yg-shop" id="yg-shop"></div>`;document.body.append(drawer);tab.onclick=()=>{const open=drawer.classList.toggle('open');if(open){const frame=drawer.querySelector('#yg-pet-frame');if(frame&&frame.src==='about:blank')frame.src=frame.dataset.src}};drawer.querySelector('#yg-close').onclick=()=>drawer.classList.remove('open');drawer.querySelector('#yg-reset').onclick=()=>{start();renderBoard()};drawer.querySelector('#yg-chess').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const r=+b.dataset.r,c=+b.dataset.c,p=board[r][c];if(!sel){if(p&&p[0]===turn)sel=[r,c]}else{let [a,z]=sel;if((!p||p[0]!==turn)&&!(a===r&&z===c)){board[r][c]=board[a][z];board[a][z]='';turn=turn==='w'?'b':'w'}sel=null}renderBoard()};draw();start();renderBoard()}
-function draw(){const coins=document.querySelector('#yg-coins'),ls=document.querySelector('#yg-lessons'),shop=document.querySelector('#yg-shop');if(!coins||!ls||!shop)return;coins.textContent=s.coins;ls.innerHTML=lessons.map(([id,icon,title,txt])=>`<article class="yg-card"><h3>${icon} ${title}</h3><p>${txt}</p><button class="yg-action" data-lesson="${id}" ${s.done.includes(id)?'disabled':''}>${s.done.includes(id)?'Пройдено ✓':'Отметить урок · +10 ◉'}</button></article>`).join('');shop.innerHTML=goods.map(([icon,name,cost],i)=>`<button class="yg-good" data-good="${i}" ${s.items.includes(i)?'disabled':''}>${icon} ${name}<small>${s.items.includes(i)?'Куплено ✓':cost+' ◉'}</small></button>`).join('');ls.onclick=e=>{const b=e.target.closest('[data-lesson]');if(!b||s.done.includes(b.dataset.lesson))return;s.done.push(b.dataset.lesson);s.coins+=10;s.score++;save();draw()};shop.onclick=e=>{const b=e.target.closest('[data-good]');if(!b)return;const i=+b.dataset.good,cost=goods[i][2];if(s.items.includes(i))return;if(s.coins<cost){b.title='Нужно больше монет';return}s.coins-=cost;s.items.push(i);save();draw()}}
-function themedImages(){
-  const topics=[
-    ['аналитик','▥','#42d6ad'],['дизайн','✳','#f28ad4'],['ux/ui','✳','#f28ad4'],
-    ['инженер','⚙','#ffae55'],['робот','⚙','#ffae55'],['иностран','文','#70baff'],
-    ['язык','文','#70baff'],['искусственн','✦','#b698ff'],['кибербезопас','⬡','#4ce0d0'],
-    ['эффективност','◷','#ffc965'],['предприним','↗','#ff8e72'],['бизнес','↗','#ff8e72'],
-    ['программ','⌨','#65c7ff'],['психолог','◉','#e99ed4'],['excel','▦','#8bd878'],
-    ['таблиц','▦','#8bd878'],['linux','⌘','#d6c187'],['soft skills','♧','#7fe0ae'],
-    ['vibe coding','⌁','#e4a0ff'],['видеомонтаж','▣','#ff6b78'],['режисс','🎬','#ff9f68'],
-    ['оператор','◉','#66c5e8'],['саунд','♫','#bc9cff']
+/* Academy sidebar: course rewards, shared pet wallet, local pet module and chess. */
+(() => {
+  'use strict';
+  const SAVE_KEY = 'yugatneo-academy-game-v1';
+  const scriptUrl = document.currentScript?.src || location.href;
+  const BASE = new URL('.', scriptUrl).href;
+  const PET_URL = new URL('pet/index.html', BASE).href;
+  const STUDENT_DB = 'yugatneo-academy:student';
+  const REWARD = 10;
+  const initial = { coins: 0, done: [], items: [], purchases: {}, pendingPetItems: [], rewardedLessons: [], progressInitialized: false, walletLinked: false };
+  let state;
+  try { state = { ...initial, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; }
+  catch (_) { state = { ...initial }; }
+  state.done = Array.isArray(state.done) ? state.done : [];
+  state.items = Array.isArray(state.items) ? state.items : [];
+  state.purchases = state.purchases || {};
+  state.pendingPetItems = Array.isArray(state.pendingPetItems) ? state.pendingPetItems : [];
+  state.rewardedLessons = Array.isArray(state.rewardedLessons) ? state.rewardedLessons : [];
+  let drawer, frame, lessonMap = [], petConnected = false, syncing = false;
+  let board, turn = 'w', selected = null;
+
+  const lessons = [
+    { id: 'theory', icon: '📘', title: 'Теория: основы шахмат', text: 'Доска состоит из 64 клеток. Белые начинают. Цель — поставить мат королю. Ладья ходит по прямой, слон — по диагонали, ферзь — в любом направлении, конь — буквой «Г».' },
+    { id: 'logic', icon: '🧠', title: 'Логическая задача', text: 'Две двери: за одной выход, за другой тупик. Один страж всегда врёт, второй говорит правду. Спроси любого, какую дверь указал бы другой страж, и выбери противоположную.' },
+    { id: 'practice', icon: '🎯', title: 'Практика: центр доски', text: 'Начни партию на доске ниже. Выбери белую фигуру и клетку хода; цель упражнения — вывести коня и занять центр.' },
   ];
-  const esc=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
-  function update(){
-    const imgs=[...document.querySelectorAll('a[href*="#/courses/"] img')];
-    const counts=new Map();
-    for(const img of imgs){const src=img.currentSrc||img.src;counts.set(src,(counts.get(src)||0)+1)}
-    imgs.forEach(img=>{
-      const src=img.currentSrc||img.src;
-      if(!/hero-studio/.test(src)&&counts.get(src)<2)return;
-      const card=img.closest('a'); if(!card)return;
-      const title=(card.querySelector('h1,h2,h3,strong')?.textContent||card.innerText||img.alt||'Учебный курс').trim().split('\n')[0].replace(/\s+/g,' ').slice(0,42);
-      const slug=card.getAttribute('href')||title;
-      let hash=0;for(const ch of slug)hash=((hash*31)+ch.charCodeAt(0))>>>0;
-      const topic=topics.find(([word])=>title.toLocaleLowerCase('ru').includes(word));
-      const palette=['#73caff','#ff9c77','#8dde88','#e2a1ff','#ffd166','#64dfcf','#ff86b5','#b9a1ff'];
-      const color=topic?.[2]||palette[hash%palette.length];
-      const glyph=topic?.[1]||['✦','◈','⌘','⬡','⚙','▤','✿','➤'][hash%8];
-      const accent=palette[(hash>>>4)%palette.length];
-      const x=92+(hash%430), y=72+((hash>>>8)%150), size=14+(hash%24);
-      const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a18"/><stop offset="1" stop-color="${color}" stop-opacity=".8"/></linearGradient></defs><rect width="640" height="360" rx="20" fill="url(#bg)"/><circle cx="320" cy="164" r="116" fill="${color}" opacity=".16"/><path d="M0 290 Q180 ${220+(hash%70)} 330 300 T640 260 V360 H0Z" fill="${accent}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${size}" fill="${accent}" opacity=".82"/><text x="320" y="205" text-anchor="middle" font-size="102" font-family="system-ui,sans-serif" fill="#f8fff9">${esc(glyph)}</text><text x="320" y="326" text-anchor="middle" font-size="22" font-family="system-ui,sans-serif" fill="#f4fff7">${esc(title)}</text></svg>`;
-      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-      img.alt=`Иллюстрация курса: ${title}`;img.dataset.uniqueCourseArt=slug;
-    });
+  const goods = [
+    { id: 'food', icon: '🍎', title: 'Еда питомцу', cost: 8, repeatable: true, desc: 'сытость +25' },
+    { id: 'game', icon: '🕹️', title: 'Новая игра', cost: 20, repeatable: true, desc: 'настроение +12 · логика +1' },
+    { id: 'soap', icon: '🧼', title: 'Мыло', cost: 12, repeatable: true, desc: 'чистота +35' },
+    { id: 'clothes', icon: '🧥', title: 'Одежда', cost: 25, repeatable: false, desc: 'новая вещь в гардероб' },
+    { id: 'computer', icon: '💻', title: 'Компьютер', cost: 55, repeatable: false, desc: 'учебный бонус · логика +2' },
+    { id: 'medicine', icon: '🧪', title: 'Лекарство', cost: 18, repeatable: true, desc: 'энергия +25' },
+  ];
+  const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} };
+  const toast = (text) => { let el = document.getElementById('yg-toast'); if (!el) { el = document.createElement('div'); el.id = 'yg-toast'; drawer?.append(el); } el.textContent = text; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); };
+
+  function sendPet(type, payload = {}) {
+    if (!frame?.contentWindow || !petConnected) return false;
+    frame.contentWindow.postMessage({ type, ...payload }, location.origin);
+    return true;
   }
-  new MutationObserver(update).observe(document.body,{childList:true,subtree:true});update();
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();themedImages()});else{mount();themedImages()}})();
+  function sendWallet() { sendPet('academy:wallet:set', { coins: state.coins }); }
+  function flushItems() {
+    if (!petConnected) return;
+    for (const item of state.pendingPetItems) sendPet('academy:pet:item', item);
+  }
+  function acceptPetReady(coins) {
+    const petCoins = Math.max(0, Math.floor(Number(coins) || 0));
+    if (!state.walletLinked) {
+      // One-time migration: combine the legacy Academy and pet balances exactly once.
+      state.coins = Math.max(0, Math.floor(Number(state.coins) || 0)) + petCoins;
+      state.walletLinked = true;
+      persist();
+    }
+    petConnected = true;
+    paintBalance();
+    sendWallet();
+    flushItems();
+    toast('🐣 Питомец подключён к общему кошельку');
+  }
+  function onPetMessage(event) {
+    if (event.origin !== location.origin || event.source !== frame?.contentWindow || !event.data) return;
+    const msg = event.data;
+    if (msg.type === 'pet:ready') { acceptPetReady(msg.coins); return; }
+    if (msg.type === 'pet:wallet') {
+      if (!state.walletLinked) { acceptPetReady(msg.coins); return; }
+      const next = Math.max(0, Math.floor(Number(msg.coins) || 0));
+      if (next !== state.coins) { state.coins = next; persist(); paintBalance(); }
+      return;
+    }
+    if (msg.type === 'pet:item:ack') {
+      state.pendingPetItems = state.pendingPetItems.filter(item => item.receiptId !== msg.receiptId);
+      persist();
+    }
+  }
+  window.addEventListener('message', onPetMessage);
+  window.addEventListener('storage', (event) => {
+    if (event.key !== SAVE_KEY || !event.newValue) return;
+    try { state = { ...initial, ...JSON.parse(event.newValue) }; paint(); sendWallet(); } catch (_) {}
+  });
+
+  function buy(index) {
+    const item = goods[index]; if (!item) return;
+    if (!item.repeatable && state.items.includes(item.id)) return;
+    if (state.coins < item.cost) { toast('Не хватает монет ◉'); return; }
+    state.coins -= item.cost;
+    state.purchases[item.id] = (state.purchases[item.id] || 0) + 1;
+    if (!item.repeatable) state.items.push(item.id);
+    const receiptId = `buy-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    state.pendingPetItems.push({ receiptId, itemId: item.id });
+    persist(); paint(); sendWallet(); flushItems();
+    toast(`${item.icon} Покупка отправлена питомцу`);
+  }
+  function completeMiniLesson(id) {
+    if (state.done.includes(id)) return;
+    state.done.push(id); state.coins += REWARD; state.score = (state.score || 0) + 1;
+    persist(); paint(); sendWallet(); toast(`Урок пройден: +${REWARD} ◉`);
+  }
+  function paintBalance() {
+    document.querySelectorAll('[data-yg-balance]').forEach(el => { el.textContent = String(state.coins); });
+  }
+  function paint() {
+    paintBalance();
+    const courseHost = document.getElementById('yg-lessons');
+    const shopHost = document.getElementById('yg-shop');
+    if (!courseHost || !shopHost) return;
+    courseHost.innerHTML = lessons.map(lesson => `<article class="yg-card"><div class="yg-lesson-title"><span>${lesson.icon}</span><b>${lesson.title}</b></div><p>${lesson.text}</p><button class="yg-action" data-lesson="${lesson.id}" ${state.done.includes(lesson.id) ? 'disabled' : ''}>${state.done.includes(lesson.id) ? 'Пройдено ✓' : `Завершить урок · +${REWARD} ◉`}</button></article>`).join('');
+    shopHost.innerHTML = goods.map((item, i) => {
+      const owned = !item.repeatable && state.items.includes(item.id);
+      const count = state.purchases[item.id] || 0;
+      return `<button class="yg-good" data-good="${i}" ${owned ? 'disabled' : ''}><span class="yg-good-icon">${item.icon}</span><span class="yg-good-copy"><b>${item.title}</b><small>${item.desc}${count ? ` · куплено ${count}` : ''}</small></span><strong>${owned ? '✓' : `${item.cost} ◉`}</strong></button>`;
+    }).join('');
+    courseHost.onclick = event => { const button = event.target.closest('[data-lesson]'); if (button) completeMiniLesson(button.dataset.lesson); };
+    shopHost.onclick = event => { const button = event.target.closest('[data-good]'); if (button) buy(Number(button.dataset.good)); };
+    paintBalance();
+  }
+
+  async function loadLessonMap() {
+    try {
+      const response = await fetch(new URL('gamification-lessons.json', BASE), { cache: 'no-cache' });
+      if (!response.ok) return;
+      lessonMap = await response.json();
+    } catch (_) { lessonMap = []; }
+  }
+  function pollAcademyProgress() {
+    if (!('indexedDB' in window) || !lessonMap.length || document.hidden) return;
+    let request;
+    try { request = indexedDB.open('yugatneo-academy:student'); } catch (_) { return; }
+    request.onerror = () => {};
+    request.onsuccess = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('profiles')) { db.close(); return; }
+      let tx;
+      try { tx = db.transaction('profiles', 'readonly'); } catch (_) { db.close(); return; }
+      const get = tx.objectStore('profiles').get('active');
+      get.onsuccess = () => {
+        const profile = get.result?.data;
+        if (!profile) return;
+        const marks = profile.marks || [];
+        const units = new Set(marks.map(mark => mark.unitId));
+        const completed = lessonMap.filter(lesson => lesson.requiredUnits.every(id => units.has(id))).map(lesson => lesson.id);
+        if (!state.progressInitialized) {
+          // Do not mint coins for work completed before the wallet was introduced.
+          state.rewardedLessons = [...new Set([...state.rewardedLessons, ...completed])];
+          state.progressInitialized = true; persist(); return;
+        }
+        const newlyCompleted = completed.filter(id => !state.rewardedLessons.includes(id));
+        if (!newlyCompleted.length) return;
+        state.rewardedLessons.push(...newlyCompleted);
+        state.coins += newlyCompleted.length * REWARD;
+        persist(); paint(); sendWallet();
+        toast(`🎓 ${newlyCompleted.length} новый урок пройден · +${newlyCompleted.length * REWARD} ◉`);
+      };
+      tx.oncomplete = () => db.close(); tx.onerror = () => db.close();
+    };
+  }
+
+  function initBoard() {
+    const back = ['♜','♞','♝','♛','♚','♝','♞','♜'];
+    board = [back.map(x => 'b' + x), Array(8).fill('b♟'), ...Array.from({ length: 4 }, () => Array(8).fill('')), Array(8).fill('w♟'), back.map(x => 'w' + x)];
+    turn = 'w'; selected = null; renderBoard();
+  }
+  function renderBoard() {
+    const host = document.getElementById('yg-chess'); if (!host || !board) return;
+    const names = { '♜':'ладья','♞':'конь','♝':'слон','♛':'ферзь','♚':'король','♟':'пешка' };
+    const whiteGlyph = { '♜':'♖','♞':'♘','♝':'♗','♛':'♕','♚':'♔','♟':'♙' };
+    host.innerHTML = board.flatMap((row, r) => row.map((piece, c) => {
+      const side = piece ? (piece[0] === 'w' ? 'white' : 'black') : '';
+      const square = String.fromCharCode(97 + c) + (8 - r);
+      const glyph = piece ? (side === 'white' ? whiteGlyph[piece.slice(1)] : piece.slice(1)) : '';
+      return `<button type="button" class="yg-square ${(r+c)%2?'d':'l'} ${selected?.[0]===r&&selected?.[1]===c?'sel':''}" data-r="${r}" data-c="${c}" aria-label="${square}${piece ? `, ${side==='white'?'белые':'чёрные'} ${names[piece.slice(1)]}` : ''}"><span class="yg-piece ${side}" style="color:${side==='white'?'#fffaf0':'#211b2b'}!important;-webkit-text-stroke:${side==='white'?'.8px #352e40':'0 transparent'}">${glyph}</span></button>`;
+    })).join('');
+    const hint = document.getElementById('yg-turn'); if (hint) hint.textContent = `${turn === 'w' ? 'Белые' : 'Чёрные'} ходят · базовые правила, без шаха и рокировки`;
+  }
+  function pathClear(fromR, fromC, toR, toC) {
+    const dr=Math.sign(toR-fromR), dc=Math.sign(toC-fromC);let r=fromR+dr,c=fromC+dc;
+    while(r!==toR||c!==toC){if(board[r][c])return false;r+=dr;c+=dc;}return true;
+  }
+  function legalMove(fromR, fromC, toR, toC) {
+    if(fromR===toR&&fromC===toC)return false;
+    const piece=board[fromR][fromC], target=board[toR][toC];if(!piece||target&&target[0]===piece[0])return false;
+    const side=piece[0],kind=piece.slice(1),dr=toR-fromR,dc=toC-fromC,ar=Math.abs(dr),ac=Math.abs(dc);
+    if(kind==='♟'){
+      const dir=side==='w'?-1:1,start=side==='w'?6:1;
+      if(dc===0&&!target&&dr===dir)return true;
+      if(dc===0&&!target&&fromR===start&&dr===2*dir&&!board[fromR+dir][fromC])return true;
+      return ac===1&&dr===dir&&!!target&&target[0]!==side;
+    }
+    if(kind==='♞')return (ar===2&&ac===1)||(ar===1&&ac===2);
+    if(kind==='♝')return ar===ac&&pathClear(fromR,fromC,toR,toC);
+    if(kind==='♜')return (dr===0||dc===0)&&pathClear(fromR,fromC,toR,toC);
+    if(kind==='♛')return (dr===0||dc===0||ar===ac)&&pathClear(fromR,fromC,toR,toC);
+    if(kind==='♚')return Math.max(ar,ac)===1;
+    return false;
+  }
+  function boardClick(event) {
+    const cell = event.target.closest('[data-r]'); if (!cell) return;
+    const r = Number(cell.dataset.r), c = Number(cell.dataset.c), piece = board[r][c];
+    if (!selected) { if (piece && piece[0] === turn) selected = [r, c]; }
+    else {
+      const [fromR, fromC] = selected;
+      if (fromR === r && fromC === c) selected = null;
+      else if (piece && piece[0] === turn) selected = [r, c];
+      else if (legalMove(fromR,fromC,r,c)) {
+        const moving=board[fromR][fromC];board[r][c]=moving;board[fromR][fromC]='';
+        if(moving.slice(1)==='♟'&&(r===0||r===7))board[r][c]=moving[0]+'♛';
+        selected=null;turn=turn==='w'?'b':'w';
+      } else { toast('Так фигура не ходит'); }
+    }
+    renderBoard();
+  }
+
+  function mount() {
+    if (document.getElementById('yg-drawer')) return;
+    const style = document.createElement('style');
+    style.textContent = `
+      #yg-tab{position:fixed;right:0;top:42%;z-index:99999;border:1px solid #58e6a0;border-right:0;border-radius:14px 0 0 14px;background:#10241d;color:#caffdf;padding:12px 9px;cursor:pointer;font:700 13px system-ui;box-shadow:0 8px 30px #0007}
+      #yg-drawer{position:fixed;z-index:99998;right:0;top:0;height:100dvh;width:min(420px,96vw);overflow:auto;box-sizing:border-box;padding:18px;background:#101814;color:#edf8f1;border-left:1px solid #375347;box-shadow:-15px 0 50px #0009;transform:translateX(105%);transition:transform .28s ease;font:14px/1.5 system-ui,sans-serif}
+      #yg-drawer.open{transform:translateX(0)}#yg-drawer button{cursor:pointer}#yg-close{float:right;background:#26392f;color:white;border:0;border-radius:8px;padding:7px 12px;font-size:20px}
+      .yg-heading{font-size:20px;font-weight:800;margin:10px 0}.yg-card{background:#1a2821;border:1px solid #30483b;border-radius:13px;padding:12px;margin:10px 0}.yg-card h3{font-size:15px;margin:0 0 7px}.yg-card p{font-size:12px;color:#bdcfc4;margin:8px 0}.yg-balance{color:#ffd56c;font-weight:800}
+      .yg-pet-card{padding:10px}.yg-pet-frame{display:block;width:100%;height:min(68vh,660px);min-height:470px;border:1px solid #355346;border-radius:10px;background:#0c0e11}.yg-pet-link{display:block;margin:8px 2px;color:#88e7ad;font-weight:700;text-decoration:none}
+      .yg-lesson-title{display:flex;gap:8px;align-items:center}.yg-lesson-title span{font-size:22px}.yg-action{border:1px solid #3c6d54;border-radius:9px;background:#183b2a;color:#c9ffdc;padding:8px 10px;margin-top:4px}.yg-action:disabled{opacity:.6}
+      .yg-shop{display:grid;grid-template-columns:1fr 1fr;gap:7px}.yg-good{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:7px;background:#1a2821;color:#fff;border:1px solid #30483b;border-radius:10px;padding:9px 7px;text-align:left}.yg-good:disabled{opacity:.62}.yg-good-icon{font-size:21px}.yg-good-copy b,.yg-good-copy small{display:block}.yg-good-copy b{font-size:11px}.yg-good-copy small{font-size:9px;color:#bdcfc4}.yg-good strong{font-size:10px;color:#ffd56c}.yg-board{display:grid;width:min(100%,360px);aspect-ratio:1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:0;margin:12px auto;border:3px solid #647468;overflow:hidden}.yg-square{appearance:none;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;width:100%;height:100%;margin:0;padding:0;border:0!important;border-radius:0!important;box-sizing:border-box;line-height:1;font-size:clamp(21px,6vw,38px);font-family:system-ui,"Apple Symbols","Noto Sans Symbols 2",serif}.yg-square.l{background:#eadcc2}.yg-square.d{background:#987e60}.yg-piece{line-height:1}.yg-square.sel{box-shadow:inset 0 0 0 3px #f6d75e!important}.yg-square:focus-visible{outline:3px solid #63e99b;outline-offset:-3px}.yg-toast{position:sticky;bottom:8px;padding:9px 12px;border-radius:10px;background:#245538;color:white;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.yg-toast.show{opacity:1;transform:translateY(0)}
+      @media(max-width:420px){#yg-drawer{padding:14px}.yg-pet-frame{height:65vh;min-height:430px}.yg-shop{grid-template-columns:1fr 1fr}}@media(prefers-reduced-motion:reduce){#yg-drawer,.yg-toast{transition:none}}
+    `;
+    document.head.append(style);
+    const tab = document.createElement('button'); tab.id = 'yg-tab'; tab.type = 'button'; tab.textContent = '🎮 Учёба +'; tab.setAttribute('aria-controls','yg-drawer'); tab.setAttribute('aria-expanded','false');
+    document.body.append(tab);
+    drawer = document.createElement('aside'); drawer.id = 'yg-drawer'; drawer.setAttribute('aria-label','Геймификация и питомец');
+    drawer.innerHTML = `<button id="yg-close" type="button" aria-label="Закрыть панель">×</button><div class="yg-heading">🎮 Учёба и питомец</div><p>За новые пройденные уроки Academy автоматически начисляет монеты. Старые балансы питомца и Academy объединяются один раз.</p><div class="yg-card yg-balance">Баланс: <b data-yg-balance>0</b> ◉</div><section class="yg-card yg-pet-card"><h3>🐣 Питомец внутри Academy</h3><p>Это локальная копия игры. Монеты и покупки связаны с общим кошельком.</p><iframe class="yg-pet-frame" id="yg-pet-frame" title="Питомец — тамагочи" src="about:blank" data-src="${PET_URL}" referrerpolicy="strict-origin-when-cross-origin"></iframe><a class="yg-pet-link" href="${PET_URL}" target="_blank" rel="noopener">Открыть питомца отдельно ↗</a></section><h3>♟ Шахматный мини-курс</h3><div id="yg-lessons"></div><div class="yg-card"><h3>♟ Учебная партия</h3><p id="yg-turn">Белые ходят</p><div class="yg-board" id="yg-chess" aria-label="Шахматная доска"></div><button class="yg-action" id="yg-reset" type="button">Новая партия</button></div><h3>Лавка питомца</h3><div class="yg-shop" id="yg-shop"></div><div id="yg-toast" class="yg-toast" role="status" aria-live="polite"></div>`;
+    document.body.append(drawer);
+    frame = drawer.querySelector('#yg-pet-frame');
+    tab.onclick = () => { const open = drawer.classList.toggle('open'); tab.setAttribute('aria-expanded',String(open)); if(open && frame.src==='about:blank') frame.src=frame.dataset.src; };
+    drawer.querySelector('#yg-close').onclick = () => { drawer.classList.remove('open'); tab.setAttribute('aria-expanded','false'); };
+    drawer.querySelector('#yg-chess').onclick = boardClick;
+    drawer.querySelector('#yg-reset').onclick = initBoard;
+    document.addEventListener('keydown', event => { if(event.key==='Escape'&&drawer.classList.contains('open')){drawer.classList.remove('open');tab.setAttribute('aria-expanded','false');} });
+    paint(); initBoard();
+  }
+
+  function themedImagesFallback() {
+    // Data covers are primary. This only rescues legacy packs still pointing at the shared fallback.
+    const themes=[['программ','⌨','#65c7ff'],['аналитик','▥','#42d6ad'],['дизайн','✳','#f28ad4'],['инженер','⚙','#ffae55'],['язык','文','#70baff'],['искусственн','✦','#b698ff'],['кибербезопас','⬡','#4ce0d0'],['эффективност','◷','#ffc965'],['предприним','↗','#ff8e72'],['психолог','◉','#e99ed4'],['excel','▦','#8bd878'],['linux','⌘','#d6c187'],['soft skills','♧','#7fe0ae'],['vibe coding','⌁','#e4a0ff']];
+    const escape = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+    function update(){
+      const imgs=[...document.querySelectorAll('a[href*="#/courses/"] img')], counts=new Map();
+      for(const img of imgs){const src=img.currentSrc||img.src;counts.set(src,(counts.get(src)||0)+1)}
+      for(const img of imgs){const src=img.currentSrc||img.src;if(!/hero-studio/.test(src)&&counts.get(src)<2)continue;const card=img.closest('a');if(!card)continue;
+        const title=(card.querySelector('h1,h2,h3,strong')?.textContent||card.innerText||'Курс').trim().split('\n')[0].replace(/\s+/g,' ').slice(0,40);let hash=0;for(const ch of card.href)hash=((hash*31)+ch.charCodeAt(0))>>>0;
+        const theme=themes.find(([key])=>title.toLowerCase().includes(key));const color=theme?.[2]||['#73caff','#ff9c77','#8dde88','#e2a1ff','#ffd166','#64dfcf'][hash%6],glyph=theme?.[1]||['✦','◈','⌘','⬡','⚙','▤'][hash%6];
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#111d1a"/><stop offset="1" stop-color="${color}" stop-opacity=".72"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="${130+hash%360}" cy="${90+(hash>>>8)%160}" r="${18+hash%34}" fill="#fff" opacity=".32"/><text x="320" y="205" text-anchor="middle" font-size="112" font-family="system-ui" fill="#f8fff9">${escape(glyph)}</text><text x="320" y="318" text-anchor="middle" font-size="22" font-family="system-ui" fill="#effff6">${escape(title)}</text></svg>`;
+        img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);img.alt=`Иллюстрация курса: ${title}`;
+      }
+    }
+    new MutationObserver(update).observe(document.body,{childList:true,subtree:true});update();
+  }
+
+  mount();
+  loadLessonMap().then(pollAcademyProgress);
+  setInterval(pollAcademyProgress, 3500);
+  document.addEventListener('visibilitychange',pollAcademyProgress);
+})();
