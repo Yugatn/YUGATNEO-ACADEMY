@@ -39,7 +39,7 @@
       case 'game':
         pet.stats.mood = clamp(pet.stats.mood + 12);
         pet.stats.energy = clamp(pet.stats.energy - 4);
-        skills.logic = (skills.logic || 0) + 1;
+        if (window.Skills?.addSkill) window.Skills.addSkill(pet,'logic',1); else skills.logic = (skills.logic || 0) + 1;
         say('🕹️ Новая игра: настроение +12, логика +1.');
         break;
       case 'soap':
@@ -56,7 +56,7 @@
       case 'computer':
         pet.academyOwnedItems = Array.isArray(pet.academyOwnedItems) ? pet.academyOwnedItems : [];
         if (!pet.academyOwnedItems.includes('computer')) pet.academyOwnedItems.push('computer');
-        skills.logic = (skills.logic || 0) + 2;
+        if (window.Skills?.addSkill) window.Skills.addSkill(pet,'logic',2); else skills.logic = (skills.logic || 0) + 2;
         say('💻 Компьютер установлен: логика +2.');
         break;
       case 'medicine':
@@ -73,6 +73,28 @@
     send('pet:item:ack', { receiptId: msg.receiptId });
   }
 
+  function receiveStudyReward(msg) {
+    if (!pet || !pet.stats) return;
+    pet.academyStudyReceipts = Array.isArray(pet.academyStudyReceipts) ? pet.academyStudyReceipts : [];
+    if (pet.academyStudyReceipts.includes(msg.receiptId)) {
+      send('pet:study:ack', { receiptId: msg.receiptId });
+      return;
+    }
+    const safeSkills = ['logic','memory','comm','empathy','creativity','focus'];
+    const skills = (Array.isArray(msg.skills) ? msg.skills : ['logic']).filter(id => safeSkills.includes(id));
+    try { if (typeof addXp === 'function') addXp(8); } catch (_) { pet.xp = (pet.xp || 0) + 8; }
+    if (window.Skills?.addSkill) skills.forEach(id => window.Skills.addSkill(pet, id, 2));
+    else skills.forEach(id => { pet.skills[id] = Math.min(100,(pet.skills[id]||0)+2); });
+    pet.stats.mood = clamp(pet.stats.mood + 5);
+    pet.academyLastLesson = String(msg.title || 'Новый урок').slice(0,120);
+    pet.academyStudyReceipts.push(msg.receiptId);
+    if (pet.academyStudyReceipts.length > 500) pet.academyStudyReceipts.splice(0,pet.academyStudyReceipts.length-500);
+    say(`🎓 «${pet.academyLastLesson}»: питомец получил 8 опыта и навыки.`);
+    try { if (typeof renderAll === 'function') renderAll(); } catch (_) {}
+    try { if (typeof save === 'function') save(true); } catch (_) {}
+    send('pet:study:ack', { receiptId: msg.receiptId });
+  }
+
   window.addEventListener('message', (event) => {
     if (event.origin !== ORIGIN || event.source !== window.parent || !event.data) return;
     const msg = event.data;
@@ -87,6 +109,8 @@
       }
     } else if (msg.type === 'academy:pet:item' && pet) {
       receiveItem(msg);
+    } else if (msg.type === 'academy:learning:reward' && pet) {
+      receiveStudyReward(msg);
     }
   });
 
