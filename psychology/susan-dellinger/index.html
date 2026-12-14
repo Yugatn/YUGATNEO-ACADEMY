@@ -3,84 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Психогеометрия Сьюзен Деллингер: 5 фигур, 15 поведенческих утверждений, разбор расхождений интуиции и поведения, экспорт отчёта в PNG/PDF.">
 <title>Тест Сьюзен Деллингер (Психогеометрия) — YUGATNEO-ACADEMY</title>
 <style>
-:root{color-scheme:dark;--bg:#080d0b;--panel:#101915;--panel2:#14211b;--line:#2d4f3d;--text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--warn:#fbbf24;--soft:#93c5fd;--danger:#f87171}
+:root{
+  color-scheme:dark;
+  --bg:#080d0b;--bg2:#0d1712;--panel:#101a15;--panel2:#15231c;--line:#2d4f3d;--line2:#22392d;
+  --text:#eff6f2;--muted:#a6bdb2;--accent:#6ee7b7;--warn:#fbbf24;--soft:#93c5fd;--danger:#f87171;
+  --radius:16px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 12% 0%,#13271e 0%,var(--bg) 56%);color:var(--text);font:15.5px/1.58 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 64px}
-main{max-width:1020px;margin:0 auto}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 12% 0%,#13271e 0%,var(--bg) 56%) fixed;color:var(--text);
+  font:15.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:18px 16px 72px;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto}
+a{color:var(--accent)}
 header.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
 nav.topnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
 nav.topnav a{color:var(--text);text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:13px}
-nav.topnav a:hover{border-color:var(--accent);color:var(--accent)}
-h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.18}
-h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px)}
-h3{margin:0 0 8px;font-size:16px}
+nav.topnav a:hover,nav.topnav a:focus-visible{border-color:var(--accent);color:var(--accent)}
+h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.16}
+h2{margin:0 0 10px;font-size:clamp(18px,3vw,23px);line-height:1.25}
+h3{margin:0 0 8px;font-size:16.5px;line-height:1.3}
+h4{margin:0 0 6px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 p{margin:0 0 12px;color:var(--muted)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.lead{color:#cfe2d8;font-size:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,3vw,26px);margin:14px 0;box-shadow:0 14px 36px rgba(0,0,0,.35)}
+.panel:focus{outline:none}
 .notice{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);font-size:13.8px;color:#d6e7de;margin:10px 0}
 .notice strong{color:var(--accent)}
+.notice.warn{border-color:#6b5313;background:#1d1a0c;color:#f4e6bd}
+.notice.warn strong{color:var(--warn)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;font:600 14px/1.2 inherit;cursor:pointer;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .16s,transform .12s}
-button:hover,.btn:hover{border-color:var(--accent)}
-button:active,.btn:active{transform:translateY(1px)}
+.row.between{justify-content:space-between}
+button,.btn{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 16px;border-radius:12px;
+  font:600 14px/1.2 inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:border-color .16s,transform .12s,background .16s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--accent)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,.shape-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button.primary{background:linear-gradient(135deg,#1d5d44,#154434);border-color:var(--accent);color:#fff}
+button.ghost{background:transparent}
 button.danger{border-color:#7f1d1d;color:#fecaca}
-button:disabled{opacity:.45;cursor:not-allowed}
+button:disabled{opacity:.42;cursor:not-allowed}
 .timer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.timer-pill{display:inline-flex;align-items:center;gap:8px;padding:5px 8px 5px 12px;border-radius:999px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--accent);font:700 13.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
 .timer-pill.paused{border-color:var(--warn);color:var(--warn)}
-.timer-pill button{min-height:28px;padding:3px 10px;font-size:12px;border-radius:999px}
+.timer-pill button{min-height:30px;padding:3px 10px;font-size:12px;border-radius:999px}
 .progress{height:8px;border-radius:999px;background:#1c2d23;overflow:hidden;margin-bottom:16px}
-.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#60a5fa);width:0;transition:width .2s}
-.shapes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:14px 0}
-.shape-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;cursor:pointer;position:relative;transition:border-color .16s,transform .14s,background .16s}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#6ee7b7,#60a5fa);width:0;transition:width .25s}
+.shapes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:14px 0}
+.shape-card{background:var(--panel2);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;display:flex;flex-direction:column;
+  align-items:center;text-align:center;gap:8px;cursor:pointer;position:relative;color:var(--text);min-height:0!important;
+  transition:border-color .16s,transform .14s,background .16s}
 .shape-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .shape-card.selected{border-color:var(--accent);background:#173226}
-.shape-card .badge{position:absolute;top:10px;right:10px;min-width:28px;height:28px;border-radius:999px;background:var(--accent);color:#062015;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 7px}
+.shape-card .badge{position:absolute;top:10px;right:10px;min-width:28px;height:28px;border-radius:999px;background:var(--accent);
+  color:#062015;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 7px}
 .shape-card svg{width:84px;height:84px}
 .shape-card .s-name{font-weight:750;font-size:16px;color:#fff}
-.shape-card .s-tag{font-size:12.5px;color:var(--muted)}
+.shape-card .s-tag{font-size:12.5px;color:var(--muted);line-height:1.35}
 .rank-list{display:grid;gap:8px;margin:12px 0}
-.rank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
-.rank-row .r-left{display:flex;align-items:center;gap:10px}
-.rank-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#06160f}
-.q-text{font-size:clamp(17px,3.2vw,21px);font-weight:650;color:#fff;margin:8px 0 14px;line-height:1.4}
+.rank-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;
+  border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.rank-row .r-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rank-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#06160f;flex:none}
+.q-text{font-size:clamp(17px,3.2vw,21px);font-weight:650;color:#fff;margin:8px 0 6px;line-height:1.42}
+.q-meta{font-size:12.5px;color:var(--muted);margin-bottom:10px}
 .choices{display:grid;gap:8px;margin:10px 0 16px}
-.choice{justify-content:flex-start;text-align:left;padding:12px 14px;border-radius:12px;background:#111c17;border:1px solid var(--line);font-weight:500}
+.choice{justify-content:flex-start;text-align:left;padding:12px 14px;border-radius:12px;background:#111c17;border:1px solid var(--line);
+  font-weight:500;min-height:46px;color:#e7f2ec}
+.choice:hover{background:#152a20}
 .choice.sel{background:#183a2c;border-color:var(--accent);color:#fff}
 .choice.unk{border-style:dashed;color:var(--muted)}
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:12px 0}
 .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
 .kpi .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.kpi .val{font-size:21px;font-weight:800;color:#fff;margin-top:3px}
+.kpi .val{font-size:clamp(16px,2.4vw,21px);font-weight:800;color:#fff;margin-top:3px;line-height:1.2;overflow-wrap:anywhere}
 .kpi .sub{font-size:12.5px;color:#cde0d6;margin-top:3px}
-.formula-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);font-size:clamp(14px,2.8vw,17px);font-weight:750;text-align:center;color:#fff;margin:12px 0}
+.formula-box{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel2);
+  font-size:clamp(13.5px,2.6vw,16px);font-weight:700;text-align:center;color:#fff;margin:12px 0;line-height:1.5}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:14px 0}
 .chart-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.chart-box svg{width:100%;height:auto;max-width:380px}
-.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px;margin-top:10px;text-align:left}
+.chart-box svg{width:100%;height:auto;max-width:380px;display:block;margin:0 auto}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px;text-align:left}
 .legend-item{display:flex;align-items:center;gap:7px;font-size:12px;color:#dcebe2;background:#0d1410;border:1px solid #263f2e;border-radius:9px;padding:6px 8px}
 .legend-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:12px}
 .mini-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.mini-card p{font-size:13.8px;margin-bottom:8px}
 .mini-card ul{margin:6px 0 0;padding-left:18px;color:#d6e5dc;font-size:13.8px}
 .mini-card li{margin:4px 0}
+.readout{display:grid;gap:10px;margin:12px 0}
+.readout-block{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:13px 15px}
+.readout-block h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
+.readout-block p{margin:0;font-size:14px;color:#dbe9e1;line-height:1.58}
+.readout-block.warn{border-left-color:var(--warn)}
+.readout-block.warn h3{color:var(--warn)}
+.rec-list{display:grid;gap:10px;margin:12px 0;counter-reset:rec}
+.rec-item{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rec-num{width:26px;height:26px;border-radius:50%;background:#1d3b2c;color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:12.5px}
+.rec-body strong{display:block;font-size:13.5px;color:#fff;margin-bottom:2px}
+.rec-body span{font-size:13.6px;color:#cfe0d7;line-height:1.5}
 .bars{display:grid;gap:10px;margin:14px 0}
 .bar-item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700;flex-wrap:wrap}
-.bar-track{height:8px;border-radius:999px;background:#1c2b22;margin:7px 0 6px;overflow:hidden}
-.bar-fill{height:100%;border-radius:999px}
-.bar-desc{font-size:13px;color:var(--muted);line-height:1.48}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.bar-track{height:9px;border-radius:999px;background:#1c2b22;margin:7px 0 4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .3s}
+.bar-duo{display:grid;gap:5px;margin-top:6px}
+.bar-line{display:grid;grid-template-columns:70px 1fr 52px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.bar-line .track{height:7px;border-radius:999px;background:#1c2b22;overflow:hidden}
+.bar-line .fill{height:100%}
+.bar-desc{font-size:13px;color:var(--muted);line-height:1.5;margin-top:8px}
+.table-wrap{width:100%;overflow-x:auto;border-radius:12px;border:1px solid var(--line2);margin:12px 0;-webkit-overflow-scrolling:touch}
+table.data{width:100%;min-width:640px;border-collapse:collapse;font-size:13.4px;margin:12px 0;overflow:hidden;border-radius:12px}
+table.data th,table.data td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+table.data caption{color:var(--muted)}
+table.data th{background:#16241c;color:#dcebe2;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+table.data tr:last-child td{border-bottom:none}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums}
+.details{border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:12px 14px;margin:8px 0}
+.details>summary{cursor:pointer;font-weight:700;color:#fff;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.details>summary::-webkit-details-marker{display:none}
+.details>summary::after{content:"＋";color:var(--accent);font-weight:800}
+.details[open]>summary::after{content:"−"}
+.details .d-body{margin-top:10px;font-size:13.8px;color:#d6e5dc}
+.details .d-body ul{padding-left:18px;margin:6px 0}
 .hist-list{display:grid;gap:8px;margin-top:10px}
-.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 12px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;font-size:13.5px;color:#dbe9e1}
 .field{display:grid;gap:5px;margin:8px 0}
 .field label{font-size:13px;color:#dcebe2;font-weight:600}
 input[type=text],textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1410;color:var(--text);font:inherit;font-size:14px}
 textarea{min-height:66px;resize:vertical}
-footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.6}
-footer a{color:var(--accent)}
-@media print{body{background:#fff;color:#111;padding:0}nav.topnav,.no-print{display:none!important}.panel,.bar-item,.chart-box,.mini-card,.formula-box,.kpi{background:#fff;color:#111;border-color:#999}p,.bar-desc,.mini-card li,.kpi .lbl,.kpi .sub{color:#333}}
+input[type=text]:focus,textarea:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#0d1410;color:#cfe0d7}
+.chip.ok{border-color:#2f6b4f;color:#9ff0c8}
+.chip.unk{border-color:#6b5313;color:#f4d58b;border-style:dashed}
+.meter{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;border:1px solid}
+.pill.high{color:#9ff0c8;border-color:#2f6b4f;background:#10251b}
+.pill.medium{color:#fde68a;border-color:#6b5313;background:#1d1a0c}
+.pill.low{color:#fca5a5;border-color:#7f1d1d;background:#1f1113}
+footer{margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.65}
+footer code{color:var(--accent);background:#0d1410;border:1px solid var(--line2);border-radius:5px;padding:1px 5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sticky-note{position:sticky;top:8px;z-index:5;backdrop-filter:blur(8px)}
+@media (max-width:520px){
+  .bar-line{grid-template-columns:56px 1fr 42px}
+  .shape-card{padding:12px 8px}
+  .shape-card svg{width:66px;height:66px}
+}
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  nav.topnav,.no-print,.sticky-note{display:none!important}
+  .panel,.bar-item,.chart-box,.mini-card,.formula-box,.kpi,.readout-block,.rec-item,.details{background:#fff;color:#111;border-color:#999;box-shadow:none}
+  p,.bar-desc,.mini-card li,.kpi .lbl,.kpi .sub,.rec-body span,.readout-block p,.details .d-body{color:#333}
+  .kpi .val,.bar-head,.readout-block h3,.rec-body strong,.details>summary{color:#111}
+  .panel{break-inside:avoid;page-break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -94,41 +178,66 @@ footer a{color:var(--accent)}
   </nav>
 
   <h1>Тест Сьюзен Деллингер (Психогеометрия)</h1>
-  <p>Проективная экспресс-типология личности по пяти геометрическим формам: Квадрат, Треугольник, Прямоугольник, Круг и Зигзаг. Встроенный секундомер фиксирует время выбора и прохождения.</p>
+  <p class="lead">Пять геометрических форм как пять стратегий поведения. Сначала — мгновенный выбор фигур, затем (в полном режиме) 15 утверждений о привычных действиях. На выходе: профиль, сравнение «интуиция против поведения» и разбор того, что именно означает каждое расхождение.</p>
 
-  <section id="intro" class="panel">
-    <h2>Выберите режим прохождения</h2>
-    <p>Метод Сьюзен Деллингер (1978) опирается на мгновенный интуитивный отклик на форму: первая фигура отражает ведущий поведенческий стиль, вторая — поддерживающий ресурс, а пятая (последняя) — стиль, вызывающий наибольшее внутреннее напряжение.</p>
-    <div class="notice"><strong>Секундомер и принцип Остатка:</strong> время прохождения замеряется автоматически и показывается на экране результата. В полном режиме дополнительно проверяется совпадение интуитивного выбора с 15 рабочими и жизненными ситуациями (с опцией «? Остаток» — <code>UNKNOWN != ABSENT</code>).</div>
+  <div id="fatalBox" class="notice warn" hidden role="alert" style="margin-top:10px"></div>
+
+  <!-- ======================= ИНТРО ======================= -->
+  <section id="intro" class="panel" aria-labelledby="introTitle">
+    <h2 id="introTitle">Выберите режим прохождения</h2>
+    <p>В оригинальной методике Сьюзен Деллингер (1978) человек ранжирует пять фигур от «самой близкой» к «самой чуждой». Первая фигура описывает основной, привычный стиль; вторая — дополнительный ресурс; последняя — стиль, который вызывает внутреннее напряжение.</p>
+
+    <div class="notice">
+      <strong>Что важно понимать до начала.</strong> Психогеометрия — <strong>проективная методика самоописания</strong>, а не психометрический тест: у неё нет валидированных норм, шкал надёжности и «правильных» ответов. Она полезна как язык для обсуждения поведения, но не как диагноз и не как основание для кадровых или медицинских решений. Проценты ниже — это <strong>структура вашего собственного выбора</strong>, а не «доля личности».
+    </div>
+
     <div class="grid2">
       <div class="mini-card">
-        <h3 style="color:var(--accent)">Быстрый выбор фигур (1–2 мин)</h3>
-        <p style="font-size:13.5px">Классическое ранжирование 5 геометрических фигур от самой близкой (#1) к самой чуждой (#5).</p>
-        <button id="startQuickBtn" class="primary" type="button">Начать быстрый тест (5 фигур)</button>
+        <h3 style="color:var(--accent)">Быстрый выбор фигур · 1–2 мин</h3>
+        <p>Только ранжирование пяти фигур. Даёт интуитивный профиль и коммуникативные подсказки. Уверенность интерпретации — низкая: нет поведенческой проверки.</p>
+        <button id="startQuickBtn" class="primary" type="button">Начать быстрый тест</button>
       </div>
       <div class="mini-card">
-        <h3 style="color:var(--soft)">Полный профиль: фигуры + 15 ситуаций (3–5 мин)</h3>
-        <p style="font-size:13.5px">Ранжирование 5 фигур + поведенческий опросник и сверка: совпадает ли интуиция с реальными привычками.</p>
+        <h3 style="color:var(--soft)">Полный профиль · 3–5 мин</h3>
+        <p>Фигуры + 15 утверждений о привычных действиях. Показывает, совпадает ли ваш интуитивный выбор с повседневным поведением, и считает уверенность вывода.</p>
         <button id="startFullBtn" class="primary" type="button">Начать полный профиль</button>
       </div>
     </div>
+
     <div class="row" style="margin-top:14px">
       <button id="openLastBtn" type="button" hidden>Открыть последний результат</button>
-      <label class="btn" for="impJsonIntro">Импорт JSON</label>
+      <label class="btn" for="impJsonIntro" tabindex="0" role="button">Импорт JSON</label>
       <input id="impJsonIntro" type="file" accept=".json,application/json" hidden>
+      <button id="showMethodBtn" class="ghost" type="button">Как считается профиль</button>
+    </div>
+
+    <div id="methodPanel" class="details" hidden>
+      <div class="d-body">
+        <h4 style="margin-top:0">Пять шагов расчёта</h4>
+        <ul>
+          <li><strong>1. Ранг → доли.</strong> Порядок фигур переводится в веса 35 / 27 / 19 / 12 / 7 (сумма 100) и показывается как круговая диаграмма. Эти доли — относительная «структура предпочтения», а не сила черт.</li>
+          <li><strong>2. Ранг → выраженность.</strong> Отдельная шкала 0–100% с якорями 92 / 68 / 50 / 32 / 15 и мягкой поправкой на поведение. Так пятая фигура не «исчезает» до нуля: она слабая, но не отсутствующая.</li>
+          <li><strong>3. Поведение → проценты.</strong> Три утверждения на фигуру, баллы 1–5, средний переводится в 0–100%. Если человек всем ставит высокие баллы, включается относительная калибровка по личному диапазону — иначе абсолютные проценты не различают фигуры.</li>
+          <li><strong>4. Интуиция против поведения.</strong> Сравниваются ранги, считается расхождение по каждой фигуре. Расхождение ≥ 2 позиций означает, что среда требует от вас иного стиля, чем вы считаете своим, — это самая содержательная часть отчёта.</li>
+          <li><strong>5. Уверенность.</strong> Учитываются режим, количество ответов «Остаток», разброс поведенческих ответов и величина расхождений. Профиль с низкой уверенностью не «плохой» — он просто требует больше данных.</li>
+        </ul>
+        <h4>Остаток (UNKNOWN ≠ ABSENT)</h4>
+        <p style="margin:0">Вариант «? Остаток» — не «ноль» и не «противоположная черта», а отсутствие информации. Такие ответы не снижают шкалу: они снижают уверенность вывода и заставляют расчёт опираться на интуитивный выбор.</p>
+      </div>
     </div>
   </section>
 
-  <section id="stage1" class="panel" hidden aria-live="polite">
+  <!-- ======================= ЭТАП 1 ======================= -->
+  <section id="stage1" class="panel" hidden aria-labelledby="stage1Title" tabindex="-1">
     <div class="timer-bar">
-      <strong id="stage1Title">Этап 1: Выберите фигуры от самой близкой (#1) до самой далёкой (#5)</strong>
+      <strong id="stage1Title">Шаг 1 из 2: выберите фигуры от самой близкой (#1) до самой далёкой (#5)</strong>
       <span id="timerPill1" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock1">⏱ 00:00</span><button id="pauseBtn1" type="button">Пауза</button></span>
     </div>
-    <div class="progress"><i id="bar1"></i></div>
-    <p id="stage1Hint">Посмотрите на 5 фигур и не анализируйте слишком долго: кликните ту, которая первой вызывает ощущение «это про меня» (#1), затем #2, #3, #4 и #5.</p>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="prog1"><i id="bar1"></i></div>
+    <p id="stage1Hint">Не анализируйте долго. Нажимайте на фигуру, которая первой откликается «это про меня», затем следующую — до пятой. Порядок можно поправить стрелками в списке ниже.</p>
     <div id="shapesGrid" class="shapes-grid"></div>
     <div id="rankPreview" class="rank-list"></div>
-    <div class="row" style="justify-content:space-between;margin-top:12px">
+    <div class="row between" style="margin-top:12px">
       <div class="row">
         <button id="backIntroBtn" type="button">← К режимам</button>
         <button id="resetShapesBtn" type="button">Сбросить порядок</button>
@@ -137,53 +246,77 @@ footer a{color:var(--accent)}
     </div>
   </section>
 
-  <section id="stage2" class="panel" hidden aria-live="polite">
+  <!-- ======================= ЭТАП 2 ======================= -->
+  <section id="stage2" class="panel" hidden aria-labelledby="qCounter" tabindex="-1">
     <div class="timer-bar">
       <span id="qCounter"></span>
       <span id="timerPill2" class="timer-pill" role="timer" aria-label="Секундомер"><span id="clock2">⏱ 00:00</span><button id="pauseBtn2" type="button">Пауза</button></span>
       <span id="qAnswered"></span>
     </div>
-    <div class="progress"><i id="bar2"></i></div>
-    <div id="qText" class="q-text" tabindex="-1"></div>
-    <div id="qChoices" class="choices"></div>
-    <div class="row" style="justify-content:space-between">
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="prog2"><i id="bar2"></i></div>
+    <p class="q-meta" id="qMeta"></p>
+    <div id="qText" class="q-text"></div>
+    <div id="qChoices" class="choices" role="group" aria-labelledby="qText"></div>
+    <div class="row between">
       <button id="qPrevBtn" type="button">← Назад</button>
+      <button id="qSkipBtn" class="ghost" type="button">Пропустить (Остаток)</button>
       <button id="qNextBtn" class="primary" type="button" disabled>Далее →</button>
     </div>
-    <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — ответ, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация.</p>
+    <p style="font-size:12.5px;margin:10px 0 0">Клавиши: <strong>1–5</strong> — ответ, <strong>0</strong> — Остаток, <strong>← / →</strong> — навигация. Таймер можно поставить на паузу.</p>
   </section>
 
-  <section id="result" class="panel" hidden>
-    <h2>Ваш психогеометрический профиль Сьюзен Деллингер</h2>
+  <!-- ======================= РЕЗУЛЬТАТ ======================= -->
+  <section id="result" class="panel" hidden aria-labelledby="resTitle" tabindex="-1">
+    <h2 id="resTitle">Психогеометрический профиль</h2>
     <p id="resSummary"></p>
+    <div id="confNotice" class="notice"></div>
     <div id="kpiGrid" class="kpi-grid"></div>
     <div id="formulaBox" class="formula-box"></div>
-    <div id="matchNotice" class="notice" hidden></div>
+
+    <h3 style="margin-top:18px">Разбор профиля</h3>
+    <div id="readout" class="readout"></div>
 
     <div class="charts">
       <div class="chart-box">
-        <h3>Доли 5 фигур (100%)</h3>
-        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма психогеометрического профиля"></svg>
+        <h3>Доли фигур по ранжированию (100%)</h3>
+        <svg id="pieSvg" viewBox="0 0 380 380" role="img" aria-label="Круговая диаграмма структуры выбора фигур"></svg>
         <div id="pieLegend" class="legend"></div>
+        <p style="font-size:12px;margin:10px 0 0;text-align:left">Доли отражают <em>порядок</em> вашего выбора, а не силу черт: они всегда дают 100% по построению.</p>
       </div>
       <div class="chart-box">
-        <h3>Профиль выраженности фигур (0–100%)</h3>
-        <svg id="radarSvg" viewBox="0 0 380 380" role="img" aria-label="Радар 5 фигур Деллингер"></svg>
+        <h3>Выраженность фигур (0–100%)</h3>
+        <svg id="radarSvg" viewBox="0 0 380 380" role="img" aria-label="Радар выраженности пяти фигур"></svg>
+        <div id="radarLegend" class="legend"></div>
       </div>
     </div>
 
-    <div id="profileCards" class="grid2"></div>
-
-    <h3 style="margin-top:18px">Полный рейтинг всех 5 фигур</h3>
+    <h3 style="margin-top:18px">Соотношение фигур</h3>
     <div id="barsBox" class="bars"></div>
 
-    <div id="compatCard" class="mini-card" style="margin-top:14px"></div>
+    <div id="matchBox" class="mini-card" hidden style="margin-top:14px"></div>
+    <h3 id="matrixTitle" style="margin-top:20px">Матрица «интуиция × поведение»</h3>
+    <div id="matrixBox"></div>
+
+    <h3 style="margin-top:20px">Что делать дальше</h3>
+    <div id="recBox" class="rec-list"></div>
+
+    <h3 style="margin-top:20px">Пять фигур: подробно</h3>
+    <div id="profileCards"></div>
+
+    <h3 style="margin-top:20px">Гид по коммуникации</h3>
+    <div class="table-wrap">
+    <table class="data" id="commTable">
+      <caption class="sr">Что учитывать при общении с каждым типом</caption>
+      <thead><tr><th>Тип</th><th>Что ценит</th><th>Как говорить</th><th>Чего избегать</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    </div>
 
     <div class="mini-card no-print" style="margin-top:16px">
-      <h3 style="color:var(--accent)">Локальная заметка: диалог со своей «фигурой антипатии»</h3>
-      <p style="font-size:13.5px">Зафиксируйте одну ситуацию общения с человеком типа вашей 5-й фигуры и один приём адаптации — заметка попадёт в PNG/PDF.</p>
-      <div class="field"><label for="ex1">Ситуация или человек с противоположным стилем</label><input id="ex1" type="text" placeholder="Например: коллега-Зигзаг меняет план на лету..."></div>
-      <div class="field"><label for="ex2">Мой практический приём коммуникации</label><textarea id="ex2" placeholder="Что я сделаю, чтобы перевести напряжение в сотрудничество?"></textarea></div>
+      <h3 style="color:var(--accent)">Локальная заметка: диалог со своей «фигурой напряжения»</h3>
+      <p>Зафиксируйте одну реальную ситуацию с человеком вашей 5-й фигуры и один приём адаптации. Заметка попадёт в экспорт PNG/PDF и не покидает браузер.</p>
+      <div class="field"><label for="ex1">Ситуация или человек с противоположным стилем</label><input id="ex1" type="text" placeholder="Например: коллега-Зигзаг меняет план на лету…"></div>
+      <div class="field"><label for="ex2">Мой практический приём коммуникации</label><textarea id="ex2" placeholder="Что именно я сделаю, чтобы перевести напряжение в сотрудничество?"></textarea></div>
       <div class="row"><button id="saveExBtn" class="primary" type="button">Сохранить заметку</button><button id="clearExBtn" class="danger" type="button">Очистить заметки</button></div>
       <div id="exList" class="hist-list"></div>
     </div>
@@ -193,349 +326,285 @@ footer a{color:var(--accent)}
       <button id="expPdfBtn" class="primary" type="button">Скачать PDF</button>
       <button id="expJsonBtn" type="button">Экспорт JSON</button>
       <button id="expCsvBtn" type="button">Экспорт CSV</button>
-      <label class="btn" for="impJsonRes">Импорт JSON</label>
+      <label class="btn" for="impJsonRes" tabindex="0" role="button">Импорт JSON</label>
       <input id="impJsonRes" type="file" accept=".json,application/json" hidden>
       <button id="printBtn" type="button">Печать</button>
       <button id="retakeBtn" type="button">Пройти заново</button>
     </div>
 
-    <h3 class="no-print" style="margin-top:20px">Локальная история прохождений</h3>
+    <h3 class="no-print" style="margin-top:22px">История прохождений (в этом браузере)</h3>
     <div id="histList" class="hist-list no-print"></div>
     <div class="row no-print" style="margin-top:10px"><button id="clearHistBtn" class="danger" type="button">Очистить историю</button></div>
   </section>
 
   <footer>
-    <strong>Методическая рамка:</strong> психогеометрия Сьюзен Деллингер — проективный инструмент самонаблюдения и настройки коммуникации, а не клинический диагноз. <code>Reality = Model + Residual</code>, <code>UNKNOWN != ABSENT</code>. Другой — реален. <a href="../profile-hub.html">Открыть кабинет самонаблюдения</a>.
+    <strong>Методическая рамка.</strong> Психогеометрия Сьюзен Деллингер — проективный инструмент самонаблюдения и настройки коммуникации, а не клинический диагноз и не психометрический тест. Ранговые проценты описывают структуру выбора внутри вашего собственного набора фигур. <code>Reality = Model + Residual</code>, <code>UNKNOWN ≠ ABSENT</code>. Другой — реален.
+    <br><a href="../profile-hub.html">Кабинет самонаблюдения</a> · <a href="../../">На главную</a>
   </footer>
 </main>
 
 <script src="../../assets/psy-timer.js?v=1"></script>
-<script src="../../assets/psy-export.js?v=1"></script>
+<script src="shapes-data.js?v=2"></script>
+<script src="shapes-score.js?v=2"></script>
+<script src="report-export.js?v=2"></script>
 <script>
 "use strict";
+(function () {
+  const D = window.DellingerData, S = window.DellingerScore;
+  const SHAPES = D.SHAPES, ITEMS = D.ITEMS, PRESENT_ORDER = D.PRESENT_ORDER, CHOICES = D.CHOICES;
+  const HIST_KEY = "psy_susan_dellinger_v2_hist";
+  const EX_KEY = "psy_susan_dellinger_v2_notes";
+  const SCHEMA = D.SCHEMA;
 
-const SHAPES = [
-  {
-    id: "square",
-    name: "Квадрат",
-    short: "Квадрат",
-    tag: "Структура, система, надёжность",
-    color: "#60a5fa",
-    svg: '<rect x="20" y="20" width="80" height="80" rx="6" fill="rgba(96,165,250,.14)" stroke="#60a5fa" stroke-width="5"/>',
-    core: "Опора на порядок, факты, чёткие правила, доведение начатого до предсказуемого результата.",
-    strengths: ["Системное планирование и дисциплина", "Высокая точность и внимание к деталям", "Надёжность в сроках и обязательствах"],
-    risks: ["Чрезмерный перфекционизм и застревание в деталях", "Сложность с резкими непредсказуемыми изменениями"],
-    shadowTip: "Если Квадрат на 5-м месте — вас могут утомлять бюрократия и жёсткие регламенты. Договаривайтесь с «Квадратами» через факты, ясные сроки и письменные договорённости.",
-    comm: "Говорите структурированно, по пунктам, с цифрами и конкретными шагами."
-  },
-  {
-    id: "triangle",
-    name: "Треугольник",
-    short: "Треугольник",
-    tag: "Лидерство, цель, фокус",
-    color: "#f59e0b",
-    svg: '<polygon points="60,16 104,98 16,98" fill="rgba(245,158,11,.15)" stroke="#f59e0b" stroke-width="5" stroke-linejoin="round"/>',
-    core: "Нацеленность на победу, быстрый отбор главного, готовность брать ответственность и вести процесс.",
-    strengths: ["Скорость решений и стратегический фокус", "Энергия достижения и уверенность", "Умение концентрировать ресурсы на цели"],
-    risks: ["Нетерпеливость и жёсткая конкуренция", "Склонность недооценивать эмоциональный фон команды"],
-    shadowTip: "Если Треугольник на 5-м месте — вас может напрягать директивность и давление статуса. В диалоге с «Треугольником» сразу называйте главный результат и экономьте время.",
-    comm: "Начинайте с сути, цели и измеримой выгоды; избегайте затянутых вступлений."
-  },
-  {
-    id: "rectangle",
-    name: "Прямоугольник",
-    short: "Прямоугольник",
-    tag: "Переход, поиск, гибкость",
-    color: "#c084fc",
-    svg: '<rect x="14" y="30" width="92" height="60" rx="5" fill="rgba(192,132,252,.15)" stroke="#c084fc" stroke-width="5"/>',
-    core: "Состояние перемен, любознательности и пересборки: активный поиск новых ролей, смыслов и решений.",
-    strengths: ["Открытость обучению и новым подходам", "Способность пересматривать устаревшие шаблоны", "Живой интерес к разным точкам зрения"],
-    risks: ["Колебания и непоследовательность в решениях", "Повышенная чувствительность к оценкам извне"],
-    shadowTip: "Если Прямоугольник на 5-м месте — вам некомфортна неопределённость и частая смена курса. Поддерживайте «Прямоугольников» мягкой рамкой и понятным следующим шагом.",
-    comm: "Давайте безопасное пространство для вопросов и помогайте сужать выбор до 2–3 вариантов."
-  },
-  {
-    id: "circle",
-    name: "Круг",
-    short: "Круг",
-    tag: "Гармония, эмпатия, контакт",
-    color: "#34d399",
-    svg: '<circle cx="60" cy="60" r="42" fill="rgba(52,211,153,.15)" stroke="#34d399" stroke-width="5"/>',
-    core: "Ориентация на людей, психологический комфорт, доверие, согласие и бережную коммуникацию.",
-    strengths: ["Тонкая эмпатия и умение слушать", "Сглаживание конфликтов и сплочение людей", "Создание тёплой поддерживающей атмосферы"],
-    risks: ["Трудность говорить «нет» и отстаивать жёсткие границы", "Переживание чужих эмоций как собственных"],
-    shadowTip: "Если Круг на 5-м месте — вас может утомлять избыточная эмоциональность и долгие согласования. С «Кругом» начинайте разговор с уважительного контакта и признания вклада.",
-    comm: "Сначала установите тёплый контакт, покажите внимание к людям, затем переходите к задачам."
-  },
-  {
-    id: "zigzag",
-    name: "Зигзаг",
-    short: "Зигзаг",
-    tag: "Креатив, синтез, прорыв",
-    color: "#f472b6",
-    svg: '<polyline points="16,86 38,34 60,84 82,34 104,84" fill="none" stroke="#f472b6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
-    core: "Нестандартное ассоциативное мышление, генерация идей, эстетика и стремление к новизне.",
-    strengths: ["Оригинальные идеи и прорывные концепции", "Быстрый синтез далёких областей знаний", "Вдохновение и харизматичная подача"],
-    risks: ["Быстрая потеря интереса на стадии рутины", "Импульсивность и перескок между задачами"],
-    shadowTip: "Если Зигзаг на 5-м месте — вас раздражает хаос и непредсказуемость. С «Зигзагом» оставляйте свободу для творчества, фиксируя лишь ключевые контрольные точки.",
-    comm: "Обсуждайте идеи, образы и возможности; не душите диалог мелкими ограничениями на старте."
-  }
-];
-
-const ITEMS = [
-  { s: "square", t: "Мне спокойнее работать, когда есть чёткий план, понятные критерии и предсказуемые сроки." },
-  { s: "triangle", t: "В сложной задаче я быстро отсекаю второстепенное и фокусируюсь на главном результате." },
-  { s: "rectangle", t: "Сейчас я ощущаю себя в периоде перемен и активно ищу новые подходы или роли." },
-  { s: "circle", t: "Мне важно, чтобы в команде или семье сохранялись тепло, согласие и взаимная поддержка." },
-  { s: "zigzag", t: "Меня зажигают нестандартные идеи, эксперименты и поиск решений «вне привычной коробки»." },
-  { s: "square", t: "Я замечаю нестыковки в деталях, цифрах или логике, мимо которых другие часто проходят." },
-  { s: "triangle", t: "В конкурентной ситуации я обычно собираюсь и ощущаю прилив энергии, а не спад." },
-  { s: "rectangle", t: "Я легко меняю мнение, если сталкиваюсь с убедительным новым опытом или точкой зрения." },
-  { s: "circle", t: "Я тонко считываю настроение собеседника и стараюсь снизить напряжение в разговоре." },
-  { s: "zigzag", t: "Однообразная рутина быстро высасывает мои силы — мне нужен простор для импровизации." },
-  { s: "square", t: "Прежде чем принимать важное решение, я предпочитаю проверить факты и просчитать риски." },
-  { s: "triangle", t: "Мне естественно брать на себя ответственность и направлять других к конкретной цели." },
-  { s: "rectangle", t: "Иногда я одновременно рассматриваю несколько разных сценариев и не спешу фиксировать один." },
-  { s: "circle", t: "Отношения и доверие для меня важнее, чем формальная победа в споре." },
-  { s: "zigzag", t: "Лучшие решения приходят ко мне через неожиданные ассоциации и соединение разных сфер." }
-];
-
-const CHOICES = [
-  { v: 1, label: "1 — Совсем не про меня" },
-  { v: 2, label: "2 — Скорее редко" },
-  { v: 3, label: "3 — 50/50, зависит от ситуации" },
-  { v: 4, label: "4 — Часто замечаю за собой" },
-  { v: 5, label: "5 — Очень точно описывает меня" },
-  { v: 0, label: "? Остаток — сложно оценить / не относится ко мне", unk: true }
-];
-
-const RANK_WEIGHTS = [35, 27, 19, 12, 7];
-const RANK_INTENSITIES = [95, 76, 56, 36, 18];
-const HIST_KEY = "psy_susan_dellinger_v1";
-const EX_KEY = "psy_susan_dellinger_v1_ex";
-const SCHEMA = "psy-susan-dellinger-v1";
-
-function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function roundShares100(weights) {
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (!sum) return weights.map(() => 0);
-  const exact = weights.map(w => (w / sum) * 1000);
-  const fl = exact.map(Math.floor);
-  let rem = 1000 - fl.reduce((a, b) => a + b, 0);
-  exact.map((e, i) => ({ i, frac: e - fl[i] }))
-    .sort((a, b) => b.frac - a.frac || a.i - b.i)
-    .slice(0, rem)
-    .forEach(o => fl[o.i]++);
-  return fl.map(x => Math.round(x) / 10);
-}
-
-function computeDellingerResult(order, mode, answers, timing) {
-  const rankMap = {};
-  order.forEach((id, i) => { rankMap[id] = i; });
-
-  const behavMap = {};
-  SHAPES.forEach(s => { behavMap[s.id] = { sum: 0, count: 0, unk: 0 }; });
-  let unkCount = 0;
-  let answeredCount = 0;
-
-  if (mode === "full" && Array.isArray(answers)) {
-    ITEMS.forEach((it, i) => {
-      const v = answers[i];
-      if (v === 0 || v === null || v === undefined) {
-        behavMap[it.s].unk++;
-        if (v === 0) unkCount++;
-      } else {
-        behavMap[it.s].sum += v;
-        behavMap[it.s].count++;
-        answeredCount++;
-      }
+  const $ = function (id) { return document.getElementById(id); };
+  const esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  };
+  const meta = function (id) { return SHAPES.find(function (s) { return s.id === id; }); };
+
+  /* ---------------- таймер (общий PsyTimer либо локальный) ---------------- */
+  function localTimer(onTick) {
+    let acc = 0, started = null, running = false, finished = false, id = null;
+    const pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    const clock = function (ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      return (h ? h + ":" + pad(m) : pad(m)) + ":" + pad(sec);
+    };
+    const human = function (ms) {
+      const s = Math.max(0, Math.round(ms / 1000));
+      const m = Math.floor(s / 60), sec = s % 60;
+      return (m ? m + " мин " : "") + sec + " сек";
+    };
+    const now = function () { return running && started !== null ? acc + (Date.now() - started) : acc; };
+    const emit = function () { onTick({ ms: now(), clock: clock(now()), human: human(now()), running: running, paused: !running && acc > 0 && !finished, finished: finished }); };
+    const loop = function () { clearInterval(id); id = setInterval(emit, 250); };
+    return {
+      start: function (keep) { if (!keep) acc = 0; finished = false; running = true; started = Date.now(); loop(); emit(); return now(); },
+      toggle: function () {
+        if (finished) return now();
+        if (running) { acc = now(); started = null; running = false; clearInterval(id); }
+        else { running = true; started = Date.now(); loop(); }
+        emit(); return now();
+      },
+      stop: function () { if (running) acc = now(); started = null; running = false; finished = true; clearInterval(id); emit(); return acc; },
+      reset: function () { clearInterval(id); acc = 0; started = null; running = false; finished = false; emit(); return 0; },
+      elapsed: now,
+      formatClock: function (ms) { return clock(ms); },
+      formatHuman: function (ms) { return human(ms); }
+    };
   }
 
-  const rawWeights = SHAPES.map(s => {
-    const rIdx = rankMap[s.id];
-    const rWeight = RANK_WEIGHTS[rIdx] || 7;
-    if (mode !== "full" || behavMap[s.id].count === 0) return rWeight;
-    const bPct = ((behavMap[s.id].sum / behavMap[s.id].count) - 1) / 4 * 100;
-    return rWeight * 0.55 + Math.max(5, bPct * 0.45);
-  });
-
-  const shares = roundShares100(rawWeights);
-  const scales = SHAPES.map((s, i) => {
-    const rIdx = rankMap[s.id];
-    const b = behavMap[s.id];
-    const behavPct = b.count > 0 ? Math.round(((b.sum / b.count) - 1) / 4 * 100) : null;
-    const rankInt = RANK_INTENSITIES[rIdx] || 20;
-    const intensity = mode === "full" && behavPct !== null ? Math.round(rankInt * 0.5 + behavPct * 0.5) : rankInt;
-    return {
-      id: s.id,
-      name: s.name,
-      short: s.short,
-      color: s.color,
-      rank: rIdx + 1,
-      share: shares[i],
-      intensity,
-      behavPct,
-      unk: b.unk
-    };
-  });
-
-  const orderedByRank = order.map(id => scales.find(sc => sc.id === id));
-  const topBehav = mode === "full" && answeredCount > 0
-    ? scales.slice().filter(s => s.behavPct !== null).sort((a, b) => b.behavPct - a.behavPct)[0]
-    : null;
-
-  const t = timing || {};
-  const durationMs = Number(t.totalMs) || 0;
-  return {
-    date: new Date().toISOString(),
-    mode,
-    order: order.slice(),
-    answers: mode === "full" ? answers.slice() : null,
-    unkCount,
-    answeredCount,
-    leadId: orderedByRank[0].id,
-    leadName: orderedByRank[0].name,
-    secondId: orderedByRank[1].id,
-    shadowId: orderedByRank[4].id,
-    topBehavId: topBehav ? topBehav.id : null,
-    topBehavName: topBehav ? topBehav.name : null,
-    scales,
-    durationMs,
-    stage1Ms: Number(t.stage1Ms) || durationMs,
-    stage2Ms: Number(t.stage2Ms) || 0,
-    durationClock: window.PsyTimer ? PsyTimer.formatClock(durationMs) : "00:00",
-    durationHuman: window.PsyTimer ? PsyTimer.formatHuman(durationMs) : "0 сек"
+  const fmt = {
+    clock: (window.PsyTimer && PsyTimer.formatClock) ? PsyTimer.formatClock : function (ms) {
+      const s = Math.max(0, Math.floor((ms || 0) / 1000));
+      const m = Math.floor(s / 60), sec = s % 60;
+      return (m < 10 ? "0" : "") + m + ":" + (sec < 10 ? "0" : "") + sec;
+    },
+    human: (window.PsyTimer && PsyTimer.formatHuman) ? PsyTimer.formatHuman : function (ms) {
+      const s = Math.max(0, Math.round((ms || 0) / 1000));
+      const m = Math.floor(s / 60), sec = s % 60;
+      return (m ? m + " мин " : "") + sec + " сек";
+    }
   };
-}
 
-if (typeof document !== "undefined") {
-  const $ = id => document.getElementById(id);
+  /* ---------------- состояние ---------------- */
   let mode = "quick";
   let order = [];
   let answers = new Array(ITEMS.length).fill(null);
-  let qIdx = 0;
+  let qPos = 0;
   let stage1Ms = 0;
+  let pauseCount = 0;
+  let clickCount = 0;
   let lastResult = null;
 
-  const sw = PsyTimer.create({
-    onTick(snap) {
-      ["1", "2"].forEach(n => {
-        const c = $("clock" + n);
-        const p = $("timerPill" + n);
-        const b = $("pauseBtn" + n);
+  const sw = (window.PsyTimer && PsyTimer.create)
+    ? PsyTimer.create({
+      onTick: function (snap) {
+        ["1", "2"].forEach(function (n) {
+          const c = $("clock" + n), p = $("timerPill" + n), b = $("pauseBtn" + n);
+          if (c) c.textContent = "⏱ " + snap.clock;
+          if (p) p.classList.toggle("paused", !!snap.paused);
+          if (b) b.textContent = snap.paused ? "Продолжить" : "Пауза";
+        });
+      }
+    })
+    : localTimer(function (snap) {
+      ["1", "2"].forEach(function (n) {
+        const c = $("clock" + n), p = $("timerPill" + n), b = $("pauseBtn" + n);
         if (c) c.textContent = "⏱ " + snap.clock;
-        if (p) p.classList.toggle("paused", snap.paused);
+        if (p) p.classList.toggle("paused", !!snap.paused);
         if (b) b.textContent = snap.paused ? "Продолжить" : "Пауза";
       });
-    }
-  });
+    });
 
+  function elapsed() { return sw.getElapsedMs ? sw.getElapsedMs() : (sw.elapsed ? sw.elapsed() : 0); }
+  function toggleTimer() {
+    const wasRunning = sw.isRunning ? sw.isRunning() : true;
+    sw.toggle();
+    if (wasRunning) pauseCount++;
+  }
+
+  /* ---------------- навигация между секциями ---------------- */
   function show(sec) {
-    ["intro", "stage1", "stage2", "result"].forEach(id => { $(id).hidden = id !== sec; });
+    ["intro", "stage1", "stage2", "result"].forEach(function (id) {
+      const el = $(id);
+      el.hidden = id !== sec;
+    });
+    const target = $(sec);
+    if (target) {
+      target.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
-  function readHist() {
-    try { const a = JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; }
+  /* ---------------- локальное хранилище ---------------- */
+  function readJSON(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      const val = raw ? JSON.parse(raw) : fallback;
+      return Array.isArray(fallback) ? (Array.isArray(val) ? val : fallback) : val;
+    } catch (e) { return fallback; }
   }
-  function saveHist(r) {
-    const h = readHist();
-    h.unshift(r);
-    try { localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0, 30))); } catch {}
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
   }
-  function readEx() {
-    try { const a = JSON.parse(localStorage.getItem(EX_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; }
-  }
-  function saveEx(a) {
-    try { localStorage.setItem(EX_KEY, JSON.stringify(a.slice(0, 20))); } catch {}
-  }
+  const readHist = function () { return readJSON(HIST_KEY, []); };
+
+  /* В старой сборке клавиатурный ввод мог пропускать утверждения и записывать
+     результат по неполным данным — такую историю сбрасываем один раз. */
+  (function migrateCaches() {
+    try {
+      if (!localStorage.getItem("psy_sd_v2_migrated")) {
+        localStorage.removeItem("psy_susan_dellinger_v1");
+        localStorage.removeItem("psy_susan_dellinger_v1_ex");
+        if (readHist().some(function (h) { return h && h.mode === "full" && h.answeredCount !== ITEMS.length; })) {
+          localStorage.removeItem(HIST_KEY);
+        }
+        localStorage.setItem("psy_sd_v2_migrated", "1");
+      }
+    } catch (e) {}
+  })();
+  const readNotes = function () { return readJSON(EX_KEY, []); };
+
+  /* ---------------- этап 1 ---------------- */
+  const ROLE_NAMES = [
+    "#1 ведущая фигура",
+    "#2 вспомогательный ресурс",
+    "#3 ситуативная стратегия",
+    "#4 резервная стратегия",
+    "#5 фигура напряжения"
+  ];
 
   function renderStage1() {
     show("stage1");
     $("bar1").style.width = Math.round((order.length / 5) * 100) + "%";
-    $("stage1NextBtn").disabled = order.length !== 5;
-    $("stage1NextBtn").textContent = mode === "full" ? "Перейти к 15 ситуациям →" : "Показать результат →";
+    $("prog1").setAttribute("aria-valuenow", String(order.length));
+    const next = $("stage1NextBtn");
+    next.disabled = order.length !== 5;
+    next.textContent = mode === "full" ? "К 15 утверждениям →" : "Показать результат →";
 
     const grid = $("shapesGrid");
-    grid.innerHTML = SHAPES.map(s => {
+    grid.innerHTML = SHAPES.map(function (s) {
       const idx = order.indexOf(s.id);
       const selected = idx !== -1;
-      return `<button type="button" class="shape-card ${selected ? "selected" : ""}" data-shape="${s.id}" aria-pressed="${selected}">
-        ${selected ? `<span class="badge">#${idx + 1}</span>` : ""}
-        <svg viewBox="0 0 120 120" aria-hidden="true">${s.svg}</svg>
-        <span class="s-name">${esc(s.name)}</span>
-        <span class="s-tag">${esc(s.tag)}</span>
-      </button>`;
+      return '<button type="button" class="shape-card' + (selected ? " selected" : "") + '" data-shape="' + s.id + '" aria-pressed="' + selected + '">' +
+        (selected ? '<span class="badge">#' + (idx + 1) + '</span>' : "") +
+        '<svg viewBox="0 0 120 120" aria-hidden="true">' + s.svg + '</svg>' +
+        '<span class="s-name">' + esc(s.name) + '</span>' +
+        '<span class="s-tag">' + esc(s.tag) + '</span>' +
+        '<span class="sr">' + (selected ? "Выбрана позиция " + (idx + 1) + ", нажмите, чтобы убрать" : "Нажмите, чтобы выбрать") + '</span>' +
+        '</button>';
     }).join("");
 
-    grid.querySelectorAll("[data-shape]").forEach(btn => {
-      btn.addEventListener("click", () => {
+    grid.querySelectorAll("[data-shape]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        clickCount++;
         const id = btn.dataset.shape;
         const pos = order.indexOf(id);
-        if (pos === -1) order.push(id);
-        else order.splice(pos, 1);
+        if (pos === -1) order.push(id); else order.splice(pos, 1);
         renderStage1();
       });
     });
 
-    const roleNames = ["#1 Ведущая фигура", "#2 Вспомогательная", "#3 Ситуативная", "#4 Резервная", "#5 Фигура антипатии"];
     const rp = $("rankPreview");
     if (!order.length) {
-      rp.innerHTML = '<div class="notice">Нажмите на 5 фигур выше в порядке убывания симпатии (можно нажимать клавиши 1–5).</div>';
+      rp.innerHTML = '<div class="notice">Пока ничего не выбрано. Нажмите на фигуру, которая ближе всего, — она станет #1.</div>';
     } else {
-      rp.innerHTML = order.map((id, i) => {
-        const s = SHAPES.find(x => x.id === id);
-        return `<div class="rank-row">
-          <div class="r-left"><span class="rank-num" style="background:${s.color}">${i + 1}</span><strong>${esc(s.name)}</strong><span style="font-size:12.5px;color:var(--muted)">${roleNames[i]}</span></div>
-          <div class="row">
-            <button type="button" data-mv="${i}:-1" ${i === 0 ? "disabled" : ""} style="min-height:32px;padding:4px 9px">↑</button>
-            <button type="button" data-mv="${i}:1" ${i === order.length - 1 ? "disabled" : ""} style="min-height:32px;padding:4px 9px">↓</button>
-            <button type="button" data-rm="${i}" style="min-height:32px;padding:4px 9px">✕</button>
-          </div>
-        </div>`;
+      rp.innerHTML = order.map(function (id, i) {
+        const s = meta(id);
+        return '<div class="rank-row">' +
+          '<div class="r-left"><span class="rank-num" style="background:' + s.color + '">' + (i + 1) + '</span>' +
+          '<strong>' + esc(s.name) + '</strong>' +
+          '<span style="font-size:12.5px;color:var(--muted)">' + ROLE_NAMES[i] + '</span></div>' +
+          '<div class="row">' +
+          '<button type="button" data-mv="' + i + ':-1" aria-label="Переместить ' + esc(s.name) + ' выше"' + (i === 0 ? " disabled" : "") + ' style="min-height:34px;padding:4px 10px">↑</button>' +
+          '<button type="button" data-mv="' + i + ':1" aria-label="Переместить ' + esc(s.name) + ' ниже"' + (i === order.length - 1 ? " disabled" : "") + ' style="min-height:34px;padding:4px 10px">↓</button>' +
+          '<button type="button" data-rm="' + i + '" aria-label="Убрать ' + esc(s.name) + '" style="min-height:34px;padding:4px 10px">✕</button>' +
+          '</div></div>';
       }).join("");
-      rp.querySelectorAll("[data-mv]").forEach(b => b.addEventListener("click", () => {
-        const [i, d] = b.dataset.mv.split(":").map(Number);
-        const j = i + d;
-        if (j >= 0 && j < order.length) { [order[i], order[j]] = [order[j], order[i]]; renderStage1(); }
-      }));
-      rp.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => {
-        order.splice(Number(b.dataset.rm), 1);
-        renderStage1();
-      }));
+
+      rp.querySelectorAll("[data-mv]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const parts = b.dataset.mv.split(":").map(Number);
+          const i = parts[0], j = i + parts[1];
+          if (j >= 0 && j < order.length) {
+            const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+            renderStage1();
+          }
+        });
+      });
+      rp.querySelectorAll("[data-rm]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          order.splice(Number(b.dataset.rm), 1);
+          renderStage1();
+        });
+      });
     }
   }
 
+  /* ---------------- этап 2 ---------------- */
+  function itemIndex() { return PRESENT_ORDER[qPos]; }
+
   function renderStage2() {
     show("stage2");
-    const done = answers.filter(v => v !== null).length;
-    $("qCounter").textContent = `Этап 2 · Ситуация ${qIdx + 1} из ${ITEMS.length}`;
-    $("qAnswered").textContent = `Отвечено: ${done}/${ITEMS.length}`;
-    $("bar2").style.width = Math.round(((qIdx + (answers[qIdx] !== null ? 1 : 0)) / ITEMS.length) * 100) + "%";
-    $("qText").textContent = ITEMS[qIdx].t;
-    $("qPrevBtn").disabled = qIdx === 0;
-    $("qNextBtn").disabled = answers[qIdx] === null;
-    $("qNextBtn").textContent = qIdx === ITEMS.length - 1 ? "Завершить тест" : "Далее →";
+    const item = ITEMS[itemIndex()];
+    const done = answers.filter(function (v) { return v !== null; }).length;
+    const answeredShapes = {};
+
+    $("qCounter").textContent = "Шаг 2 из 2 · утверждение " + (qPos + 1) + " из " + ITEMS.length;
+    $("qAnswered").textContent = "Заполнено: " + done + "/" + ITEMS.length;
+    $("bar2").style.width = Math.round((done / ITEMS.length) * 100) + "%";
+    $("prog2").setAttribute("aria-valuenow", String(done));
+    $("qMeta").textContent = "Оцените, насколько это про вас в последние 2–3 месяца — не «в идеале», а по факту.";
+    $("qText").textContent = item.t;
+
+    $("qPrevBtn").disabled = qPos === 0;
+    const isLast = qPos === ITEMS.length - 1;
+    $("qNextBtn").textContent = isLast ? "Завершить и показать результат" : "Далее →";
+    $("qNextBtn").disabled = answers[itemIndex()] === null;
+    $("qSkipBtn").disabled = isLast;
 
     const box = $("qChoices");
     box.innerHTML = "";
-    CHOICES.forEach(ch => {
+    const cur = answers[itemIndex()];
+    CHOICES.forEach(function (ch) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "choice" + (ch.unk ? " unk" : "") + (answers[qIdx] === ch.v ? " sel" : "");
+      btn.className = "choice" + (ch.unk ? " unk" : "") + (cur === ch.v ? " sel" : "");
+      btn.setAttribute("aria-pressed", cur === ch.v ? "true" : "false");
       btn.textContent = ch.label;
-      btn.addEventListener("click", () => {
-        answers[qIdx] = ch.v;
-        if (qIdx < ITEMS.length - 1) { qIdx++; renderStage2(); $("qText").focus(); }
-        else renderStage2();
+      btn.addEventListener("click", function () {
+        answerCurrent(ch.v, true);
       });
       box.appendChild(btn);
     });
+    $("qText").setAttribute("tabindex", "-1");
   }
 
+  /* ---------------- графики ---------------- */
   function polar(cx, cy, r, deg) {
     const rad = (deg - 90) * Math.PI / 180;
     return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
@@ -543,281 +612,573 @@ if (typeof document !== "undefined") {
   function donutArc(cx, cy, rOut, rIn, sDeg, eDeg) {
     const span = eDeg - sDeg;
     if (span >= 359.99) {
-      return `M ${cx} ${cy - rOut} A ${rOut} ${rOut} 0 1 1 ${cx - 0.01} ${cy - rOut} Z M ${cx} ${cy - rIn} A ${rIn} ${rIn} 0 1 0 ${cx - 0.01} ${cy - rIn} Z`;
+      return "M " + cx + " " + (cy - rOut) + " A " + rOut + " " + rOut + " 0 1 1 " + (cx - 0.01) + " " + (cy - rOut) +
+        " Z M " + cx + " " + (cy - rIn) + " A " + rIn + " " + rIn + " 0 1 0 " + (cx - 0.01) + " " + (cy - rIn) + " Z";
     }
-    const [x1, y1] = polar(cx, cy, rOut, sDeg);
-    const [x2, y2] = polar(cx, cy, rOut, eDeg);
-    const [x3, y3] = polar(cx, cy, rIn, eDeg);
-    const [x4, y4] = polar(cx, cy, rIn, sDeg);
+    const p1 = polar(cx, cy, rOut, sDeg), p2 = polar(cx, cy, rOut, eDeg);
+    const p3 = polar(cx, cy, rIn, eDeg), p4 = polar(cx, cy, rIn, sDeg);
     const lg = span > 180 ? 1 : 0;
-    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 ${lg} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 ${lg} 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+    return "M " + p1[0].toFixed(2) + " " + p1[1].toFixed(2) +
+      " A " + rOut + " " + rOut + " 0 " + lg + " 1 " + p2[0].toFixed(2) + " " + p2[1].toFixed(2) +
+      " L " + p3[0].toFixed(2) + " " + p3[1].toFixed(2) +
+      " A " + rIn + " " + rIn + " 0 " + lg + " 0 " + p4[0].toFixed(2) + " " + p4[1].toFixed(2) + " Z";
   }
 
   function renderCharts(res) {
-    const ordered = res.order.map(id => res.scales.find(s => s.id === id));
-    const cx = 190, cy = 190, rOut = 148, rIn = 84;
-    let angle = 0, parts = [];
-    ordered.forEach(sc => {
+    const ordered = res.order.map(function (id) {
+      return res.scales.find(function (s) { return s.id === id; });
+    });
+
+    /* донат долей */
+    const cx = 190, cy = 190, rOut = 148, rIn = 88;
+    let angle = 0;
+    const parts = [];
+    ordered.forEach(function (sc) {
       const sweep = (sc.share / 100) * 360;
-      if (sweep > 0.2) {
-        parts.push(`<path d="${donutArc(cx, cy, rOut, rIn, angle, angle + sweep)}" fill="${sc.color}" stroke="#080d0b" stroke-width="2.5"><title>${esc(sc.name)}: ${sc.share.toFixed(1)}%</title></path>`);
-        if (sweep >= 22) {
-          const [lx, ly] = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2);
-          parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#06120c" font-size="12" font-weight="800">${Math.round(sc.share)}%</text>`);
+      if (sweep > 0.3) {
+        parts.push('<path d="' + donutArc(cx, cy, rOut, rIn, angle, angle + sweep) + '" fill="' + sc.color +
+          '" stroke="#0d1712" stroke-width="2.5"><title>' + esc(sc.name) + ": " + sc.share.toFixed(1) + "% доли, ранг #" + sc.rank + "</title></path>");
+        if (sweep >= 24) {
+          const m = polar(cx, cy, (rOut + rIn) / 2, angle + sweep / 2);
+          parts.push('<text x="' + m[0].toFixed(1) + '" y="' + (m[1] + 4).toFixed(1) + '" text-anchor="middle" fill="#06120c" font-size="12" font-weight="800">' + Math.round(sc.share) + "%</text>");
         }
       }
       angle += sweep;
     });
-    parts.push(`<text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#a6bdb2" font-size="11.5">ВЕДУЩАЯ ФИГУРА</text>`);
-    parts.push(`<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">${esc(ordered[0].name)}</text>`);
-    parts.push(`<text x="${cx}" y="${cy + 36}" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">${ordered[0].share.toFixed(1)}%</text>`);
+    parts.push('<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" fill="#a6bdb2" font-size="11" letter-spacing="1">ДОЛЯ ВЫБОРА</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 12) + '" text-anchor="middle" fill="#ffffff" font-size="19" font-weight="800">' + esc(ordered[0].name) + '</text>');
+    parts.push('<text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700">' + ordered[0].share.toFixed(1) + "% · ранг #1</text>");
     $("pieSvg").innerHTML = parts.join("");
 
-    $("pieLegend").innerHTML = ordered.map(sc =>
-      `<div class="legend-item"><span class="legend-dot" style="background:${sc.color}"></span><span>#${sc.rank} ${esc(sc.name)}: <strong>${sc.share.toFixed(1)}%</strong></span></div>`
-    ).join("");
+    $("pieLegend").innerHTML = ordered.map(function (sc) {
+      return '<div class="legend-item"><span class="legend-dot" style="background:' + sc.color + '"></span><span>#' + sc.rank + " " + esc(sc.name) + ": <strong>" + sc.share.toFixed(1) + "%</strong></span></div>";
+    }).join("");
 
-    const n = SHAPES.length, rMax = 122;
-    let rParts = [];
-    [25, 50, 75, 100].forEach(lv => {
-      const pts = SHAPES.map((_, i) => polar(cx, cy, rMax * lv / 100, (360 / n) * i).map(v => v.toFixed(1)).join(",")).join(" ");
-      rParts.push(`<polygon points="${pts}" fill="none" stroke="#254233" stroke-width="1"/>`);
+    /* радар выраженности */
+    const n = SHAPES.length, rMax = 120;
+    const rp = [];
+    [25, 50, 75, 100].forEach(function (lv) {
+      const pts = SHAPES.map(function (_, i) {
+        const p = polar(cx, cy, rMax * lv / 100, (360 / n) * i);
+        return p[0].toFixed(1) + "," + p[1].toFixed(1);
+      }).join(" ");
+      rp.push('<polygon points="' + pts + '" fill="none" stroke="#254233" stroke-width="1"/>');
     });
-    SHAPES.forEach((sh, i) => {
-      const [ax, ay] = polar(cx, cy, rMax, (360 / n) * i);
-      const [lx, ly] = polar(cx, cy, rMax + 26, (360 / n) * i);
-      rParts.push(`<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#254233" stroke-width="1"/>`);
-      rParts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="#dcebe2" font-size="12" font-weight="700">${esc(sh.short)}</text>`);
+    [25, 50, 75].forEach(function (lv) {
+      rp.push('<text x="' + (cx + 3) + '" y="' + (cy - rMax * lv / 100 + 12).toFixed(1) + '" fill="#5b7a6a" font-size="9">' + lv + "</text>");
     });
-    const polyPts = SHAPES.map((sh, i) => {
-      const sc = res.scales.find(x => x.id === sh.id);
-      return polar(cx, cy, rMax * (sc.intensity / 100), (360 / n) * i).map(v => v.toFixed(1)).join(",");
+    SHAPES.forEach(function (sh, i) {
+      const a = polar(cx, cy, rMax, (360 / n) * i);
+      const l = polar(cx, cy, rMax + 26, (360 / n) * i);
+      rp.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + a[0].toFixed(1) + '" y2="' + a[1].toFixed(1) + '" stroke="#254233" stroke-width="1"/>');
+      rp.push('<text x="' + l[0].toFixed(1) + '" y="' + (l[1] + 4).toFixed(1) + '" text-anchor="middle" fill="#dcebe2" font-size="12" font-weight="700">' + esc(sh.short) + "</text>");
+    });
+    const poly = SHAPES.map(function (sh, i) {
+      const sc = res.scales.find(function (x) { return x.id === sh.id; });
+      const p = polar(cx, cy, rMax * (sc.intensity / 100), (360 / n) * i);
+      return p[0].toFixed(1) + "," + p[1].toFixed(1);
     }).join(" ");
-    rParts.push(`<polygon points="${polyPts}" fill="rgba(110,231,183,0.22)" stroke="#6ee7b7" stroke-width="2.5"/>`);
-    SHAPES.forEach((sh, i) => {
-      const sc = res.scales.find(x => x.id === sh.id);
-      const [px, py] = polar(cx, cy, rMax * (sc.intensity / 100), (360 / n) * i);
-      rParts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${sh.color}" stroke="#080d0b" stroke-width="1.5"/>`);
+    rp.push('<polygon points="' + poly + '" fill="rgba(110,231,183,0.20)" stroke="#6ee7b7" stroke-width="2.5"/>');
+    SHAPES.forEach(function (sh, i) {
+      const sc = res.scales.find(function (x) { return x.id === sh.id; });
+      const p = polar(cx, cy, rMax * (sc.intensity / 100), (360 / n) * i);
+      rp.push('<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="' + sh.color + '" stroke="#0d1712" stroke-width="1.5"><title>' + esc(sh.name) + ": " + sc.intensity + "%</title></circle>");
     });
-    $("radarSvg").innerHTML = rParts.join("");
+    $("radarSvg").innerHTML = rp.join("");
+
+    $("radarLegend").innerHTML = SHAPES.map(function (sh) {
+      const sc = res.scales.find(function (x) { return x.id === sh.id; });
+      return '<div class="legend-item"><span class="legend-dot" style="background:' + sh.color + '"></span><span>' + esc(sh.name) + ": <strong>" + sc.intensity + "%</strong> — " + esc(sc.intensityLabel) + "</span></div>";
+    }).join("");
   }
 
-  function renderEx() {
-    const list = readEx();
-    const box = $("exList");
-    if (!list.length) { box.innerHTML = '<p style="font-size:13px;margin:6px 0 0">Сохранённых заметок пока нет.</p>'; return; }
-    box.innerHTML = list.map((it, i) => `<div class="hist-item"><div style="flex:1;min-width:200px"><strong>${esc(it.f1)}</strong><div style="color:var(--muted);margin-top:3px">${esc(it.f2)}</div></div><button type="button" data-dex="${i}" style="min-height:30px;padding:3px 9px;font-size:12px">Удалить</button></div>`).join("");
-    box.querySelectorAll("[data-dex]").forEach(b => b.addEventListener("click", () => {
-      saveEx(readEx().filter((_, i) => i !== Number(b.dataset.dex)));
-      renderEx();
-    }));
+  /* ---------------- результат ---------------- */
+  function renderResult(res) {
+    lastResult = res;
+    show("result");
+
+    const byRank = res.order.map(function (id) {
+      return res.scales.find(function (s) { return s.id === id; });
+    });
+    const lead = byRank[0], second = byRank[1], shadow = byRank[4];
+
+    $("resSummary").textContent = res.mode === "full"
+      ? "Режим: полный профиль (фигуры + 15 утверждений). Ведущая фигура — «" + res.leadName + "», вторая стратегия — «" + res.secondName + "», фигура напряжения — «" + res.shadowName + "». " + res.profileShape.charAt(0).toUpperCase() + res.profileShape.slice(1) + " профиль."
+      : "Режим: быстрый (только ранжирование фигур). Ведущая фигура — «" + res.leadName + "», вторая стратегия — «" + res.secondName + "», фигура напряжения — «" + res.shadowName + "». Поведенческая проверка не проводилась.";
+
+    /* плашка уверенности */
+    const conf = $("confNotice");
+    conf.className = "notice" + (res.confidence === "high" ? "" : " warn");
+    conf.innerHTML = "<strong>Уверенность интерпретации: " + res.confidenceLabel + ".</strong> " +
+      (res.confidenceReasons.length
+        ? "Причины: " + res.confidenceReasons.map(esc).join("; ") + "."
+        : "Все 15 утверждений заполнены, интуитивный выбор согласуется с поведением — профилю можно доверять как рабочей гипотезе.") +
+      " Это не оценка «качества» вашей личности, а оценка надёжности вывода по данным.";
+
+    /* KPI */
+    const dur = res.durations;
+    const pace = dur.stage2Ms > 0 && res.answeredCount > 0
+      ? " · темп: " + (dur.stage2Ms / 1000 / res.answeredCount).toFixed(1) + " с/утверждение"
+      : "";
+    $("kpiGrid").innerHTML =
+      '<div class="kpi"><div class="lbl">Ведущая фигура</div><div class="val" style="color:' + meta(lead.id).color + '">' + esc(lead.name) + '</div><div class="sub">' + lead.intensity + '% выраженности · ранг #1</div></div>' +
+      '<div class="kpi"><div class="lbl">Вторая стратегия</div><div class="val" style="color:' + meta(second.id).color + '">' + esc(second.name) + '</div><div class="sub">' + second.intensity + '% выраженности · ранг #2</div></div>' +
+      '<div class="kpi"><div class="lbl">Фигура напряжения</div><div class="val" style="color:' + meta(shadow.id).color + '">' + esc(shadow.name) + '</div><div class="sub">' + shadow.intensity + '% выраженности · ранг #5</div></div>' +
+      '<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--accent)">⏱ ' + esc(fmt.clock(dur.totalMs)) + '</div><div class="sub">' + esc(fmt.human(dur.totalMs)) + pace + '</div></div>' +
+      (res.mode === "full"
+        ? '<div class="kpi"><div class="lbl">Интуиция против поведения</div><div class="val" style="color:' + (res.maxGap >= 2 ? "var(--warn)" : "var(--accent)") + '">' + (res.maxGap === 0 ? "ранги совпали" : "расхождение " + res.maxGap + " поз.") + '</div><div class="sub">совпадение рангов: ' + res.matchIndex + '% (ρ Спирмена) · в делах ярче: ' + (res.topBehavName ? "«" + esc(res.topBehavName) + "»" : "нет данных") + '</div></div>'
+        : "");
+
+    $("formulaBox").textContent = "Профиль: " + byRank.map(function (s) {
+      return "#" + s.rank + " " + s.name + " (" + s.intensity + "%)";
+    }).join("  →  ");
+
+    /* разбор */
+    const blocks = S.buildInterpretation(res);
+    $("readout").innerHTML = blocks.map(function (b) {
+      const warn = b.key === "gap" || b.key === "residual";
+      return '<div class="readout-block' + (warn ? " warn" : "") + '"><h3>' + esc(b.title) + "</h3><p>" + esc(b.text) + "</p></div>";
+    }).join("");
+
+    /* рекомендации */
+    $("recBox").innerHTML = res.recommendations.map(function (r, i) {
+      return '<div class="rec-item"><div class="rec-num">' + (i + 1) + '</div><div class="rec-body"><strong>' + esc(r.tag) + "</strong><span>" + esc(r.text) + "</span></div></div>";
+    }).join("");
+
+    /* соотношение фигур */
+    const ANCHOR_BY_RANK = { 1: 100, 2: 80, 3: 60, 4: 40, 5: 20 };
+    $("barsBox").innerHTML = byRank.map(function (sc) {
+      const m = meta(sc.id);
+      const b = sc.behavCal;
+      const gapInfo = res.mode === "full" ? (function () {
+        const g = res.gaps.find(function (x) { return x.id === sc.id; });
+        if (!g) return "";
+        if (g.gap > 0) return " · в поведении выше на " + g.gap + " поз.";
+        if (g.gap < 0) return " · в поведении ниже на " + Math.abs(g.gap) + " поз.";
+        return " · позиции совпадают";
+      })() : "";
+      return '<div class="bar-item">' +
+        '<div class="bar-head"><span style="color:' + sc.color + '">#' + sc.rank + " " + esc(sc.name) + " — " + esc(m.tag) + "</span>" +
+        '<span>выраженность <strong>' + sc.intensity + '%</strong> · доля ' + sc.share.toFixed(1) + "%" + gapInfo + "</span></div>" +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + sc.intensity + '%;background:' + sc.color + '"></div></div>' +
+        (res.mode === "full"
+          ? '<div class="bar-duo">' +
+            '<div class="bar-line"><span>интуиция</span><span class="track"><span class="fill" style="display:block;width:' + ANCHOR_BY_RANK[sc.rank] + '%;background:' + sc.color + ';opacity:.55"></span></span><span>ранг #' + sc.rank + "</span></div>" +
+            '<div class="bar-line"><span>поведение</span><span class="track"><span class="fill" style="display:block;width:' + (b == null ? 0 : b) + '%;background:var(--accent)"></span></span><span>' + (b == null ? "нет данных" : b + "%") + "</span></div>" +
+            "</div>"
+          : "") +
+        '<div class="bar-desc">' + esc(m.core) + "</div></div>";
+    }).join("");
+
+    /* сверка */
+    const matchBox = $("matchBox");
+    if (res.mode === "full" && res.topBehavName) {
+      matchBox.hidden = false;
+      const same = res.topBehavId === res.leadId;
+      matchBox.innerHTML = "<h3 style=\"color:" + (same ? "var(--accent)" : "var(--warn)") + "\">" +
+        (same ? "Интуиция и поведение совпадают" : "Интуиция и поведение расходятся") + "</h3>" +
+        "<p>" + (same
+          ? "Интуитивный выбор «" + esc(res.leadName) + "» подтверждается ответами о привычных действиях. Это самый устойчивый вариант: стиль реально используется, а не только нравится."
+          : "Интуитивно вы выбрали «" + esc(res.leadName) + "», а в делах ярче проявилась «" + esc(res.topBehavName) + "» (" + res.topBehavCal + "%). Расхождение — не ошибка: среда может требовать стиля, который вы не считаете «своим», либо вы в переходе.") + "</p>" +
+        (res.unkCount + res.notAnsweredCount > 0
+          ? '<p style="font-size:12.8px;color:var(--muted)">Остаток: ' + (res.unkCount + res.notAnsweredCount) + " из " + ITEMS.length + " — эти данные отсутствуют, а не равны нулю.</p>"
+          : "");
+    } else {
+      matchBox.hidden = true;
+    }
+
+    /* матрица «интуиция × поведение» */
+    const mBuf = res.order.map(function (id) {
+      const sc = res.scales.find(function (x) { return x.id === id; });
+      const g = res.gaps.find(function (x) { return x.id === id; });
+      return '<tr><td><strong style="color:' + sc.color + '">' + esc(sc.name) + '</strong></td>' +
+        '<td class="num">#' + sc.rank + '</td>' +
+        '<td class="num">' + (D.RANK_WEIGHTS[sc.rank - 1] != null ? D.RANK_WEIGHTS[sc.rank - 1] : "—") + '</td>' +
+        '<td class="num">' + sc.share.toFixed(1) + '%</td>' +
+        '<td class="num">' + (g ? "#" + g.behavRank : "—") + '</td>' +
+        '<td class="num">' + (sc.behavCal == null ? "—" : sc.behavCal + "%") + '</td>' +
+        '<td class="num" style="color:' + (g && Math.abs(g.gap) >= 2 ? "var(--warn)" : "var(--text)") + '">' +
+        (g ? (g.gap === 0 ? "0" : (g.gap > 0 ? "+" + g.gap : g.gap)) : "—") + '</td></tr>';
+    }).join("");
+    $("matrixBox").innerHTML = '<div class="table-wrap"><table class="data"><thead><tr>' +
+      "<th>Фигура</th><th>Ранг интуиции</th><th>Ранговый вес</th><th>Доля</th><th>Ранг поведения</th><th>Поведение</th><th>Δ ранга</th>" +
+      "</tr></thead><tbody>" + mBuf + "</tbody></table></div>" +
+      '<p style="font-size:12.2px;margin:6px 0 0;color:var(--muted)">Δ &gt; 0 — в поведении фигура выше, чем в интуитивном выборе; Δ &lt; 0 — ниже. ' +
+      "Уверенность: " + esc(res.confidenceLabel) + ". Совпадение рангов: " + res.matchIndex + "% по ρ Спирмена.</p>";
+
+    $("matrixTitle").hidden = !(res.mode === "full" && res.behavRanking.length > 0);
+    $("matrixBox").hidden = $("matrixTitle").hidden;
+
+    /* карточки фигур */
+    $("profileCards").innerHTML = byRank.map(function (sc) {
+      const m = meta(sc.id);
+      const open = sc.rank <= 2 ? " open" : "";
+      const behLine = sc.behavCal == null ? "нет поведенческих данных"
+        : "поведение: " + sc.behavCal + "%" + (sc.behavSpread != null ? " · разброс ответов " + sc.behavSpread + " балла" : "");
+      return '<details class="details"' + open + ">" +
+        '<summary><span><span style="color:' + m.color + '">#' + sc.rank + " " + esc(m.name) + "</span> · " + sc.intensity + "% — " + esc(sc.intensityLabel) + "</span></summary>" +
+        '<div class="d-body">' +
+        "<p>" + esc(m.core) + "</p>" +
+        "<p style=\"font-size:12.6px;color:var(--muted)\">" + esc(behLine) + " · доля выбора " + sc.share.toFixed(1) + "%</p>" +
+        "<h4 style=\'margin-top:10px\'>Сильные стороны</h4><ul>" + m.strengths.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        "<h4 style=\"margin-top:10px\">Риски в напряжении</h4><ul>" + m.risks.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+        "<h4 style=\"margin-top:10px\">Что помогает</h4><p style=\"margin:0\">" + esc(m.stress) + "</p>" +
+        "<h4 style=\"margin-top:10px\">Что ему нужно от других</h4><p style=\"margin:0\">" + esc(m.asks) + "</p>" +
+        "<h4 style=\"margin-top:10px\">Практика</h4><p style=\"margin:0\">" + esc(m.practice) + "</p>" +
+        "</div></details>";
+    }).join("");
+
+    /* таблица коммуникации */
+    const tbody = $("commTable").querySelector("tbody");
+    tbody.innerHTML = SHAPES.map(function (s) {
+      return "<tr><td><strong style=\"color:" + s.color + "\">" + esc(s.name) + "</strong></td><td>" + esc(s.asks) + "</td><td>" + esc(s.comm) + "</td><td>" + esc(s.risks[0]) + "</td></tr>";
+    }).join("");
+
+    renderCharts(res);
+    renderNotes();
+    if (!res.__fromHistory) { saveHist(res); }
+    renderHist();
+  }
+
+  /* ---------------- история / заметки ---------------- */
+  function trimFindings(res) {
+    /* храним только необходимые поля: не раздуваем localStorage */
+    return {
+      schema: res.schema, date: res.date, mode: res.mode, order: res.order,
+      answers: res.answers, itemOrder: res.itemOrder,
+      unkCount: res.unkCount, notAnsweredCount: res.notAnsweredCount, answeredCount: res.answeredCount,
+      durations: res.durations
+    };
+  }
+
+  function saveHist(res) {
+    const hist = readHist();
+    hist.unshift(trimFindings(res));
+    writeJSON(HIST_KEY, hist.slice(0, 30));
   }
 
   function renderHist() {
     const hist = readHist();
     const box = $("histList");
     if (!hist.length) { box.innerHTML = '<p style="font-size:13.5px">История пока пуста.</p>'; return; }
-    box.innerHTML = hist.slice(0, 12).map((h, i) => `<div class="hist-item"><span><strong>${new Date(h.date).toLocaleString("ru-RU")}</strong> · #1 ${esc(h.leadName)} · ${h.mode === "full" ? "Полный" : "Быстрый"} · ⏱ ${esc(h.durationClock || PsyTimer.formatClock(h.durationMs || 0))}</span><button type="button" data-oh="${i}" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button></div>`).join("");
-    box.querySelectorAll("[data-oh]").forEach(b => b.addEventListener("click", () => {
-      const item = hist[Number(b.dataset.oh)];
-      if (item) renderResult(item, true);
-    }));
-  }
-
-  function renderResult(res, skipSave) {
-    lastResult = res;
-    if (!skipSave) saveHist(res);
-    show("result");
-
-    const ordered = res.order.map(id => res.scales.find(s => s.id === id));
-    const leadMeta = SHAPES.find(s => s.id === ordered[0].id);
-    const secondMeta = SHAPES.find(s => s.id === ordered[1].id);
-    const shadowMeta = SHAPES.find(s => s.id === ordered[4].id);
-
-    $("resSummary").textContent = `Ведущая фигура — ${leadMeta.name} (${leadMeta.tag.toLowerCase()}), вспомогательный ресурс — ${secondMeta.name}, фигура наибольшего контраста (#5) — ${shadowMeta.name}.`;
-
-    const timingSub = res.mode === "full"
-      ? `${res.durationHuman} (фигуры: ${PsyTimer.formatClock(res.stage1Ms)}, ситуации: ${PsyTimer.formatClock(res.stage2Ms)})`
-      : res.durationHuman;
-
-    $("kpiGrid").innerHTML =
-      `<div class="kpi"><div class="lbl">Ведущая фигура (#1)</div><div class="val" style="color:${leadMeta.color}">${esc(leadMeta.name)}</div><div class="sub">Доля: ${ordered[0].share.toFixed(1)}%</div></div>` +
-      `<div class="kpi"><div class="lbl">Ресурсная фигура (#2)</div><div class="val" style="color:${secondMeta.color}">${esc(secondMeta.name)}</div><div class="sub">Доля: ${ordered[1].share.toFixed(1)}%</div></div>` +
-      `<div class="kpi"><div class="lbl">Зона антипатии (#5)</div><div class="val" style="color:${shadowMeta.color}">${esc(shadowMeta.name)}</div><div class="sub">Доля: ${ordered[4].share.toFixed(1)}%</div></div>` +
-      `<div class="kpi"><div class="lbl">Время прохождения</div><div class="val" style="color:var(--accent)">⏱ ${esc(res.durationClock)}</div><div class="sub">${esc(timingSub)}</div></div>`;
-
-    $("formulaBox").textContent = "Формула Деллингер: " + ordered.map(s => `#${s.rank} ${s.name} (${s.share.toFixed(1)}%)`).join(" → ");
-
-    if (res.mode === "full" && res.topBehavName) {
-      $("matchNotice").hidden = false;
-      const same = res.topBehavId === res.leadId;
-      $("matchNotice").innerHTML = same
-        ? `<strong>Сверка интуиции и поведения: совпадение.</strong> Ваш интуитивный выбор (#1 ${esc(leadMeta.name)}) подтвердился поведенческими ответами (${esc(res.topBehavName)}).${res.unkCount ? ` В Остатке: ${res.unkCount} из ${ITEMS.length}.` : ""}`
-        : `<strong>Сверка интуиции и поведения: интересный контраст.</strong> Интуитивно вы выбрали <strong>${esc(leadMeta.name)}</strong>, а в повседневных ситуациях ярче проявился <strong>${esc(res.topBehavName)}</strong>. Часто это означает переходный период или адаптацию к требованиям среды.${res.unkCount ? ` В Остатке: ${res.unkCount} из ${ITEMS.length}.` : ""}`;
-    } else {
-      $("matchNotice").hidden = true;
-    }
-
-    renderCharts(res);
-
-    $("profileCards").innerHTML =
-      `<div class="mini-card"><h3 style="color:${leadMeta.color}">#1 Ведущий стиль — ${esc(leadMeta.name)}</h3><p style="font-size:13.8px">${esc(leadMeta.core)}</p><ul>${leadMeta.strengths.map(x => `<li><strong>Сила:</strong> ${esc(x)}</li>`).join("")}${leadMeta.risks.map(x => `<li><strong>Риск в стрессе:</strong> ${esc(x)}</li>`).join("")}</ul></div>` +
-      `<div class="mini-card"><h3 style="color:${secondMeta.color}">#2 Вспомогательный ресурс — ${esc(secondMeta.name)}</h3><p style="font-size:13.8px">${esc(secondMeta.core)}</p><h3 style="color:${shadowMeta.color};margin-top:12px">#5 Фигура антипатии — ${esc(shadowMeta.name)}</h3><p style="font-size:13.8px;margin-bottom:0">${esc(shadowMeta.shadowTip)}</p></div>`;
-
-    $("barsBox").innerHTML = ordered.map(sc => {
-      const meta = SHAPES.find(m => m.id === sc.id);
-      const bTxt = sc.behavPct !== null ? ` · поведение ${sc.behavPct}%` : "";
-      return `<div class="bar-item"><div class="bar-head"><span style="color:${sc.color}">#${sc.rank} ${esc(sc.name)} — ${esc(meta.tag)}</span><span>Доля: <strong>${sc.share.toFixed(1)}%</strong> · выраженность ${sc.intensity}%${bTxt}</span></div><div class="bar-track"><div class="bar-fill" style="width:${sc.intensity}%;background:${sc.color}"></div></div><div class="bar-desc">${esc(meta.core)}</div></div>`;
+    box.innerHTML = hist.slice(0, 12).map(function (h, i) {
+      let r = h;
+      try { r = S.computeDellingerResult(h.order, h.mode, h.answers, h.durations); } catch (e) { return ""; }
+      const when = new Date(h.date).toLocaleString("ru-RU", { dateStyle: "short", timeStyle: "short" });
+      return '<div class="hist-item"><span><strong>' + esc(when) + "</strong> · " + (h.mode === "full" ? "полный" : "быстрый") +
+        " · #1 " + esc(meta(h.order[0]).name) + " · ⏱ " + esc(fmt.clock((h.durations || {}).totalMs || 0)) +
+        ' · <span style="color:var(--muted)">' + esc(S.oneLiner(r)) + "</span></span>" +
+        '<span class="row"><button type="button" data-oh="' + i + '" style="min-height:32px;padding:4px 10px;font-size:12.5px">Открыть</button>' +
+        '<button type="button" data-dh="' + i + '" style="min-height:32px;padding:4px 10px;font-size:12.5px">Удалить</button></span></div>';
     }).join("");
 
-    $("compatCard").innerHTML = `<h3 style="color:var(--accent)">Гид по коммуникации с 5 типами Деллингер</h3><ul>${SHAPES.map(s => `<li><strong style="color:${s.color}">${esc(s.name)}:</strong> ${esc(s.comm)}</li>`).join("")}</ul>`;
+    box.querySelectorAll("[data-oh]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const h = readHist()[Number(b.dataset.oh)];
+        if (!h) return;
+        const r = S.computeDellingerResult(h.order, h.mode, h.answers, h.durations);
+        r.__fromHistory = true;
+        renderResult(r);
+      });
+    });
+    box.querySelectorAll("[data-dh]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const arr = readHist();
+        arr.splice(Number(b.dataset.dh), 1);
+        writeJSON(HIST_KEY, arr);
+        renderHist();
+      });
+    });
+  }
 
-    renderEx();
-    renderHist();
+  function renderNotes() {
+    const list = readNotes();
+    const box = $("exList");
+    if (!list.length) { box.innerHTML = '<p style="font-size:13px;margin:6px 0 0">Сохранённых заметок пока нет.</p>'; return; }
+    box.innerHTML = list.map(function (it, i) {
+      return '<div class="hist-item"><div style="flex:1;min-width:200px"><strong>' + esc(it.f1) + '</strong><div style="color:var(--muted);margin-top:3px">' + esc(it.f2) + "</div></div>" +
+        '<button type="button" data-dex="' + i + '" style="min-height:30px;padding:3px 9px;font-size:12px">Удалить</button></div>';
+    }).join("");
+    box.querySelectorAll("[data-dex]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const arr = readNotes();
+        arr.splice(Number(b.dataset.dex), 1);
+        writeJSON(EX_KEY, arr);
+        renderNotes();
+      });
+    });
+  }
+
+  /* ---------------- запуск и завершение ---------------- */
+  function begin(selectedMode) {
+    mode = selectedMode;
+    order = [];
+    answers = new Array(ITEMS.length).fill(null);
+    qPos = 0;
+    stage1Ms = 0;
+    pauseCount = 0;
+    clickCount = 0;
+    sw.reset(0);
+    sw.start(false);
+    renderStage1();
   }
 
   function finishAll() {
     const totalMs = sw.stop();
     const s2Ms = mode === "full" ? Math.max(0, totalMs - stage1Ms) : 0;
-    const res = computeDellingerResult(order, mode, answers, {
-      totalMs,
+    const res = S.computeDellingerResult(order, mode, answers, {
+      totalMs: totalMs,
       stage1Ms: mode === "full" ? stage1Ms : totalMs,
-      stage2Ms: s2Ms
+      stage2Ms: s2Ms,
+      pauses: pauseCount,
+      clicks: clickCount
     });
-    renderResult(res, false);
+    renderResult(res);
   }
 
-  function exportVisual(kind) {
-    if (!lastResult || !window.PsyExport) return;
-    const exNotes = readEx().slice(0, 2).map(x => `Заметка: ${x.f1} -> ${x.f2}`);
-    const cfg = {
-      filename: "susan-dellinger-" + new Date().toISOString().slice(0, 10),
-      title: "Тест Сьюзен Деллингер (Психогеометрия)",
-      subtitle: `Ведущая фигура: ${lastResult.leadName} · Время прохождения: ${lastResult.durationClock} (${lastResult.durationHuman})`,
-      charts: [
-        { el: "#pieSvg", caption: "Круговая диаграмма 5 фигур (100%)" },
-        { el: "#radarSvg", caption: "Радар выраженности фигур" }
-      ],
-      metrics: lastResult.order.map(id => {
-        const s = lastResult.scales.find(x => x.id === id);
-        return { label: `#${s.rank} ${s.name}`, value: `${s.share.toFixed(1)}% · выр. ${s.intensity}%`, pct: s.intensity };
-      }),
-      notes: [
-        $("formulaBox").textContent,
-        `Время прохождения теста: ${lastResult.durationClock} (${lastResult.durationHuman}).`
-      ].concat(exNotes),
-      disclaimer: "YUGATNEO-ACADEMY · Психогеометрия Сьюзен Деллингер. Не является диагнозом; Reality = Model + Residual."
-    };
-    return kind === "pdf" ? PsyExport.exportPdf(cfg) : PsyExport.exportPng(cfg);
+  /* ---------------- экспорт ---------------- */
+  function baseName() {
+    return "susan-dellinger-" + new Date().toISOString().slice(0, 10);
   }
 
   function downloadBlob(blob, name) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
-    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+
+  function doExport(kind) {
+    if (!lastResult) return;
+    if (!window.DellingerExport) { alert("Модуль экспорта не загрузился."); return; }
+    const blocks = S.buildInterpretation(lastResult);
+    const notes = readNotes().slice(0, 3);
+    const res = Object.assign({}, lastResult, {
+      durationClock: fmt.clock(lastResult.durations.totalMs),
+      durationHuman: fmt.human(lastResult.durations.totalMs)
+    });
+    const fn = kind === "pdf" ? DellingerExport.exportPdf : DellingerExport.exportPng;
+    try {
+      fn(res, blocks, notes, baseName()).catch(function (e) {
+        alert("Не удалось сформировать файл: " + (e && e.message ? e.message : e));
+      });
+    } catch (e) {
+      alert("Не удалось сформировать файл: " + (e && e.message ? e.message : e));
+    }
   }
 
   function importJsonFile(file) {
     if (!file) return;
     const r = new FileReader();
-    r.onload = () => {
+    r.onload = function () {
       try {
         const obj = JSON.parse(String(r.result));
-        const payload = obj && obj.schema === SCHEMA ? obj.result : obj;
-        if (!payload || !Array.isArray(payload.order) || payload.order.length !== 5) throw new Error("Неверная схема JSON");
-        renderResult(payload, false);
-      } catch (e) { alert("Ошибка импорта JSON: " + (e.message || e)); }
+        const payload = obj && obj.result ? obj.result : obj;
+
+        /* миграция со старой схемы v1: пересчитываем профиль по order+answers */
+        if (!payload.order || payload.order.length !== 5) throw new Error("в файле нет корректного порядка фигур");
+
+        const modeIn = payload.mode === "full" ? "full" : "quick";
+        const answersIn = Array.isArray(payload.answers) && payload.answers.length === ITEMS.length
+          ? payload.answers.map(function (v) { return (v === 0 || (typeof v === "number" && v >= 1 && v <= 5)) ? v : null; })
+          : new Array(ITEMS.length).fill(null);
+        const timingIn = payload.durations || { totalMs: payload.durationMs || 0, stage1Ms: payload.stage1Ms || 0, stage2Ms: payload.stage2Ms || 0 };
+        const res = S.computeDellingerResult(payload.order, modeIn, answersIn, timingIn);
+        if (payload.schema !== SCHEMA) {
+          res.__migrated = true;
+        }
+        const notes = Array.isArray(obj.notes) ? obj.notes.filter(function (n) { return n && n.f1; }) : [];
+        if (notes.length) {
+          const existing = readNotes();
+          writeJSON(EX_KEY, notes.concat(existing).slice(0, 20));
+        }
+        renderResult(res);
+        if (notes.length) alert("Профиль загружен. Заметки из файла добавлены к вашим (" + notes.length + ").");
+      } catch (e) {
+        alert("Ошибка импорта JSON: " + (e.message || e));
+      }
     };
     r.readAsText(file);
   }
 
-  function begin(selectedMode) {
-    mode = selectedMode;
-    order = [];
-    answers = new Array(ITEMS.length).fill(null);
-    qIdx = 0;
-    stage1Ms = 0;
-    sw.start(false);
-    renderStage1();
+  /* ---------------- обработчики ---------------- */
+  $("startQuickBtn").addEventListener("click", function () { begin("quick"); });
+  $("startFullBtn").addEventListener("click", function () { begin("full"); });
+  $("showMethodBtn").addEventListener("click", function () {
+    const p = $("methodPanel");
+    p.hidden = !p.hidden;
+    $("showMethodBtn").textContent = p.hidden ? "Как считается профиль" : "Скрыть описание расчёта";
+  });
+  $("backIntroBtn").addEventListener("click", function () { sw.reset(0); show("intro"); });
+  $("resetShapesBtn").addEventListener("click", function () { order = []; renderStage1(); });
+  $("pauseBtn1").addEventListener("click", toggleTimer);
+  $("pauseBtn2").addEventListener("click", toggleTimer);
+  $("stage1NextBtn").addEventListener("click", function () {
+    if (order.length !== 5) return;
+    if (mode === "quick") { finishAll(); return; }
+    stage1Ms = elapsed();
+    renderStage2();
+    $("qText").focus({ preventScroll: true });
+  });
+  $("qPrevBtn").addEventListener("click", function () {
+    if (qPos > 0) { qPos--; renderStage2(); $("qText").focus({ preventScroll: true }); }
+  });
+  $("qSkipBtn").addEventListener("click", function () {
+    answerCurrent(0, true);
+  });
+  $("qNextBtn").addEventListener("click", function () {
+    if (answers[itemIndex()] === null) return;
+    if (qPos === ITEMS.length - 1) finishAll();
+    else { qPos++; renderStage2(); $("qText").focus({ preventScroll: true }); }
+  });
+  $("retakeBtn").addEventListener("click", function () { begin(mode); });
+  $("expPngBtn").addEventListener("click", function () { doExport("png"); });
+  $("expPdfBtn").addEventListener("click", function () { doExport("pdf"); });
+  $("printBtn").addEventListener("click", function () { window.print(); });
+
+  $("expJsonBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const payload = {
+      schema: SCHEMA,
+      exportedAt: new Date().toISOString(),
+      result: lastResult,
+      notes: readNotes()
+    };
+    downloadBlob(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), baseName() + ".json");
+  });
+
+  $("expCsvBtn").addEventListener("click", function () {
+    if (!lastResult) return;
+    const q = function (v) { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const rows = [["Ранг", "Фигура", "Доля_%", "Выраженность_%", "Поведение_%", "Уверенность", "Форма_профиля", "Режим", "Время_с"]];
+    lastResult.order.forEach(function (id) {
+      const sc = lastResult.scales.find(function (x) { return x.id === id; });
+      rows.push([sc.rank, sc.name, sc.share.toFixed(1), sc.intensity,
+        sc.behavCal == null ? "нет данных" : sc.behavCal,
+        lastResult.confidenceLabel, lastResult.profileShape, lastResult.mode,
+        Math.round(lastResult.durations.totalMs / 1000)]);
+    });
+    const csv = "\uFEFF" + rows.map(function (r) { return r.map(q).join(";"); }).join("\r\n");
+    downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), baseName() + ".csv");
+  });
+
+  ["impJsonIntro", "impJsonRes"].forEach(function (id) {
+    $(id).addEventListener("change", function (e) {
+      importJsonFile(e.target.files[0]);
+      e.target.value = "";
+    });
+  });
+
+  $("saveExBtn").addEventListener("click", function () {
+    const f1 = $("ex1").value.trim(), f2 = $("ex2").value.trim();
+    if (!f1 || !f2) { alert("Заполните оба поля: ситуация и приём."); return; }
+    const arr = readNotes();
+    arr.unshift({ date: new Date().toISOString(), f1: f1, f2: f2 });
+    writeJSON(EX_KEY, arr.slice(0, 20));
+    $("ex1").value = ""; $("ex2").value = "";
+    renderNotes();
+  });
+  $("clearExBtn").addEventListener("click", function () {
+    if (!confirm("Удалить все заметки?")) return;
+    writeJSON(EX_KEY, []);
+    renderNotes();
+  });
+  $("clearHistBtn").addEventListener("click", function () {
+    if (!confirm("Очистить локальную историю прохождений?")) return;
+    writeJSON(HIST_KEY, []);
+    renderHist();
+  });
+
+  /* ---------------- клавиатура ---------------- */
+  /* Один обработчик на action-кнопки, чтобы клик и клавиатура не задваивали шаг */
+  function answerCurrent(value, advance) {
+    answers[itemIndex()] = value;
+    if (advance && qPos < ITEMS.length - 1) {
+      qPos++;
+      renderStage2();
+      $("qText").focus({ preventScroll: true });
+    } else {
+      renderStage2();
+    }
   }
 
-  $("startQuickBtn").addEventListener("click", () => begin("quick"));
-  $("startFullBtn").addEventListener("click", () => begin("full"));
-  $("backIntroBtn").addEventListener("click", () => { sw.reset(0); show("intro"); });
-  $("resetShapesBtn").addEventListener("click", () => { order = []; renderStage1(); });
-  $("pauseBtn1").addEventListener("click", () => sw.toggle());
-  $("pauseBtn2").addEventListener("click", () => sw.toggle());
-  $("stage1NextBtn").addEventListener("click", () => {
-    if (order.length !== 5) return;
-    if (mode === "quick") {
-      finishAll();
-    } else {
-      stage1Ms = sw.getElapsedMs();
-      renderStage2();
-      $("qText").focus();
+  document.addEventListener("keydown", function (e) {
+    if (e.repeat) return;
+    const tag = e.target && e.target.tagName;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (!$("stage1").hidden) {
+      if (e.key >= "1" && e.key <= "5") {
+        e.preventDefault();
+        const id = SHAPES[Number(e.key) - 1].id;
+        const pos = order.indexOf(id);
+        if (pos === -1) order.push(id); else order.splice(pos, 1);
+        renderStage1();
+      } else if (e.key === "Enter" && order.length === 5) {
+        e.preventDefault();
+        $("stage1NextBtn").click();
+      }
+      return;
+    }
+
+    if (!$("stage2").hidden) {
+      if (e.key >= "1" && e.key <= "5") {
+        e.preventDefault();
+        answerCurrent(Number(e.key), true);
+      } else if (e.key === "0") {
+        e.preventDefault();
+        answerCurrent(0, true);
+      } else if (e.key === "ArrowLeft" && qPos > 0) {
+        e.preventDefault();
+        qPos--;
+        renderStage2();
+        $("qText").focus({ preventScroll: true });
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        /* на кнопке выбора Enter обрабатывает сама кнопка (клик), иначе шаг задвоится */
+        if (e.target && e.target.closest && e.target.closest("button")) return;
+        e.preventDefault();
+        if (answers[itemIndex()] === null) return;
+        if (qPos === ITEMS.length - 1) finishAll();
+        else {
+          qPos++;
+          renderStage2();
+          $("qText").focus({ preventScroll: true });
+        }
+      }
     }
   });
-  $("qPrevBtn").addEventListener("click", () => { if (qIdx > 0) { qIdx--; renderStage2(); $("qText").focus(); } });
-  $("qNextBtn").addEventListener("click", () => {
-    if (answers[qIdx] === null) return;
-    if (qIdx === ITEMS.length - 1) finishAll();
-    else { qIdx++; renderStage2(); $("qText").focus(); }
-  });
-  $("retakeBtn").addEventListener("click", () => begin(mode));
-  $("expPngBtn").addEventListener("click", () => exportVisual("png"));
-  $("expPdfBtn").addEventListener("click", () => exportVisual("pdf"));
-  $("printBtn").addEventListener("click", () => window.print());
-  $("expJsonBtn").addEventListener("click", () => {
-    if (!lastResult) return;
-    downloadBlob(new Blob([JSON.stringify({ schema: SCHEMA, exportedAt: new Date().toISOString(), result: lastResult, notes: readEx() }, null, 2)], { type: "application/json" }), "susan-dellinger-" + new Date().toISOString().slice(0, 10) + ".json");
-  });
-  $("expCsvBtn").addEventListener("click", () => {
-    if (!lastResult) return;
-    const rows = [["Ранг", "Фигура", "Доля_%", "Выраженность_%", "Поведение_%"]];
-    lastResult.order.forEach(id => {
-      const s = lastResult.scales.find(x => x.id === id);
-      rows.push([s.rank, s.name, s.share.toFixed(1), s.intensity, s.behavPct === null ? "N/A" : s.behavPct]);
-    });
-    rows.push(["Время", "Прохождение", lastResult.durationClock, lastResult.durationHuman, lastResult.mode]);
-    downloadBlob(new Blob(["\uFEFF" + rows.map(r => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" }), "susan-dellinger-" + new Date().toISOString().slice(0, 10) + ".csv");
-  });
-  $("impJsonIntro").addEventListener("change", e => { importJsonFile(e.target.files[0]); e.target.value = ""; });
-  $("impJsonRes").addEventListener("change", e => { importJsonFile(e.target.files[0]); e.target.value = ""; });
-  $("saveExBtn").addEventListener("click", () => {
-    const f1 = $("ex1").value.trim(), f2 = $("ex2").value.trim();
-    if (!f1 || !f2) return;
-    const arr = readEx(); arr.unshift({ date: new Date().toISOString(), f1, f2 });
-    saveEx(arr); $("ex1").value = ""; $("ex2").value = ""; renderEx();
-  });
-  $("clearExBtn").addEventListener("click", () => { saveEx([]); renderEx(); });
-  $("clearHistBtn").addEventListener("click", () => { if (!confirm("Очистить локальную историю?")) return; try { localStorage.removeItem(HIST_KEY); } catch {} renderHist(); });
 
+  /* ---------------- старт ---------------- */
   const h = readHist();
   if (h.length) {
     $("openLastBtn").hidden = false;
-    $("openLastBtn").addEventListener("click", () => renderResult(h[0], true));
+    $("openLastBtn").addEventListener("click", function () {
+      const last = readHist()[0];
+      if (!last) return;
+      const r = S.computeDellingerResult(last.order, last.mode, last.answers, last.durations);
+      r.__fromHistory = true;
+      renderResult(r);
+    });
   }
 
-  document.addEventListener("keydown", e => {
-    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
-    if (!$("stage1").hidden && e.key >= "1" && e.key <= "5") {
-      const id = SHAPES[Number(e.key) - 1].id;
-      const pos = order.indexOf(id);
-      if (pos === -1) order.push(id); else order.splice(pos, 1);
-      renderStage1();
-    } else if (!$("stage2").hidden) {
-      if (e.key >= "1" && e.key <= "5") { answers[qIdx] = Number(e.key); if (qIdx < ITEMS.length - 1) qIdx++; renderStage2(); }
-      else if (e.key === "0") { answers[qIdx] = 0; if (qIdx < ITEMS.length - 1) qIdx++; renderStage2(); }
-      else if (e.key === "ArrowLeft" && qIdx > 0) { qIdx--; renderStage2(); }
-      else if (e.key === "ArrowRight" && answers[qIdx] !== null) { if (qIdx === ITEMS.length - 1) finishAll(); else { qIdx++; renderStage2(); } }
-    }
-  });
-}
+  /* экспорт для автотестов */
+  window.__dellinger = { compute: S.computeDellingerResult, build: S.buildInterpretation, data: D };
 
-if (typeof module !== "undefined" && module.exports) {
-  module.exports = { SHAPES, ITEMS, computeDellingerResult, roundShares100 };
-}
+  /* защита от «битого» состояния: любая непойманная ошибка не должна оставлять
+     пользователя на пустом экране — показываем сообщение и возвращаем к режимам */
+  window.addEventListener("error", function (ev) {
+    const box = $("fatalBox");
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = "<strong>Что-то пошло не так при отрисовке экрана.</strong> Данные не потеряны — нажмите «К режимам» и попробуйте снова. " +
+      "Если ошибка повторяется, пришлите текст: <code>" + esc((ev && ev.message) || "unknown") + "</code>";
+    ["stage1", "stage2", "result"].forEach(function (id) { const el = $(id); if (el) el.hidden = true; });
+    $("intro").hidden = false;
+    $("intro").focus({ preventScroll: true });
+  });
+})();
 </script>
 <script defer src="../../assets/psy-menu.js?v=1"></script>
 </body>
